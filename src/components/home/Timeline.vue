@@ -1,0 +1,231 @@
+<!--
+ * @Author: JiangYK
+ * @Date: 2025-07-27 10:44:37
+ * @LastEditTime: 2025-07-28 00:12:46
+ * @LastEditors: JiangYK
+ * @Description: 
+ * @FilePath: \health\src\components\home\Timeline.vue
+ * 
+-->
+<script setup lang="ts">
+import { computed, ref } from 'vue';
+
+
+const isMobile = computed(()=> {
+    const storeage = localStorage.getItem('isMobile') as string
+    return JSON.parse(storeage)?.value
+})
+
+const active = ref(2)
+const cards = ref([
+    {
+        year: '2022',
+        title: '第一季度 1月-3月',
+    }, {
+        year: '2023',
+        title: '第二季度 4月-6月',
+    }, {
+        year: '2024',
+        title: '第三季度 7月-9月',
+    }, {
+        year: '2025',
+        title: '第四季度 10月-12月',
+    },
+])
+
+const onSelected = (index: number) => {
+    active.value = index
+}
+
+</script>
+
+
+<template>
+    <div v-if="isMobile" class="flex flex-direction justify-between text-white"
+        style="height: 100%; padding: 50px 0; box-sizing: border-box;">
+
+        <div class="flex flex-direction align-center" style="font-size: 72px; font-weight: bold;">
+            <div class="flex align-center">
+                <div>项目</div>
+                <div style="color: rgba(40, 86, 250, 1);">路线图</div>
+            </div>
+
+            <div
+                style="color: rgba(152, 154, 169, 1); font-size: 32px; font-weight: normal; width: 750px; text-align: center; line-height: 64px;">
+                PROJECT ROADMAP
+            </div>
+        </div>
+
+        <div style="flex: 1; margin-top: 140px;">
+            <div style="position: relative;">
+                <div class="line"></div>
+
+                <div style="width: 1480px; margin: 0 auto;">
+                    <el-row :gutter="40">
+                        <el-col v-for="(card, i) in cards" :key="i" :span="6"
+                            style="display: flex; flex-direction: column; align-items: center;" @click="onSelected(i)">
+                            <div class="dig">
+                                <div class="lt-dig"></div>
+                            </div>
+
+                            <div :class="['card', active == i ? 'card-active' : '']">
+
+                                <div :class="[active == i ? 'inner-card-active' : '' ]" style="display: flex; flex-direction: column; width: 100%; height: 100%;">
+                                    <div
+                                        style="font-size: 32px; text-indent: 1em; color: rgba(40, 86, 250, 1); font-weight: bold;">
+                                        {{ card.year }}
+                                    </div>
+
+                                    <div
+                                        style="flex: 1; display: flex; flex-direction: column; padding: 20px; box-sizing: border-box;">
+                                        <div
+                                            style="font-size: 24px; border-bottom: 1px solid #FFf; height: 60px; line-height: 60px;">
+                                            {{ card.title }}
+                                        </div>
+
+                                        <div style="flex: 1; display: flex; flex-direction: column; margin-top: 10px;">
+                                            <div v-for="i in 3"
+                                                style="flex: 1; display: flex; flex-direction: column; justify-content: center;">
+                                                <div style="color: #FFF; font-size: 18px; line-height: 28px;">
+                                                    <el-icon>
+                                                        <CaretRight style="color: rgba(40, 86, 250, 1);" />
+                                                    </el-icon>
+                                                    基础标题
+                                                </div>
+                                                <div
+                                                    style="font-size: 16px; padding-left: 22px;">
+                                                    描述性文字小字，大概准备这一行。</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </el-col>
+                    </el-row>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div v-else class="flex flex-direction justify-between text-white"
+        style="height: 100%; padding: 50px 0; box-sizing: border-box;">
+
+        <div class="flex flex-direction align-center" style="font-size: 46px; font-weight: bold;">
+            <div class="flex align-center">
+                <div>项目</div>
+                <div style="color: rgba(40, 86, 250, 1);">路线图</div>
+            </div>
+
+            <div
+                style="color: rgba(152, 154, 169, 1); font-size: 16px; font-weight: normal; width: 750px; text-align: center; line-height: 32px;">
+                PROJECT ROADMAP
+            </div>
+        </div>
+
+        <div style="flex: 1; margin-top: 80px;">
+            <div style="position: relative;">
+                <div class="line"></div>
+
+                <div style="width: 1480px; margin: 0 auto;">
+                    <el-row :gutter="40">
+                        <el-col v-for="(card, i) in cards" :key="i" :span="6"
+                            style="display: flex; flex-direction: column; align-items: center;" @click="onSelected(i)">
+                            <div class="dig">
+                                <div class="lt-dig"></div>
+                            </div>
+
+                            <div :class="['card', active == i ? 'card-active' : '']">
+
+                                <div :class="[active == i ? 'inner-card-active' : '' ]" style="display: flex; flex-direction: column; width: 100%; height: 100%;">
+                                    <div
+                                        style="font-size: 32px; text-indent: 1em; color: rgba(40, 86, 250, 1); font-weight: bold;">
+                                        {{ card.year }}
+                                    </div>
+
+                                    <div
+                                        style="flex: 1; display: flex; flex-direction: column; padding: 20px; box-sizing: border-box;">
+                                        <div
+                                            style="font-size: 24px; border-bottom: 1px solid #FFf; height: 60px; line-height: 60px;">
+                                            {{ card.title }}
+                                        </div>
+
+                                        <div style="flex: 1; display: flex; flex-direction: column; margin-top: 10px;">
+                                            <div v-for="i in 3"
+                                                style="flex: 1; display: flex; flex-direction: column; justify-content: center;">
+                                                <div style="color: #FFF; font-size: 18px; line-height: 28px;">
+                                                    <el-icon>
+                                                        <CaretRight style="color: rgba(40, 86, 250, 1);" />
+                                                    </el-icon>
+                                                    基础标题
+                                                </div>
+                                                <div
+                                                    style="font-size: 16px; padding-left: 22px;">
+                                                    描述性文字小字，大概准备这一行。</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </el-col>
+                    </el-row>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>
+
+<style lang="css" scoped>
+.timeline-wrapper {
+    padding: 0 80px;
+    box-sizing: border-box;
+}
+
+.line {
+    width: 100%;
+    height: 1px;
+    background: repeating-linear-gradient(to right, #666, #666 15px, transparent 15px, transparent 20px);
+    position: absolute;
+    top: 10px;
+    left: 0;
+}
+
+.dig {
+    width: 20px;
+    height: 20px;
+    background-color: rgba(40, 86, 250, 1);
+    border-radius: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lt-dig {
+    width: 10px;
+    height: 10px;
+    background-color: #000;
+    border-radius: 100%;
+}
+
+.card {
+    width: 342px;
+    height: 395px;
+    background-image: url('@/assets/images/timeline03.png');
+    margin-top: 80px;
+    cursor: pointer;
+    color: rgba(152, 154, 169, 1); 
+}
+
+
+
+.card-active {
+    background-image: url('@/assets/images/timeline01.png');
+    margin-top: 40px;
+    color: #bbb !important;
+}
+
+.inner-card-active {
+    background-image: url('@/assets/images/timeline02.png');
+}
+
+</style>

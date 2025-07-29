@@ -1,0 +1,151 @@
+<!--
+ * @Author: JiangYK
+ * @Date: 2025-07-26 14:21:42
+ * @LastEditTime: 2025-07-28 01:01:07
+ * @LastEditors: JiangYK
+ * @Description: 
+ * @FilePath: \health\src\components\home\News.vue
+ * 
+-->
+<script setup lang="ts">
+import news01 from '@/assets/images/news01.png'
+
+
+import { computed, ref } from 'vue';
+
+
+
+const isMobile = computed(()=> {
+    const storeage = localStorage.getItem('isMobile') as string
+    return JSON.parse(storeage)?.value
+})
+
+
+const active = ref(0)
+const list = ref([
+    {
+        title: '新闻模块1',
+    }, {
+        title: '新闻模块2',
+    }, {
+        title: '新闻模块3',
+    }, {
+        title: '新闻模块4',
+    },
+])
+
+
+const onNewsItem = (index: number) => {
+    active.value = index
+}
+
+</script>
+
+
+<template>
+    <div v-if="isMobile" class="flex flex-direction justify-between text-white"
+        style="height: 100%; padding: 60px 0; box-sizing: border-box;">
+
+        <div class="flex flex-direction align-center" style="font-size: 72px; font-weight: bold;">
+            <div class="flex">
+                <div>新闻</div>
+                <div style="color: rgba(40, 86, 250, 1);">资讯</div>
+            </div>
+
+            <div style="color: rgba(152, 154, 169, 1); font-size: 32px; font-weight: normal; line-height: 64px;">
+                NEWS AND INFORMATION
+            </div>
+        </div>
+
+        <div style="flex: 1; display: flex; justify-content: center; align-items: center;">
+
+            <div style="width: 1200px; display: flex; flex-direction: column;">
+                <el-row :gutter="20">
+                    <el-col v-for="(item, i) in list" :key="i" :span="6" @click="onNewsItem(i)">
+                        <div :class="['news-item', active == i ? 'news-item--active' : '']" style="width: 280px; height: 108px; padding: 0; border-radius: 50px;">
+                            <div style="font-size: 42px; text-align: center; width: 100%;">{{ item.title }}</div>
+                        </div>
+                    </el-col>
+                </el-row>
+
+                <div style="flex: 1; margin-top: 60px;">
+                    <div style="font-size: 48px; margin-bottom: 30px;">新闻标题1</div>
+
+                    <div style="font-size: 32px; line-height: 64px; color: rgba(152, 154, 169, 1); margin-bottom: 60px; text-align: justify;">
+                        这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容
+                    </div>
+
+                    <img :src="news01" :width="1200" :height="600" alt="">
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div v-else class="flex flex-direction justify-between text-white"
+        style="height: 100%; padding: 60px 0; box-sizing: border-box;">
+
+        <div class="flex flex-direction align-center" style="font-size: 46px; font-weight: bold;">
+            <div class="flex">
+                <div>新闻</div>
+                <div style="color: rgba(40, 86, 250, 1);">资讯</div>
+            </div>
+
+            <div style="color: rgba(152, 154, 169, 1); font-size: 16px; font-weight: normal; line-height: 32px;">
+                NEWS AND INFORMATION
+            </div>
+        </div>
+
+        <div style="flex: 1; display: flex; justify-content: center; align-items: center;">
+
+
+            <div style="width: 1200px; display: flex;">
+
+                <div style="flex: 1;">
+                    <div class="news-list">
+                        <div v-for="(item, i) in list" :key="i" :class="['news-item', active == i ? 'news-item--active' : '']" @click="onNewsItem(i)">
+                            <div>{{ item.title }}</div>
+                            <div>
+                                <el-icon :size="32"><CaretRight /></el-icon>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="flex: 1;">
+                    <div style="font-size: 24px; margin-bottom: 20px;">新闻标题1</div>
+
+                    <div style="font-size: 16px; color: rgba(152, 154, 169, 1); margin-bottom: 30px; text-align: justify;">
+                        这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容
+                    </div>
+
+                    <img :src="news01" :width="630" :height="417" alt="">
+                </div>
+            </div>
+        </div>
+    </div>
+</template>
+
+
+<style lang="css" scoped>
+
+.news-item {
+    width: 508px;
+    height: 80px;
+    border-radius: 15px;
+    background-color: #111120;
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    box-sizing: border-box;
+    margin-bottom: 30px;
+}
+
+.news-item--active {
+    background-image: linear-gradient(180deg, #2856fa 0%, #173294 100%);
+    box-shadow: 0rem 0.25rem 0.7rem rgba(77, 116, 255, 0.8) inset;
+}
+
+</style>

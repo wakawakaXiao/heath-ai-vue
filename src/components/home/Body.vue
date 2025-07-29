@@ -1,0 +1,563 @@
+<!--
+ * @Author: JiangYK
+ * @Date: 2025-07-27 08:54:30
+ * @LastEditTime: 2025-07-28 22:28:27
+ * @LastEditors: JiangYK
+ * @Description: 
+ * @FilePath: \health\src\components\home\Body.vue
+ * 
+-->
+<script setup lang="ts">
+import body01 from '@/assets/images/body01.png'
+import body02 from '@/assets/images/body02.png'
+
+import body03 from '@/assets/images/body03.png'
+import body04 from '@/assets/images/body04.png'
+import body05 from '@/assets/images/body05.png'
+import body06 from '@/assets/images/body06.png'
+import body07 from '@/assets/images/body07.png'
+import body08 from '@/assets/images/body08.png'
+import body09 from '@/assets/images/body09.png'
+import body10 from '@/assets/images/body10.png'
+import body12 from '@/assets/images/body12.png'
+
+
+import { computed, onMounted, ref, watch } from 'vue';
+
+
+
+const isMobile = computed(()=> {
+    const storeage = localStorage.getItem('isMobile') as string
+    return JSON.parse(storeage)?.value
+})
+
+
+// 病例数据集合
+const caseData = [
+    {
+        title: '肺常见病例',
+        image: body03,
+        cases: [
+            '· 慢性阻塞性肺疾病 (COPD)',
+            '· 支气管哮喘',
+            '· 肺炎',
+            '· 肺结核',
+            '· 肺栓塞'
+        ]
+    },
+    {
+        title: '心脏常见病例',
+        image: body04,
+        cases: [
+            '· 冠状动脉疾病 (冠心病)',
+            '· 心脏电活动异常导致的心跳节律或速率不规则',
+            '· 心脏泵血功能下降，无法满足身体代谢需要',
+            '· 心脏瓣膜病',
+            '· 心肌病'
+        ]
+    },
+    {
+        title: '肝脏常见病例',
+        image: body05,
+        cases: [
+            '· 病毒性肝炎',
+            '· 脂肪肝',
+            '· 肝硬化',
+            '· 肝细胞癌',
+            '· 自身免疫性肝病'
+        ]
+    },
+    {
+        title: '胃常见病例',
+        image: body06,
+        cases: [
+            '· 慢性胃炎',
+            '· 胃溃疡',
+            '· 胃食管反流病',
+            '· 胃癌',
+            '· 功能性消化不良'
+        ]
+    },
+    {
+        title: '肠道常见病例',
+        image: body07,
+        cases: [
+            '· 炎症性肠病',
+            '· 肠易激综合征',
+            '· 结肠息肉',
+            '· 结肠癌',
+            '· 克罗恩病'
+        ]
+    },
+    {
+        title: '泌尿常见病例',
+        image: body08,
+        cases: [
+            '· 尿路感染',
+            '· 肾结石',
+            '· 慢性肾病',
+            '· 前列腺增生',
+            '· 膀胱炎'
+        ]
+    },
+]
+
+
+const girl = {
+    title: '泌尿常见病例',
+    image: body12,
+    cases: [
+        '· 尿路感染',
+        '· 肾结石',
+        '· 慢性肾病',
+        '· 前列腺增生',
+        '· 膀胱炎'
+    ]
+}
+
+
+const genderIndex = ref(1)
+const onSwitchGender = (index: number) => {
+    genderIndex.value = index
+}
+
+
+const active = ref()
+const onCase = (e?: any, index?: number) => {
+
+    const svgList = document.getElementsByClassName('svgCls')
+    for (const x of svgList) {
+        x.innerHTML = ""
+    }
+
+    if(!e) {
+        active.value = null 
+        return
+    }   
+
+    if(isMobile.value) {
+        return
+    }
+
+    if(index) {
+        active.value = index - 1
+    }
+
+    drawLine(e.srcElement)
+};
+
+
+const drawLine = (div1: any) => {
+    const div2 = document.getElementById('modal');
+    
+    const ratio = Number(localStorage.getItem('ratio'))
+
+
+    // 创建SVG元素
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.style.position = 'absolute';
+    svg.style.top = '0';
+    svg.style.left = '0';
+    svg.style.width = '100%';
+    svg.style.height = '100%';
+    svg.style.pointerEvents = 'none'; // 防止SVG拦截鼠标事件
+    svg.classList.add('svgCls')
+
+
+    // 创建连线
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    line.setAttribute('stroke', 'white');
+    line.setAttribute('stroke-width', (2 / ratio) + '');
+
+    // 创建起点圆点
+    const dot1 = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    dot1.setAttribute('r', (4 / ratio) + '');
+    dot1.setAttribute('fill', 'white');
+
+    // 创建终点圆点
+    const dot2 = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    dot2.setAttribute('r', (4 / ratio) + '');
+    dot2.setAttribute('fill', 'white');
+
+    // 添加到SVG
+    svg.appendChild(line);
+    svg.appendChild(dot1);
+    svg.appendChild(dot2);
+    document.body.appendChild(svg);
+
+    // 更新连线位置函数
+    function updateConnector() {
+        const rect1 = div1.getBoundingClientRect();
+        const rect2 = div2.getBoundingClientRect();
+
+        // 计算中心点
+        const x1 = rect1.left + rect1.width / 2;
+        const y1 = rect1.top + rect1.height / 2;
+        const x2 = rect2.left;
+        const y2 = rect2.top + rect2.height / 2;
+
+        // 设置连线位置
+        line.setAttribute('x1', x1);
+        line.setAttribute('y1', y1);
+        line.setAttribute('x2', x2);
+        line.setAttribute('y2', y2);
+
+        // 设置圆点位置
+        dot1.setAttribute('cx', x1);
+        dot1.setAttribute('cy', y1);
+        dot2.setAttribute('cx', x2);
+        // dot2.setAttribute('cy', y2);
+    }
+
+    // 初始更新
+    updateConnector();
+
+    // 窗口大小变化时重新计算
+    window.addEventListener('resize', () => {
+        if (svg.innerHTML) {
+            svg.innerHTML = ''
+
+            if(active.value) {
+                setTimeout(() => {
+                    drawLine(div1)
+                }, 1000);
+            }
+        }
+    });
+
+
+    const main = document.getElementById('main')
+    main?.addEventListener('scroll', function () {
+        if (svg.innerHTML) {
+            svg.innerHTML = ''
+
+            if(active.value) {
+                setTimeout(() => {
+                    drawLine(div1)
+                }, 1000);
+            }
+        }
+    });
+}
+
+
+const itemIndex = ref()
+const onListSeleted = (index: number)=> {
+    itemIndex.value = index
+}
+
+
+</script>
+
+
+<template>
+
+    <div v-if="isMobile" class="flex flex-direction justify-between text-white"
+        style="height: 100%; padding: 60px 0; box-sizing: border-box;">
+
+        <div class="flex flex-direction align-center" style="font-size: 72px; font-weight: bold; text-align: center;">
+            <div class="flex" style="width: 950px;">
+                <div>哪里不舒服？点击身体部位，常见问题解答！</div>
+            </div>
+
+            <div style="color: rgba(152, 154, 169, 1); font-weight: normal; line-height: 64px; margin-top: 100px;">
+                <div class="btn-wrapper" style="width: 372px; height: 88px;">
+                    <div :class="['btn-item', genderIndex == 1 ? 'btn-active' : '']" style="height: 100%; font-size: 32px;" @click="onSwitchGender(1)">我是男生
+                    </div>
+                    <div :class="['btn-item', genderIndex == 0 ? 'btn-active' : '']" style="height: 100%; font-size: 32px;" @click="onSwitchGender(0)">我是女生
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div
+            style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding-top: 60px; box-sizing: border-box; position: relative;">
+
+            <div style="width: 178px; height: 98px; position: absolute; bottom: 0; left: 704px; background-size: contain; background-repeat: no-repeat;box-sizing: border-box;" :style="{ backgroundImage: `url(${body10})` }">
+                <img :src="body09" style="width: 100%; height: 100%; margin-top: -10px;">
+            </div>
+
+            <div v-if="genderIndex == 1" class="body">
+                <img v-for="i in caseData.length" :src="body02" :width="32" alt="" :class="[`pos${i}`]"
+                    style="position: absolute;" @click="onCase($event, i)">
+            </div>
+
+            
+            <div v-if="genderIndex == 0" class="body0">
+                <img v-for="i in caseData.length" :src="body02" :width="32" alt="" :class="[`pos${i}`]"
+                    style="position: absolute;" @click="onCase($event, i)">
+            </div>
+
+            <div id="modal" @mouseleave="onCase(null)">
+                <div v-for="(item, i) in caseData" :key="i">
+                    <div v-show="active == i" class="case-modal">
+                        <div class="img-wrapper">
+                            <div class="img-content" :style="{ backgroundImage: `url(${item.image})` }"></div>
+                        </div>
+
+                        <div style="font-size: 20px; font-weight: bold; margin: 10px 0 20px 0;">{{ item.title }}</div>
+
+
+                        <div
+                            style="font-size: 14px; width: 100%; flex: 1; display: flex; flex-direction: column; justify-content: space-between; ">
+                            <div v-for="(text, index) in item.cases" :class="['list-item', itemIndex == index ? 'list-item-active' : '']" @click="onListSeleted(index)">
+                                <div>{{ text }}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div v-else class="flex flex-direction justify-between text-white"
+        style="height: 100%; padding: 60px 0; box-sizing: border-box;">
+
+        <div class="flex flex-direction align-center" style="font-size: 30px; font-weight: bold;">
+            <div class="flex">
+                <div>哪里不舒服？点击身体部位，常见问题解答！</div>
+            </div>
+
+            <div style="color: rgba(152, 154, 169, 1); font-weight: normal; line-height: 32px; margin-top: 50px;">
+                <div class="btn-wrapper">
+                    <div :class="['btn-item', genderIndex == 1 ? 'btn-active' : '']" @click="onSwitchGender(1)">我是男生
+                    </div>
+                    <div :class="['btn-item', genderIndex == 0 ? 'btn-active' : '']" @click="onSwitchGender(0)">我是女生
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div
+            style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding-top: 30px; box-sizing: border-box; position: relative;">
+
+            <div style="width: 178px; height: 98px; position: absolute; bottom: 0; left: 884px; background-size: contain; background-repeat: no-repeat;box-sizing: border-box;" :style="{ backgroundImage: `url(${body10})` }">
+                <img :src="body09" style="width: 100%; height: 100%; margin-top: -10px;">
+            </div>
+
+            <div v-if="genderIndex == 1" class="body">
+                <img v-for="i in caseData.length" :src="body02" :width="32" alt="" :class="[`pos${i}`]"
+                    style="position: absolute;" @mouseenter="onCase($event, i)">
+            </div>
+
+            
+            <div v-if="genderIndex == 0" class="body0">
+                <img v-for="i in (caseData.length + 1)" :src="body02" :width="32" alt="" :class="[`pos2${i}`]"
+                    style="position: absolute;" @mouseenter="onCase($event, i)">
+            </div>
+
+            <div id="modal" @mouseleave="onCase(null)">
+                <div v-for="(item, i) in ( genderIndex == 0 ? [...caseData, girl ] : caseData )" :key="i">
+                    <div v-show="active == i" class="case-modal">
+                        <div class="img-wrapper">
+                            <div class="img-content" :style="{ backgroundImage: `url(${item.image})` }"></div>
+                        </div>
+
+                        <div style="font-size: 20px; font-weight: bold; margin: 10px 0 20px 0;">{{ item.title }}</div>
+
+
+                        <div
+                            style="font-size: 14px; width: 100%; flex: 1; display: flex; flex-direction: column; justify-content: space-between; ">
+                            <div v-for="(text, index) in item.cases" :class="['list-item', itemIndex == index ? 'list-item-active' : '']" @click="onListSeleted(index)">
+                                <div>{{ text }}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>
+
+
+<style lang="css" scoped>
+.btn-wrapper {
+    width: 192px;
+    height: 48px;
+    background-color: rgba(32, 35, 45, 0.6);
+    border-radius: 50px;
+    font-size: 16px;
+    display: flex;
+    padding: 10px;
+    box-sizing: border-box;
+    align-items: center;
+    text-align: center;
+    cursor: pointer;
+}
+
+.btn-item {
+    flex: 1;
+}
+
+.btn-item:hover {
+    background-color: rgba(40, 86, 250, 1);
+    color: #FFF;
+    border-radius: 50px;
+}
+
+.btn-active {
+    background-color: rgba(40, 86, 250, 1);
+    color: #FFF;
+    border-radius: 50px;
+}
+
+.body {
+    width: 440px;
+    height: 800px;
+    background-image: url('@/assets/images/body01.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+    position: relative;
+}
+
+.body0 {
+    width: 420px;
+    height: 800px;
+    background-image: url('@/assets/images/body11.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+    position: relative;
+}
+
+
+#modal {
+    width: 380px;
+    height: 450px;
+    position: absolute;
+    top: 130px;
+    right: 300px;
+}
+
+.case-modal {
+    width: 380px;
+    height: 450px;
+    border: 1px solid rgba(131, 158, 255, 0.8);
+    background-color: rgba(24, 37, 119, 0.4);
+    border-radius: 15px;
+    padding: 15px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.case-modal .img-wrapper {
+    width: 110px;
+    height: 110px;
+    box-shadow: 0rem 0.19rem 1.56rem rgba(88, 125, 255, 0.8) inset;
+    border-radius: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.img-content {
+    width: 100%;
+    height: 100%;
+    background-position: center center;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+
+.list-item {
+    height: 40px;
+    background-color: rgba(107, 114, 160, 0.2);
+    border-radius: 5px;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.list-item:hover {
+    background-color: #2856fa;
+}
+
+.list-item-active {
+    background-color: #2856fa;
+}
+
+.pos1 {
+    top: 180px;
+    left: 250px;
+    cursor: pointer;
+
+}
+
+.pos2 {
+    top: 200px;
+    left: 220px;
+    cursor: pointer;
+}
+
+.pos3 {
+    top: 242px;
+    left: 200px;
+    cursor: pointer;
+}
+
+.pos4 {
+    top: 272px;
+    left: 246px;
+    cursor: pointer;
+}
+
+.pos5 {
+    top: 336px;
+    left: 220px;
+    cursor: pointer;
+}
+
+.pos6 {
+    top: 408px;
+    left: 220px;
+    cursor: pointer;
+}
+
+
+.pos21 {
+    top: 200px;
+    left: 190px;
+    cursor: pointer;
+
+}
+
+.pos22 {
+    top: 240px;
+    left: 210px;
+    cursor: pointer;
+}
+
+.pos23 {
+    top: 276px;
+    left: 200px;
+    cursor: pointer;
+}
+
+.pos24 {
+    top: 306px;
+    left: 226px;
+    cursor: pointer;
+}
+
+.pos25 {
+    top: 346px;
+    left: 200px;
+    cursor: pointer;
+}
+
+.pos26 {
+    top: 388px;
+    left: 210px;
+    cursor: pointer;
+}
+
+.pos27 {
+    top: 235px;
+    left: 235px;
+    cursor: pointer;
+}
+
+</style>
