@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-26 14:21:42
- * @LastEditTime: 2025-07-28 21:24:13
+ * @LastEditTime: 2025-07-29 21:03:43
  * @LastEditors: JiangYK
  * @Description: 
  * @FilePath: \health\src\components\home\Ask.vue
@@ -35,7 +35,7 @@ const isMobile = computed(()=> {
         </div>
         
         <div style="flex: 1; display: flex; align-items: center;">
-            <img :src="bg04" :height="480" alt=""></img>
+            <img :src="bg04" :height="280" alt=""></img>
         </div>
     </div>
 

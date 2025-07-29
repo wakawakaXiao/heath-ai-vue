@@ -1,14 +1,13 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-27 01:38:22
- * @LastEditTime: 2025-07-27 23:32:31
+ * @LastEditTime: 2025-07-29 21:16:56
  * @LastEditors: JiangYK
  * @Description: 
  * @FilePath: \health\src\components\home\NTF.vue
  * 
 -->
 <script setup lang="ts">
-import Icon01 from '@/assets/images/icon01.png'
 import { computed } from 'vue'
 
 
@@ -59,11 +58,6 @@ const isMobile = computed(()=> {
 
 
             <el-button class="ex-button" style="width: 260px; height: 74px; font-size: 28px; border-radius: 50px;">免费锻造NFT</el-button>
-        </div>
-        
-
-        <div class="flex justify-center">
-            <img :src="Icon01" :width="42" :height="42" alt="">
         </div>
     </div>
 </template>
