@@ -118,6 +118,8 @@ const girl = {
 
 const genderIndex = ref(1)
 const onSwitchGender = (index: number) => {
+    onCase()
+
     genderIndex.value = index
 }
 
@@ -148,7 +150,7 @@ const onCase = (e?: any, index?: number) => {
 
 
 const drawLine = (div1: any) => {
-    const div2 = document.getElementById('modal');
+    const div2 = document.getElementById('modal') as Element;
     
     const ratio = Number(localStorage.getItem('ratio'))
 
@@ -199,13 +201,13 @@ const drawLine = (div1: any) => {
         // 设置连线位置
         line.setAttribute('x1', x1);
         line.setAttribute('y1', y1);
-        line.setAttribute('x2', x2);
-        line.setAttribute('y2', y2);
+        line.setAttribute('x2', x2 + '');
+        line.setAttribute('y2', y2 + '');
 
         // 设置圆点位置
         dot1.setAttribute('cx', x1);
         dot1.setAttribute('cy', y1);
-        dot2.setAttribute('cx', x2);
+        dot2.setAttribute('cx', x2 + '');
         // dot2.setAttribute('cy', y2);
     }
 
