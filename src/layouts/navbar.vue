@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-26 14:07:16
- * @LastEditTime: 2025-07-27 23:49:11
+ * @LastEditTime: 2025-07-31 23:18:36
  * @LastEditors: JiangYK
  * @Description: 
  * @FilePath: \health\src\layouts\navbar.vue
@@ -41,7 +41,7 @@
         <div class="flex-sub flex justify-center">
             <div class=" flex align-center justify-between" style="width: 425px;">
                 <el-button v-for="(nav, i) in navList" :key="i" round :class="['nav-btn', active == i ? 'button-shadow' : '']"
-                    @click="onNav(i)">{{ nav.title }}</el-button>
+                    @click="onNav(nav, i)">{{ nav.title }}</el-button>
             </div>
         </div>
 
@@ -76,24 +76,33 @@
 import Logo from '@/assets/images/logo.png'
 import Icon02 from '@/assets/images/icon02.png'
 import { computed, onMounted, ref } from 'vue';
+import router from '@/router';
 // import MoreFilled from 'element-plus'
 
 
-const active = ref(0)
+const active = ref(2)
 const navList = ref([
     {
         title: '首页',
+        path: '/',
     }, {
         title: '在线问诊',
+        path: '',
     }, {
         title: '中医板块',
+        path: '/chinese-medicine',
     }, {
         title: '我的',
+        path: '',
     },
 ])
 
-const onNav = (index: number) => {
+const onNav = (nav: any, index: number) => {
     active.value = index
+
+    router.push({
+        path: nav.path
+    })
 }
 
 const isMobile = computed(()=> {

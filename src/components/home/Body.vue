@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-27 08:54:30
- * @LastEditTime: 2025-07-28 22:28:27
+ * @LastEditTime: 2025-07-31 00:10:45
  * @LastEditors: JiangYK
  * @Description: 
  * @FilePath: \health\src\components\home\Body.vue
@@ -255,7 +255,7 @@ const onListSeleted = (index: number)=> {
 <template>
 
     <div v-if="isMobile" class="flex flex-direction justify-between text-white"
-        style="height: 100%; padding: 60px 0; box-sizing: border-box;">
+        style="height: 100%; padding: 80px 0; box-sizing: border-box;">
 
         <div class="flex flex-direction align-center" style="font-size: 72px; font-weight: bold; text-align: center;">
             <div class="flex" style="width: 950px;">
@@ -280,14 +280,14 @@ const onListSeleted = (index: number)=> {
             </div>
 
             <div v-if="genderIndex == 1" class="body">
-                <img v-for="i in caseData.length" :src="body02" :width="32" alt="" :class="[`pos${i}`]"
-                    style="position: absolute;" @click="onCase($event, i)">
+                <!-- <img v-for="i in caseData.length" :src="body02" :width="32" alt="" :class="[`pos${i}`]"
+                    style="position: absolute;" @click="onCase($event, i)"> -->
             </div>
 
             
             <div v-if="genderIndex == 0" class="body0">
-                <img v-for="i in caseData.length" :src="body02" :width="32" alt="" :class="[`pos${i}`]"
-                    style="position: absolute;" @click="onCase($event, i)">
+                <!-- <img v-for="i in caseData.length" :src="body02" :width="32" alt="" :class="[`pos${i}`]"
+                    style="position: absolute;" @click="onCase($event, i)"> -->
             </div>
 
             <div id="modal" @mouseleave="onCase(null)">
@@ -320,7 +320,7 @@ const onListSeleted = (index: number)=> {
                 <div>哪里不舒服？点击身体部位，常见问题解答！</div>
             </div>
 
-            <div style="color: rgba(152, 154, 169, 1); font-weight: normal; line-height: 32px; margin-top: 50px;">
+            <div style="color: rgba(152, 154, 169, 1); font-weight: normal; line-height: 32px; margin-top: 20px;">
                 <div class="btn-wrapper">
                     <div :class="['btn-item', genderIndex == 1 ? 'btn-active' : '']" @click="onSwitchGender(1)">我是男生
                     </div>
@@ -331,7 +331,7 @@ const onListSeleted = (index: number)=> {
         </div>
 
         <div
-            style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding-top: 30px; box-sizing: border-box; position: relative;">
+            style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding-top: 10px; box-sizing: border-box; position: relative;">
 
             <div style="width: 178px; height: 98px; position: absolute; bottom: 0; left: 884px; background-size: contain; background-repeat: no-repeat;box-sizing: border-box;" :style="{ backgroundImage: `url(${body10})` }">
                 <img :src="body09" style="width: 100%; height: 100%; margin-top: -10px;">
