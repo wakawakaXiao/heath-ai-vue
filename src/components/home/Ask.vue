@@ -37,9 +37,17 @@ const isMobile = computed(() => {
             </div>
         </div>
 
-        <div style="flex: 1; display: flex; align-items: center;">
-            <img :src="bg04" :height="280" alt=""></img>
-        </div>
+        <Vue3Marquee direction="reverse">
+            <div style="width: 100%; height: 210px; position: relative; overflow: hidden;">
+                <img :src="bg04" :height="320" alt="" style="display: block; position: absolute; bottom: -170px;"></img>
+            </div>
+        </Vue3Marquee>
+
+        <Vue3Marquee >
+            <div style="width: 100%; height: 210px; position: relative; overflow: hidden;">
+                <img :src="bg04" :height="320" alt="" style="display: block; position: absolute;top: -170px;"></img>
+            </div>
+        </Vue3Marquee>
     </div>
 
 

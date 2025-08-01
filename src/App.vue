@@ -84,6 +84,34 @@ onMounted(() => {
 }
 
 
+.animation-a {
+    white-space: nowrap;
+    overflow: hidden;
+    animation: scrollText 0.5s linear forwards;
+}
+
+.animation-b {
+    white-space: nowrap;
+    overflow: hidden;
+    animation: scrollText 0.8s linear forwards;
+    animation-delay: 0.5s;
+}
+
+.animation-c {
+    white-space: nowrap;
+    overflow: hidden;
+    animation: scrollText 0.8s linear forwards;
+    animation-delay: 1s;
+}
+
+.animation-d {
+    white-space: nowrap;
+    overflow: hidden;
+    animation: scrollText 0.8s linear forwards;
+    animation-delay: 1.5s;
+}
+
+
 @keyframes scrollText {
     from {
         transform: translateX(10%);
@@ -92,6 +120,46 @@ onMounted(() => {
 
     to {
         transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+
+.animation-aa {
+    white-space: nowrap;
+    overflow: hidden;
+    animation: scrollText-mb 1s linear forwards;
+}
+
+.animation-bb {
+    white-space: nowrap;
+    overflow: hidden;
+    animation: scrollText-mb 2s linear forwards;
+    animation-delay: 0.6s;
+}
+
+.animation-cc {
+    white-space: nowrap;
+    overflow: hidden;
+    animation: scrollText-mb 3s linear forwards;
+    animation-delay: 1.2s;
+}
+
+.animation-dd {
+    white-space: nowrap;
+    overflow: hidden;
+    animation: scrollText-mb 4s linear forwards;
+    animation-delay: 1.8s;
+}
+
+@keyframes scrollText-mb {
+    from {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
         opacity: 1;
     }
 }

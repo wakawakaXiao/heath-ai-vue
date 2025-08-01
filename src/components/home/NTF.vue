@@ -34,22 +34,23 @@ setInterval(()=> {
 
             <div
                 style="font-size: 96px; font-weight: bold; width: 1300px; padding-top: 140px; text-align: center; display: flex; flex-direction: column; align-items: center;">
-                <div class="flex" style="justify-content: center;">
+                <div class="flex animation-aa" style="justify-content: center; opacity: 0">
                     <div>智能</div>
                     <div style="color: rgba(40, 86, 250, 1);">AI问诊</div>
                     <div>, 健康咨询</div>
                 </div>
 
-                <div style="margin-bottom: 20px;">触手可及</div>
+                <div class="animation-bb" style="margin-bottom: 20px; opacity: 0">触手可及</div>
 
                 <div
-                    style="color: rgba(152, 154, 169, 1); font-size: 42px; font-weight: normal; margin-bottom: 80px; width: 940px;">
+                    class="animation-cc"
+                    style="color: rgba(152, 154, 169, 1); font-size: 42px; font-weight: normal; margin-bottom: 80px; width: 940px; opacity: 0">
                     依托全球前沿人工智能与深度医学知识图谱，为您提供超越时空界限的精准健康初筛与专业级风险评估，开启智慧医疗新范式。
                 </div>
 
 
-                <el-button class="ex-button"
-                    style="width: 420px; height: 108px; font-size: 42px; border-radius: 50px;">免费锻造NFT</el-button>
+                <el-button class="ex-button animation-dd"
+                    style="width: 420px; height: 108px; font-size: 42px; border-radius: 50px; opacity: 0">免费锻造NFT</el-button>
             </div>
         </div>
 
@@ -89,34 +90,5 @@ setInterval(()=> {
 
 ::v-deep(.ex-button):hover {
     color: #aaa;
-}
-
-
-
-.animation-a {
-    white-space: nowrap;
-    overflow: hidden;
-    animation: scrollText 0.5s linear forwards;
-}
-
-.animation-b {
-    white-space: nowrap;
-    overflow: hidden;
-    animation: scrollText 0.8s linear forwards;
-    animation-delay: 0.5s;
-}
-
-.animation-c {
-    white-space: nowrap;
-    overflow: hidden;
-    animation: scrollText 0.8s linear forwards;
-    animation-delay: 1s;
-}
-
-.animation-d {
-    white-space: nowrap;
-    overflow: hidden;
-    animation: scrollText 0.8s linear forwards;
-    animation-delay: 1.5s;
 }
 </style>
