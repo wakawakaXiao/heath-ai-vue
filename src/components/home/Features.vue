@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-26 14:21:42
- * @LastEditTime: 2025-07-28 00:27:13
+ * @LastEditTime: 2025-08-03 19:37:22
  * @LastEditors: JiangYK
  * @Description: 
  * @FilePath: \health\src\components\home\Features.vue
@@ -53,7 +53,7 @@ const cards = ref([
 
 
 <template>
-    <div v-if="isMobile" class="flex flex-direction justify-between text-white" style="height: 100%; padding: 60px 0; box-sizing: border-box;">
+    <!-- <div v-if="isMobile" class="flex flex-direction justify-between text-white" style="height: 100%; padding: 60px 0; box-sizing: border-box;">
         
         <div class="flex flex-direction align-center" style="font-size: 72px; font-weight: bold;">
             <div class="flex">
@@ -106,8 +106,64 @@ const cards = ref([
                 </div>
             </div>
         </div>
-    </div>
+    </div> -->
 
+
+    <div v-if="isMobile" class="flex flex-direction justify-between text-white" style="width: 90%; margin: 0 auto; height: 100%; padding: 60px 0; box-sizing: border-box;">
+        
+        <div class="flex flex-direction align-center" style="font-size: 46px; font-weight: bold;">
+            <div class="flex">
+                <div>项目</div>
+                <div style="color: rgba(40, 86, 250, 1);">特色</div>
+            </div>
+            
+            <div style="color: rgba(152, 154, 169, 1); font-size: 16px; font-weight: normal; line-height: 32px;">
+                PROJECT FEATURES
+            </div>
+        </div>
+        
+        <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding-top: 80px; box-sizing: border-box;">
+            
+            <el-row :gutter="20" style="width: 100%;">
+                <el-col v-for="(card, i) in cards" :key="i" :span="12" style="margin-bottom: 20px;">
+                    <div class="card-mb">
+
+                        <div>
+                            <img :src="card.icon" :height="48" alt="">
+                        </div>
+
+                        <div style="">
+                            <div style="font-size: 20px; color: #FFF; font-weight: bold; line-height: 40px;">
+                                {{ card.title }}
+                            </div>
+
+                            <div style="color: rgba(152, 154, 169, 1); font-size: 14px; font-weight: normal;">
+                                {{ card.content }}
+                            </div>
+                        </div>
+                    </div>
+                </el-col>
+            </el-row>
+
+
+            <div class="bar" style="width: 100%; height: 400px; margin-top: 60px;">
+                <div class="bar-img-mb">
+                    <div class="bar-inner-mb">
+                        <div class="bar-content-mb ">
+                            <div style="align-self: flex-start;">
+                                <div style="font-size: 24px; margin-bottom: 15px;">累积注册量</div>
+                                <div style="font-size: 68px;">154312</div>
+                            </div>
+                            <div style="align-self: flex-end;">
+                                <div style="font-size: 24px; margin-bottom: 15px;">当月注册量</div>
+                                <div style="font-size: 68px;">3423</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
     
     <div v-else class="flex flex-direction justify-between text-white" style="height: 100%; padding: 60px 0; box-sizing: border-box;">
@@ -185,6 +241,21 @@ const cards = ref([
     justify-content: space-between;
 }
 
+.card-mb {
+    width: 100%; 
+    height: 160px; 
+    border-radius: 25px;
+    background-image: url('@/assets/images/features01.png');
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-color: rgba(17, 24, 48, 0.6);
+    padding: 20px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
 .bar {
     background-image: linear-gradient(180deg, #1748f5 0%, #1895f5 100%);
     border-radius: 35px;
@@ -218,6 +289,35 @@ const cards = ref([
     box-sizing: border-box;
 }
 
+
+.bar-img-mb {
+    width: 100%;
+    height: 100%;
+    background-image: url('@/assets/images/features08.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+
+.bar-inner-mb {
+    width: 100%;
+    height: 100%;
+    background-image: url('@/assets/images/features09.png');
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    /* background-position: right 1%; */
+}
+
+.bar-content-mb {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    /* justify-content: space-around; */
+    align-items: center;
+    padding: 50px 80px;
+    box-sizing: border-box;
+}
 
 ::v-deep(.ex-button) {
     background: rgba(40, 86, 250, 1);

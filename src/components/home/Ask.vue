@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-26 14:21:42
- * @LastEditTime: 2025-07-31 00:01:06
+ * @LastEditTime: 2025-08-03 19:38:49
  * @LastEditors: JiangYK
  * @Description: 
  * @FilePath: \health\src\components\home\Ask.vue
@@ -24,30 +24,31 @@ const isMobile = computed(() => {
 <template>
 
     <div v-if="isMobile" class="flex flex-direction justify-between text-white"
-        style="height: 100%; padding: 60px 0; box-sizing: border-box; overflow: hidden;">
-
-        <div class="flex flex-direction align-center" style="font-size: 72px; font-weight: bold;">
+        style="height: 100%; padding: 60px 0; box-sizing: border-box;">
+        <div class="flex flex-direction align-center" style="font-size: 46px; font-weight: bold;">
             <div class="flex">
                 <div>你可能</div>
                 <div style="color: rgba(40, 86, 250, 1);">会问的</div>
             </div>
 
-            <div style="color: rgba(152, 154, 169, 1); font-size: 32px; font-weight: normal; line-height: 64px;">
+            <div style="color: rgba(152, 154, 169, 1); font-size: 16px; font-weight: normal; line-height: 32px;">
                 YOU MIGHT ASK
             </div>
         </div>
 
-        <Vue3Marquee direction="reverse">
-            <div style="width: 100%; height: 210px; position: relative; overflow: hidden;">
-                <img :src="bg04" :height="320" alt="" style="display: block; position: absolute; bottom: -170px;"></img>
-            </div>
-        </Vue3Marquee>
+        <div style="flex: 1; display: flex; flex-direction: column; justify-content: flex-end;">
+            <Vue3Marquee direction="reverse">
+                <div style="width: 100%; height: 170px; position: relative; overflow: hidden;">
+                    <img :src="bg04" :height="320" alt="" style="display: block; position: absolute; bottom: -170px;"></img>
+                </div>
+            </Vue3Marquee>
 
-        <Vue3Marquee >
-            <div style="width: 100%; height: 210px; position: relative; overflow: hidden;">
-                <img :src="bg04" :height="320" alt="" style="display: block; position: absolute;top: -170px;"></img>
-            </div>
-        </Vue3Marquee>
+            <Vue3Marquee >
+                <div style="width: 100%; height: 170px; position: relative; overflow: hidden;">
+                    <img :src="bg04" :height="320" alt="" style="display: block; position: absolute;top: -170px;"></img>
+                </div>
+            </Vue3Marquee>
+        </div>
     </div>
 
 

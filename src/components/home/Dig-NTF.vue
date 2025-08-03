@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-26 14:21:42
- * @LastEditTime: 2025-07-27 23:57:48
+ * @LastEditTime: 2025-08-03 18:33:29
  * @LastEditors: JiangYK
  * @Description: 
  * @FilePath: \health\src\components\home\Dig-NTF.vue
@@ -21,19 +21,18 @@ const isMobile = computed(()=> {
 
 <template>
     <div v-if="isMobile" class="flex justify-center align-center text-white" style="height: 100%; box-sizing: border-box;">
-        
-        <div class="dig-card" style="width: 1320px; height: 720px;">
-            <div class="flex flex-direction align-center justify-center" style="font-size: 72px; font-weight: bold; padding: 30px; box-sizing: border-box; height: 100%;">
-                <div class="flex" style="margin-bottom: 40px;">
+        <div class="dig-card-mb">
+            <div class="flex flex-direction align-center justify-center" style="font-size: 46px; font-weight: bold; padding: 30px; box-sizing: border-box; height: 100%;">
+                <div class="flex" style="margin-bottom: 20px;">
                     <div>数字健康点-NTF</div>
                 </div>
                 
-                <div style="color: #ddd; font-size: 32px; font-weight: normal; width: 740px; text-align: justify; line-height: 64px; margin-bottom: 80px; text-align: center;">
+                <div style="color: #ddd; font-size: 16px; font-weight: normal; width: 60%; text-align: center; line-height: 32px; margin-bottom: 80px;">
                     依托全球前沿人工智能与深度医学知识图谱，为您提供超越时空界限的精准健康初筛。
                 </div>
 
                 <div>
-                    <el-button class="ex-button" style="width: 420px; height: 108px; font-size: 42px; border-radius: 50px;">铸造</el-button>
+                    <el-button class="ex-button" style="width: 220px; height: 60px; font-size: 28px; border-radius: 50px;">铸造</el-button>
                 </div>
             </div>
         </div>
@@ -71,6 +70,14 @@ const isMobile = computed(()=> {
 
 }
 
+.dig-card-mb {
+    width: 90%;
+    height: 420px;
+    background-image: url('@/assets/images/bg05.png');
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-position: center;
+}
 
 ::v-deep(.ex-button) {
     background: rgba(40, 86, 250, 1);

@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-27 08:54:30
- * @LastEditTime: 2025-07-31 00:10:45
+ * @LastEditTime: 2025-08-03 18:27:21
  * @LastEditors: JiangYK
  * @Description: 
  * @FilePath: \health\src\components\home\Body.vue
@@ -104,22 +104,24 @@ const caseData = [
 
 
 const girl = {
-    title: '泌尿常见病例',
+    title: '乳房常见病例',
     image: body12,
     cases: [
-        '· 尿路感染',
-        '· 肾结石',
-        '· 慢性肾病',
-        '· 前列腺增生',
-        '· 膀胱炎'
+        '· 乳腺增生症',
+        '· 急性乳腺炎',
+        '· 乳腺纤维腺瘤',
+        '· 乳腺囊肿',
+        '· 乳腺癌'
     ]
 }
 
 
 const genderIndex = ref(1)
 const onSwitchGender = (index: number) => {
-    onCase()
-
+    if(index < 2) {
+        onCase()
+    }
+    
     genderIndex.value = index
 }
 
@@ -253,52 +255,56 @@ const onListSeleted = (index: number)=> {
 
 
 <template>
-
     <div v-if="isMobile" class="flex flex-direction justify-between text-white"
-        style="height: 100%; padding: 80px 0; box-sizing: border-box;">
+        style="height: 100%; padding: 60px 0; box-sizing: border-box;">
 
-        <div class="flex flex-direction align-center" style="font-size: 72px; font-weight: bold; text-align: center;">
-            <div class="flex" style="width: 950px;">
+        <div class="flex flex-direction align-center" style="font-size: 30px; font-weight: bold;">
+            <div class="flex">
                 <div>哪里不舒服？点击身体部位，常见问题解答！</div>
             </div>
 
-            <div style="color: rgba(152, 154, 169, 1); font-weight: normal; line-height: 64px; margin-top: 100px;">
-                <div class="btn-wrapper" style="width: 372px; height: 88px;">
-                    <div :class="['btn-item', genderIndex == 1 ? 'btn-active' : '']" style="height: 100%; font-size: 32px;" @click="onSwitchGender(1)">我是男生
+            <div style="color: rgba(152, 154, 169, 1); font-weight: normal; line-height: 32px; margin-top: 20px;">
+                <div class="btn-wrapper">
+                    <div :class="['btn-item', genderIndex == 1 ? 'btn-active' : '']" @click="onSwitchGender(1)">我是男生
                     </div>
-                    <div :class="['btn-item', genderIndex == 0 ? 'btn-active' : '']" style="height: 100%; font-size: 32px;" @click="onSwitchGender(0)">我是女生
+                    <div :class="['btn-item', genderIndex == 0 ? 'btn-active' : '']" @click="onSwitchGender(0)">我是女生
+                    </div>
+                    <div :class="['btn-item', genderIndex == 2 ? 'btn-active' : '']" @click="onSwitchGender(2)">经络视频
                     </div>
                 </div>
             </div>
         </div>
 
         <div
-            style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding-top: 60px; box-sizing: border-box; position: relative;">
+            style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding-top: 10px; box-sizing: border-box; position: relative;">
 
-            <div style="width: 178px; height: 98px; position: absolute; bottom: 0; left: 704px; background-size: contain; background-repeat: no-repeat;box-sizing: border-box;" :style="{ backgroundImage: `url(${body10})` }">
+            <div v-if="genderIndex < 2" style="width: 178px; height: 98px; position: absolute; bottom: -15px; left: 40%; background-size: contain; background-repeat: no-repeat;box-sizing: border-box;" :style="{ backgroundImage: `url(${body10})` }">
                 <img :src="body09" style="width: 100%; height: 100%; margin-top: -10px;">
             </div>
 
             <div v-if="genderIndex == 1" class="body">
-                <!-- <img v-for="i in caseData.length" :src="body02" :width="32" alt="" :class="[`pos${i}`]"
-                    style="position: absolute;" @click="onCase($event, i)"> -->
+                <img v-for="i in caseData.length" :src="body02" :width="32" alt="" :class="[`pos${i}`]"
+                    style="position: absolute;" @mouseenter="onCase($event, i)">
             </div>
 
             
-            <div v-if="genderIndex == 0" class="body0">
-                <!-- <img v-for="i in caseData.length" :src="body02" :width="32" alt="" :class="[`pos${i}`]"
-                    style="position: absolute;" @click="onCase($event, i)"> -->
+            <div v-else-if="genderIndex == 0" class="body0">
+                <img v-for="i in (caseData.length + 1)" :src="body02" :width="32" alt="" :class="[`pos2${i}`]"
+                    style="position: absolute;" @mouseenter="onCase($event, i)">
+            </div>
+
+            <div v-else="genderIndex == 2" class="body2">
+                <video src="@/assets/v001.mp4" autoplay loop style="width: 100%; height: 100%;"></video>
             </div>
 
             <div id="modal" @mouseleave="onCase(null)">
-                <div v-for="(item, i) in caseData" :key="i">
+                <div v-for="(item, i) in ( genderIndex == 0 ? [...caseData, girl ] : caseData )" :key="i">
                     <div v-show="active == i" class="case-modal">
                         <div class="img-wrapper">
                             <div class="img-content" :style="{ backgroundImage: `url(${item.image})` }"></div>
                         </div>
 
                         <div style="font-size: 20px; font-weight: bold; margin: 10px 0 20px 0;">{{ item.title }}</div>
-
 
                         <div
                             style="font-size: 14px; width: 100%; flex: 1; display: flex; flex-direction: column; justify-content: space-between; ">
@@ -326,6 +332,8 @@ const onListSeleted = (index: number)=> {
                     </div>
                     <div :class="['btn-item', genderIndex == 0 ? 'btn-active' : '']" @click="onSwitchGender(0)">我是女生
                     </div>
+                    <div :class="['btn-item', genderIndex == 2 ? 'btn-active' : '']" @click="onSwitchGender(2)">经络视频
+                    </div>
                 </div>
             </div>
         </div>
@@ -333,7 +341,7 @@ const onListSeleted = (index: number)=> {
         <div
             style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding-top: 10px; box-sizing: border-box; position: relative;">
 
-            <div style="width: 178px; height: 98px; position: absolute; bottom: 0; left: 884px; background-size: contain; background-repeat: no-repeat;box-sizing: border-box;" :style="{ backgroundImage: `url(${body10})` }">
+            <div v-if="genderIndex < 2" style="width: 178px; height: 98px; position: absolute; bottom: 0; left: 884px; background-size: contain; background-repeat: no-repeat;box-sizing: border-box;" :style="{ backgroundImage: `url(${body10})` }">
                 <img :src="body09" style="width: 100%; height: 100%; margin-top: -10px;">
             </div>
 
@@ -343,9 +351,13 @@ const onListSeleted = (index: number)=> {
             </div>
 
             
-            <div v-if="genderIndex == 0" class="body0">
+            <div v-else-if="genderIndex == 0" class="body0">
                 <img v-for="i in (caseData.length + 1)" :src="body02" :width="32" alt="" :class="[`pos2${i}`]"
                     style="position: absolute;" @mouseenter="onCase($event, i)">
+            </div>
+
+            <div v-else="genderIndex == 2" class="body2">
+                <video src="@/assets/v001.mp4" autoplay loop style="width: 100%; height: 100%;"></video>
             </div>
 
             <div id="modal" @mouseleave="onCase(null)">
@@ -356,7 +368,6 @@ const onListSeleted = (index: number)=> {
                         </div>
 
                         <div style="font-size: 20px; font-weight: bold; margin: 10px 0 20px 0;">{{ item.title }}</div>
-
 
                         <div
                             style="font-size: 14px; width: 100%; flex: 1; display: flex; flex-direction: column; justify-content: space-between; ">
@@ -374,7 +385,7 @@ const onListSeleted = (index: number)=> {
 
 <style lang="css" scoped>
 .btn-wrapper {
-    width: 192px;
+    width: 272px;
     height: 48px;
     background-color: rgba(32, 35, 45, 0.6);
     border-radius: 50px;
@@ -419,6 +430,16 @@ const onListSeleted = (index: number)=> {
     background-size: cover;
     background-repeat: no-repeat;
     position: relative;
+}
+
+
+.body2{
+    width: 420px;
+    height: 800px;
+    /* background-image: url('@/assets/images/body11.png'); */
+    /* background-size: cover; */
+    /* background-repeat: no-repeat; */
+    /* position: relative; */
 }
 
 

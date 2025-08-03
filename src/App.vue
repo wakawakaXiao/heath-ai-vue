@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-26 13:31:34
- * @LastEditTime: 2025-07-31 23:42:10
+ * @LastEditTime: 2025-08-04 00:20:02
  * @LastEditors: JiangYK
  * @Description: 
  * @FilePath: \health\src\App.vue
@@ -19,10 +19,6 @@
                 <div id="main" class="main">
 
                     <router-view />
-
-                    <div :style="{ height: isMobile ? '1080px' : '360px' }">
-                        <Footer />
-                    </div>
                 </div>
             </div>
          </div>
@@ -43,8 +39,8 @@ onMounted(() => {
 
     if (isMobile) {
         screenAdapter.setMode(ScreenAdapterMode.fixedWidth, {
-            width: 1560,
-            height: 1080
+            width: 750,
+            height: 1334
         });
     }
     else {
@@ -84,28 +80,29 @@ onMounted(() => {
 }
 
 
+.base-dropdown {
+    max-width: 320px;
+    overflow: hidden;
+}
+
 .animation-a {
-    white-space: nowrap;
     overflow: hidden;
     animation: scrollText 0.5s linear forwards;
 }
 
 .animation-b {
-    white-space: nowrap;
     overflow: hidden;
     animation: scrollText 0.8s linear forwards;
     animation-delay: 0.5s;
 }
 
 .animation-c {
-    white-space: nowrap;
     overflow: hidden;
     animation: scrollText 0.8s linear forwards;
     animation-delay: 1s;
 }
 
 .animation-d {
-    white-space: nowrap;
     overflow: hidden;
     animation: scrollText 0.8s linear forwards;
     animation-delay: 1.5s;
@@ -128,33 +125,39 @@ onMounted(() => {
 .animation-aa {
     white-space: nowrap;
     overflow: hidden;
-    animation: scrollText-mb 1s linear forwards;
+    animation: scrollText-y 0.5s linear forwards;
 }
 
 .animation-bb {
     white-space: nowrap;
     overflow: hidden;
-    animation: scrollText-mb 2s linear forwards;
-    animation-delay: 0.6s;
+    animation: scrollText-y 1s linear forwards;
+    animation-delay: 0.3s;
 }
 
 .animation-cc {
     white-space: nowrap;
     overflow: hidden;
-    animation: scrollText-mb 3s linear forwards;
-    animation-delay: 1.2s;
+    animation: scrollText-y 1.2s linear forwards;
+    animation-delay: 0.6s;
 }
 
 .animation-dd {
     white-space: nowrap;
     overflow: hidden;
-    animation: scrollText-mb 4s linear forwards;
-    animation-delay: 1.8s;
+    animation: scrollText-y 1.5s linear forwards;
+    animation-delay: 0.8s;
 }
 
-@keyframes scrollText-mb {
+
+.animation-ee {
+    overflow: hidden;
+    animation: scrollText-y1 0.5s linear forwards;
+}
+
+@keyframes scrollText-y {
     from {
-        transform: translateY(100%);
+        transform: translateY(10%);
         opacity: 0;
     }
 
@@ -163,4 +166,17 @@ onMounted(() => {
         opacity: 1;
     }
 }
+
+@keyframes scrollText-y1 {
+    from {
+        transform: translateY(5%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
 </style>

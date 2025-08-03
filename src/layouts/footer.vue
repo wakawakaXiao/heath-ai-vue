@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-27 16:41:21
- * @LastEditTime: 2025-07-28 01:19:12
+ * @LastEditTime: 2025-08-03 18:00:23
  * @LastEditors: JiangYK
  * @Description: 
  * @FilePath: \health\src\layouts\footer.vue
@@ -29,16 +29,16 @@ const isMobile = computed(()=> {
 
 <template>
 
-    <div v-if="isMobile" class="content" style=" padding: 60px 0; box-sizing: border-box; display: flex; flex-direction: column; height: 100%;">
+    <div v-if="isMobile" class="" style="width: 90%; margin: 0 auto; padding: 20px 0; box-sizing: border-box; display: flex; flex-direction: column; height: 100%;">
         <div style="display: flex; flex-direction: column; flex: 1;">
             
-            <div style="flex: 1; display: flex; color: #FFF; ">
+            <div style=" display: flex; color: #FFF; margin-bottom: 60px;">
                 <div style="display: flex; margin-right: 40px;">
-                    <img :src="logo" :width="160" :height="56" alt="">
-                    <div style="margin-left: 4px; font-size: 56px;">HEALTH N</div>
+                    <img :src="logo" :width="80" :height="28" alt="">
+                    <div style="margin-left: 4px; font-size: 28px;">HEALTH N</div>
                 </div>
                 
-                <div style="display: flex; font-size: 36px;">
+                <div style="display: flex; font-size: 16px;">
                     <div>智能</div>
                     <div style="color: rgba(40, 86, 250, 1);">AI问诊</div>
                     <div>，健康咨询触手可及。</div>
@@ -46,43 +46,43 @@ const isMobile = computed(()=> {
             </div>
 
 
-            <div style="flex: 3; display: flex; flex-wrap: wrap; text-align: justify;">
+            <div style="flex: 1; display: flex; flex-wrap: wrap; text-align: justify;">
 
                 <div style="width: 33.33%;">
-                    <div class="label" style="font-size: 36px;">Health N 计划</div>
-                    <div class="link" style="font-size: 28px; line-height: 52px;">怎么锻造NFT健康档案</div>
+                    <div class="label" style="font-size: 20px;">Health N 计划</div>
+                    <div class="link" style="font-size: 18px; line-height: 36px;">怎么锻造NFT健康档案</div>
                 </div>
 
                 <div style="width: 33.33%;">
-                    <div class="label" style="font-size: 36px;">您可能会问</div>
-                    <div class="link" style="font-size: 28px; line-height: 52px;">失眠怎么调理?</div>
-                    <div class="link" style="font-size: 28px; line-height: 52px;">头痛怎么调理?</div>
-                    <div class="link" style="font-size: 28px; line-height: 52px;">增强免疫力的方法</div>
+                    <div class="label" style="font-size: 20px;">您可能会问</div>
+                    <div class="link" style="font-size: 18px; line-height: 36px;">失眠怎么调理?</div>
+                    <div class="link" style="font-size: 18px; line-height: 36px;">头痛怎么调理?</div>
+                    <div class="link" style="font-size: 18px; line-height: 36px;">增强免疫力的方法</div>
                 </div>
 
                 <div style="width: 33.33%;">
-                    <div class="label" style="font-size: 36px;">公司</div>
-                    <div class="link" style="font-size: 28px; line-height: 52px;">关于媒体</div>
-                    <div class="link" style="font-size: 28px; line-height: 52px;">联系我们</div>
+                    <div class="label" style="font-size: 20px;">公司</div>
+                    <div class="link" style="font-size: 18px; line-height: 36px;">关于媒体</div>
+                    <div class="link" style="font-size: 18px; line-height: 36px;">联系我们</div>
                 </div>
 
                 <div style="width: 33.33%;">
-                    <div class="label" style="font-size: 36px;">内容</div>
-                    <div class="link" style="font-size: 28px; line-height: 52px;">用户怎么说</div>
-                    <div class="link" style="font-size: 28px; line-height: 52px;">新闻资讯</div>
+                    <div class="label" style="font-size: 20px;">内容</div>
+                    <div class="link" style="font-size: 18px; line-height: 36px;">用户怎么说</div>
+                    <div class="link" style="font-size: 18px; line-height: 36px;">新闻资讯</div>
                 </div>
 
                 <div style="width: 33.33%;">
-                    <div class="label" style="font-size: 36px;">其他</div>
-                    <div class="link" style="font-size: 28px; line-height: 52px;">隐私政策</div>
-                    <div class="link" style="font-size: 28px; line-height: 52px;">使用条款</div>
+                    <div class="label" style="font-size: 20px;">其他</div>
+                    <div class="link" style="font-size: 18px; line-height: 36px;">隐私政策</div>
+                    <div class="link" style="font-size: 18px; line-height: 36px;">使用条款</div>
                 </div>
             </div>
 
         </div>
 
 
-        <div style="border-top: 1px solid rgba(40, 86, 250, 0.2); height: 240px; text-align: center; font-size: 42px; line-height: 160px;">
+        <div style="border-top: 1px solid rgba(40, 86, 250, 0.2); height: 60px; text-align: center; font-size: 14px; line-height: 60px;">
             <div>
                 ©2025 HEALTH N. All rights reserved.
             </div>

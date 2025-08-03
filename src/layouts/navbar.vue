@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-26 14:07:16
- * @LastEditTime: 2025-07-31 23:18:36
+ * @LastEditTime: 2025-08-03 23:16:58
  * @LastEditors: JiangYK
  * @Description: 
  * @FilePath: \health\src\layouts\navbar.vue
@@ -11,23 +11,25 @@
     <div v-if="isMobile" class="mobile-bar">
 
         <div class="flex align-center">
-            <img :src="Logo" alt="" :width="128" :height="56" class="margin-right-xs">
-            <span class="text-bold" style="font-size: 48px;">HEALTH N</span>
+            <img :src="Logo" alt="" :width="72" :height="28" class="margin-right-xs">
+            <span class="text-bold" style="font-size: 24px;">HEALTH N</span>
         </div>
 
         <div>
-            <el-icon :size="36" style="color: #FFF;"><MoreFilled /></el-icon>
+            <!-- <el-icon :size="18" style="color: #FFF;"><MoreFilled /></el-icon> -->
 
-            <!-- <el-dropdown>
-                <el-icon :size="36" style="color: #FFF;"><MoreFilled /></el-icon>
+            <el-dropdown>
+                <el-icon :size="30" style="color: #FFF;"><MoreFilled /></el-icon>
 
                 <template #dropdown>
-                    <el-dropdown-menu>
-                        <el-dropdown-item>中文</el-dropdown-item>
-                        <el-dropdown-item>英文</el-dropdown-item>
+                    <!-- @command="" -->
+                    <el-dropdown-menu >
+                        <el-dropdown-item v-for="(nav, i) in navList" :key="i" @click="onNav(nav, i)">
+                            {{ nav.title }}
+                        </el-dropdown-item>
                     </el-dropdown-menu>
                 </template>
-            </el-dropdown> -->
+            </el-dropdown>
         </div>
     </div>
 
@@ -67,8 +69,11 @@
             </div>
 
             <el-button round style="margin-right: 10px;">代币购买</el-button>
-            <el-button round class="ex-button">钱包登录</el-button>
+            <el-button round class="ex-button" @click="openLoginModal">钱包登录</el-button>
         </div>
+
+        <!-- 登录弹窗 -->
+        <LoginModal ref="LoginModalRef" />
     </div>
 </template>
 
@@ -80,20 +85,20 @@ import router from '@/router';
 // import MoreFilled from 'element-plus'
 
 
-const active = ref(2)
+const active = ref(0)
 const navList = ref([
     {
         title: '首页',
         path: '/',
     }, {
         title: '在线问诊',
-        path: '',
+        path: '/ai',
     }, {
         title: '中医板块',
         path: '/chinese-medicine',
     }, {
         title: '我的',
-        path: '',
+        path: '/dashboard',
     },
 ])
 
@@ -110,16 +115,22 @@ const isMobile = computed(()=> {
     return JSON.parse(storeage)?.value
 })
 
+
+const LoginModalRef = ref()
+const openLoginModal = ()=> {
+    LoginModalRef.value.show()
+}
+
 </script>
 
 <style lang="css" scoped>
 
 .mobile-bar {
-    height: 128px; 
+    height: 60px; 
     display: flex; 
     background-color: #02051B; 
     color: #FFF; 
-    padding: 0 60px; 
+    padding: 0 30px; 
     box-sizing: border-box;
     font-size: 32px;
     align-items: center;

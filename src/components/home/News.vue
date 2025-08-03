@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-26 14:21:42
- * @LastEditTime: 2025-07-28 01:01:07
+ * @LastEditTime: 2025-08-03 19:46:42
  * @LastEditors: JiangYK
  * @Description: 
  * @FilePath: \health\src\components\home\News.vue
@@ -43,7 +43,7 @@ const onNewsItem = (index: number) => {
 
 
 <template>
-    <div v-if="isMobile" class="flex flex-direction justify-between text-white"
+    <!-- <div v-if="isMobile" class="flex flex-direction justify-between text-white"
         style="height: 100%; padding: 60px 0; box-sizing: border-box;">
 
         <div class="flex flex-direction align-center" style="font-size: 72px; font-weight: bold;">
@@ -76,6 +76,48 @@ const onNewsItem = (index: number) => {
                     </div>
 
                     <img :src="news01" :width="1200" :height="600" alt="">
+                </div>
+            </div>
+        </div>
+    </div> -->
+
+
+    <div v-if="isMobile" class="flex flex-direction justify-between text-white"
+        style="height: 100%; padding: 60px 0; box-sizing: border-box;">
+
+        <div class="flex flex-direction align-center" style="font-size: 46px; font-weight: bold;">
+            <div class="flex">
+                <div>新闻</div>
+                <div style="color: rgba(40, 86, 250, 1);">资讯</div>
+            </div>
+
+            <div style="color: rgba(152, 154, 169, 1); font-size: 16px; font-weight: normal; line-height: 32px;">
+                NEWS AND INFORMATION
+            </div>
+        </div>
+
+        <div style="flex: 1; display: flex; justify-content: center; align-items: center;">
+
+            <div style="width: 90%; display: flex; flex-direction: column;">
+
+                <div style="flex: 1;">
+                    <el-row :gutter="30" style="margin-bottom: 30px;">
+                        <el-col v-for="(item, i) in list" :key="i" :span="6">
+                            <div style="width: 100%; height: 42px;">
+                                <el-button round :class="['news-item-mb', active == i ? 'news-item--active' : '']" style="width: 100%; height: 100%; color: #FFF;">{{ item.title }}</el-button>
+                            </div>
+                        </el-col>
+                    </el-row>
+                </div>
+
+                <div style="flex: 1;">
+                    <div style="font-size: 24px; margin-bottom: 20px;">新闻标题1</div>
+
+                    <div style="font-size: 16px; color: rgba(152, 154, 169, 1); margin-bottom: 30px; text-align: justify;">
+                        这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容
+                    </div>
+
+                    <img :src="news01" width="100%"  alt="">
                 </div>
             </div>
         </div>
@@ -142,6 +184,7 @@ const onNewsItem = (index: number) => {
     box-sizing: border-box;
     margin-bottom: 30px;
 }
+
 
 .news-item--active {
     background-image: linear-gradient(180deg, #2856fa 0%, #173294 100%);

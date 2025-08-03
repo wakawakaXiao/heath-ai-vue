@@ -57,7 +57,7 @@ const handleCarouselChanged = (index: number) => {
 
 
 <template>
-    <div v-if="isMobile" class="flex flex-direction justify-between text-white"
+    <!-- <div v-if="isMobile" class="flex flex-direction justify-between text-white"
         style="height: 100%; padding: 60px 0; box-sizing: border-box;">
 
         <div class="flex flex-direction align-center" style="font-size: 72px; font-weight: bold;">
@@ -103,10 +103,61 @@ const handleCarouselChanged = (index: number) => {
                                         </div>
                                     </div>
                                 </div>
+                            </div>
+                        </div>
+                    </div>
+                </el-carousel-item>
+            </el-carousel>
 
-                                <!-- <div>
+        </div>
+    </div> -->
+
+    <div v-if="isMobile" class="flex flex-direction justify-between text-white"
+        style="height: 100%; padding: 60px 0; box-sizing: border-box;">
+
+        <div class="flex flex-direction align-center" style="font-size: 46px; font-weight: bold;">
+            <div class="flex">
+                <div>我们的</div>
+                <div style="color: rgba(40, 86, 250, 1);">用户怎么说</div>
+            </div>
+
+            <div style="color: rgba(152, 154, 169, 1); font-size: 16px; font-weight: normal; line-height: 32px;">
+                WHAT OUR USERS SAY
+            </div>
+        </div>
+
+        <div
+            style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding-top: 60px; box-sizing: border-box;">
+
+
+            <el-carousel :interval="5000"  indicator-position="none" type="card" height="530px"
+                style="width: 80%;" @change="handleCarouselChanged">
+                <el-carousel-item v-for="(card, i) in cards" :key="i">
+                    <div style="height: 530px; display: flex; justify-content: center;">
+
+                        <div class="card-content"
+                            style="width: 300px; height: 100%; position: relative; overflow: hidden; border-radius: 25px;">
+                            <img :src="card.icon" alt="" style="width: 100%; height: 100%;">
+
+                            <div :class="['inner-card', active == i ? '' : 'mask']">
+
+                                <div style="padding-right: 15px;">
+                                    <div style="font-size: 14px;">{{ card.title }}</div>
+                                    
+                                    <div style="display: flex; align-items: center; margin-top: 20px;">
+                                        <div style="background-color: black; width: 36px; height: 36px; border-radius: 100%; display: flex; align-items: center; justify-content: center;">
+                                            <img :src="logo" :width="24" :height="14" alt="">
+                                        </div>
+                                        <div style="font-size: 16px; margin-left: 4px;">
+                                            HEALTH N
+                                        </div>
+                                        <el-button size="small" style="margin-left: 15px;">订阅</el-button>
+                                    </div>
+                                </div>
+
+                                <div>
                                     <img :src="say06" :width="32" alt="">
-                                </div> -->
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -115,7 +166,6 @@ const handleCarouselChanged = (index: number) => {
 
         </div>
     </div>
-
 
     <div v-else class="flex flex-direction justify-between text-white"
         style="height: 100%; padding: 60px 0; box-sizing: border-box;">

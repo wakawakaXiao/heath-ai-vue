@@ -1,7 +1,7 @@
 /*
  * @Author: JiangYK
  * @Date: 2025-07-30 21:27:41
- * @LastEditTime: 2025-07-31 23:19:12
+ * @LastEditTime: 2025-08-02 23:30:58
  * @LastEditors: JiangYK
  * @Description: 
  * @FilePath: \health\src\router\index.ts
@@ -18,6 +18,14 @@ const routes = [
         path: '/chinese-medicine',
         name: '中医板块',
         component: ()=> import('@/pages/chinese-medicine.vue')
+    }, {
+        path: '/dashboard',
+        name: '我的',
+        component: ()=> import('@/pages/dashboard.vue')
+    }, {
+        path: '/ai',
+        name: '在线问诊',
+        component: ()=> import('@/pages/ai.vue')
     },
 ]
 

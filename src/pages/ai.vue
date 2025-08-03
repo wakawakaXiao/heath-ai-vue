@@ -1,0 +1,596 @@
+<!--
+ * @Author: JiangYK
+ * @Date: 2025-08-02 09:50:10
+ * @LastEditTime: 2025-08-03 23:04:26
+ * @LastEditors: JiangYK
+ * @Description: 
+ * @FilePath: \health\src\pages\ai.vue
+ * 
+-->
+<template>
+    <section style="width: 100%; height: 100%;">
+        <div v-if="isMobile" class="flex flex-direction justify-between" style="width: 100%; height: 100%; background-image: linear-gradient(#10072C, rgba(23, 25, 35, 0.8));">
+
+
+            <div class="content flex flex-direction justify-center align-center text-white">
+                <div class="flex flex-direction justify-center align-center"
+                    style="font-size: 64px; font-weight: bold; padding-top: 100px; ">
+
+                    <div style="text-align: center; margin-bottom: 30px;">
+                        <div>独特强大的Ai技术</div>
+                        <div>解锁个性化中医技术</div>
+                    </div>
+
+                    <div class="animation-c text-center"
+                        style="opacity: 0; color: rgba(152, 154, 169, 1); font-size: 24px; font-weight: normal; margin-bottom: 80px; width: 78%;">
+                        依托全球前沿人工智能与深度医学知识图谱，为您提供超越时空界限的精准健康初筛与专业级风险评估，开启智慧医疗新范式。
+                    </div>
+                </div>
+            </div>
+
+
+            <div style="flex: 1; display: flex; align-items: flex-end; overflow: hidden;">
+
+                <div
+                    style="width: 100%; height: 100%; display: flex; flex-direction: column;">
+                    <div class="chat-wrapper-mb" style="flex: 1; width: 100%; padding: 0px; display: flex; align-items: flex-end;">
+
+                        
+                        <div class="flex" style="width: 100%; height: 50%; overflow: hidden;">
+                            <div class="" style="width: 35%; position: relative;">
+                                <img src="@/assets/images/ai/ai001.png" alt="" style="position: absolute; bottom: -400px; left: -10px;">
+                            </div>
+                            
+
+                            <div ref="ChatWindowRef" class="chat-window" style="height: 100%;">
+                                <div v-for="(chat, i) in chatList" :key="i" class="chat-item" style="margin-bottom: 30px;">
+                                    <div v-if="chat.status == 0" class="answer">
+                                        <div class="date" style="color: #A6AFD4; font-size: 18px; line-height: 36px;">
+                                            {{ chat.date }}</div>
+                                        <div class="text" style="color: #FFF; font-size: 20px;">
+                                            {{ chat.content }}
+                                        </div>
+                                    </div>
+
+                                    <div v-else class="ask">
+                                        <div class="date" style="color: #A6AFD4; font-size: 18px; line-height: 36px;">
+                                            {{ chat.date }}</div>
+
+
+                                        <div v-if="chat.file.type == 'image/png'" >
+                                            <img :src="chat.file.url" :height="60" alt="">
+                                        </div>
+
+                                        <div v-else class="text" style="color: #FFF; font-size: 20px;">
+                                            {{ chat.content }}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    
+                    <div class="chat-input-mb" style="width: 100%;">
+                        <div class="chat-input-inner">
+                            <el-input v-model="words" type="textarea" placeholder="输入您的问题，帮您深度解答"
+                                resize="none"></el-input>
+
+                            <div class="flex justify-between" style="padding: 15px;">
+
+
+                                <el-upload action="#" :limit="999999" :auto-upload="false" :show-file-list="false"
+                                    @change="onFileChange">
+                                    <el-button size="large" type="primary" circle style="width: 68px; height: 68px;">
+                                        <el-icon :size="42">
+                                            <Picture />
+                                        </el-icon>
+                                    </el-button>
+                                </el-upload>
+
+                                <el-button size="large" type="primary" circle style="width: 68px; height: 68px;" @click="onSend">
+                                    <el-icon :size="42">
+                                        <Top />
+                                    </el-icon>
+                                </el-button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="padding: 20px 30px;">
+                        <el-button v-for="i in 3" round style="background-color: rgba(255, 255, 255, 0.1); font-size: 24px; height: 48px;"
+                            @click="onSend('如何缓解头疼？')">如何缓解头疼？</el-button>
+                    </div>
+
+                    <div v-if="!HistoryChatVisbile" class="history-chat-flag" style="top: 68%;" @click="openHistoryChatModal">历史对话</div>
+
+                    <!-- <div v-else class="history-chat-window" style="top: 68%;">
+                        <div class="flex align-center justify-between"
+                            style="border-bottom: 1px solid #666; padding: 10px;">
+                            <div style="font-size: 16px;">历史对话</div>
+                            <el-icon :size="16" style="color: #666; cursor: pointer;" @click="HistoryChatVisbile = false">
+                                <ArrowRightBold />
+                            </el-icon>
+                        </div>
+
+                        <div class="flex-sub" style="overflow: auto;">
+                            <div style="padding: 20px; font-size: 14px;">
+                                <div v-for="i in 10" class="flex flex-direction align-start"
+                                    style="margin-bottom: 20px;">
+                                    <div style="color: #A6AFD4; margin-bottom: 4px;">05-04</div>
+                                    <div style="background-color: #2B3145; padding: 10px; border-radius: 12px;">
+                                        感冒发烧吃什么药？感冒发烧吃什么药？
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div> -->
+
+                    <div class="flex align-center justify-center" style="width: 100%; height: 100px; font-size: 20px; ">
+                        <div style="line-height: 30px; margin-right: 8px; color: rgba(255, 255, 255, 0.5);">
+                            您可以完善您的健康档案，让AI为你创建独立健康数据库！</div>
+                        <el-button type="text">
+                            <span style="font-size: 20px;">去完善</span>
+                            <el-icon>
+                                <ArrowRightBold />
+                            </el-icon>
+                        </el-button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div v-else style="width: 100%; height: 100%;">
+            <div class="bg1">
+                <div class="bg2">
+                    <div class="bg3">
+
+                        <div class="content flex flex-direction justify-center align-center text-white">
+                            <div class="flex flex-direction justify-center align-center"
+                                style="font-size: 62px; font-weight: bold; padding-top: 100px; ">
+                                <div class="flex animation-a" style="opacity: 0; margin-bottom: 50px;">
+                                    <div>智能</div>
+                                    <div style="color: rgba(40, 86, 250, 1);">AI问诊</div>
+                                    <div>, 健康咨询触手可及</div>
+                                </div>
+
+                                <div class="animation-c text-center"
+                                    style="opacity: 0; color: rgba(152, 154, 169, 1); font-size: 18px; font-weight: normal; margin-bottom: 80px; width: 650px;">
+                                    依托全球前沿人工智能与深度医学知识图谱，为您提供超越时空界限的精准健康初筛与专业级风险评估，开启智慧医疗新范式。
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="position: relative;">
+                            <div class="chat-wrapper content" style="position: relative;">
+
+                                <img src="@/assets/images/ai/ai001.png" alt=""
+                                    style="position: absolute; bottom: 0; left: -30px;">
+
+                                <div class="flex flex-direction" style="width: 815px; height: 100%;">
+
+                                    <div ref="ChatWindowRef" class="chat-window">
+
+                                        <div v-for="(chat, i) in chatList" :key="i" class="chat-item">
+                                            <div v-if="chat.status == 0" class="answer">
+                                                <div class="date"
+                                                    style="color: #A6AFD4; font-size: 16px; line-height: 28px;">
+                                                    {{ chat.date }}</div>
+                                                <div class="text" style="color: #FFF; font-size: 14px;">
+                                                    {{ chat.content }}
+                                                </div>
+                                            </div>
+
+                                            <div v-else class="ask">
+                                                <div class="date"
+                                                    style="color: #A6AFD4; font-size: 16px; line-height: 28px;">
+                                                    {{ chat.date }}</div>
+
+
+                                                <div v-if="chat.file.type == 'image/png'" class="text"
+                                                    style="color: #FFF; font-size: 14px;">
+                                                    <!-- {{ chat.content }} -->
+                                                    <img :src="chat.file.url" :height="48" alt="">
+                                                </div>
+
+                                                <div v-else class="text" style="color: #FFF; font-size: 14px;">
+                                                    {{ chat.content }}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="chat-input">
+                                        <el-input v-model="words" type="textarea" placeholder="输入您的问题，帮您深度解答"
+                                            resize="none"></el-input>
+
+                                        <div class="flex justify-between" style="padding: 15px;">
+
+
+                                            <el-upload action="#" :limit="999999" :auto-upload="false"
+                                                :show-file-list="false" @change="onFileChange">
+                                                <el-button size="large" type="primary" circle>
+                                                    <el-icon :size="24">
+                                                        <Picture />
+                                                    </el-icon>
+                                                </el-button>
+                                            </el-upload>
+
+                                            <el-button size="large" type="primary" circle @click="onSend">
+                                                <el-icon :size="24">
+                                                    <Top />
+                                                </el-icon>
+                                            </el-button>
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <el-button v-for="i in 4" round
+                                            style="background-color: rgba(255, 255, 255, 0.1);"
+                                            @click="onSend('如何缓解头疼？')">如何缓解头疼？</el-button>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <!-- 历史 -->
+                            <div v-if="!HistoryChatVisbile" class="history-chat-flag" @click="HistoryChatVisbile = true">历史对话</div>
+
+                            <div v-else class="history-chat-window">
+                                <div class="flex align-center justify-between"
+                                    style="border-bottom: 1px solid #666; padding: 10px;">
+                                    <div style="font-size: 16px;">历史对话</div>
+                                    <el-icon :size="16" style="color: #666; cursor: pointer;"
+                                        @click="HistoryChatVisbile = false">
+                                        <ArrowRightBold />
+                                    </el-icon>
+                                </div>
+
+                                <div class="flex-sub" style="overflow: auto;">
+                                    <div style="padding: 20px; font-size: 14px;">
+                                        <div v-for="i in 10" class="flex flex-direction align-start"
+                                            style="margin-bottom: 20px;">
+                                            <div style="color: #A6AFD4; margin-bottom: 4px;">05-04</div>
+                                            <div style="background-color: #2B3145; padding: 10px; border-radius: 12px;">
+                                                感冒发烧吃什么药？感冒发烧吃什么药？
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex align-center justify-center"
+                            style="width: 100%; height: 80px; font-size: 12px; ">
+                            <div style="line-height: 30px; margin-right: 8px; color: rgba(255, 255, 255, 0.5);">
+                                您可以完善您的健康档案，让AI为你创建独立健康数据库！</div>
+                            <el-button type="text">
+                                <span>去完善</span>
+                                <el-icon>
+                                    <ArrowRightBold />
+                                </el-icon>
+                            </el-button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div :style="{ height: isMobile ? '1080px' : '360px' }">
+                <Footer />
+            </div>
+        </div>
+
+
+        <!--  -->
+        <HistoryChatModal ref="HistoryChatModalRef" />
+    </section>
+</template>
+
+<script setup lang="ts">
+import ai001 from '@/assets/images/ai/ai001.png'
+
+const isMobile = computed(() => {
+    const storeage = localStorage.getItem('isMobile') as string
+    return JSON.parse(storeage)?.value
+})
+
+
+const words = ref()
+const chatList = ref([
+    {
+        date: '05-04',
+        content: '你好，请问哪些症状呢？',
+        status: 0,
+        type: 0,
+        file: {
+            type: '',
+            url: '',
+        }
+    }, {
+        date: '05-04',
+        content: '四肢无力，头疼，咳嗽四肢',
+        status: 1,
+        type: 1,
+        file: {
+            type: '',
+            url: '',
+        }
+    }, 
+])
+
+
+const ChatWindowRef = ref()
+const onSend = (keywords?: string) => {
+    chatList.value.push({
+        date: '05-04',
+        content: words.value || keywords,
+        status: 1,
+        type: 1,
+        file: {
+            type: '',
+            url: '',
+        }
+    })
+
+    words.value = ''
+
+    scrollTo()
+}
+
+
+const onFileChange = (file: any) => {
+    const type = file.raw.type
+    const url = URL.createObjectURL(file.raw!)
+
+    chatList.value.push({
+        date: '05-04',
+        content: words.value,
+        status: 1,
+        type: 1,
+        file: {
+            type: type,
+            url: url,
+        }
+    })
+
+    scrollTo()
+}
+
+
+const scrollTo = () => {
+    nextTick(() => {
+        ChatWindowRef.value.scrollTo({
+            top: ChatWindowRef.value.offsetTop + 10000,
+            behavior: 'smooth',
+        })
+    })
+}
+
+
+
+const HistoryChatVisbile = ref(false)
+const HistoryChatModalRef = ref()
+
+const openHistoryChatModal = () => {
+    HistoryChatModalRef.value.show()
+}
+
+// const close
+</script>
+
+
+<style lang="css" scoped>
+/* .doctor {
+    width: 30%;
+    background-image: url('@/assets/images/ai/ai001.png');
+    background-size: 100% 300%;
+    background-repeat: no-repeat;
+    background-position: top;
+} */
+
+.history-chat-flag {
+    width: 60px;
+    height: 170px;
+    background-color: rgba(52, 58, 77, 0.6);
+    position: absolute;
+    right: 0;
+    top: 0;
+    border-radius: 15px 0 0 15px;
+    color: #FFF;
+    padding: 15px;
+    box-sizing: border-box;
+    font-size: 24px;
+    cursor: pointer;
+    border: 1px solid #999;
+}
+
+
+.history-chat-window {
+    width: 300px;
+    height: 640px;
+    background-color: #0A0F1E;
+    position: absolute;
+    right: 0;
+    top: 0;
+    border-radius: 15px 0 0 15px;
+    color: #FFF;
+    box-sizing: border-box;
+    font-size: 24px;
+    border: 1px solid #999;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+
+
+
+
+
+.bg1 {
+    background-image: url('@/assets/images/ai/ai003.png');
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    width: 100%;
+    height: 100%;
+}
+
+.bg2 {
+
+    background-image: url('@/assets/images/ai/ai005.png');
+    background-size: 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    width: 100%;
+    height: 100%;
+}
+
+.bg3 {
+    background-image: url('@/assets/images/ai/ai004.png');
+    background-size: 100%;
+    background-position: top;
+    background-repeat: no-repeat;
+    width: 100%;
+    height: 100%;
+}
+
+
+.chat-wrapper {
+    width: 100%;
+    height: 640px;
+    background-image: linear-gradient(#10072C, rgba(23, 25, 35, 0.8));
+    border: 1px solid #999;
+    border-radius: 25px;
+    display: flex;
+    justify-content: flex-end;
+    padding: 50px;
+    box-sizing: border-box;
+}
+
+.chat-wrapper-mb {
+    width: 100%;
+    height: 640px;
+    
+    /* border: 1px solid #999; */
+    border-radius: 25px;
+    display: flex;
+    justify-content: flex-end;
+    padding: 50px;
+    box-sizing: border-box;
+}
+
+.chat-window {
+    flex: 1;
+    overflow: auto;
+    padding: 0 50px;
+
+}
+
+
+.chat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.answer {
+    max-width: 90%;
+    align-self: flex-start;
+    padding: 10px 20px 15px 20px;
+    box-sizing: border-box;
+    border-radius: 10px;
+    background-color: #2856FA;
+    text-align: justify;
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.ask {
+    max-width: 90%;
+    align-self: flex-end;
+    padding: 10px 20px 15px 20px;
+    box-sizing: border-box;
+    border-radius: 10px;
+    background-color: #343a4d;
+    text-align: justify;
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.ask::before {
+    content: "";
+    position: absolute;
+    top: 20%;
+    right: -7px;
+    width: 0;
+    height: 0;
+    border-top: 8px solid transparent;
+    border-bottom: 8px solid transparent;
+    border-left: 8px solid #343a4d;
+}
+
+
+.answer::before {
+    content: "";
+    position: absolute;
+    top: 20%;
+    left: -7px;
+    width: 0;
+    height: 0;
+    border-top: 8px solid transparent;
+    border-bottom: 8px solid transparent;
+    border-right: 8px solid #2856FA;
+}
+
+
+.chat-input {
+    width: 815px;
+    height: 180px;
+    background-image: linear-gradient(#0A0F1E, #06081B);
+    border: 1px solid #999;
+    border-radius: 25px;
+    margin: 20px 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-input-mb {
+    width: 100%;
+    height: 320px;
+    padding: 0 30px;
+    box-sizing: border-box;
+    /* background-image: linear-gradient(#0A0F1E, #06081B); */
+}
+
+.chat-input-inner {
+    width: 100%;
+    height: 100%;
+    border: 1px solid #999;
+    border-radius: 25px;
+    display: flex;
+    flex-direction: column;
+}
+
+::v-deep(.el-textarea) {
+    flex: 1;
+}
+
+::v-deep(.el-textarea__inner) {
+    height: 100%;
+    border: none;
+    box-shadow: none;
+    padding: 15px;
+    font-size: 24px;
+}
+
+.chat-input-mb ::v-deep(.el-textarea__inner) {
+    height: 100%;
+    border: none;
+    box-shadow: none;
+    padding: 15px;
+    font-size: 24px;
+}
+</style>
