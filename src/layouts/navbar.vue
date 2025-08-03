@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-26 14:07:16
- * @LastEditTime: 2025-08-03 23:16:58
+ * @LastEditTime: 2025-08-04 00:45:11
  * @LastEditors: JiangYK
  * @Description: 
  * @FilePath: \health\src\layouts\navbar.vue
@@ -85,7 +85,13 @@ import router from '@/router';
 // import MoreFilled from 'element-plus'
 
 
-const active = ref(0)
+const storage = computed(()=> {
+    const sg = sessionStorage.getItem('nav') as string
+    return JSON.parse(sg)?.value || 0
+}) 
+
+
+const active = ref(storage.value)
 const navList = ref([
     {
         title: '首页',
@@ -104,6 +110,10 @@ const navList = ref([
 
 const onNav = (nav: any, index: number) => {
     active.value = index
+
+    sessionStorage.setItem('nav', JSON.stringify({
+        value: active.value
+    }))
 
     router.push({
         path: nav.path

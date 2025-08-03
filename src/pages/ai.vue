@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-08-02 09:50:10
- * @LastEditTime: 2025-08-03 23:04:26
+ * @LastEditTime: 2025-08-04 00:39:22
  * @LastEditors: JiangYK
  * @Description: 
  * @FilePath: \health\src\pages\ai.vue
@@ -142,7 +142,7 @@
         </div>
 
 
-        <div v-else style="width: 100%; height: 100%;">
+        <div v-else style="width: 100%; height: 1100px;">
             <div class="bg1">
                 <div class="bg2">
                     <div class="bg3">

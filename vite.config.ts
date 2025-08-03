@@ -14,8 +14,16 @@ import vue from "@vitejs/plugin-vue";
 import vueDevTools from "vite-plugin-vue-devtools";
 
 
+
 import AutoImport from "unplugin-auto-import/vite";
 import AutoComponents from "unplugin-vue-components/vite";
+
+
+
+
+
+
+// import { ElementPlusResolver } from "unplugin-vue-components/resolvers";
 
 
 export default defineConfig({
@@ -44,3 +52,44 @@ export default defineConfig({
         },
     },
 })
+
+
+// import IconsResolver from "unplugin-icons/resolver";
+// import Icons from "unplugin-icons/vite";
+
+// https://vite.dev/config/
+// export default defineConfig({
+//     assetsInclude: ["*.pdf", "*.csv"],
+
+//     plugins: [
+//         vue(),
+//         // vueDevTools(),
+//         AutoImport({
+//             imports: ["vue"],
+
+//             // eslintrc: {
+//             //     enabled: false,
+//             //     filepath: './.eslintrc-auto-import.json',
+//             //     globalsPropValue: true,
+//             // }
+
+//             resolvers: [
+//                 ElementPlusResolver(),
+//             ]
+//         }),
+//         AutoComponents({
+//             dirs: ["src/components"],
+//             extensions: ["vue"],
+//             include: [/\.vue$/, /\.vue\?vue/],
+            
+//             resolvers: [
+//                 ElementPlusResolver(),
+//             ]
+//         }),
+//     ],
+//     resolve: {
+//         alias: {
+//             "@": fileURLToPath(new URL("./src", import.meta.url)),
+//         },
+//     },
+// });
