@@ -98,7 +98,7 @@ import Icon02 from '@/assets/images/icon02.png'
 import { computed, onMounted, ref } from 'vue';
 import router from '@/router';
 // import MoreFilled from 'element-plus'
-import { loginWallet, isLoggedIn, accountInfo, showWallet } from '../utils/reown.js';
+import { loginWallet, isLoggedIn, accountInfo, showWallet } from '../utils/reown';
 import LoginModal from '../components/modal/login-modal.vue';
 
 const storage = computed(()=> {

@@ -9,7 +9,7 @@
 -->
 <script setup lang="ts">
 import { createAppKit } from '@reown/appkit/vue';
-import { solanaWeb3JsAdapter, networks, projectId } from './config/reown.js';
+import { solanaWeb3JsAdapter, networks, projectId } from './config/reown';
 import { ScreenAdapter, ScreenAdapterMode } from '@jyostudio/screen-adapter';
 import { onMounted } from 'vue';
 
