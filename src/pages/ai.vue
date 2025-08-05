@@ -1,10 +1,10 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-08-02 09:50:10
- * @LastEditTime: 2025-08-04 00:39:22
+ * @LastEditTime: 2025-08-06 05:28:03
  * @LastEditors: JiangYK
  * @Description: 
- * @FilePath: \health\src\pages\ai.vue
+ * @FilePath: \ai-healthn-vue\src\pages\ai.vue
  * 
 -->
 <template>
@@ -36,7 +36,7 @@
                     <div class="chat-wrapper-mb" style="flex: 1; width: 100%; padding: 0px; display: flex; align-items: flex-end;">
 
                         
-                        <div class="flex" style="width: 100%; height: 50%; overflow: hidden;">
+                        <div class="flex" style="width: 100%; height: 65%; overflow: hidden;">
                             <div class="" style="width: 35%; position: relative;">
                                 <img src="@/assets/images/ai/ai001.png" alt="" style="position: absolute; bottom: -400px; left: -10px;">
                             </div>
@@ -89,7 +89,8 @@
                                     @change="onFileChange">
                                     <el-button size="large" type="primary" circle style="width: 68px; height: 68px;">
                                         <el-icon :size="42">
-                                            <Picture />
+                                            <!-- <Picture /> -->
+                                            <img src="@/assets/images/ai/ai006.png" :width="42" alt="">
                                         </el-icon>
                                     </el-button>
                                 </el-upload>
@@ -224,7 +225,8 @@
                                                 :show-file-list="false" @change="onFileChange">
                                                 <el-button size="large" type="primary" circle>
                                                     <el-icon :size="24">
-                                                        <Picture />
+                                                        <!-- <Picture /> -->
+                                                        <img src="@/assets/images/ai/ai006.png" :width="26" alt="">
                                                     </el-icon>
                                                 </el-button>
                                             </el-upload>

@@ -24,6 +24,7 @@ declare module 'vue' {
     LoginModal: typeof import('./components/modal/login-modal.vue')['default']
     Navbar: typeof import('./layouts/navbar.vue')['default']
     News: typeof import('./components/home/News.vue')['default']
+    NftModal: typeof import('./components/modal/nft-modal.vue')['default']
     NTF: typeof import('./components/home/NTF.vue')['default']
     Partners: typeof import('./components/home/Partners.vue')['default']
     PhysicalAssess: typeof import('./components/chinese-medicine/physical-assess.vue')['default']
