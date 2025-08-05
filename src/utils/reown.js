@@ -49,4 +49,21 @@ export function loginWallet() {
   });
 }
 
+export function showWallet() {
+  try {
+    const { open } = useAppKit();
+    
+    if (isLoggedIn.value) {
+      // 如果已登录，显示钱包信息界面
+      return open({ view: "Account", namespace: "solana" });
+    } else {
+      // 如果未登录，显示连接界面
+      return open({ view: "Connect", namespace: "solana" });
+    }
+  } catch (error) {
+    console.error('Failed to show wallet:', error);
+    throw error;
+  }
+}
+
 export { accountInfo, isLoggedIn };

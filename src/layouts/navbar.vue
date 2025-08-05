@@ -69,7 +69,22 @@
             </div>
 
             <el-button round style="margin-right: 10px;">代币购买</el-button>
-            <el-button round class="ex-button" @click="openLoginModal">钱包登录</el-button>
+            <el-button 
+                v-if="!isLoggedIn" 
+                round 
+                class="ex-button" 
+                @click="openLoginModal"
+            >
+                钱包登录
+            </el-button>
+            <el-button 
+                v-else 
+                round 
+                class="wallet-info-button" 
+                @click="showWalletInfo"
+            >
+                钱包信息
+            </el-button>
         </div>
 
         <!-- 登录弹窗 -->
@@ -83,7 +98,7 @@ import Icon02 from '@/assets/images/icon02.png'
 import { computed, onMounted, ref } from 'vue';
 import router from '@/router';
 // import MoreFilled from 'element-plus'
-import { loginWallet } from '../utils/reown.js';
+import { loginWallet, isLoggedIn, accountInfo, showWallet } from '../utils/reown.js';
 import LoginModal from '../components/modal/login-modal.vue';
 
 const storage = computed(()=> {
@@ -129,12 +144,19 @@ const isMobile = computed(()=> {
 
 const LoginModalRef = ref()
 const openLoginModal = async () => {
-    // todo 自定义登录框还不能连钱包
-    // LoginModalRef.value.show();
     try {
-        await loginWallet();
+        const result = await loginWallet();
+        console.log('Wallet login result:', result);
     } catch (error) {
         console.error('Failed to login wallet:', error);
+    }
+}
+
+const showWalletInfo = async () => {
+    try {
+        await showWallet();
+    } catch (error) {
+        console.error('Failed to show wallet:', error);
     }
 }
 
@@ -175,6 +197,17 @@ const openLoginModal = async () => {
 
 ::v-deep(.ex-button):hover {
     color: #aaa;
+}
+
+::v-deep(.wallet-info-button) {
+    background: #67C23A;
+    border: none;
+    color: #FFF;
+}
+
+::v-deep(.wallet-info-button):hover {
+    background: #85CE61;
+    color: #FFF;
 }
 
 
