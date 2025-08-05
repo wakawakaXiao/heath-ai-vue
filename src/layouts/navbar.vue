@@ -83,7 +83,8 @@ import Icon02 from '@/assets/images/icon02.png'
 import { computed, onMounted, ref } from 'vue';
 import router from '@/router';
 // import MoreFilled from 'element-plus'
-
+import { loginWallet } from '../utils/reown.js';
+import LoginModal from '../components/modal/login-modal.vue';
 
 const storage = computed(()=> {
     const sg = sessionStorage.getItem('nav') as string
@@ -127,8 +128,14 @@ const isMobile = computed(()=> {
 
 
 const LoginModalRef = ref()
-const openLoginModal = ()=> {
-    LoginModalRef.value.show()
+const openLoginModal = async () => {
+    // todo 自定义登录框还不能连钱包
+    // LoginModalRef.value.show();
+    try {
+        await loginWallet();
+    } catch (error) {
+        console.error('Failed to login wallet:', error);
+    }
 }
 
 </script>

@@ -7,27 +7,36 @@
  * @FilePath: \health\src\App.vue
  * 
 -->
-<template>
-     <div id="container">
-         <div class="full" style="position: absolute; background-color: #000;">
-
-            <div class="full flex flex-direction">
-                <div class="header">
-                    <Navbar />
-                </div>
-
-                <div id="main" class="main">
-
-                    <router-view />
-                </div>
-            </div>
-         </div>
-     </div>
-</template>
-
 <script setup lang="ts">
+import { createAppKit } from '@reown/appkit/vue';
+import { solanaWeb3JsAdapter, networks, projectId } from './config/reown.js';
 import { ScreenAdapter, ScreenAdapterMode } from '@jyostudio/screen-adapter';
+import { onMounted } from 'vue';
 
+try {
+  createAppKit({
+    adapters: [solanaWeb3JsAdapter],
+    networks,
+    projectId,
+    themeMode: 'dark',
+    features: {
+      analytics: true, // Optional - defaults to your Cloud configuration
+      email: false,
+      socials: []
+    },
+    metadata: {
+      name: 'AI HEALTHN',
+      description: 'AI HEALTHN',
+      url: window.location.origin,
+      icons: ['https://avatars.githubusercontent.com/u/179229932?s=200&v=4']
+    },
+    themeVariables: {
+      '--w3m-accent': '#2856FA',
+    }
+  });
+} catch (error) {
+  console.error('Failed to initialize AppKit:', error);
+}
 
 const isMobile = /iPhone|iPad|iPod|Android/i.test(window.navigator.userAgent);
 localStorage.setItem('isMobile', JSON.stringify({
@@ -58,8 +67,25 @@ onMounted(() => {
         }
     })
 })
-
 </script>
+
+<template>
+     <div id="container">
+         <div class="full" style="position: absolute; background-color: #000;">
+
+            <div class="full flex flex-direction">
+                <div class="header">
+                    <Navbar />
+                </div>
+
+                <div id="main" class="main">
+
+                    <router-view />
+                </div>
+            </div>
+         </div>
+     </div>
+</template>
 
 <style lang="css">
 .header {
@@ -179,4 +205,4 @@ onMounted(() => {
     }
 }
 
-</style>
+</style> 
