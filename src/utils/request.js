@@ -2,7 +2,7 @@ import axios from 'axios';
 
 // 创建axios实例
 const request = axios.create({
-  baseURL: '/api/v1', // 基础URL
+  baseURL: '/api/v1', // 基础URL，会被代理到 http://56.155.135.199:8080
   timeout: 30000, // 请求超时时间
   headers: {
     'Content-Type': 'application/json',
@@ -143,8 +143,9 @@ export function del(url, config = {}) {
  * @returns {Promise}
  */
 export function stream(url, data = {}, onMessage, onError, onComplete) {
-  // 直接使用传入的URL，因为llm.js中已经包含了完整的路径
-  const fullUrl = url.startsWith('http') ? url : url;
+  // 构建完整的URL，使用baseURL
+  const baseURL = '/api/v1';
+  const fullUrl = url.startsWith('http') ? url : `${baseURL}${url}`;
   return fetch(fullUrl, {
     method: 'POST',
     headers: {
@@ -177,10 +178,21 @@ export function stream(url, data = {}, onMessage, onError, onComplete) {
         
         lines.forEach((line, index) => {
           const originalLine = line;
-          line = line.trim();         
-          // 处理纯文本内容（非标准SSE格式），保留换行符
-          console.log('收到纯文本内容:', line);
-          onMessage && onMessage(line);
+          line = line.trim();
+          
+          // 跳过空行
+          if (!line) return;
+          
+          // 处理SSE格式数据
+          if (line.startsWith('data:')) {
+            const data = line.substring(5).trim();
+            if (data) {
+              onMessage && onMessage(data);
+            }
+          } else {
+            // 处理纯文本内容
+            onMessage && onMessage(line);
+          }
         });
         
         return readStream();

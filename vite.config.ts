@@ -51,6 +51,20 @@ export default defineConfig({
             "@": fileURLToPath(new URL("./src", import.meta.url)),
         },
     },
+    server: {
+        proxy: {
+            '/api/v1': {
+                target: 'http://56.155.135.199:8080',
+                changeOrigin: true,
+                secure: false,
+                configure: (proxy, options) => {
+                    proxy.on('error', (err, req, res) => {
+                        console.log('代理错误:', err);
+                    });
+                },
+            }
+        }
+    }
 })
 
 

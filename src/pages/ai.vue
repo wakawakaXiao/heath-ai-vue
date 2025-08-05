@@ -49,6 +49,11 @@
                                             {{ chat.date }}</div>
                                         <div class="text" style="color: #FFF; font-size: 20px;">
                                             {{ chat.content }}
+                                            <span v-if="isLoading && chat.content === '' && i === chatList.length - 1" class="typing-indicator">
+                                                <span></span>
+                                                <span></span>
+                                                <span></span>
+                                            </span>
                                         </div>
                                     </div>
 
@@ -75,7 +80,7 @@
                     <div class="chat-input-mb" style="width: 100%;">
                         <div class="chat-input-inner">
                             <el-input v-model="words" type="textarea" placeholder="输入您的问题，帮您深度解答"
-                                resize="none"></el-input>
+                                resize="none" @keydown.enter.prevent="onSend"></el-input>
 
                             <div class="flex justify-between" style="padding: 15px;">
 
@@ -89,8 +94,8 @@
                                     </el-button>
                                 </el-upload>
 
-                                <el-button size="large" type="primary" circle style="width: 68px; height: 68px;" @click="onSend">
-                                    <el-icon :size="42">
+                                <el-button size="large" type="primary" circle style="width: 68px; height: 68px;" @click="onSend" :loading="isLoading" :disabled="isLoading || isSending">
+                                    <el-icon :size="42" v-if="!isLoading">
                                         <Top />
                                     </el-icon>
                                 </el-button>
@@ -100,7 +105,8 @@
 
                     <div style="padding: 20px 30px;">
                         <el-button v-for="i in 3" round style="background-color: rgba(255, 255, 255, 0.1); font-size: 24px; height: 48px;"
-                            @click="onSend('如何缓解头疼？')">如何缓解头疼？</el-button>
+                            @click="onSend('如何缓解头疼？')" :disabled="isLoading || isSending">如何缓解头疼？</el-button>
+
                     </div>
 
                     <div v-if="!HistoryChatVisbile" class="history-chat-flag" style="top: 68%;" @click="openHistoryChatModal">历史对话</div>
@@ -180,6 +186,11 @@
                                                     {{ chat.date }}</div>
                                                 <div class="text" style="color: #FFF; font-size: 14px;">
                                                     {{ chat.content }}
+                                                    <span v-if="isLoading && chat.content === '' && i === chatList.length - 1" class="typing-indicator">
+                                                        <span></span>
+                                                        <span></span>
+                                                        <span></span>
+                                                    </span>
                                                 </div>
                                             </div>
 
@@ -204,7 +215,7 @@
 
                                     <div class="chat-input">
                                         <el-input v-model="words" type="textarea" placeholder="输入您的问题，帮您深度解答"
-                                            resize="none"></el-input>
+                                            resize="none" @keydown.enter.prevent="onSend"></el-input>
 
                                         <div class="flex justify-between" style="padding: 15px;">
 
@@ -218,8 +229,8 @@
                                                 </el-button>
                                             </el-upload>
 
-                                            <el-button size="large" type="primary" circle @click="onSend">
-                                                <el-icon :size="24">
+                                            <el-button size="large" type="primary" circle @click="onSend" :loading="isLoading" :disabled="isLoading || isSending">
+                                                <el-icon :size="24" v-if="!isLoading">
                                                     <Top />
                                                 </el-icon>
                                             </el-button>
@@ -229,7 +240,7 @@
                                     <div>
                                         <el-button v-for="i in 4" round
                                             style="background-color: rgba(255, 255, 255, 0.1);"
-                                            @click="onSend('如何缓解头疼？')">如何缓解头疼？</el-button>
+                                            @click="onSend('如何缓解头疼？')" :disabled="isLoading || isSending">如何缓解头疼？</el-button>
                                     </div>
                                 </div>
                             </div>
@@ -290,6 +301,9 @@
 
 <script setup lang="ts">
 import ai001 from '@/assets/images/ai/ai001.png'
+import { ElMessage } from 'element-plus'
+// @ts-ignore
+import { chatStream } from '@/api/llm.js'
 
 const isMobile = computed(() => {
     const storeage = localStorage.getItem('isMobile') as string
@@ -320,12 +334,27 @@ const chatList = ref([
     }, 
 ])
 
+// 添加加载状态
+const isLoading = ref(false)
+const isSending = ref(false) // 防抖状态
 
 const ChatWindowRef = ref()
-const onSend = (keywords?: string) => {
+const onSend = async (keywords?: string) => {
+    // 防抖处理
+    if (isSending.value) return
+    
+    const userMessage = words.value || keywords
+    if (!userMessage?.trim()) {
+        ElMessage.warning('请输入您的问题')
+        return
+    }
+    
+    isSending.value = true
+    
+    // 添加用户消息
     chatList.value.push({
-        date: '05-04',
-        content: words.value || keywords,
+        date: new Date().toLocaleDateString('zh-CN', { month: '2-digit', day: '2-digit' }),
+        content: userMessage,
         status: 1,
         type: 1,
         file: {
@@ -334,9 +363,85 @@ const onSend = (keywords?: string) => {
         }
     })
 
+    // 清空输入框
     words.value = ''
-
+    
+    // 滚动到底部
     scrollTo()
+    
+    // 添加AI回复占位
+    const aiMessageIndex = chatList.value.length
+    chatList.value.push({
+        date: new Date().toLocaleDateString('zh-CN', { month: '2-digit', day: '2-digit' }),
+        content: '',
+        status: 0,
+        type: 0,
+        file: {
+            type: '',
+            url: '',
+        }
+    })
+    
+    // 立即滚动到底部显示AI回复占位
+    scrollTo()
+    
+    // 设置加载状态
+    isLoading.value = true
+    
+    try {
+        // 构建完整的请求参数
+        const request = {
+            userId: 1, // 这里应该使用实际的用户ID
+            sessionId: 'ai-chat-session', // 这里应该使用实际的会话ID
+            modelName: 'gpt-3.5-turbo', // 默认模型，可以根据需要调整
+            promptText: userMessage,
+            extraParams: {
+                context: 'ai_health_consultation' // AI健康咨询上下文
+            }
+        };
+
+        // 调用流式聊天接口
+        await chatStream(
+            request,
+            (data: any) => {
+                // 处理流式消息 - 后端直接发送文本内容
+                if (typeof data === 'string') {
+                    // 去掉data:前缀
+                    let content = data;
+                    if (data.startsWith('data:')) {
+                        content = data.substring(5);
+                    }
+                    // 实时更新AI回复内容
+                    chatList.value[aiMessageIndex].content += content;
+                    scrollTo();
+                } else if (data && data.responseText) {
+                    // 实时更新AI回复内容
+                    chatList.value[aiMessageIndex].content += data.responseText;
+                    scrollTo();
+                }
+            },
+            (error: Error) => {
+                console.error('聊天请求失败:', error)
+                chatList.value[aiMessageIndex].content = '抱歉，我遇到了一些问题，请稍后再试。'
+                ElMessage.error('网络连接失败，请检查网络后重试')
+                isLoading.value = false
+                isSending.value = false
+            },
+            () => {
+                // 请求完成
+                isLoading.value = false
+                isSending.value = false
+                scrollTo()
+            }
+        )
+    } catch (error) {
+        console.error('聊天请求异常:', error)
+        chatList.value[aiMessageIndex].content = '抱歉，我遇到了一些问题，请稍后再试。'
+        ElMessage.error('请求失败，请稍后重试')
+        isLoading.value = false
+        isSending.value = false
+        scrollTo()
+    }
 }
 
 
@@ -361,10 +466,12 @@ const onFileChange = (file: any) => {
 
 const scrollTo = () => {
     nextTick(() => {
-        ChatWindowRef.value.scrollTo({
-            top: ChatWindowRef.value.offsetTop + 10000,
-            behavior: 'smooth',
-        })
+        if (ChatWindowRef.value) {
+            ChatWindowRef.value.scrollTo({
+                top: ChatWindowRef.value.scrollHeight,
+                behavior: 'smooth',
+            })
+        }
     })
 }
 
@@ -376,6 +483,8 @@ const HistoryChatModalRef = ref()
 const openHistoryChatModal = () => {
     HistoryChatModalRef.value.show()
 }
+
+
 
 // const close
 </script>
@@ -592,5 +701,40 @@ const openHistoryChatModal = () => {
     box-shadow: none;
     padding: 15px;
     font-size: 24px;
+}
+
+/* 打字机效果 */
+.typing-indicator {
+    display: inline-block;
+    margin-left: 8px;
+}
+
+.typing-indicator span {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #FFF;
+    margin: 0 2px;
+    animation: typing 1.4s infinite ease-in-out;
+}
+
+.typing-indicator span:nth-child(1) {
+    animation-delay: -0.32s;
+}
+
+.typing-indicator span:nth-child(2) {
+    animation-delay: -0.16s;
+}
+
+@keyframes typing {
+    0%, 80%, 100% {
+        transform: scale(0.8);
+        opacity: 0.5;
+    }
+    40% {
+        transform: scale(1);
+        opacity: 1;
+    }
 }
 </style>
