@@ -147,9 +147,9 @@ const handleConfirm = async () => {
         const nftMintAddress = createResult.nftMintAddress
         console.log('✅ NFT铸造成功，地址:', nftMintAddress)
 
-        // 等待一段时间确保交易完全确认
-        console.log('⏳ 等待交易确认...')
-        await new Promise(resolve => setTimeout(resolve, 2000))
+        // 等待更长时间确保NFT完全确认并达到最终状态
+        console.log('⏳ 等待NFT完全确认...')
+        await new Promise(resolve => setTimeout(resolve, 5000))
 
         // 第二步：将NFT转移到运营钱包
         console.log('🚀 开始转移NFT到运营钱包...')

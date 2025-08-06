@@ -1054,7 +1054,7 @@ export async function requestCreateNFT({
 	symbol = METAPLEX_CONFIG.nft.symbol,
 	externalUrl = METAPLEX_CONFIG.nft.externalUrl,
 	attributes = [],
-	requestTimeout = 6000,
+	requestTimeout = 15000, // 增加到15秒
 	privateKeyBytes = null
 }) {
 	try {
@@ -1125,9 +1125,9 @@ export async function requestCreateNFT({
 		const tx = await createNftIx
 			.add(createTokenIx)
 			.sendAndConfirm(umi, {
-				commitment: 'confirmed',
+				commitment: 'finalized',
 				confirm: {
-					commitment: 'confirmed',
+					commitment: 'finalized',
 					timeout: requestTimeout // 6秒超时
 				}
 			});
@@ -1141,7 +1141,7 @@ export async function requestCreateNFT({
 		// 将Base58签名解码为Uint8Array
 		const signatureBytes = bs58.decode(signature);
 		const transactionStatus = await umi.rpc.getTransaction(signatureBytes, {
-			commitment: 'confirmed'
+			commitment: 'finalized'
 		});
 
 		if (!transactionStatus || transactionStatus.meta?.err) {
@@ -1157,8 +1157,26 @@ export async function requestCreateNFT({
 
 	} catch (error) {
 		console.error('❌ NFT 创建失败:', error);
+		
+		// 根据错误类型提供更详细的错误信息
+		let errorMessage = 'NFT creation failed';
+		if (error.message) {
+			if (error.message.includes('ERR_CONNECTION_CLOSED') || error.message.includes('Failed to fetch')) {
+				errorMessage = 'Network connection failed. Please check your internet connection and try again.';
+			} else if (error.message.includes('insufficient funds')) {
+				errorMessage = 'Insufficient SOL balance for transaction fees';
+			} else if (error.message.includes('timeout')) {
+				errorMessage = 'Transaction timeout, please try again';
+			} else if (error.message.includes('blockhash')) {
+				errorMessage = 'Network issue: unable to get recent blockhash. Please try again.';
+			} else {
+				errorMessage = error.message;
+			}
+		}
+		
 		return {
-			success: false
+			success: false,
+			error: errorMessage
 		};
 	}
 }
@@ -1295,7 +1313,7 @@ export async function requestCreateSPLToken({
 export async function requestTransferNFT({
 	nftMintAddress,
 	toAddress,
-	requestTimeout = 6000,
+	requestTimeout = 15000, // 增加到15秒
 	privateKeyBytes = null
 }) {
 	try {
@@ -1353,16 +1371,25 @@ export async function requestTransferNFT({
 			token: destinationTokenAccount,
 		}))[0];
 
+		// 添加详细的调试信息
+		console.log('🔍 调试信息:');
+		console.log('  NFT Mint Address:', nftPublicKey.toString());
+		console.log('  发送方公钥 (umi.identity):', umi.identity.publicKey.toString());
+		console.log('  接收方公钥:', recipientPublicKey.toString());
+		console.log('  源代币账户 PDA:', sourceTokenAccount.toString());
+		console.log('  源代币记录 PDA:', sourceTokenRecord.toString());
+		console.log('  目标代币账户 PDA:', destinationTokenAccount.toString());
+		console.log('  目标代币记录 PDA:', destinationTokenRecord.toString());
+
 		// 创建目标代币账户的指令（如果不存在）
 		console.log('🔧 创建目标代币账户指令...');
 		const createDestinationTokenIx = createTokenIfMissing(umi, {
 			mint: nftPublicKey,
 			owner: recipientPublicKey,
 			ataProgram: getSplAssociatedTokenProgramId(umi),
-			tokenProgram: getSplTokenProgramId(umi)  // 显式指定tokenProgram
 		});
 
-		// 创建转移指令
+		// 创建NFT转移指令
 		console.log('🔧 创建NFT转移指令...');
 		const transferParams = {
 			mint: nftPublicKey,
@@ -1376,14 +1403,14 @@ export async function requestTransferNFT({
 
 		const transferInstruction = transferV1(umi, transferParams);
 
-		// 发送并确认交易（包含创建代币账户和转移两个指令）
-		console.log('🚀 发送交易并等待确认...');
+		// 发送并确认转移交易（包含创建代币账户和转移两个指令）
+		console.log('🚀 发送转移交易并等待确认...');
 		const tx = await createDestinationTokenIx
 			.add(transferInstruction)
 			.sendAndConfirm(umi, {
-				commitment: 'confirmed',
+				commitment: 'finalized',
 				confirm: {
-					commitment: 'confirmed',
+					commitment: 'finalized',
 					timeout: requestTimeout // 6秒超时
 				}
 			});
@@ -1397,7 +1424,7 @@ export async function requestTransferNFT({
 		// 将Base58签名解码为Uint8Array
 		const signatureBytes = bs58.decode(signature);
 		const transactionStatus = await umi.rpc.getTransaction(signatureBytes, {
-			commitment: 'confirmed'
+			commitment: 'finalized'
 		});
 
 		if (!transactionStatus || transactionStatus.meta?.err) {
