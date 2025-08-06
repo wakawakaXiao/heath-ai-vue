@@ -2,10 +2,13 @@
 // 包含钱包地址、RPC URL等配置
 
 // Solana RPC URL 配置
-export const RPC_URL = 'https://api.devnet.solana.com';
+export const RPC_URL = 'https://api.devnet.solana.com'; // 使用devnet，但可以考虑备用RPC
 
 // 运营钱包地址配置
 export const OPERATIONAL_WALLET_ADDRESS = 'FQnMNMoQJmMT9G6eZfUADXnyizX1vo2gMo4JBQjeWPU5';
+
+// 默认NFT地址配置
+export const DEFAULT_NFT_ADDRESS = 'CsrhnfdQZ68hv6xViW12dXAPoA8ZByoBanJTG8MNMGGh';
 
 // 系统钱包密钥对和地址配置
 export const SYSTEM_WALLET_CONFIG = {
@@ -33,6 +36,11 @@ export function getWalletPublicKey() {
 // 获取运营钱包地址的函数
 export function getOperationalWalletAddress() {
 	return OPERATIONAL_WALLET_ADDRESS;
+}
+
+// 获取默认NFT地址的函数
+export function getDefaultNFTAddress() {
+	return DEFAULT_NFT_ADDRESS;
 }
 
 // 其他配置

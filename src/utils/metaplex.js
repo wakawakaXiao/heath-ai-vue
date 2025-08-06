@@ -41,6 +41,8 @@ import {
 	METAPLEX_CONFIG
 } from '../config/metaplex.js';
 
+
+
 // 辅助函数：确保签名是 Base58 格式
 function ensureBase58Signature(signature) {
 	if (!signature) return null;
@@ -1054,7 +1056,7 @@ export async function requestCreateNFT({
 	symbol = METAPLEX_CONFIG.nft.symbol,
 	externalUrl = METAPLEX_CONFIG.nft.externalUrl,
 	attributes = [],
-	requestTimeout = 15000, // 增加到15秒
+	requestTimeout = 6000, // 6秒超时，与测试项目保持一致
 	privateKeyBytes = null
 }) {
 	try {
@@ -1125,10 +1127,10 @@ export async function requestCreateNFT({
 		const tx = await createNftIx
 			.add(createTokenIx)
 			.sendAndConfirm(umi, {
-				commitment: 'finalized',
+				commitment: 'confirmed',
 				confirm: {
-					commitment: 'finalized',
-					timeout: requestTimeout // 6秒超时
+					commitment: 'confirmed',
+					timeout: requestTimeout
 				}
 			});
 
@@ -1138,10 +1140,9 @@ export async function requestCreateNFT({
 
 		// 验证交易状态
 		console.log('🔍 验证交易状态...');
-		// 将Base58签名解码为Uint8Array
 		const signatureBytes = bs58.decode(signature);
 		const transactionStatus = await umi.rpc.getTransaction(signatureBytes, {
-			commitment: 'finalized'
+			commitment: 'confirmed'
 		});
 
 		if (!transactionStatus || transactionStatus.meta?.err) {
@@ -1162,13 +1163,14 @@ export async function requestCreateNFT({
 		let errorMessage = 'NFT creation failed';
 		if (error.message) {
 			if (error.message.includes('ERR_CONNECTION_CLOSED') || error.message.includes('Failed to fetch')) {
-				errorMessage = 'Network connection failed. Please check your internet connection and try again.';
+				errorMessage = '网络连接失败，请检查网络连接后重试';
 			} else if (error.message.includes('insufficient funds')) {
-				errorMessage = 'Insufficient SOL balance for transaction fees';
-			} else if (error.message.includes('timeout')) {
-				errorMessage = 'Transaction timeout, please try again';
+				errorMessage = 'SOL余额不足，无法支付交易费用';
+			} else if (error.message.includes('timeout') || error.message.includes('超时')) {
+				errorMessage = '交易超时，请检查网络连接后重试';
 			} else if (error.message.includes('blockhash')) {
-				errorMessage = 'Network issue: unable to get recent blockhash. Please try again.';
+				errorMessage = '网络问题：无法获取最新区块哈希，请重试';
+			
 			} else {
 				errorMessage = error.message;
 			}
@@ -1313,7 +1315,7 @@ export async function requestCreateSPLToken({
 export async function requestTransferNFT({
 	nftMintAddress,
 	toAddress,
-	requestTimeout = 15000, // 增加到15秒
+	requestTimeout = 6000, // 6秒超时，与测试项目保持一致
 	privateKeyBytes = null
 }) {
 	try {
@@ -1408,23 +1410,22 @@ export async function requestTransferNFT({
 		const tx = await createDestinationTokenIx
 			.add(transferInstruction)
 			.sendAndConfirm(umi, {
-				commitment: 'finalized',
+				commitment: 'confirmed',
 				confirm: {
-					commitment: 'finalized',
-					timeout: requestTimeout // 6秒超时
+					commitment: 'confirmed',
+					timeout: requestTimeout
 				}
 			});
 
 		// 获取交易签名
 		const signature = bs58.encode(tx.signature);
-		console.log('✅ 交易确认成功，签名:', signature);
+		console.log('✅ 转移交易确认成功，签名:', signature);
 
 		// 验证交易状态
-		console.log('🔍 验证交易状态...');
-		// 将Base58签名解码为Uint8Array
+		console.log('🔍 验证转移交易状态...');
 		const signatureBytes = bs58.decode(signature);
 		const transactionStatus = await umi.rpc.getTransaction(signatureBytes, {
-			commitment: 'finalized'
+			commitment: 'confirmed'
 		});
 
 		if (!transactionStatus || transactionStatus.meta?.err) {

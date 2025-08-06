@@ -55,7 +55,7 @@
                 <div class="dialog-footer">
                     <el-button round size="large" style="width: 96px;" @click="hide" :disabled="isLoading">取消</el-button>
                     <el-button round type="primary" size="large" style="width: 96px;" @click="handleConfirm" :loading="isLoading" :disabled="isLoading">
-                        {{ isLoading ? '处理中...' : '确定' }}
+                        {{ isLoading ? '转移中...' : '转移NFT' }}
                     </el-button>
                 </div>
             </template>
@@ -66,8 +66,8 @@
 
 <script setup lang="ts">
 
-import { requestCreateNFT, requestTransferNFT } from '@/utils/metaplex.js'
-import { getOperationalWalletAddress, getWalletPrivateKey } from '@/config/metaplex.js'
+import { requestTransferNFT } from '@/utils/metaplex.js'
+import { getOperationalWalletAddress, getWalletPrivateKey, getDefaultNFTAddress } from '@/config/metaplex.js'
 import { ElMessage } from 'element-plus'
 
 const isMobile = computed(() => {
@@ -111,52 +111,19 @@ const handleConfirm = async () => {
         const timeoutPromise = new Promise((_, reject) => {
             timeoutId = setTimeout(() => {
                 reject(new Error('操作超时，请重试'))
-            }, 30000) // 30秒超时
+            }, 15000) // 15秒超时，给后端6秒+重试时间+确认时间
         })
         
-        // 解析属性JSON（如果有的话）
-        let attributes = []
-        if (formData.attributes.trim()) {
-            try {
-                attributes = JSON.parse(formData.attributes)
-            } catch (error) {
-                ElMessage.error('属性JSON格式错误，请检查格式')
-                return
-            }
-        }
-
-        console.log('🚀 开始铸造NFT...')
-        
-
-        
-        // 第一步：使用系统钱包密钥铸造NFT
-        const createPromise = requestCreateNFT({
-            name: formData.name,
-            description: formData.description,
-            image: formData.imageUrl,
-            attributes: attributes,
-            privateKeyBytes: getWalletPrivateKey() as any
-        })
-
-        const createResult = await Promise.race([createPromise, timeoutPromise]) as any
-
-        if (!createResult.success) {
-            throw new Error('NFT铸造失败')
-        }
-
-        const nftMintAddress = createResult.nftMintAddress
-        console.log('✅ NFT铸造成功，地址:', nftMintAddress)
-
-        // 等待更长时间确保NFT完全确认并达到最终状态
-        console.log('⏳ 等待NFT完全确认...')
-        await new Promise(resolve => setTimeout(resolve, 5000))
-
-        // 第二步：将NFT转移到运营钱包
+        // 使用默认NFT地址和运营钱包地址进行转移
         console.log('🚀 开始转移NFT到运营钱包...')
+        const defaultNftAddress = getDefaultNFTAddress()
         const operationalWalletAddress = getOperationalWalletAddress()
         
+        console.log('📋 默认NFT地址:', defaultNftAddress)
+        console.log('📋 运营钱包地址:', operationalWalletAddress)
+        
         const transferPromise = requestTransferNFT({
-            nftMintAddress: nftMintAddress,
+            nftMintAddress: defaultNftAddress,
             toAddress: operationalWalletAddress,
             privateKeyBytes: getWalletPrivateKey() as any
         })
@@ -168,19 +135,19 @@ const handleConfirm = async () => {
         }
 
         console.log('✅ NFT转移成功')
-        ElMessage.success('NFT铸造并转移成功！')
+        ElMessage.success('NFT转移成功！')
         
         // 关闭弹窗
         hide()
         
     } catch (error: any) {
-        console.error('❌ NFT处理失败:', error)
+        console.error('❌ NFT转移失败:', error)
         
         // 检查是否是超时错误
         if (error.message && error.message.includes('超时')) {
             ElMessage.error('操作超时，请检查网络连接后重试')
         } else {
-            ElMessage.error(`操作失败: ${error.message || '未知错误'}`)
+            ElMessage.error(`NFT转移失败: ${error.message || '未知错误'}`)
         }
     } finally {
         // 清除超时定时器
