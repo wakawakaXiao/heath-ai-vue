@@ -62,6 +62,10 @@ export const METAPLEX_CONFIG = {
 		timeout: 6000, // 6秒
 		maxRetries: 3,
 	},
+	// 交易状态查询配置
+	status: {
+		commitment: 'confirmed',
+	},
 	// 上传配置
 	upload: {
 		irys: {

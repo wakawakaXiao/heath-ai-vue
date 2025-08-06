@@ -1153,7 +1153,8 @@ export async function requestCreateNFT({
 
 		return {
 			success: true,
-			nftMintAddress: mintSigner.publicKey
+			nftMintAddress: mintSigner.publicKey,
+			signature: signature
 		};
 
 	} catch (error) {
@@ -1301,7 +1302,8 @@ export async function requestCreateSPLToken({
 
 		return {
 			success: true,
-			tokenAddress: mintSigner.publicKey
+			tokenAddress: mintSigner.publicKey,
+			signature: signature
 		};
 
 	} catch (error) {
@@ -1437,7 +1439,8 @@ export async function requestTransferNFT({
 		return {
 			success: true,
 			nftMintAddress: nftMintAddress,
-			toAddress: toAddress
+			toAddress: toAddress,
+			signature: signature
 		};
 
 	} catch (error) {
@@ -1567,7 +1570,8 @@ export async function requestTransferSPLToken({
 
 		return {
 			success: true,
-			mintAddress: mintAddress
+			mintAddress: mintAddress,
+			signature: signature
 		};
 
 	} catch (error) {
@@ -1592,6 +1596,160 @@ export async function requestTransferSPLToken({
 		return {
 			success: false,
 			error: errorMessage
+		};
+	}
+}
+
+export async function requestGetTransactionStatus({
+	signature,
+	commitment = METAPLEX_CONFIG.status.commitment
+}) {
+	try {
+		// 参数验证
+		if (!signature) {
+			throw new Error('Transaction signature is required');
+		}
+
+		// 确保签名是字符串格式
+		let signatureString;
+
+		if (signature instanceof Uint8Array) {
+			// 将 Uint8Array 转换为 base58 字符串
+			signatureString = bs58.encode(signature);
+		} else {
+			// 其他情况，直接使用（假设已经是 Base58 字符串）
+			signatureString = String(signature);
+		}
+
+		console.log('🔍 开始查询交易状态...');
+		console.log('📋 交易签名:', signatureString);
+		console.log('📋 确认级别:', commitment);
+
+		// 创建UMI实例
+		const umi = createUmi(RPC_URL);
+
+		// 使用UMI的rpc.getTransaction查询交易状态
+		// UMI期望接收Uint8Array格式的签名，需要将Base58解码
+		const signatureBytes = bs58.decode(signatureString);
+
+		// 获取交易详情
+		const result = await umi.rpc.getTransaction(signatureBytes, {
+			encoding: 'json',
+			commitment: commitment,
+			maxSupportedTransactionVersion: 0
+		});
+
+		if (!result) {
+			return {
+				success: false,
+				signature: signatureString,
+				error: 'Transaction not found',
+				note: '交易未找到',
+				commitment: commitment
+			};
+		}
+
+		// 获取交易状态
+		// UMI的getSignatureStatuses也期望接收Uint8Array格式的签名
+		const statuses = await umi.rpc.getSignatureStatuses([signatureBytes], {
+			searchTransactionHistory: true
+		});
+
+		const txData = result;
+		const status = statuses[0]; // 直接获取第一个状态对象
+
+		// 从交易详情获取错误信息
+		const hasError = txData.meta && txData.meta.err;
+
+		// 从状态信息获取确认状态
+		const confirmationStatus = status?.commitment || 'unknown';
+		const isConfirmed = !hasError && (confirmationStatus === 'confirmed' || confirmationStatus === 'finalized');
+		const isFinalized = !hasError && confirmationStatus === 'finalized';
+		const isProcessed = !hasError && confirmationStatus === 'processed';
+
+		// 根据查询的 commitment 级别返回相应的状态
+		let statusNote = '';
+		if (commitment === 'finalized') {
+			statusNote = isFinalized ? '交易已最终确认' : '交易未最终确认';
+		} else if (commitment === 'confirmed') {
+			statusNote = isConfirmed ?
+				(isFinalized ? '交易已最终确认' : '交易已确认但未最终确认') :
+				'交易失败或未确认';
+		} else if (commitment === 'processed') {
+			statusNote = isProcessed ? '交易已初步确认' : '交易未初步确认';
+		}
+
+		// 提取更多重要字段
+		const message = txData.message;
+		const meta = txData.meta;
+
+		console.log('✅ 交易状态查询成功');
+
+		return {
+			success: true,
+			signature: signatureString,
+			confirmed: isConfirmed,
+			finalized: isFinalized,
+			processed: isProcessed,
+			slot: txData.slot,
+			blockTime: txData.blockTime,
+			fee: meta?.fee,
+			err: meta?.err,
+			confirmationStatus: confirmationStatus,
+			confirmations: status?.confirmations || 0,
+			statusSlot: status?.slot,
+			statusErr: status?.error,
+			commitment: commitment,
+			note: statusNote,
+			// 新增字段
+			message: {
+				version: message?.version,
+				header: message?.header,
+				accounts: message?.accounts,
+				blockhash: message?.blockhash,
+				instructions: message?.instructions,
+				addressLookupTables: message?.addressLookupTables
+			},
+			meta: {
+				fee: meta?.fee,
+				logs: meta?.logs,
+				preBalances: meta?.preBalances,
+				postBalances: meta?.postBalances,
+				preTokenBalances: meta?.preTokenBalances,
+				postTokenBalances: meta?.postTokenBalances,
+				innerInstructions: meta?.innerInstructions,
+				loadedAddresses: meta?.loadedAddresses,
+				computeUnitsConsumed: meta?.computeUnitsConsumed,
+				err: meta?.err
+			},
+			signatures: txData.signatures,
+			serializedMessage: txData.serializedMessage
+		};
+
+	} catch (error) {
+		console.error('❌ 查询交易状态失败:', error);
+		
+		// 根据错误类型提供更详细的错误信息
+		let errorMessage = 'Transaction status query failed';
+		if (error.message) {
+			if (error.message.includes('ERR_CONNECTION_CLOSED') || error.message.includes('Failed to fetch')) {
+				errorMessage = '网络连接失败，请检查网络连接后重试';
+			} else if (error.message.includes('timeout') || error.message.includes('超时')) {
+				errorMessage = '查询超时，请检查网络连接后重试';
+			} else if (error.message.includes('blockhash')) {
+				errorMessage = '网络问题：无法获取最新区块哈希，请重试';
+			} else {
+				errorMessage = error.message;
+			}
+		}
+		
+		return {
+			success: false,
+			signature: signature,
+			error: errorMessage,
+			details: error,
+			commitment: commitment,
+			note: '查询交易状态失败'
 		};
 	}
 }
