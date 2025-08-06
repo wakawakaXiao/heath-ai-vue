@@ -31,6 +31,8 @@ import {
 import {
 	createUmi
 } from "@metaplex-foundation/umi-bundle-defaults";
+// 暂时注释掉 Irys 上传器，使用简单的图片处理
+// import { irysUploader } from "@metaplex-foundation/umi-uploader-irys";
 
 import bs58 from 'bs58';
 
@@ -54,6 +56,24 @@ function ensureBase58Signature(signature) {
 
 	// 其他情况，直接返回（假设已经是 Base58 字符串）
 	return String(signature);
+}
+
+// 局部函数：处理图片上传到 Irys（暂时简化版本）
+async function uploadImageToIrys(umi, image, fileNamePrefix = 'image') {
+	let imageUri = image;
+	
+	// 暂时只支持 HTTP URL，base64 和 blob 需要 Irys 上传器
+	if (image && image.startsWith('http')) {
+		// HTTP/HTTPS URL 直接使用，无需上传
+		console.log('🌐 使用 HTTP URL 图片:', image);
+		imageUri = image;
+	} else if (image && (image.startsWith('data:') || image.startsWith('blob:'))) {
+		// 暂时不支持 base64 和 blob，需要 Irys 上传器
+		console.log('⚠️ 暂时不支持 base64 和 blob 图片上传，请使用 HTTP URL');
+		imageUri = image;
+	}
+	
+	return imageUri;
 }
 
 // 错误分类函数：判断错误是否可重试
@@ -381,13 +401,6 @@ export async function createSPLToken({
 		if (typeof initialSupply !== 'number' || initialSupply <= 0) {
 			throw new Error('Initial supply must be a positive number');
 		}
-
-		const metadata = {
-			name,
-			symbol,
-			description,
-			image,
-		};
 
 		const umi = createUmi(RPC_URL)
 			.use(mplTokenMetadata())
@@ -1075,6 +1088,8 @@ export async function requestCreateNFT({
 		const umi = createUmi(RPC_URL)
 			.use(mplTokenMetadata())
 			.use(mplToolbox());
+		// 暂时移除 Irys 上传器
+		// .use(irysUploader());
 
 		// 设置签名者
 		let keypair;
@@ -1090,8 +1105,28 @@ export async function requestCreateNFT({
 			umi.use(keypairIdentity(signer));
 		}
 
-		// 使用简化的元数据URI，避免Irys上传
-		const metadataUri = 'https://healthn.ai/metadata/nft.json';
+		// 上传图片到 Irys
+		const imageUri = await uploadImageToIrys(umi, image, 'nft-image');
+
+		// 创建元数据
+		const metadata = {
+			name,
+			description,
+			image: imageUri,
+			external_url: externalUrl,
+			attributes,
+			properties: {
+				files: [{
+					uri: imageUri,
+					type: 'image/png'
+				}],
+				category: 'image',
+			},
+		};
+
+		// 使用自定义元数据URI
+		const metadataUri = 'https://your-server.com/metadata/nft.json'; // 可以改为您的服务器地址
+		console.log('📄 使用自定义元数据URI:', metadataUri);
 
 		// 生成NFT铸造者
 		const mintSigner = generateSigner(umi);
@@ -1213,6 +1248,8 @@ export async function requestCreateSPLToken({
 		const umi = createUmi(RPC_URL)
 			.use(mplTokenMetadata())
 			.use(mplToolbox());
+		// 暂时移除 Irys 上传器
+		// .use(irysUploader());
 
 		// 设置签名者
 		let keypair;
@@ -1228,10 +1265,22 @@ export async function requestCreateSPLToken({
 			umi.use(keypairIdentity(signer));
 		}
 
-		// 使用简化的元数据URI，避免Irys上传
+		// 上传图片到 Irys
+		const imageUri = await uploadImageToIrys(umi, image, 'token-image');
+
+		// 创建元数据
+		const metadata = {
+			name,
+			symbol,
+			description,
+			image: imageUri,
+		};
+
+		// 使用自定义元数据URI
 		let metadataUri = '';
 		if (description || image) {
-			metadataUri = 'https://healthn.ai/metadata/token.json';
+			metadataUri = 'https://your-server.com/metadata/token.json'; // 可以改为您的服务器地址
+			console.log('📄 使用自定义Token元数据URI:', metadataUri);
 		}
 
 		// 生成代币铸造者

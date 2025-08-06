@@ -55,7 +55,7 @@
                 <div class="dialog-footer">
                     <el-button round size="large" style="width: 96px;" @click="hide" :disabled="isLoading">取消</el-button>
                     <el-button round type="primary" size="large" style="width: 96px;" @click="handleConfirm" :loading="isLoading" :disabled="isLoading">
-                        {{ isLoading ? '处理中...' : '铸造并转移NFT' }}
+                        {{ isLoading ? '处理中...' : '铸造NFT' }}
                     </el-button>
                 </div>
             </template>
