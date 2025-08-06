@@ -46,22 +46,24 @@ export default defineConfig({
             },
         }),
     ],
-    define: {
-        global: 'globalThis',
-        process: { env: {} },
-    },
     resolve: {
         alias: {
             "@": fileURLToPath(new URL("./src", import.meta.url)),
-            'stream/promises': fileURLToPath(new URL('./src/utils/stream-promises.js', import.meta.url)),
-            'fs': 'browserify-fs',
-            'path': 'path-browserify',
-            'crypto': 'crypto-browserify',
-            'stream': 'stream-browserify',
-            'buffer': 'buffer',
-            'process': 'process/browser',
-            'util': 'util',
+            "stream": "stream-browserify",
+            "buffer": "buffer",
         },
+    },
+    define: {
+        global: 'globalThis',
+        'process.env': {},
+    },
+    optimizeDeps: {
+        include: [
+            'stream-browserify',
+            'buffer',
+            'bs58',
+        ],
+        exclude: ['@irys/query', '@irys/bundles']
     },
     server: {
         proxy: {

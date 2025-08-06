@@ -26,8 +26,7 @@ setInterval(() => {
 
 const NftModalRef = ref()
 const onNftModal = () => {
-    // TODO 测试，先关闭输入框
-    // NftModalRef.value.show()
+    NftModalRef.value.show()
 }
 
 </script>

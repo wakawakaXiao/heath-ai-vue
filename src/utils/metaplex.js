@@ -11,6 +11,7 @@ import {
 	createTokenIfMissing,
 	findAssociatedTokenPda,
 	getSplAssociatedTokenProgramId,
+	getSplTokenProgramId,
 	mintTokensTo,
 	transferTokens,
 	mplToolbox,
@@ -30,9 +31,7 @@ import {
 import {
 	createUmi
 } from "@metaplex-foundation/umi-bundle-defaults";
-import {
-	irysUploader
-} from "@metaplex-foundation/umi-uploader-irys";
+
 import bs58 from 'bs58';
 
 import {
@@ -164,8 +163,7 @@ export async function createNFT({
 
 		const umi = createUmi(RPC_URL)
 			.use(mplTokenMetadata())
-			.use(mplToolbox())
-			.use(irysUploader());
+			.use(mplToolbox());
 
 		let keypair;
 		if (privateKeyBytes && privateKeyBytes.length === 64) {
@@ -180,8 +178,8 @@ export async function createNFT({
 			umi.use(keypairIdentity(signer));
 		}
 
-		const uploadResult = await umi.uploader.uploadJson(metadata);
-		const metadataUri = uploadResult;
+		// 使用简化的元数据URI，避免Irys上传
+		const metadataUri = 'https://healthn.ai/metadata/nft.json';
 
 		const mint = generateSigner(umi);
 
@@ -391,8 +389,7 @@ export async function createSPLToken({
 
 		const umi = createUmi(RPC_URL)
 			.use(mplTokenMetadata())
-			.use(mplToolbox())
-			.use(irysUploader());
+			.use(mplToolbox());
 
 		let keypair;
 		if (privateKeyBytes && privateKeyBytes.length === 64) {
@@ -407,15 +404,10 @@ export async function createSPLToken({
 			umi.use(keypairIdentity(signer));
 		}
 
+		// 使用简化的元数据URI，避免Irys上传
 		let metadataUri = '';
 		if (description || image) {
-			try {
-				const uploadResult = await umi.uploader.uploadJson(metadata);
-				metadataUri = uploadResult;
-			} catch (uploadError) {
-				console.error('❌ 元数据上传失败:', uploadError);
-				metadataUri = '';
-			}
+			metadataUri = 'https://healthn.ai/metadata/token.json';
 		}
 
 		const mintSigner = generateSigner(umi);
@@ -1080,8 +1072,7 @@ export async function requestCreateNFT({
 		// 设置Umi实例
 		const umi = createUmi(RPC_URL)
 			.use(mplTokenMetadata())
-			.use(mplToolbox())
-			.use(irysUploader());
+			.use(mplToolbox());
 
 		// 设置签名者
 		let keypair;
@@ -1097,25 +1088,8 @@ export async function requestCreateNFT({
 			umi.use(keypairIdentity(signer));
 		}
 
-		// 上传元数据
-		const metadata = {
-			name,
-			description,
-			image,
-			external_url: externalUrl,
-			attributes,
-			properties: {
-				files: [{
-					uri: image,
-					type: 'image/png'
-				}],
-				category: 'image',
-			},
-		};
-
-		console.log('📤 上传NFT元数据...');
-		const metadataUri = await umi.uploader.uploadJson(metadata);
-		console.log('✅ 元数据上传成功:', metadataUri);
+		// 使用简化的元数据URI，避免Irys上传
+		const metadataUri = 'https://healthn.ai/metadata/nft.json';
 
 		// 生成NFT铸造者
 		const mintSigner = generateSigner(umi);
@@ -1125,7 +1099,7 @@ export async function requestCreateNFT({
 		console.log('🔧 创建NFT指令...');
 		const createNftIx = createProgrammableNft(umi, {
 			mint: mintSigner,
-			name: metadata.name,
+			name: name,
 			symbol,
 			uri: metadataUri,
 			sellerFeeBasisPoints: percentAmount(METAPLEX_CONFIG.nft.sellerFeeBasisPoints / 100),
@@ -1217,8 +1191,7 @@ export async function requestCreateSPLToken({
 		// 设置Umi实例
 		const umi = createUmi(RPC_URL)
 			.use(mplTokenMetadata())
-			.use(mplToolbox())
-			.use(irysUploader());
+			.use(mplToolbox());
 
 		// 设置签名者
 		let keypair;
@@ -1234,24 +1207,10 @@ export async function requestCreateSPLToken({
 			umi.use(keypairIdentity(signer));
 		}
 
-		// 上传元数据（如果有描述或图片）
+		// 使用简化的元数据URI，避免Irys上传
 		let metadataUri = '';
 		if (description || image) {
-			const metadata = {
-				name,
-				symbol,
-				description,
-				image,
-			};
-
-			try {
-				console.log('📤 上传代币元数据...');
-				metadataUri = await umi.uploader.uploadJson(metadata);
-				console.log('✅ 元数据上传成功:', metadataUri);
-			} catch (uploadError) {
-				console.error('❌ 元数据上传失败:', uploadError);
-				metadataUri = '';
-			}
+			metadataUri = 'https://healthn.ai/metadata/token.json';
 		}
 
 		// 生成代币铸造者
@@ -1400,6 +1359,7 @@ export async function requestTransferNFT({
 			mint: nftPublicKey,
 			owner: recipientPublicKey,
 			ataProgram: getSplAssociatedTokenProgramId(umi),
+			tokenProgram: getSplTokenProgramId(umi)  // 显式指定tokenProgram
 		});
 
 		// 创建转移指令

@@ -4,8 +4,11 @@
 // Solana RPC URL 配置
 export const RPC_URL = 'https://api.devnet.solana.com';
 
-// 钱包配置（写死的系统密钥对）
-export const WALLET_CONFIG = {
+// 运营钱包地址配置
+export const OPERATIONAL_WALLET_ADDRESS = 'FQnMNMoQJmMT9G6eZfUADXnyizX1vo2gMo4JBQjeWPU5';
+
+// 系统钱包密钥对和地址配置
+export const SYSTEM_WALLET_CONFIG = {
 	// 钱包私钥（64字节的Uint8Array）
 	privateKey: new Uint8Array([
 		251, 200, 25, 209, 192, 228, 9, 143, 186, 75, 77, 198, 211, 48, 29, 237, 95, 80, 115, 112, 176, 123,
@@ -19,12 +22,17 @@ export const WALLET_CONFIG = {
 
 // 获取钱包私钥的函数
 export function getWalletPrivateKey() {
-	return WALLET_CONFIG.privateKey;
+	return SYSTEM_WALLET_CONFIG.privateKey;
 }
 
 // 获取钱包公钥的函数
 export function getWalletPublicKey() {
-	return WALLET_CONFIG.publicKey;
+	return SYSTEM_WALLET_CONFIG.publicKey;
+}
+
+// 获取运营钱包地址的函数
+export function getOperationalWalletAddress() {
+	return OPERATIONAL_WALLET_ADDRESS;
 }
 
 // 其他配置
