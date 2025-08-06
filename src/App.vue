@@ -16,7 +16,7 @@ import { onMounted } from 'vue';
 try {
   createAppKit({
     adapters: [solanaWeb3JsAdapter],
-    networks,
+    networks: networks as any,
     projectId,
     themeMode: 'dark',
     features: {
@@ -34,8 +34,21 @@ try {
       '--w3m-accent': '#2856FA',
     }
   });
+  
+  // 在生产环境中添加额外的错误监听
+  if (import.meta.env.PROD) {
+    console.log('🔗 AppKit initialized for production');
+    console.log('🌐 Current origin:', window.location.origin);
+    console.log('🔑 Project ID:', projectId.substring(0, 8) + '...');
+  }
 } catch (error) {
-  console.error('Failed to initialize AppKit:', error);
+  console.error('❌ Failed to initialize AppKit:', error);
+  
+  // 提供用户友好的错误提示
+  const errorMessage = error instanceof Error ? error.message : String(error);
+  if (errorMessage && errorMessage.includes('not found on Allowlist')) {
+    console.error('💡 解决方案: 请在 https://cloud.reown.com 的项目设置中添加当前域名到白名单');
+  }
 }
 
 const isMobile = /iPhone|iPad|iPod|Android/i.test(window.navigator.userAgent);
