@@ -26,7 +26,7 @@
                     <el-table-column label="身体描述" prop="b" />
                     <el-table-column label="操作" width="120px">
                         <template #default="scope">
-                            <el-button type="text">
+                            <el-button link>
                                 继续提问
                             </el-button>
                             <!-- <el-button size="small" @click="handleEdit(scope.$index, scope.row)">
@@ -60,7 +60,7 @@
                     <el-table-column label="身体描述" prop="b" />
                     <el-table-column label="操作" width="120px">
                         <template #default="scope">
-                            <el-button type="text">
+                            <el-button link>
                                 继续提问
                             </el-button>
                             <!-- <el-button size="small" @click="handleEdit(scope.$index, scope.row)">

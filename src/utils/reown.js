@@ -5,40 +5,12 @@ import {
 	useAppKitAccount,
 } from "@reown/appkit/vue";
 import {
-	watch,
 	computed
 } from 'vue';
 
-const openAppKit = () => {
-	try {
-		const {
-			open
-		} = useAppKit();
-		return open({
-			view: "Connect",
-			namespace: "solana"
-		});
-	} catch (error) {
-		console.error('Failed to open AppKit:', error);
-		throw error;
-	}
-};
-
 const accountInfo = useAppKitAccount();
 
-watch(accountInfo, (newAccountInfo, oldAccountInfo) => {
-	console.log('Account info changed:', newAccountInfo);
-
-	if (newAccountInfo && newAccountInfo.address) {
-		console.log('User logged in successfully:', newAccountInfo.address);
-	} else if (!newAccountInfo || !newAccountInfo.address) {
-		console.log('User logged out or not connected');
-	}
-}, {
-	immediate: true,
-	deep: true
-});
-
+// 移除组件外部的 watch，改为在需要时动态创建
 const isLoggedIn = computed(() => {
 	return !!(accountInfo.value && accountInfo.value.address);
 });
@@ -52,19 +24,26 @@ export function getLoginStatus() {
 }
 
 export function loginWallet() {
-	return openAppKit().then(() => {
-		return getLoginStatus();
-	}).catch((error) => {
-		console.error('Login failed:', error);
+	try {
+		const { open } = useAppKit();
+		return open({
+			view: "Connect",
+			namespace: "solana"
+		}).then(() => {
+			return getLoginStatus();
+		}).catch((error) => {
+			console.error('Login failed:', error);
+			throw error;
+		});
+	} catch (error) {
+		console.error('Failed to open AppKit:', error);
 		throw error;
-	});
+	}
 }
 
 export function showWallet() {
 	try {
-		const {
-			open
-		} = useAppKit();
+		const { open } = useAppKit();
 
 		if (isLoggedIn.value) {
 			// 如果已登录，显示钱包信息界面
@@ -81,6 +60,29 @@ export function showWallet() {
 		}
 	} catch (error) {
 		console.error('Failed to show wallet:', error);
+		throw error;
+	}
+}
+
+export function payByWallet() {
+	try {
+		const { open } = useAppKit();
+		
+		console.log('🔄 正在打开转账对话框...');
+		
+		// 使用 AppKit 的 open 方法打开转账对话框
+		return open({
+			view: "WalletSend",
+			namespace: "solana"
+		}).then(() => {
+			console.log('✅ 转账对话框已打开');
+			return getLoginStatus();
+		}).catch((error) => {
+			console.error('❌ 打开转账对话框失败:', error);
+			throw error;
+		});
+	} catch (error) {
+		console.error('❌ payByWallet 函数错误:', error);
 		throw error;
 	}
 }

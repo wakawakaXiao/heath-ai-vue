@@ -43,7 +43,7 @@
 
 
                     <div class="flex justify-center" style="width: 100%; padding-bottom: 30px;">
-                        <el-button class="b-btn" size="large" style="width: 75%; height: 72px; border-radius: 50px; font-size: 28px;" @click="hide">
+                        <el-button class="b-btn" size="large" style="width: 75%; height: 72px; border-radius: 50px; font-size: 28px;" @click="handleConfirmVip">
                             确定开通
                         </el-button>
                     </div>
@@ -83,7 +83,7 @@
 
             <template #footer>
                 <div class="flex justify-center" style="width: 100%;">
-                    <el-button class="b-btn" round size="large" style="width: 300px;" @click="hide">
+                    <el-button class="b-btn" round size="large" style="width: 300px;" @click="handleConfirmVip">
                         确定开通
                     </el-button>
                 </div>
@@ -94,11 +94,12 @@
 </template>
 
 <script setup lang="ts">
+import { payByWallet } from '@/utils/reown.js'
+
 const isMobile = computed(() => {
     const storeage = localStorage.getItem('isMobile') as string
     return JSON.parse(storeage)?.value
 })
-
 
 const visible = ref(false)
 
@@ -110,6 +111,28 @@ const hide = () => {
     visible.value = false
 }
 
+// 处理确定开通按钮点击
+const handleConfirmVip = async () => {
+    try {
+        console.log('🔄 开始连接 Phantom 钱包...')
+        const result = await payByWallet()
+        console.log('✅ 钱包连接成功:', result)
+        
+        // 如果钱包连接成功，可以继续处理会员开通逻辑
+        if (result.isLoggedIn) {
+            console.log('🎉 用户已登录，可以继续处理会员开通')
+            // 这里可以添加会员开通的具体逻辑
+            // 例如：调用后端 API 处理支付等
+            
+            // 关闭模态框
+            hide()
+        }
+    } catch (error) {
+        console.error('❌ 连接钱包失败:', error)
+        // 这里可以添加错误提示，比如使用 Element Plus 的 Message 组件
+        // ElMessage.error('连接钱包失败，请重试')
+    }
+}
 
 defineExpose({
     show, hide
