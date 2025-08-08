@@ -7,6 +7,7 @@
  * @FilePath: \health\src\main.ts
  * 
  */
+
 import './assets/main.css'
 
 import ElementPlus from 'element-plus'

@@ -133,7 +133,7 @@
             <div class="flex align-center justify-center"
                 style="width: 100%; height: 48px; font-size: 12px; position: absolute; bottom: 0; left: 0; background-color: rgba(40, 86, 250, 0.1);">
                 <div style="line-height: 30px; margin-right: 8px; color: rgba(255, 255, 255, 0.5);">开通会员每日会为您推送每日身体保养方式及食膳。</div>
-                <el-button type="text">
+                <el-button link>
                     <span>去开通</span>
                     <el-icon><ArrowRightBold /></el-icon>
                 </el-button>
@@ -264,7 +264,7 @@
             <div class="flex align-center justify-center"
                 style="width: 100%; height: 48px; font-size: 12px; position: absolute; bottom: 0; left: 0; background-color: rgba(40, 86, 250, 0.1);">
                 <div style="line-height: 30px; margin-right: 8px; color: rgba(255, 255, 255, 0.5);">开通会员每日会为您推送每日身体保养方式及食膳。</div>
-                <el-button type="text">
+                <el-button link>
                     <span>去开通</span>
                     <el-icon><ArrowRightBold /></el-icon>
                 </el-button>

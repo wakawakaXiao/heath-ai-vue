@@ -49,7 +49,21 @@ export default defineConfig({
     resolve: {
         alias: {
             "@": fileURLToPath(new URL("./src", import.meta.url)),
+            "stream": "stream-browserify",
+            "buffer": "buffer",
         },
+    },
+    define: {
+        global: 'globalThis',
+        'process.env': {},
+    },
+    optimizeDeps: {
+        include: [
+            'stream-browserify',
+            'buffer',
+            'bs58',
+        ],
+        exclude: ['@irys/query', '@irys/bundles']
     },
     server: {
         proxy: {

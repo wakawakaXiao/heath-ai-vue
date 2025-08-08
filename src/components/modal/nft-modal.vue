@@ -16,14 +16,14 @@
 
                     <el-row :gutter="30">
                         <el-col :span="24">
-                            <el-form-item label="NFT名称" prop="a">
-                                <el-input v-model="formData.a" placeholder="请输入" />
+                            <el-form-item label="NFT名称" prop="name">
+                                <el-input v-model="formData.name" placeholder="请输入" />
                             </el-form-item>
                         </el-col>
 
                         <el-col :span="24">
-                            <el-form-item label="NFT描述" prop="b">
-                                <el-input v-model="formData.a" placeholder="请输入" type="textarea" :rows="3" resize="none">
+                            <el-form-item label="NFT描述" prop="description">
+                                <el-input v-model="formData.description" placeholder="请输入" type="textarea" :rows="3" resize="none">
                                     
                                 </el-input>
                             </el-form-item>
@@ -32,8 +32,8 @@
 
 
                         <el-col :span="24">
-                            <el-form-item label="图片URL" prop="b">
-                                <el-input v-model="formData.a" placeholder="请输入" type="textarea" :rows="3" resize="none">
+                            <el-form-item label="图片URL" prop="imageUrl">
+                                <el-input v-model="formData.imageUrl" placeholder="请输入" type="textarea" :rows="3" resize="none">
                                     
                                 </el-input>
                             </el-form-item>
@@ -41,8 +41,8 @@
 
 
                         <el-col :span="24">
-                            <el-form-item label="属性(JSON格式)" prop="b">
-                                <el-input v-model="formData.a" placeholder="请输入" type="textarea" :rows="3" resize="none">
+                            <el-form-item label="属性(JSON格式)" prop="attributes">
+                                <el-input v-model="formData.attributes" placeholder="请输入" type="textarea" :rows="3" resize="none">
                                     
                                 </el-input>
                             </el-form-item>
@@ -53,9 +53,9 @@
 
             <template #footer>
                 <div class="dialog-footer">
-                    <el-button round size="large" style="width: 96px;" @click="hide">取消</el-button>
-                    <el-button round type="primary" size="large" style="width: 96px;" @click="hide">
-                        确定
+                    <el-button round size="large" style="width: 96px;" @click="hide" :disabled="isLoading">取消</el-button>
+                    <el-button round type="primary" size="large" style="width: 96px;" @click="handleConfirm" :loading="isLoading" :disabled="isLoading">
+                        {{ isLoading ? '处理中...' : '铸造NFT' }}
                     </el-button>
                 </div>
             </template>
@@ -65,12 +65,18 @@
 </template>
 
 <script setup lang="ts">
+
+import { requestCreateNFT, requestTransferNFT, requestGetTransactionStatus } from '@/utils/metaplex.js'
+import { getOperationalWalletAddress, getWalletPrivateKey } from '@/config/metaplex.js'
+import { ElMessage } from 'element-plus'
+
 const isMobile = computed(() => {
     const storeage = localStorage.getItem('isMobile') as string
     return JSON.parse(storeage)?.value
 })
 
 const visible = ref(false)
+const isLoading = ref(false)
 
 const show = () => {
     visible.value = true
@@ -81,16 +87,154 @@ const hide = () => {
 }
 
 const formData = reactive({
-    a: '',
-    b: '',
-    c: [],
+    name: 'HealthN AI 诊断报告',
+    description: '基于人工智能的健康诊断报告 NFT，记录您的健康数据和诊断结果',
+    imageUrl: 'http://56.155.135.199/images/1560ae53f855fa7e5bfb1d5a46b34d8a.png',
+    attributes: '',
 })
 
 const rules = ref({
-    a: { required: true, message: '', trigger: 'blur' },
-    b: { required: true, message: '', trigger: 'blur' },
-    c: { required: true, message: '', trigger: 'blur' },
+    name: { required: true, message: '', trigger: 'blur' },
+    description: { required: true, message: '', trigger: 'blur' },
+    imageUrl: { required: true, message: '', trigger: 'blur' },
+    attributes: { required: false, message: '', trigger: 'blur' },
 })
+
+// 处理确认按钮点击
+const handleConfirm = async () => {
+    let timeoutId: NodeJS.Timeout | null = null
+    
+    try {
+        isLoading.value = true
+        
+        // 设置超时保护
+        const timeoutPromise = new Promise((_, reject) => {
+            timeoutId = setTimeout(() => {
+                reject(new Error('操作超时，请重试'))
+            }, 90000) // 90秒超时，给铸造+确认+等待+转移的时间
+        })
+        
+        // 第一步：铸造NFT
+        console.log('🚀 开始铸造NFT...')
+        const createPromise = requestCreateNFT({
+            name: formData.name,
+            description: formData.description,
+            image: formData.imageUrl,
+            attributes: formData.attributes ? JSON.parse(formData.attributes) : [],
+            privateKeyBytes: getWalletPrivateKey() as any
+        })
+
+        const createResult = await Promise.race([createPromise, timeoutPromise]) as any
+
+        if (!createResult.success) {
+            throw new Error(`NFT铸造失败: ${createResult.error || '未知错误'}`)
+        }
+
+        console.log('✅ NFT铸造成功，地址:', createResult.nftMintAddress)
+        console.log('📋 交易签名:', createResult.signature)
+        ElMessage.success('NFT铸造成功！等待确认...')
+        
+        // 第二步：等待并验证NFT铸造交易最终确认
+        console.log('⏳ 等待NFT铸造交易最终确认...')
+        
+        // 等待5秒钟让交易开始确认
+        console.log('⏳ 等待5秒钟让NFT铸造交易开始确认...')
+        await new Promise(resolve => setTimeout(resolve, 5000))
+        
+        // 验证交易状态，确保NFT最终确认
+        let isFinalized = false
+        let retryCount = 0
+        const maxRetries = 20 // 最多重试20次，每次间隔3秒
+        
+        while (!isFinalized && retryCount < maxRetries) {
+            try {
+                console.log(`🔍 第${retryCount + 1}次检查NFT最终确认状态...`)
+                
+                // 使用requestGetTransactionStatus查询交易状态
+                const statusResult = await requestGetTransactionStatus({
+                    signature: createResult.signature,
+                    commitment: 'finalized'
+                })
+                
+                if (statusResult.success && statusResult.finalized) {
+                    isFinalized = true
+                    console.log('✅ NFT铸造交易已最终确认')
+                    console.log('📋 最终确认详情:', {
+                        slot: statusResult.slot,
+                        blockTime: statusResult.blockTime,
+                        confirmations: statusResult.confirmations,
+                        confirmationStatus: statusResult.confirmationStatus
+                    })
+                    break
+                } else {
+                    console.log('⏳ NFT铸造交易尚未最终确认，继续等待...')
+                    if (statusResult.error) {
+                        console.log('⚠️ 查询错误:', statusResult.error)
+                    }
+                    retryCount++
+                    if (retryCount < maxRetries) {
+                        await new Promise(resolve => setTimeout(resolve, 3000)) // 等待3秒后重试
+                    }
+                }
+            } catch (statusError) {
+                console.log('⚠️ 检查交易状态时出错，继续等待...', statusError)
+                retryCount++
+                if (retryCount < maxRetries) {
+                    await new Promise(resolve => setTimeout(resolve, 3000))
+                }
+            }
+        }
+        
+        if (!isFinalized) {
+            console.log('⚠️ NFT最终确认超时，但继续尝试转移...')
+        }
+        
+        // 额外等待3秒钟，确保NFT元数据完全创建
+        console.log('⏳ 额外等待3秒钟确保NFT元数据完全创建...')
+        await new Promise(resolve => setTimeout(resolve, 3000))
+        
+        // 第三步：转移NFT到运营钱包
+        console.log('🚀 开始转移NFT到运营钱包...')
+        const operationalWalletAddress = getOperationalWalletAddress()
+        
+        console.log('📋 新铸造的NFT地址:', createResult.nftMintAddress)
+        console.log('📋 运营钱包地址:', operationalWalletAddress)
+        
+        const transferPromise = requestTransferNFT({
+            nftMintAddress: createResult.nftMintAddress,
+            toAddress: operationalWalletAddress,
+            privateKeyBytes: getWalletPrivateKey() as any
+        })
+
+        const transferResult = await Promise.race([transferPromise, timeoutPromise]) as any
+
+        if (!transferResult.success) {
+            throw new Error(`NFT转移失败: ${transferResult.error || '未知错误'}`)
+        }
+
+        console.log('✅ NFT转移成功')
+        ElMessage.success('NFT铸造并转移成功！')
+        
+        // 关闭弹窗
+        hide()
+        
+    } catch (error: any) {
+        console.error('❌ NFT处理失败:', error)
+        
+        // 检查是否是超时错误
+        if (error.message && error.message.includes('超时')) {
+            ElMessage.error('操作超时，请检查网络连接后重试')
+        } else {
+            ElMessage.error(`NFT处理失败: ${error.message || '未知错误'}`)
+        }
+    } finally {
+        // 清除超时定时器
+        if (timeoutId) {
+            clearTimeout(timeoutId)
+        }
+        isLoading.value = false
+    }
+}
 
 defineExpose({
     show, hide

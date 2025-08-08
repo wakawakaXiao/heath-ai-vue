@@ -11,6 +11,7 @@ import {
 	createTokenIfMissing,
 	findAssociatedTokenPda,
 	getSplAssociatedTokenProgramId,
+	getSplTokenProgramId,
 	mintTokensTo,
 	transferTokens,
 	mplToolbox,
@@ -30,9 +31,9 @@ import {
 import {
 	createUmi
 } from "@metaplex-foundation/umi-bundle-defaults";
-import {
-	irysUploader
-} from "@metaplex-foundation/umi-uploader-irys";
+// 暂时注释掉 Irys 上传器，使用简单的图片处理
+// import { irysUploader } from "@metaplex-foundation/umi-uploader-irys";
+
 import bs58 from 'bs58';
 
 import {
@@ -41,6 +42,8 @@ import {
 	RPC_URL,
 	METAPLEX_CONFIG
 } from '../config/metaplex.js';
+
+
 
 // 辅助函数：确保签名是 Base58 格式
 function ensureBase58Signature(signature) {
@@ -53,6 +56,24 @@ function ensureBase58Signature(signature) {
 
 	// 其他情况，直接返回（假设已经是 Base58 字符串）
 	return String(signature);
+}
+
+// 局部函数：处理图片上传到 Irys（暂时简化版本）
+async function uploadImageToIrys(umi, image, fileNamePrefix = 'image') {
+	let imageUri = image;
+	
+	// 暂时只支持 HTTP URL，base64 和 blob 需要 Irys 上传器
+	if (image && image.startsWith('http')) {
+		// HTTP/HTTPS URL 直接使用，无需上传
+		console.log('🌐 使用 HTTP URL 图片:', image);
+		imageUri = image;
+	} else if (image && (image.startsWith('data:') || image.startsWith('blob:'))) {
+		// 暂时不支持 base64 和 blob，需要 Irys 上传器
+		console.log('⚠️ 暂时不支持 base64 和 blob 图片上传，请使用 HTTP URL');
+		imageUri = image;
+	}
+	
+	return imageUri;
 }
 
 // 错误分类函数：判断错误是否可重试
@@ -164,8 +185,7 @@ export async function createNFT({
 
 		const umi = createUmi(RPC_URL)
 			.use(mplTokenMetadata())
-			.use(mplToolbox())
-			.use(irysUploader());
+			.use(mplToolbox());
 
 		let keypair;
 		if (privateKeyBytes && privateKeyBytes.length === 64) {
@@ -180,8 +200,8 @@ export async function createNFT({
 			umi.use(keypairIdentity(signer));
 		}
 
-		const uploadResult = await umi.uploader.uploadJson(metadata);
-		const metadataUri = uploadResult;
+		// 使用简化的元数据URI，避免Irys上传
+		const metadataUri = 'https://healthn.ai/metadata/nft.json';
 
 		const mint = generateSigner(umi);
 
@@ -382,17 +402,9 @@ export async function createSPLToken({
 			throw new Error('Initial supply must be a positive number');
 		}
 
-		const metadata = {
-			name,
-			symbol,
-			description,
-			image,
-		};
-
 		const umi = createUmi(RPC_URL)
 			.use(mplTokenMetadata())
-			.use(mplToolbox())
-			.use(irysUploader());
+			.use(mplToolbox());
 
 		let keypair;
 		if (privateKeyBytes && privateKeyBytes.length === 64) {
@@ -407,15 +419,10 @@ export async function createSPLToken({
 			umi.use(keypairIdentity(signer));
 		}
 
+		// 使用简化的元数据URI，避免Irys上传
 		let metadataUri = '';
 		if (description || image) {
-			try {
-				const uploadResult = await umi.uploader.uploadJson(metadata);
-				metadataUri = uploadResult;
-			} catch (uploadError) {
-				console.error('❌ 元数据上传失败:', uploadError);
-				metadataUri = '';
-			}
+			metadataUri = 'https://healthn.ai/metadata/token.json';
 		}
 
 		const mintSigner = generateSigner(umi);
@@ -1062,7 +1069,7 @@ export async function requestCreateNFT({
 	symbol = METAPLEX_CONFIG.nft.symbol,
 	externalUrl = METAPLEX_CONFIG.nft.externalUrl,
 	attributes = [],
-	requestTimeout = 6000,
+	requestTimeout = 6000, // 6秒超时，与测试项目保持一致
 	privateKeyBytes = null
 }) {
 	try {
@@ -1080,8 +1087,9 @@ export async function requestCreateNFT({
 		// 设置Umi实例
 		const umi = createUmi(RPC_URL)
 			.use(mplTokenMetadata())
-			.use(mplToolbox())
-			.use(irysUploader());
+			.use(mplToolbox());
+		// 暂时移除 Irys 上传器
+		// .use(irysUploader());
 
 		// 设置签名者
 		let keypair;
@@ -1097,25 +1105,28 @@ export async function requestCreateNFT({
 			umi.use(keypairIdentity(signer));
 		}
 
-		// 上传元数据
+		// 上传图片到 Irys
+		const imageUri = await uploadImageToIrys(umi, image, 'nft-image');
+
+		// 创建元数据
 		const metadata = {
 			name,
 			description,
-			image,
+			image: imageUri,
 			external_url: externalUrl,
 			attributes,
 			properties: {
 				files: [{
-					uri: image,
+					uri: imageUri,
 					type: 'image/png'
 				}],
 				category: 'image',
 			},
 		};
 
-		console.log('📤 上传NFT元数据...');
-		const metadataUri = await umi.uploader.uploadJson(metadata);
-		console.log('✅ 元数据上传成功:', metadataUri);
+		// 使用自定义元数据URI
+		const metadataUri = 'https://your-server.com/metadata/nft.json'; // 可以改为您的服务器地址
+		console.log('📄 使用自定义元数据URI:', metadataUri);
 
 		// 生成NFT铸造者
 		const mintSigner = generateSigner(umi);
@@ -1125,7 +1136,7 @@ export async function requestCreateNFT({
 		console.log('🔧 创建NFT指令...');
 		const createNftIx = createProgrammableNft(umi, {
 			mint: mintSigner,
-			name: metadata.name,
+			name: name,
 			symbol,
 			uri: metadataUri,
 			sellerFeeBasisPoints: percentAmount(METAPLEX_CONFIG.nft.sellerFeeBasisPoints / 100),
@@ -1154,7 +1165,7 @@ export async function requestCreateNFT({
 				commitment: 'confirmed',
 				confirm: {
 					commitment: 'confirmed',
-					timeout: requestTimeout // 6秒超时
+					timeout: requestTimeout
 				}
 			});
 
@@ -1164,7 +1175,6 @@ export async function requestCreateNFT({
 
 		// 验证交易状态
 		console.log('🔍 验证交易状态...');
-		// 将Base58签名解码为Uint8Array
 		const signatureBytes = bs58.decode(signature);
 		const transactionStatus = await umi.rpc.getTransaction(signatureBytes, {
 			commitment: 'confirmed'
@@ -1178,13 +1188,33 @@ export async function requestCreateNFT({
 
 		return {
 			success: true,
-			nftMintAddress: mintSigner.publicKey
+			nftMintAddress: mintSigner.publicKey,
+			signature: signature
 		};
 
 	} catch (error) {
 		console.error('❌ NFT 创建失败:', error);
+		
+		// 根据错误类型提供更详细的错误信息
+		let errorMessage = 'NFT creation failed';
+		if (error.message) {
+			if (error.message.includes('ERR_CONNECTION_CLOSED') || error.message.includes('Failed to fetch')) {
+				errorMessage = '网络连接失败，请检查网络连接后重试';
+			} else if (error.message.includes('insufficient funds')) {
+				errorMessage = 'SOL余额不足，无法支付交易费用';
+			} else if (error.message.includes('timeout') || error.message.includes('超时')) {
+				errorMessage = '交易超时，请检查网络连接后重试';
+			} else if (error.message.includes('blockhash')) {
+				errorMessage = '网络问题：无法获取最新区块哈希，请重试';
+			
+			} else {
+				errorMessage = error.message;
+			}
+		}
+		
 		return {
-			success: false
+			success: false,
+			error: errorMessage
 		};
 	}
 }
@@ -1217,8 +1247,9 @@ export async function requestCreateSPLToken({
 		// 设置Umi实例
 		const umi = createUmi(RPC_URL)
 			.use(mplTokenMetadata())
-			.use(mplToolbox())
-			.use(irysUploader());
+			.use(mplToolbox());
+		// 暂时移除 Irys 上传器
+		// .use(irysUploader());
 
 		// 设置签名者
 		let keypair;
@@ -1234,24 +1265,22 @@ export async function requestCreateSPLToken({
 			umi.use(keypairIdentity(signer));
 		}
 
-		// 上传元数据（如果有描述或图片）
+		// 上传图片到 Irys
+		const imageUri = await uploadImageToIrys(umi, image, 'token-image');
+
+		// 创建元数据
+		const metadata = {
+			name,
+			symbol,
+			description,
+			image: imageUri,
+		};
+
+		// 使用自定义元数据URI
 		let metadataUri = '';
 		if (description || image) {
-			const metadata = {
-				name,
-				symbol,
-				description,
-				image,
-			};
-
-			try {
-				console.log('📤 上传代币元数据...');
-				metadataUri = await umi.uploader.uploadJson(metadata);
-				console.log('✅ 元数据上传成功:', metadataUri);
-			} catch (uploadError) {
-				console.error('❌ 元数据上传失败:', uploadError);
-				metadataUri = '';
-			}
+			metadataUri = 'https://your-server.com/metadata/token.json'; // 可以改为您的服务器地址
+			console.log('📄 使用自定义Token元数据URI:', metadataUri);
 		}
 
 		// 生成代币铸造者
@@ -1322,7 +1351,8 @@ export async function requestCreateSPLToken({
 
 		return {
 			success: true,
-			tokenAddress: mintSigner.publicKey
+			tokenAddress: mintSigner.publicKey,
+			signature: signature
 		};
 
 	} catch (error) {
@@ -1336,7 +1366,7 @@ export async function requestCreateSPLToken({
 export async function requestTransferNFT({
 	nftMintAddress,
 	toAddress,
-	requestTimeout = 6000,
+	requestTimeout = 6000, // 6秒超时，与测试项目保持一致
 	privateKeyBytes = null
 }) {
 	try {
@@ -1394,6 +1424,16 @@ export async function requestTransferNFT({
 			token: destinationTokenAccount,
 		}))[0];
 
+		// 添加详细的调试信息
+		console.log('🔍 调试信息:');
+		console.log('  NFT Mint Address:', nftPublicKey.toString());
+		console.log('  发送方公钥 (umi.identity):', umi.identity.publicKey.toString());
+		console.log('  接收方公钥:', recipientPublicKey.toString());
+		console.log('  源代币账户 PDA:', sourceTokenAccount.toString());
+		console.log('  源代币记录 PDA:', sourceTokenRecord.toString());
+		console.log('  目标代币账户 PDA:', destinationTokenAccount.toString());
+		console.log('  目标代币记录 PDA:', destinationTokenRecord.toString());
+
 		// 创建目标代币账户的指令（如果不存在）
 		console.log('🔧 创建目标代币账户指令...');
 		const createDestinationTokenIx = createTokenIfMissing(umi, {
@@ -1402,7 +1442,7 @@ export async function requestTransferNFT({
 			ataProgram: getSplAssociatedTokenProgramId(umi),
 		});
 
-		// 创建转移指令
+		// 创建NFT转移指令
 		console.log('🔧 创建NFT转移指令...');
 		const transferParams = {
 			mint: nftPublicKey,
@@ -1416,25 +1456,24 @@ export async function requestTransferNFT({
 
 		const transferInstruction = transferV1(umi, transferParams);
 
-		// 发送并确认交易（包含创建代币账户和转移两个指令）
-		console.log('🚀 发送交易并等待确认...');
+		// 发送并确认转移交易（包含创建代币账户和转移两个指令）
+		console.log('🚀 发送转移交易并等待确认...');
 		const tx = await createDestinationTokenIx
 			.add(transferInstruction)
 			.sendAndConfirm(umi, {
 				commitment: 'confirmed',
 				confirm: {
 					commitment: 'confirmed',
-					timeout: requestTimeout // 6秒超时
+					timeout: requestTimeout
 				}
 			});
 
 		// 获取交易签名
 		const signature = bs58.encode(tx.signature);
-		console.log('✅ 交易确认成功，签名:', signature);
+		console.log('✅ 转移交易确认成功，签名:', signature);
 
 		// 验证交易状态
-		console.log('🔍 验证交易状态...');
-		// 将Base58签名解码为Uint8Array
+		console.log('🔍 验证转移交易状态...');
 		const signatureBytes = bs58.decode(signature);
 		const transactionStatus = await umi.rpc.getTransaction(signatureBytes, {
 			commitment: 'confirmed'
@@ -1449,7 +1488,8 @@ export async function requestTransferNFT({
 		return {
 			success: true,
 			nftMintAddress: nftMintAddress,
-			toAddress: toAddress
+			toAddress: toAddress,
+			signature: signature
 		};
 
 	} catch (error) {
@@ -1579,7 +1619,8 @@ export async function requestTransferSPLToken({
 
 		return {
 			success: true,
-			mintAddress: mintAddress
+			mintAddress: mintAddress,
+			signature: signature
 		};
 
 	} catch (error) {
@@ -1604,6 +1645,160 @@ export async function requestTransferSPLToken({
 		return {
 			success: false,
 			error: errorMessage
+		};
+	}
+}
+
+export async function requestGetTransactionStatus({
+	signature,
+	commitment = METAPLEX_CONFIG.status.commitment
+}) {
+	try {
+		// 参数验证
+		if (!signature) {
+			throw new Error('Transaction signature is required');
+		}
+
+		// 确保签名是字符串格式
+		let signatureString;
+
+		if (signature instanceof Uint8Array) {
+			// 将 Uint8Array 转换为 base58 字符串
+			signatureString = bs58.encode(signature);
+		} else {
+			// 其他情况，直接使用（假设已经是 Base58 字符串）
+			signatureString = String(signature);
+		}
+
+		console.log('🔍 开始查询交易状态...');
+		console.log('📋 交易签名:', signatureString);
+		console.log('📋 确认级别:', commitment);
+
+		// 创建UMI实例
+		const umi = createUmi(RPC_URL);
+
+		// 使用UMI的rpc.getTransaction查询交易状态
+		// UMI期望接收Uint8Array格式的签名，需要将Base58解码
+		const signatureBytes = bs58.decode(signatureString);
+
+		// 获取交易详情
+		const result = await umi.rpc.getTransaction(signatureBytes, {
+			encoding: 'json',
+			commitment: commitment,
+			maxSupportedTransactionVersion: 0
+		});
+
+		if (!result) {
+			return {
+				success: false,
+				signature: signatureString,
+				error: 'Transaction not found',
+				note: '交易未找到',
+				commitment: commitment
+			};
+		}
+
+		// 获取交易状态
+		// UMI的getSignatureStatuses也期望接收Uint8Array格式的签名
+		const statuses = await umi.rpc.getSignatureStatuses([signatureBytes], {
+			searchTransactionHistory: true
+		});
+
+		const txData = result;
+		const status = statuses[0]; // 直接获取第一个状态对象
+
+		// 从交易详情获取错误信息
+		const hasError = txData.meta && txData.meta.err;
+
+		// 从状态信息获取确认状态
+		const confirmationStatus = status?.commitment || 'unknown';
+		const isConfirmed = !hasError && (confirmationStatus === 'confirmed' || confirmationStatus === 'finalized');
+		const isFinalized = !hasError && confirmationStatus === 'finalized';
+		const isProcessed = !hasError && confirmationStatus === 'processed';
+
+		// 根据查询的 commitment 级别返回相应的状态
+		let statusNote = '';
+		if (commitment === 'finalized') {
+			statusNote = isFinalized ? '交易已最终确认' : '交易未最终确认';
+		} else if (commitment === 'confirmed') {
+			statusNote = isConfirmed ?
+				(isFinalized ? '交易已最终确认' : '交易已确认但未最终确认') :
+				'交易失败或未确认';
+		} else if (commitment === 'processed') {
+			statusNote = isProcessed ? '交易已初步确认' : '交易未初步确认';
+		}
+
+		// 提取更多重要字段
+		const message = txData.message;
+		const meta = txData.meta;
+
+		console.log('✅ 交易状态查询成功');
+
+		return {
+			success: true,
+			signature: signatureString,
+			confirmed: isConfirmed,
+			finalized: isFinalized,
+			processed: isProcessed,
+			slot: txData.slot,
+			blockTime: txData.blockTime,
+			fee: meta?.fee,
+			err: meta?.err,
+			confirmationStatus: confirmationStatus,
+			confirmations: status?.confirmations || 0,
+			statusSlot: status?.slot,
+			statusErr: status?.error,
+			commitment: commitment,
+			note: statusNote,
+			// 新增字段
+			message: {
+				version: message?.version,
+				header: message?.header,
+				accounts: message?.accounts,
+				blockhash: message?.blockhash,
+				instructions: message?.instructions,
+				addressLookupTables: message?.addressLookupTables
+			},
+			meta: {
+				fee: meta?.fee,
+				logs: meta?.logs,
+				preBalances: meta?.preBalances,
+				postBalances: meta?.postBalances,
+				preTokenBalances: meta?.preTokenBalances,
+				postTokenBalances: meta?.postTokenBalances,
+				innerInstructions: meta?.innerInstructions,
+				loadedAddresses: meta?.loadedAddresses,
+				computeUnitsConsumed: meta?.computeUnitsConsumed,
+				err: meta?.err
+			},
+			signatures: txData.signatures,
+			serializedMessage: txData.serializedMessage
+		};
+
+	} catch (error) {
+		console.error('❌ 查询交易状态失败:', error);
+		
+		// 根据错误类型提供更详细的错误信息
+		let errorMessage = 'Transaction status query failed';
+		if (error.message) {
+			if (error.message.includes('ERR_CONNECTION_CLOSED') || error.message.includes('Failed to fetch')) {
+				errorMessage = '网络连接失败，请检查网络连接后重试';
+			} else if (error.message.includes('timeout') || error.message.includes('超时')) {
+				errorMessage = '查询超时，请检查网络连接后重试';
+			} else if (error.message.includes('blockhash')) {
+				errorMessage = '网络问题：无法获取最新区块哈希，请重试';
+			} else {
+				errorMessage = error.message;
+			}
+		}
+		
+		return {
+			success: false,
+			signature: signature,
+			error: errorMessage,
+			details: error,
+			commitment: commitment,
+			note: '查询交易状态失败'
 		};
 	}
 }

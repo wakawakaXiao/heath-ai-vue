@@ -137,7 +137,7 @@
                     <div class="flex align-center justify-center" style="width: 100%; height: 100px; font-size: 20px; ">
                         <div style="line-height: 30px; margin-right: 8px; color: rgba(255, 255, 255, 0.5);">
                             您可以完善您的健康档案，让AI为你创建独立健康数据库！</div>
-                        <el-button type="text">
+                        <el-button link>
                             <span style="font-size: 20px;">去完善</span>
                             <el-icon>
                                 <ArrowRightBold />
@@ -279,7 +279,7 @@
                             style="width: 100%; height: 80px; font-size: 12px; ">
                             <div style="line-height: 30px; margin-right: 8px; color: rgba(255, 255, 255, 0.5);">
                                 您可以完善您的健康档案，让AI为你创建独立健康数据库！</div>
-                            <el-button type="text">
+                            <el-button link>
                                 <span>去完善</span>
                                 <el-icon>
                                     <ArrowRightBold />

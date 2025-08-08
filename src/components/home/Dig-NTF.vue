@@ -9,12 +9,21 @@
 -->
 <script setup lang="ts">
 import bg04 from '@/assets/images/bg04.png'
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
+import NftModal from '@/components/modal/nft-modal.vue'
 
 const isMobile = computed(()=> {
     const storeage = localStorage.getItem('isMobile') as string
     return JSON.parse(storeage)?.value
 })
+
+// NFT模态框引用
+const nftModalRef = ref()
+
+// 显示NFT模态框
+const showNftModal = () => {
+    nftModalRef.value?.show()
+}
 
 </script>
 
@@ -32,7 +41,7 @@ const isMobile = computed(()=> {
                 </div>
 
                 <div>
-                    <el-button class="ex-button" style="width: 220px; height: 60px; font-size: 28px; border-radius: 50px;">铸造</el-button>
+                    <el-button class="ex-button" style="width: 220px; height: 60px; font-size: 28px; border-radius: 50px;" @click="showNftModal">铸造</el-button>
                 </div>
             </div>
         </div>
@@ -51,11 +60,14 @@ const isMobile = computed(()=> {
                 </div>
 
                 <div>
-                    <el-button class="ex-button" style="width: 280px; height: 74px; font-size: 28px; border-radius: 50px;">铸造</el-button>
+                    <el-button class="ex-button" style="width: 280px; height: 74px; font-size: 28px; border-radius: 50px;" @click="showNftModal">铸造</el-button>
                 </div>
             </div>
         </div>
     </div>
+
+    <!-- NFT模态框 -->
+    <NftModal ref="nftModalRef" />
 </template>
 
 
