@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-08-02 09:50:10
- * @LastEditTime: 2025-08-06 05:28:03
+ * @LastEditTime: 2025-08-08 23:02:36
  * @LastEditors: JiangYK
  * @Description: 
  * @FilePath: \ai-healthn-vue\src\pages\ai.vue
@@ -279,7 +279,7 @@
                             style="width: 100%; height: 80px; font-size: 12px; ">
                             <div style="line-height: 30px; margin-right: 8px; color: rgba(255, 255, 255, 0.5);">
                                 您可以完善您的健康档案，让AI为你创建独立健康数据库！</div>
-                            <el-button link>
+                            <el-button link @click="toDashboard">
                                 <span>去完善</span>
                                 <el-icon>
                                     <ArrowRightBold />
@@ -306,6 +306,9 @@ import ai001 from '@/assets/images/ai/ai001.png'
 import { ElMessage } from 'element-plus'
 // @ts-ignore
 import { chatStream } from '@/api/llm.js'
+import router from '@/router'
+
+const route = useRoute()
 
 const isMobile = computed(() => {
     const storeage = localStorage.getItem('isMobile') as string
@@ -313,7 +316,18 @@ const isMobile = computed(() => {
 })
 
 
-const words = ref()
+// 跳转我的 -> 我的健康档案
+const toDashboard = ()=> {  
+    router.push({
+        name: '我的',
+    })
+}
+
+
+
+
+
+const words = ref(route.query.keywords)
 const chatList = ref([
     {
         date: '05-04',

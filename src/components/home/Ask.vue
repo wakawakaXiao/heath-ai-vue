@@ -1,14 +1,15 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-26 14:21:42
- * @LastEditTime: 2025-08-03 19:38:49
+ * @LastEditTime: 2025-08-08 23:40:40
  * @LastEditors: JiangYK
  * @Description: 
- * @FilePath: \health\src\components\home\Ask.vue
+ * @FilePath: \ai-healthn-vue\src\components\home\Ask.vue
  * 
 -->
 <script setup lang="ts">
 import bg04 from '@/assets/images/bg04.png'
+import router from '@/router'
 import { computed, onMounted, ref } from 'vue'
 import { Vue3Marquee } from 'vue3-marquee'
 
@@ -17,6 +18,40 @@ const isMobile = computed(() => {
     const storeage = localStorage.getItem('isMobile') as string
     return JSON.parse(storeage)?.value
 })
+
+
+const cards = [
+    {
+        text: '糖尿病患者可以吃水果吗？糖尿病患者可以吃水果吗？',
+    }
+]
+
+for (let i = 0; i < 10; i++) {
+    cards.push(cards[i])
+}
+
+
+
+const pause = ref(false)
+const onPauseMarquee = ()=> {
+    pause.value = true
+}
+
+const onPlayMarquee = ()=> {
+    pause.value = false
+}
+
+
+// 跳转至 ai问诊
+const toOnlineConsultation = (keywords: string)=> {
+    router.push({
+        name: '在线问诊',
+        query: {
+             keywords
+        }
+    })
+}
+
 
 </script>
 
@@ -36,16 +71,38 @@ const isMobile = computed(() => {
             </div>
         </div>
 
-        <div style="flex: 1; display: flex; flex-direction: column; justify-content: flex-end;">
-            <Vue3Marquee direction="reverse">
-                <div style="width: 100%; height: 170px; position: relative; overflow: hidden;">
-                    <img :src="bg04" :height="320" alt="" style="display: block; position: absolute; bottom: -170px;"></img>
+
+        <div style="flex: 1; display: flex; flex-direction: column; justify-content: space-around; margin-top: 100px;" @mouseenter="onPauseMarquee" @mouseleave="onPlayMarquee">
+
+            <Vue3Marquee direction="reverse" :duration="60" :pause="pause">
+                <div style="display: flex;">
+                    <div v-for="(item, i) in cards" :key="i" style="display: flex;" @click="toOnlineConsultation(item.text)">
+                        <div style="padding: 20px;">
+                            <div class="card">
+
+                                <div style="font-size: 16px; padding-right: 40px; line-height: 32px;">
+                                    {{ item.text }}</div>
+                                <img src="@/assets/images/ask001.png" :width="32" alt=""
+                                    style="position: absolute; right: 20px;">
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </Vue3Marquee>
 
-            <Vue3Marquee >
-                <div style="width: 100%; height: 170px; position: relative; overflow: hidden;">
-                    <img :src="bg04" :height="320" alt="" style="display: block; position: absolute;top: -170px;"></img>
+
+            <Vue3Marquee :duration="60" :pause="pause">
+                <div style="display: flex;">
+                    <div v-for="(item, i) in cards" :key="i" style="display: flex;" @click="toOnlineConsultation(item.text)">
+                        <div style="padding: 20px;">
+                            <div class="card">
+                                <div style="font-size: 16px; padding-right: 40px; line-height: 32px;">
+                                    {{ item.text }}</div>
+                                <img src="@/assets/images/ask001.png" :width="32" alt=""
+                                    style="position: absolute; right: 20px;">
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </Vue3Marquee>
         </div>
@@ -65,18 +122,39 @@ const isMobile = computed(() => {
             </div>
         </div>
 
-        
 
-        <div style="flex: 1; display: flex; flex-direction: column; justify-content: flex-end;">
-            <Vue3Marquee direction="reverse">
-                <div style="width: 100%; height: 170px; position: relative; overflow: hidden;">
-                    <img :src="bg04" :height="320" alt="" style="display: block; position: absolute; bottom: -170px;"></img>
+
+        <div style="flex: 1; display: flex; flex-direction: column; justify-content: space-around; margin-top: 100px;" @mouseenter="onPauseMarquee" @mouseleave="onPlayMarquee">
+
+            <Vue3Marquee direction="reverse" :duration="60" :pause="pause">
+                <div style="display: flex;">
+                    <div v-for="(item, i) in cards" :key="i" style="display: flex;" @click="toOnlineConsultation(item.text)">
+                        <div style="padding: 20px;">
+                            <div class="card">
+
+                                <div style="font-size: 16px; padding-right: 40px; line-height: 32px;">
+                                    {{ item.text }}</div>
+                                <img src="@/assets/images/ask001.png" :width="32" alt=""
+                                    style="position: absolute; right: 20px;">
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </Vue3Marquee>
 
-            <Vue3Marquee >
-                <div style="width: 100%; height: 170px; position: relative; overflow: hidden;">
-                    <img :src="bg04" :height="320" alt="" style="display: block; position: absolute;top: -170px;"></img>
+
+            <Vue3Marquee :duration="60" :pause="pause">
+                <div style="display: flex;">
+                    <div v-for="(item, i) in cards" :key="i" style="display: flex;" @click="toOnlineConsultation(item.text)">
+                        <div style="padding: 20px;">
+                            <div class="card">
+                                <div style="font-size: 16px; padding-right: 40px; line-height: 32px;">
+                                    {{ item.text }}</div>
+                                <img src="@/assets/images/ask001.png" :width="32" alt=""
+                                    style="position: absolute; right: 20px;">
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </Vue3Marquee>
         </div>
@@ -93,5 +171,24 @@ const isMobile = computed(() => {
 
 ::v-deep(.ex-button):hover {
     color: #aaa;
+}
+
+.card {
+    width: 325px;
+    height: 124px;
+    background-color: #111122;
+    border-radius: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 20px;
+    box-sizing: border-box;
+    cursor: pointer;
+    border: 1px solid #999;
+}
+
+.card:hover {
+    background-image: linear-gradient(#2856FA, #183394);
 }
 </style>

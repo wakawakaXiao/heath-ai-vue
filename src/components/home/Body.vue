@@ -1,10 +1,10 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-27 08:54:30
- * @LastEditTime: 2025-08-03 18:27:21
+ * @LastEditTime: 2025-08-08 22:51:26
  * @LastEditors: JiangYK
  * @Description: 
- * @FilePath: \health\src\components\home\Body.vue
+ * @FilePath: \ai-healthn-vue\src\components\home\Body.vue
  * 
 -->
 <script setup lang="ts">
@@ -20,6 +20,7 @@ import body08 from '@/assets/images/body08.png'
 import body09 from '@/assets/images/body09.png'
 import body10 from '@/assets/images/body10.png'
 import body12 from '@/assets/images/body12.png'
+import router from '@/router'
 
 
 import { computed, onMounted, ref, watch } from 'vue';
@@ -38,66 +39,66 @@ const caseData = [
         title: '肺常见病例',
         image: body03,
         cases: [
-            '· 慢性阻塞性肺疾病 (COPD)',
-            '· 支气管哮喘',
-            '· 肺炎',
-            '· 肺结核',
-            '· 肺栓塞'
+            '慢性阻塞性肺疾病 (COPD)',
+            '支气管哮喘',
+            '肺炎',
+            '肺结核',
+            '肺栓塞'
         ]
     },
     {
         title: '心脏常见病例',
         image: body04,
         cases: [
-            '· 冠状动脉疾病 (冠心病)',
-            '· 心脏电活动异常导致的心跳节律或速率不规则',
-            '· 心脏泵血功能下降，无法满足身体代谢需要',
-            '· 心脏瓣膜病',
-            '· 心肌病'
+            '冠状动脉疾病 (冠心病)',
+            '心脏电活动异常导致的心跳节律或速率不规则',
+            '心脏泵血功能下降，无法满足身体代谢需要',
+            '心脏瓣膜病',
+            '心肌病'
         ]
     },
     {
         title: '肝脏常见病例',
         image: body05,
         cases: [
-            '· 病毒性肝炎',
-            '· 脂肪肝',
-            '· 肝硬化',
-            '· 肝细胞癌',
-            '· 自身免疫性肝病'
+            '病毒性肝炎',
+            '脂肪肝',
+            '肝硬化',
+            '肝细胞癌',
+            '自身免疫性肝病'
         ]
     },
     {
         title: '胃常见病例',
         image: body06,
         cases: [
-            '· 慢性胃炎',
-            '· 胃溃疡',
-            '· 胃食管反流病',
-            '· 胃癌',
-            '· 功能性消化不良'
+            '慢性胃炎',
+            '胃溃疡',
+            '胃食管反流病',
+            '胃癌',
+            '功能性消化不良'
         ]
     },
     {
         title: '肠道常见病例',
         image: body07,
         cases: [
-            '· 炎症性肠病',
-            '· 肠易激综合征',
-            '· 结肠息肉',
-            '· 结肠癌',
-            '· 克罗恩病'
+            '炎症性肠病',
+            '肠易激综合征',
+            '结肠息肉',
+            '结肠癌',
+            '克罗恩病'
         ]
     },
     {
         title: '泌尿常见病例',
         image: body08,
         cases: [
-            '· 尿路感染',
-            '· 肾结石',
-            '· 慢性肾病',
-            '· 前列腺增生',
-            '· 膀胱炎'
+            '尿路感染',
+            '肾结石',
+            '慢性肾病',
+            '前列腺增生',
+            '膀胱炎'
         ]
     },
 ]
@@ -107,11 +108,11 @@ const girl = {
     title: '乳房常见病例',
     image: body12,
     cases: [
-        '· 乳腺增生症',
-        '· 急性乳腺炎',
-        '· 乳腺纤维腺瘤',
-        '· 乳腺囊肿',
-        '· 乳腺癌'
+        '乳腺增生症',
+        '急性乳腺炎',
+        '乳腺纤维腺瘤',
+        '乳腺囊肿',
+        '乳腺癌'
     ]
 }
 
@@ -246,10 +247,19 @@ const drawLine = (div1: any) => {
 
 
 const itemIndex = ref()
-const onListSeleted = (index: number)=> {
-    itemIndex.value = index
-}
 
+
+// 跳转至 ai问诊
+const toOnlineConsultation = (keywords: string)=> {
+    // itemIndex.value = index
+
+    router.push({
+        name: '在线问诊',
+        query: {
+             keywords
+        }
+    })
+}
 
 </script>
 
@@ -308,7 +318,7 @@ const onListSeleted = (index: number)=> {
 
                         <div
                             style="font-size: 14px; width: 100%; flex: 1; display: flex; flex-direction: column; justify-content: space-between; ">
-                            <div v-for="(text, index) in item.cases" :class="['list-item', itemIndex == index ? 'list-item-active' : '']" @click="onListSeleted(index)">
+                            <div v-for="(text, index) in item.cases" :class="['list-item', itemIndex == index ? 'list-item-active' : '']" @click="toOnlineConsultation(text)">
                                 <div>{{ text }}</div>
                             </div>
                         </div>
@@ -371,8 +381,8 @@ const onListSeleted = (index: number)=> {
 
                         <div
                             style="font-size: 14px; width: 100%; flex: 1; display: flex; flex-direction: column; justify-content: space-between; ">
-                            <div v-for="(text, index) in item.cases" :class="['list-item', itemIndex == index ? 'list-item-active' : '']" @click="onListSeleted(index)">
-                                <div>{{ text }}</div>
+                            <div v-for="(text, index) in item.cases" :class="['list-item', itemIndex == index ? 'list-item-active' : '']" @click="toOnlineConsultation(text)">
+                                <div>· {{ text }}</div>
                             </div>
                         </div>
                     </div>

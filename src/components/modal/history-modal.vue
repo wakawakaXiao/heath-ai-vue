@@ -1,10 +1,10 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-08-02 18:17:02
- * @LastEditTime: 2025-08-04 00:27:51
+ * @LastEditTime: 2025-08-08 23:01:04
  * @LastEditors: JiangYK
  * @Description: 
- * @FilePath: \health\src\components\modal\history-modal.vue
+ * @FilePath: \ai-healthn-vue\src\components\modal\history-modal.vue
  * 
 -->
 <template>
@@ -133,7 +133,7 @@
             <div class="flex align-center justify-center"
                 style="width: 100%; height: 48px; font-size: 12px; position: absolute; bottom: 0; left: 0; background-color: rgba(40, 86, 250, 0.1);">
                 <div style="line-height: 30px; margin-right: 8px; color: rgba(255, 255, 255, 0.5);">开通会员每日会为您推送每日身体保养方式及食膳。</div>
-                <el-button link>
+                <el-button link @click="openVipModal">
                     <span>去开通</span>
                     <el-icon><ArrowRightBold /></el-icon>
                 </el-button>
@@ -264,12 +264,16 @@
             <div class="flex align-center justify-center"
                 style="width: 100%; height: 48px; font-size: 12px; position: absolute; bottom: 0; left: 0; background-color: rgba(40, 86, 250, 0.1);">
                 <div style="line-height: 30px; margin-right: 8px; color: rgba(255, 255, 255, 0.5);">开通会员每日会为您推送每日身体保养方式及食膳。</div>
-                <el-button link>
+                <el-button link @click="openVipModal">
                     <span>去开通</span>
                     <el-icon><ArrowRightBold /></el-icon>
                 </el-button>
             </div>
         </el-dialog>
+
+
+        <!-- 开通vip -->
+        <Vip-modal ref="VipModalRef" />
     </section>
 
 </template>
@@ -279,6 +283,13 @@ const isMobile = computed(() => {
     const storeage = localStorage.getItem('isMobile') as string
     return JSON.parse(storeage)?.value
 })
+
+
+const VipModalRef = ref()
+const openVipModal = ()=> {
+    VipModalRef.value.show()
+}
+
 
 const visible = ref(false)
 
