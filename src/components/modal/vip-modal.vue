@@ -94,7 +94,7 @@
 </template>
 
 <script setup lang="ts">
-import { payByWallet } from '@/utils/reown.js'
+import { openWalletPay } from '@/utils/reown.js'
 
 const isMobile = computed(() => {
     const storeage = localStorage.getItem('isMobile') as string
@@ -114,23 +114,19 @@ const hide = () => {
 // 处理确定开通按钮点击
 const handleConfirmVip = async () => {
     try {
-        console.log('🔄 开始连接 Phantom 钱包...')
-        const result = await payByWallet()
-        console.log('✅ 钱包连接成功:', result)
+        console.log('🔄 开始打开钱包支付界面...')
+        await openWalletPay()
+        console.log('✅ 钱包支付界面已打开')
         
-        // 如果钱包连接成功，可以继续处理会员开通逻辑
-        if (result.isLoggedIn) {
-            console.log('🎉 用户已登录，可以继续处理会员开通')
-            // 这里可以添加会员开通的具体逻辑
-            // 例如：调用后端 API 处理支付等
-            
-            // 关闭模态框
-            hide()
-        }
+        // 这里可以添加会员开通的具体逻辑
+        // 例如：调用后端 API 处理支付等
+        
+        // 关闭模态框
+        hide()
     } catch (error) {
-        console.error('❌ 连接钱包失败:', error)
+        console.error('❌ 打开钱包支付失败:', error)
         // 这里可以添加错误提示，比如使用 Element Plus 的 Message 组件
-        // ElMessage.error('连接钱包失败，请重试')
+        // ElMessage.error('打开钱包支付失败，请重试')
     }
 }
 

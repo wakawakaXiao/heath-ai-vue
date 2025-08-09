@@ -16,13 +16,10 @@
         </div>
 
         <div>
-            <!-- <el-icon :size="18" style="color: #FFF;"><MoreFilled /></el-icon> -->
-
             <el-dropdown>
                 <el-icon :size="30" style="color: #FFF;"><MoreFilled /></el-icon>
 
                 <template #dropdown>
-                    <!-- @command="" -->
                     <el-dropdown-menu >
                         <el-dropdown-item v-for="(nav, i) in navList" :key="i" @click="onNav(nav, i)">
                             {{ nav.title }}
@@ -70,10 +67,10 @@
 
             <el-button round style="margin-right: 10px;">代币购买</el-button>
             <el-button 
-                v-if="!isLoggedIn" 
+                v-if="!userStore.isLoggedIn" 
                 round 
                 class="ex-button" 
-                @click="openLoginModal"
+                @click="handleWalletLogin"
             >
                 钱包登录
             </el-button>
@@ -81,13 +78,12 @@
                 v-else 
                 round 
                 class="wallet-info-button" 
-                @click="showWalletInfo"
+                @click="handleShowWallet"
             >
                 钱包信息
             </el-button>
         </div>
 
-        <!-- 登录弹窗 -->
         <LoginModal ref="LoginModalRef" />
     </div>
 </template>
@@ -95,10 +91,12 @@
 <script setup lang="ts">
 import Logo from '@/assets/images/logo.png'
 import Icon02 from '@/assets/images/icon02.png'
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted, onUnmounted, ref } from 'vue';
 import router from '@/router';
-// import MoreFilled from 'element-plus'
-import { loginWallet, isLoggedIn, accountInfo, showWallet } from '../utils/reown';
+import { useUserStore } from '../store/user.js';
+import { loginWallet, openWallet, initWalletMonitor, onWalletStatusChange, offWalletStatusChange } from '../utils/reown.js';
+import { getChallenge, login } from '../api/user.js';
+import { SignatureUtils } from '../utils/signature.js';
 import LoginModal from '../components/modal/login-modal.vue';
 
 const storage = computed(()=> {
@@ -142,21 +140,73 @@ const isMobile = computed(()=> {
 })
 
 
-const LoginModalRef = ref()
-const openLoginModal = async () => {
-    try {
-        const result = await loginWallet();
-        console.log('Wallet login result:', result);
-    } catch (error) {
-        console.error('Failed to login wallet:', error);
+const userStore = useUserStore()
+
+// 钱包状态变化处理函数
+const handleWalletStatusChange = (status) => {
+    console.log('🔄 检测到钱包状态变化:', status);
+    
+    // 如果钱包断开连接且用户之前是登录状态
+    if (!status.isConnected && status.wasConnected && userStore.isLoggedIn) {
+        console.log('🚪 用户退出钱包，清除登录状态');
+        userStore.logout();
     }
 }
 
-const showWalletInfo = async () => {
+onMounted(() => {
+    userStore.init()
+    
+    // 初始化钱包监控
     try {
-        await showWallet();
+        initWalletMonitor()
+        // 添加钱包状态变化监听器
+        onWalletStatusChange(handleWalletStatusChange)
     } catch (error) {
-        console.error('Failed to show wallet:', error);
+        console.error('❌ 钱包监控初始化失败:', error)
+    }
+})
+
+onUnmounted(() => {
+    // 清理监听器
+    offWalletStatusChange(handleWalletStatusChange)
+})
+
+// 钱包登录按钮点击
+const handleWalletLogin = async () => {
+    try {
+        // 调用钱包登录
+        const walletAddress = await loginWallet();
+        
+        if (!walletAddress) {
+            throw new Error('钱包连接失败');
+        }
+        
+        // 获取后台challenge
+        const challenge = await getChallenge(walletAddress, 'solana');
+        
+        // 生成签名
+        const signature = SignatureUtils.signLoginRequest(walletAddress, 'solana', challenge.nonce);
+        
+        // 后台登录
+        const loginResponse = await login(walletAddress, 'solana', challenge.nonce, signature);
+        
+        if (loginResponse.success) {
+            // 记录到user store
+            userStore.setLogin(walletAddress, loginResponse.token);
+        } else {
+            throw new Error(loginResponse.message || '后台认证失败');
+        }
+    } catch (error) {
+        console.error('❌ 钱包登录失败:', error);
+    }
+}
+
+// 显示钱包信息按钮点击
+const handleShowWallet = async () => {
+    try {
+        await openWallet();
+    } catch (error) {
+        console.error('❌ 打开钱包失败:', error);
     }
 }
 

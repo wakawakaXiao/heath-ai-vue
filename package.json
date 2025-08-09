@@ -25,6 +25,7 @@
     "@reown/appkit-adapter-solana": "1.7.11",
     "axios": "^1.10.0",
     "bs58": "^6.0.0",
+    "crypto-js": "^4.2.0",
     "echarts": "^6.0.0",
     "element-plus": "^2.10.4",
     "pinia": "^3.0.3",
