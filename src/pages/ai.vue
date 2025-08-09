@@ -359,7 +359,7 @@ const onSend = async (keywords?: string) => {
     // 防抖处理
     if (isSending.value) return
     
-    const userMessage = words.value || keywords
+    const userMessage = words.value as string || keywords
     if (!userMessage?.trim()) {
         ElMessage.warning('请输入您的问题')
         return
@@ -467,7 +467,7 @@ const onFileChange = (file: any) => {
 
     chatList.value.push({
         date: '05-04',
-        content: words.value,
+        content: words.value as string,
         status: 1,
         type: 1,
         file: {
