@@ -94,7 +94,7 @@ import Icon02 from '@/assets/images/icon02.png'
 import { computed, onMounted, onUnmounted, ref } from 'vue';
 import router from '@/router';
 import { useUserStore } from '../store/user.js';
-import { loginWallet, openWallet, initWalletMonitor, onWalletStatusChange, offWalletStatusChange } from '../utils/reown.js';
+import { loginWallet, openWallet, logoutWallet, initWalletMonitor, onWalletStatusChange, offWalletStatusChange } from '../utils/reown.js';
 import { getChallenge, login } from '../api/user.js';
 import { SignatureUtils } from '../utils/signature.js';
 import LoginModal from '../components/modal/login-modal.vue';
@@ -173,9 +173,11 @@ onUnmounted(() => {
 
 // 钱包登录按钮点击
 const handleWalletLogin = async () => {
+    let walletAddress: string | null = null;
+    
     try {
         // 调用钱包登录
-        const walletAddress = await loginWallet();
+        walletAddress = await loginWallet();
         
         if (!walletAddress) {
             throw new Error('钱包连接失败');
@@ -198,6 +200,34 @@ const handleWalletLogin = async () => {
         }
     } catch (error) {
         console.error('❌ 钱包登录失败:', error);
+        
+        // 如果钱包已连接但后台服务失败，则退出钱包登录
+        if (walletAddress) {
+            // 检查是否为后台服务相关错误
+            const errorMessage = (error as any)?.message || '';
+            const errorStatus = (error as any)?.status || 0;
+            
+            const isBackendError = 
+                errorMessage.includes('challenge') || 
+                errorMessage.includes('登录') || 
+                errorMessage.includes('认证') ||
+                errorMessage.includes('后台') ||
+                errorMessage.includes('失败') ||
+                errorMessage.includes('错误') ||
+                errorStatus >= 400; // HTTP错误状态码
+            
+            if (isBackendError) {
+                console.log('🔄 检测到后台服务错误，正在退出钱包登录...');
+                try {
+                    await logoutWallet();
+                    console.log('✅ 已自动退出钱包登录');
+                } catch (logoutError) {
+                    console.error('❌ 自动退出钱包失败:', logoutError);
+                }
+            } else {
+                console.log('ℹ️ 钱包连接成功但存在其他错误，保持钱包连接状态');
+            }
+        }
     }
 }
 

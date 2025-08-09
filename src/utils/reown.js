@@ -183,3 +183,19 @@ export async function openWalletPay() {
 		throw error;
 	}
 }
+
+/**
+ * 退出钱包登录
+ * 断开钱包连接
+ * @returns {Promise} 操作结果
+ */
+export async function logoutWallet() {
+	try {
+		const { disconnect } = useDisconnect();
+		await disconnect();
+		console.log('✅ 钱包已退出登录');
+	} catch (error) {
+		console.error('❌ 退出钱包失败:', error);
+		throw error;
+	}
+}
