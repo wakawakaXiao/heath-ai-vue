@@ -92,6 +92,7 @@
 import Logo from '@/assets/images/logo.png'
 import Icon02 from '@/assets/images/icon02.png'
 import { computed, onMounted, onUnmounted, ref } from 'vue';
+import { ElMessage } from 'element-plus';
 import router from '@/router';
 import { useUserStore } from '../store/user.js';
 import { loginWallet, openWallet, logoutWallet, initWalletMonitor, onWalletStatusChange, offWalletStatusChange } from '../utils/reown.js';
@@ -195,18 +196,45 @@ const handleWalletLogin = async () => {
         if (loginResponse.success) {
             // 记录到user store
             userStore.setLogin(walletAddress, loginResponse.token);
+            // 显示登录成功提示
+            ElMessage.success('钱包登录成功！');
         } else {
             throw new Error(loginResponse.message || '后台认证失败');
         }
     } catch (error) {
         console.error('❌ 钱包登录失败:', error);
         
+        const errorMessage = (error as any)?.message || '';
+        const errorStatus = (error as any)?.status || 0;
+        
+        // 显示用户友好的错误提示
+        let userMessage = '登录失败，请重试';
+        
+        if (errorMessage.includes('连接超时') || errorMessage.includes('超时')) {
+            userMessage = '钱包连接超时，请重试';
+        } else if (errorMessage.includes('challenge') || errorMessage.includes('挑战')) {
+            userMessage = '获取登录凭证失败，请稍后重试';
+        } else if (errorMessage.includes('签名') || errorMessage.includes('signature')) {
+            userMessage = '签名验证失败，请重试';
+        } else if (errorMessage.includes('认证') || errorMessage.includes('后台')) {
+            userMessage = '服务器认证失败，请稍后重试';
+        } else if (errorMessage.includes('网络') || errorStatus >= 500) {
+            userMessage = '网络连接异常，请检查网络后重试';
+        } else if (errorStatus === 401) {
+            userMessage = '身份验证失败，请重试';
+        } else if (errorStatus === 403) {
+            userMessage = '权限不足，请联系管理员';
+        } else if (errorStatus >= 400 && errorStatus < 500) {
+            userMessage = '请求参数错误，请重试';
+        } else if (errorMessage.includes('用户取消') || errorMessage.includes('cancelled')) {
+            userMessage = '用户取消登录';
+        }
+        
+        // 显示错误提示
+        ElMessage.error(userMessage);
+        
         // 如果钱包已连接但后台服务失败，则退出钱包登录
         if (walletAddress) {
-            // 检查是否为后台服务相关错误
-            const errorMessage = (error as any)?.message || '';
-            const errorStatus = (error as any)?.status || 0;
-            
             const isBackendError = 
                 errorMessage.includes('challenge') || 
                 errorMessage.includes('登录') || 
@@ -237,6 +265,7 @@ const handleShowWallet = async () => {
         await openWallet();
     } catch (error) {
         console.error('❌ 打开钱包失败:', error);
+        ElMessage.error('打开钱包界面失败，请重试');
     }
 }
 
