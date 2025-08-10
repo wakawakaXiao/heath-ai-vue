@@ -7,12 +7,10 @@ import {
 	solanaDevnet
 } from '@reown/appkit/networks'
 
-export const projectId = import.meta.env.VITE_PROJECT_ID ||
-	"5d4000f10432b3643562ebd2b369269b" // this is a public projectId only to use on localhost
-
+export const projectId = import.meta.env.VITE_PROJECT_ID
 
 if (!projectId) {
-	throw new Error('VITE_PROJECT_ID is not set')
+	throw new Error('VITE_PROJECT_ID 环境变量未设置，请在 .env 文件中配置')
 }
 
 // Fix type compatibility by casting to the expected type
