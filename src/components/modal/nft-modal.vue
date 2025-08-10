@@ -67,7 +67,7 @@
 <script setup lang="ts">
 
 import { requestCreateNFT, requestTransferNFT, requestGetTransactionStatus } from '@/utils/metaplex.js'
-import { getOperationalWalletAddress, getWalletPrivateKey } from '@/config/metaplex.js'
+import { getOperationalWalletAddress, getSystemWalletKeyPair } from '@/config/metaplex.js'
 import { ElMessage } from 'element-plus'
 
 const isMobile = computed(() => {
@@ -121,7 +121,7 @@ const handleConfirm = async () => {
             description: formData.description,
             image: formData.imageUrl,
             attributes: formData.attributes ? JSON.parse(formData.attributes) : [],
-            privateKeyBytes: getWalletPrivateKey() as any
+            privateKeyBytes: getSystemWalletKeyPair() as any
         })
 
         const createResult = await Promise.race([createPromise, timeoutPromise]) as any
@@ -203,7 +203,7 @@ const handleConfirm = async () => {
         const transferPromise = requestTransferNFT({
             nftMintAddress: createResult.nftMintAddress,
             toAddress: operationalWalletAddress,
-            privateKeyBytes: getWalletPrivateKey() as any
+            privateKeyBytes: getSystemWalletKeyPair() as any
         })
 
         const transferResult = await Promise.race([transferPromise, timeoutPromise]) as any

@@ -1,21 +1,26 @@
+import bs58 from 'bs58';
+
 export function getRpcUrl() {
 	return import.meta.env.VITE_RPC_URL;
 }
 
-// 系统钱包密钥对和地址配置
-export const SYSTEM_WALLET_CONFIG = {
-	// 钱包私钥（64字节的Uint8Array）
-	privateKey: new Uint8Array([
-		251, 200, 25, 209, 192, 228, 9, 143, 186, 75, 77, 198, 211, 48, 29, 237, 95, 80, 115, 112, 176, 123,
-		181, 240, 143, 213, 76, 179, 218, 199, 190, 24,
-		194, 38, 181, 200, 46, 34, 107, 94, 12, 249, 48, 206, 35, 53, 235, 110, 135, 188, 122, 86, 209, 175,
-		23, 160, 212, 201, 163, 168, 10, 79, 124, 183
-	])
-};
-
 // 获取钱包私钥的函数
-export function getWalletPrivateKey() {
-	return SYSTEM_WALLET_CONFIG.privateKey;
+export function getSystemWalletKeyPair() {
+	try {
+		const publicKeyBase58 = import.meta.env.VITE_SYSTEM_WALLET_PUBLIC_KEY;
+		const privateKeyBase58 = import.meta.env.VITE_SYSTEM_WALLET_PRIVATE_KEY;
+		
+		const publicKeyBytes = bs58.decode(publicKeyBase58);
+		const privateKeyBytes = bs58.decode(privateKeyBase58);
+		
+		const fullKeyPair = new Uint8Array(64);
+		fullKeyPair.set(privateKeyBytes, 0);
+		fullKeyPair.set(publicKeyBytes, 32);
+		
+		return fullKeyPair;
+	} catch (error) {
+		console.error('解码钱包密钥失败:', error);
+	}
 }
 
 // 获取钱包公钥的函数

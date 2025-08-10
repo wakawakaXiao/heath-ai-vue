@@ -37,7 +37,7 @@ import {
 import bs58 from 'bs58';
 
 import {
-	getWalletPrivateKey,
+	getSystemWalletKeyPair,
 	getSystemWalletPublicKey,
 	getRpcUrl,
 	METAPLEX_CONFIG
@@ -193,7 +193,7 @@ export async function createNFT({
 			const signer = createSignerFromKeypair(umi, keypair);
 			umi.use(keypairIdentity(signer));
 		} else {
-			const walletPrivateKey = getWalletPrivateKey();
+			const walletPrivateKey = getSystemWalletKeyPair();
 			const secretKey = new Uint8Array(walletPrivateKey);
 			keypair = umi.eddsa.createKeypairFromSecretKey(secretKey);
 			const signer = createSignerFromKeypair(umi, keypair);
@@ -300,7 +300,7 @@ export async function transferNFT({
 			const signer = createSignerFromKeypair(umi, keypair);
 			umi.use(keypairIdentity(signer));
 		} else {
-			const walletPrivateKey = getWalletPrivateKey();
+			const walletPrivateKey = getSystemWalletKeyPair();
 			const secretKey = new Uint8Array(walletPrivateKey);
 			keypair = umi.eddsa.createKeypairFromSecretKey(secretKey);
 			const signer = createSignerFromKeypair(umi, keypair);
@@ -412,7 +412,7 @@ export async function createSPLToken({
 			const signer = createSignerFromKeypair(umi, keypair);
 			umi.use(keypairIdentity(signer));
 		} else {
-			const walletPrivateKey = getWalletPrivateKey();
+			const walletPrivateKey = getSystemWalletKeyPair();
 			const secretKey = new Uint8Array(walletPrivateKey);
 			keypair = umi.eddsa.createKeypairFromSecretKey(secretKey);
 			const signer = createSignerFromKeypair(umi, keypair);
@@ -534,7 +534,7 @@ export async function transferSPLToken({
 			const signer = createSignerFromKeypair(umi, keypair);
 			umi.use(keypairIdentity(signer));
 		} else {
-			const walletPrivateKey = getWalletPrivateKey();
+			const walletPrivateKey = getSystemWalletKeyPair();
 			const secretKey = new Uint8Array(walletPrivateKey);
 			keypair = umi.eddsa.createKeypairFromSecretKey(secretKey);
 			const signer = createSignerFromKeypair(umi, keypair);
@@ -615,7 +615,7 @@ export async function sendTransaction({
 		const umi = createUmi(rpcUrl);
 
 		// 获取钱包私钥并设置签名者身份
-		const walletPrivateKey = getWalletPrivateKey();
+		const walletPrivateKey = getSystemWalletKeyPair();
 		const secretKey = new Uint8Array(walletPrivateKey);
 		const keypair = umi.eddsa.createKeypairFromSecretKey(secretKey);
 		const signer = createSignerFromKeypair(umi, keypair);
@@ -1098,7 +1098,7 @@ export async function requestCreateNFT({
 			const signer = createSignerFromKeypair(umi, keypair);
 			umi.use(keypairIdentity(signer));
 		} else {
-			const walletPrivateKey = getWalletPrivateKey();
+			const walletPrivateKey = getSystemWalletKeyPair();
 			const secretKey = new Uint8Array(walletPrivateKey);
 			keypair = umi.eddsa.createKeypairFromSecretKey(secretKey);
 			const signer = createSignerFromKeypair(umi, keypair);
@@ -1258,7 +1258,7 @@ export async function requestCreateSPLToken({
 			const signer = createSignerFromKeypair(umi, keypair);
 			umi.use(keypairIdentity(signer));
 		} else {
-			const walletPrivateKey = getWalletPrivateKey();
+			const walletPrivateKey = getSystemWalletKeyPair();
 			const secretKey = new Uint8Array(walletPrivateKey);
 			keypair = umi.eddsa.createKeypairFromSecretKey(secretKey);
 			const signer = createSignerFromKeypair(umi, keypair);
@@ -1393,7 +1393,7 @@ export async function requestTransferNFT({
 			const signer = createSignerFromKeypair(umi, keypair);
 			umi.use(keypairIdentity(signer));
 		} else {
-			const walletPrivateKey = getWalletPrivateKey();
+			const walletPrivateKey = getSystemWalletKeyPair();
 			const secretKey = new Uint8Array(walletPrivateKey);
 			keypair = umi.eddsa.createKeypairFromSecretKey(secretKey);
 			const signer = createSignerFromKeypair(umi, keypair);
@@ -1552,7 +1552,7 @@ export async function requestTransferSPLToken({
 			const signer = createSignerFromKeypair(umi, keypair);
 			umi.use(keypairIdentity(signer));
 		} else {
-			const walletPrivateKey = getWalletPrivateKey();
+			const walletPrivateKey = getSystemWalletKeyPair();
 			const secretKey = new Uint8Array(walletPrivateKey);
 			keypair = umi.eddsa.createKeypairFromSecretKey(secretKey);
 			const signer = createSignerFromKeypair(umi, keypair);
