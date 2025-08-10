@@ -2,7 +2,9 @@
 // 包含钱包地址、RPC URL等配置
 
 // Solana RPC URL 配置
-export const RPC_URL = 'https://api.devnet.solana.com'; // 使用devnet，但可以考虑备用RPC
+export function getRpcUrl() {
+	return import.meta.env.VITE_RPC_URL;
+}
 
 // 运营钱包地址配置
 export const OPERATIONAL_WALLET_ADDRESS = 'FQnMNMoQJmMT9G6eZfUADXnyizX1vo2gMo4JBQjeWPU5';

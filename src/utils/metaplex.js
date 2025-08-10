@@ -39,7 +39,7 @@ import bs58 from 'bs58';
 import {
 	getWalletPrivateKey,
 	getWalletPublicKey,
-	RPC_URL,
+	getRpcUrl,
 	METAPLEX_CONFIG
 } from '../config/metaplex.js';
 
@@ -183,7 +183,7 @@ export async function createNFT({
 			},
 		};
 
-		const umi = createUmi(RPC_URL)
+		const umi = createUmi(getRpcUrl())
 			.use(mplTokenMetadata())
 			.use(mplToolbox());
 
@@ -290,7 +290,7 @@ export async function transferNFT({
 		const recipientPublicKey = publicKey(toAddress.trim());
 		const nftPublicKey = publicKey(nftMintAddress);
 
-		const umi = createUmi(RPC_URL)
+		const umi = createUmi(getRpcUrl())
 			.use(mplTokenMetadata())
 			.use(mplToolbox());
 
@@ -402,7 +402,7 @@ export async function createSPLToken({
 			throw new Error('Initial supply must be a positive number');
 		}
 
-		const umi = createUmi(RPC_URL)
+		const umi = createUmi(getRpcUrl())
 			.use(mplTokenMetadata())
 			.use(mplToolbox());
 
@@ -525,7 +525,7 @@ export async function transferSPLToken({
 		const recipientPublicKey = publicKey(toAddress.trim());
 		const mintPublicKey = publicKey(mintAddress.trim());
 
-		const umi = createUmi(RPC_URL)
+		const umi = createUmi(getRpcUrl())
 			.use(mplToolbox());
 
 		let keypair;
@@ -606,7 +606,7 @@ export async function transferSPLToken({
 export async function sendTransaction({
 	serializedTransaction,
 	signature = null,
-	rpcUrl = RPC_URL,
+	rpcUrl = getRpcUrl(),
 	confirmTransaction = true,
 	maxRetries = 3
 }) {
@@ -789,7 +789,7 @@ export async function sendTransaction({
 
 export async function getTransactionStatus({
 	signature,
-	rpcUrl = RPC_URL,
+	rpcUrl = getRpcUrl(),
 	commitment = 'confirmed' // 默认查询 confirmed 级别
 }) {
 	try {
@@ -1085,7 +1085,7 @@ export async function requestCreateNFT({
 		}
 
 		// 设置Umi实例
-		const umi = createUmi(RPC_URL)
+		const umi = createUmi(getRpcUrl())
 			.use(mplTokenMetadata())
 			.use(mplToolbox());
 		// 暂时移除 Irys 上传器
@@ -1245,7 +1245,7 @@ export async function requestCreateSPLToken({
 		}
 
 		// 设置Umi实例
-		const umi = createUmi(RPC_URL)
+		const umi = createUmi(getRpcUrl())
 			.use(mplTokenMetadata())
 			.use(mplToolbox());
 		// 暂时移除 Irys 上传器
@@ -1382,7 +1382,7 @@ export async function requestTransferNFT({
 		const nftPublicKey = publicKey(nftMintAddress);
 
 		// 设置Umi实例
-		const umi = createUmi(RPC_URL)
+		const umi = createUmi(getRpcUrl())
 			.use(mplTokenMetadata())
 			.use(mplToolbox());
 
@@ -1543,7 +1543,7 @@ export async function requestTransferSPLToken({
 		const recipientPublicKey = publicKey(toAddress.trim());
 		const mintPublicKey = publicKey(mintAddress.trim());
 
-		const umi = createUmi(RPC_URL)
+		const umi = createUmi(getRpcUrl())
 			.use(mplToolbox());
 
 		let keypair;
@@ -1675,7 +1675,7 @@ export async function requestGetTransactionStatus({
 		console.log('📋 确认级别:', commitment);
 
 		// 创建UMI实例
-		const umi = createUmi(RPC_URL);
+		const umi = createUmi(getRpcUrl());
 
 		// 使用UMI的rpc.getTransaction查询交易状态
 		// UMI期望接收Uint8Array格式的签名，需要将Base58解码
