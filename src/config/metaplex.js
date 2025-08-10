@@ -10,9 +10,7 @@ export const SYSTEM_WALLET_CONFIG = {
 		181, 240, 143, 213, 76, 179, 218, 199, 190, 24,
 		194, 38, 181, 200, 46, 34, 107, 94, 12, 249, 48, 206, 35, 53, 235, 110, 135, 188, 122, 86, 209, 175,
 		23, 160, 212, 201, 163, 168, 10, 79, 124, 183
-	]),
-	// 钱包公钥
-	publicKey: 'E4tL4xNAmtrEMxd9yi2YupxzvB3XPV5eKo4z15oyphsk',
+	])
 };
 
 // 获取钱包私钥的函数
@@ -21,8 +19,8 @@ export function getWalletPrivateKey() {
 }
 
 // 获取钱包公钥的函数
-export function getWalletPublicKey() {
-	return SYSTEM_WALLET_CONFIG.publicKey;
+export function getSystemWalletPublicKey() {
+	return import.meta.env.VITE_SYSTEM_WALLET_PUBLIC_KEY;
 }
 
 // 获取运营钱包地址的函数

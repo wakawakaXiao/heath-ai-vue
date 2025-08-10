@@ -38,7 +38,7 @@ import bs58 from 'bs58';
 
 import {
 	getWalletPrivateKey,
-	getWalletPublicKey,
+	getSystemWalletPublicKey,
 	getRpcUrl,
 	METAPLEX_CONFIG
 } from '../config/metaplex.js';
