@@ -1,10 +1,10 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-26 13:31:34
- * @LastEditTime: 2025-08-04 00:20:02
+ * @LastEditTime: 2025-08-10 10:13:24
  * @LastEditors: JiangYK
  * @Description: 
- * @FilePath: \health\src\App.vue
+ * @FilePath: \ai-healthn-vue\src\App.vue
  * 
 -->
 <script setup lang="ts">
@@ -92,7 +92,6 @@ onMounted(() => {
                 </div>
 
                 <div id="main" class="main">
-
                     <router-view />
                 </div>
             </div>
@@ -116,8 +115,8 @@ onMounted(() => {
     overflow: auto;
     flex: 1;
     padding: 0;
+    position: relative;
 }
-
 
 .base-dropdown {
     max-width: 320px;
