@@ -1,14 +1,14 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-26 13:54:38
- * @LastEditTime: 2025-08-03 20:30:01
+ * @LastEditTime: 2025-08-10 10:39:21
  * @LastEditors: JiangYK
  * @Description: 
- * @FilePath: \health\src\pages\home.vue
+ * @FilePath: \ai-healthn-vue\src\pages\home.vue
  * 
 -->
 <template>
-    <section>
+    <section style="position: relative;">
         <div>
             <!-- NTF -->
             <div class="NTF-wrapper anchor"
@@ -24,7 +24,7 @@
             </div>
 
             <!-- Body -->
-            <div class="Body-wrapper anchor" :style="{ height: isMobile ? '1000px' : '1000px' }">
+            <div class="Body-wrapper anchor" :style="{ height: isMobile ? '1000px' : '1300px' }">
 
                 <Body />
             </div>
@@ -77,6 +77,43 @@
         <div :style="{ height: isMobile ? '560px' : '360px' }">
             <Footer />
         </div>
+
+
+
+        <!-- 悬浮框 -->
+        <div class="shortcuts">
+            <div class="shortcuts-item">
+                <img src="@/assets/images/shortcuts001.png" :width="32" alt="">
+            </div>
+
+            <div class="shortcuts-item" @click="shortcuts = true">
+                <img src="@/assets/images/shortcuts002.png" :width="32" alt="">
+            </div>
+        </div>
+
+         <!-- 悬浮框 弹出层 -->
+        <div v-if="shortcuts" class="shortcuts-extend">
+            <div class="shortcuts-extend-title">
+                <span>领取任务</span>
+                <el-icon :size="16" style="color: #666; cursor: pointer;" @click="shortcuts = false">
+                    <ArrowRightBold />
+                </el-icon>
+            </div>
+
+            <div class="shortcuts-extend-content">
+                <div v-for="i in 2" class="shortcuts-extend-item">
+                    <div class="shortcuts-extend-label">
+                        <div class="shortcuts-extend-dot">{{ i }}</div>
+                        <div>关注X</div>
+                    </div>
+
+                    <div>
+                        <el-button class="ex-button"
+                            style="width: 70px; height: 31px; font-size: 12px; border-radius: 50px;">去关注</el-button>
+                    </div>
+                </div>
+            </div>
+        </div>
     </section>
 </template>
 
@@ -118,6 +155,12 @@ setInterval(() => {
         show.value = true
     })
 }, 100000)
+
+
+// 悬浮框
+const shortcuts = ref(false)
+
+// const openShortcuts
 </script>
 
 <style lang="css" scoped>
@@ -138,5 +181,85 @@ setInterval(() => {
     background-image: url('@/assets/images/bg03.png');
     background-size: cover;
     background-repeat: no-repeat;
+}
+
+
+
+.shortcuts {
+    position: fixed;
+    right: 20px;
+    top: 40%;
+    z-index: 999;
+}
+
+.shortcuts-item {
+    width: 50px;
+    height: 50px;
+    border-radius: 100%;
+    background-image: linear-gradient(#2E59ED, #1D255B);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+    cursor: pointer;
+}
+
+.shortcuts-extend {
+    position: fixed;
+    right: 0;
+    top: 40%;
+    z-index: 9999;
+    width: 186px;
+    height: auto;
+    background-color: #343A4D;
+    border-radius: 15px 0 0 15px;
+    color: #FFF;
+    max-height: 320px;
+    overflow: hidden;
+}
+
+.shortcuts-extend-title {
+    font-size: 16px;
+    border-bottom: 1px solid #999;
+    padding: 10px 15px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.shortcuts-extend-content {
+    max-height: 240px;
+    overflow: auto;
+}
+
+.shortcuts-extend-item {
+    padding: 15px;
+    box-sizing: border-box;
+}
+
+.shortcuts-extend-dot {
+    width: 16px;
+    height: 16px;
+    background-color: #FFF;
+    border-radius: 100%;
+    color: #000;
+    text-align: center;
+    line-height: 16px;
+    margin-right: 10px;
+    font-size: 12px;
+}
+
+.shortcuts-extend-label {
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+::v-deep(.ex-button) {
+    background: rgba(40, 86, 250, 1);
+    border: none;
+    color: #FFF;
 }
 </style>

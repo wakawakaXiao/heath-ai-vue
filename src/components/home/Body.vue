@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-27 08:54:30
- * @LastEditTime: 2025-08-08 22:51:26
+ * @LastEditTime: 2025-08-10 09:19:19
  * @LastEditors: JiangYK
  * @Description: 
  * @FilePath: \ai-healthn-vue\src\components\home\Body.vue
@@ -27,7 +27,7 @@ import { computed, onMounted, ref, watch } from 'vue';
 
 
 
-const isMobile = computed(()=> {
+const isMobile = computed(() => {
     const storeage = localStorage.getItem('isMobile') as string
     return JSON.parse(storeage)?.value
 })
@@ -119,10 +119,10 @@ const girl = {
 
 const genderIndex = ref(1)
 const onSwitchGender = (index: number) => {
-    if(index < 2) {
+    if (index < 2) {
         onCase()
     }
-    
+
     genderIndex.value = index
 }
 
@@ -135,16 +135,16 @@ const onCase = (e?: any, index?: number) => {
         x.innerHTML = ""
     }
 
-    if(!e) {
-        active.value = null 
-        return
-    }   
-
-    if(isMobile.value) {
+    if (!e) {
+        active.value = null
         return
     }
 
-    if(index) {
+    if (isMobile.value) {
+        return
+    }
+
+    if (index) {
         active.value = index - 1
     }
 
@@ -154,7 +154,7 @@ const onCase = (e?: any, index?: number) => {
 
 const drawLine = (div1: any) => {
     const div2 = document.getElementById('modal') as Element;
-    
+
     const ratio = Number(localStorage.getItem('ratio'))
 
 
@@ -222,7 +222,7 @@ const drawLine = (div1: any) => {
         if (svg.innerHTML) {
             svg.innerHTML = ''
 
-            if(active.value) {
+            if (active.value) {
                 setTimeout(() => {
                     drawLine(div1)
                 }, 1000);
@@ -236,7 +236,7 @@ const drawLine = (div1: any) => {
         if (svg.innerHTML) {
             svg.innerHTML = ''
 
-            if(active.value) {
+            if (active.value) {
                 setTimeout(() => {
                     drawLine(div1)
                 }, 1000);
@@ -250,16 +250,24 @@ const itemIndex = ref()
 
 
 // 跳转至 ai问诊
-const toOnlineConsultation = (keywords: string)=> {
+const toOnlineConsultation = (keywords: string) => {
     // itemIndex.value = index
 
     router.push({
         name: '在线问诊',
         query: {
-             keywords
+            keywords
         }
     })
 }
+
+
+const InviteModalRef = ref()
+const onInviteModal = ()=> {
+    InviteModalRef.value.show()
+}
+
+
 
 </script>
 
@@ -288,7 +296,9 @@ const toOnlineConsultation = (keywords: string)=> {
         <div
             style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding-top: 10px; box-sizing: border-box; position: relative;">
 
-            <div v-if="genderIndex < 2" style="width: 178px; height: 98px; position: absolute; bottom: -15px; left: 40%; background-size: contain; background-repeat: no-repeat;box-sizing: border-box;" :style="{ backgroundImage: `url(${body10})` }">
+            <div v-if="genderIndex < 2"
+                style="width: 178px; height: 98px; position: absolute; bottom: -15px; left: 40%; background-size: contain; background-repeat: no-repeat;box-sizing: border-box;"
+                :style="{ backgroundImage: `url(${body10})` }">
                 <img :src="body09" style="width: 100%; height: 100%; margin-top: -10px;">
             </div>
 
@@ -297,7 +307,7 @@ const toOnlineConsultation = (keywords: string)=> {
                     style="position: absolute;" @mouseenter="onCase($event, i)">
             </div>
 
-            
+
             <div v-else-if="genderIndex == 0" class="body0">
                 <img v-for="i in (caseData.length + 1)" :src="body02" :width="32" alt="" :class="[`pos2${i}`]"
                     style="position: absolute;" @mouseenter="onCase($event, i)">
@@ -308,7 +318,7 @@ const toOnlineConsultation = (keywords: string)=> {
             </div>
 
             <div id="modal" @mouseleave="onCase(null)">
-                <div v-for="(item, i) in ( genderIndex == 0 ? [...caseData, girl ] : caseData )" :key="i">
+                <div v-for="(item, i) in (genderIndex == 0 ? [...caseData, girl] : caseData)" :key="i">
                     <div v-show="active == i" class="case-modal">
                         <div class="img-wrapper">
                             <div class="img-content" :style="{ backgroundImage: `url(${item.image})` }"></div>
@@ -318,7 +328,9 @@ const toOnlineConsultation = (keywords: string)=> {
 
                         <div
                             style="font-size: 14px; width: 100%; flex: 1; display: flex; flex-direction: column; justify-content: space-between; ">
-                            <div v-for="(text, index) in item.cases" :class="['list-item', itemIndex == index ? 'list-item-active' : '']" @click="toOnlineConsultation(text)">
+                            <div v-for="(text, index) in item.cases"
+                                :class="['list-item', itemIndex == index ? 'list-item-active' : '']"
+                                @click="toOnlineConsultation(text)">
                                 <div>{{ text }}</div>
                             </div>
                         </div>
@@ -351,7 +363,9 @@ const toOnlineConsultation = (keywords: string)=> {
         <div
             style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding-top: 10px; box-sizing: border-box; position: relative;">
 
-            <div v-if="genderIndex < 2" style="width: 178px; height: 98px; position: absolute; bottom: 0; left: 884px; background-size: contain; background-repeat: no-repeat;box-sizing: border-box;" :style="{ backgroundImage: `url(${body10})` }">
+            <div v-if="genderIndex < 2"
+                style="width: 178px; height: 98px; position: absolute; bottom: 0; left: 884px; background-size: contain; background-repeat: no-repeat;box-sizing: border-box;"
+                :style="{ backgroundImage: `url(${body10})` }">
                 <img :src="body09" style="width: 100%; height: 100%; margin-top: -10px;">
             </div>
 
@@ -360,7 +374,7 @@ const toOnlineConsultation = (keywords: string)=> {
                     style="position: absolute;" @mouseenter="onCase($event, i)">
             </div>
 
-            
+
             <div v-else-if="genderIndex == 0" class="body0">
                 <img v-for="i in (caseData.length + 1)" :src="body02" :width="32" alt="" :class="[`pos2${i}`]"
                     style="position: absolute;" @mouseenter="onCase($event, i)">
@@ -371,7 +385,7 @@ const toOnlineConsultation = (keywords: string)=> {
             </div>
 
             <div id="modal" @mouseleave="onCase(null)">
-                <div v-for="(item, i) in ( genderIndex == 0 ? [...caseData, girl ] : caseData )" :key="i">
+                <div v-for="(item, i) in (genderIndex == 0 ? [...caseData, girl] : caseData)" :key="i">
                     <div v-show="active == i" class="case-modal">
                         <div class="img-wrapper">
                             <div class="img-content" :style="{ backgroundImage: `url(${item.image})` }"></div>
@@ -381,7 +395,9 @@ const toOnlineConsultation = (keywords: string)=> {
 
                         <div
                             style="font-size: 14px; width: 100%; flex: 1; display: flex; flex-direction: column; justify-content: space-between; ">
-                            <div v-for="(text, index) in item.cases" :class="['list-item', itemIndex == index ? 'list-item-active' : '']" @click="toOnlineConsultation(text)">
+                            <div v-for="(text, index) in item.cases"
+                                :class="['list-item', itemIndex == index ? 'list-item-active' : '']"
+                                @click="toOnlineConsultation(text)">
                                 <div>· {{ text }}</div>
                             </div>
                         </div>
@@ -389,11 +405,56 @@ const toOnlineConsultation = (keywords: string)=> {
                 </div>
             </div>
         </div>
+
+        <div class="invite">
+            <div class="flex align-center">
+                <img src="@/assets/images/body14.png" :width="165" alt="" style="margin-right: 30px;">
+
+                <div style="font-size: 26px;">邀请好友获得免费
+                    <span style="color: rgba(40, 86, 250, 1);">铸造NFT</span>
+                </div>
+                <div style="font-size: 16px; color: #989AA9;">一行说明文字，一行说明文字</div>
+            </div>
+
+            <!-- @click="onNftModal" -->
+
+            <!-- ex-button animation-dd -->
+
+            <!-- border-radius: 50px; opacity: 0; -->
+            <el-button class="ex-button"
+                style="width: 230px; height: 62px; font-size: 22px; border-radius: 50px;" @click="onInviteModal">去邀请好友</el-button>
+        </div>
     </div>
+
+    <!-- 邀请弹窗 -->
+    <InviteModal ref="InviteModalRef" />
 </template>
 
 
 <style lang="css" scoped>
+.invite {
+    width: 1200px;
+    height: 132px;
+    margin: 100px auto 0 auto;
+    background-color: #000000;
+    border-radius: 32px;
+    background-image: url('@/assets/images/body13.png');
+    background-size: contain;
+    background-position: center center;
+    background-repeat: no-repeat;
+    padding: 20px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+::v-deep(.ex-button) {
+    background: #2856FA;
+    border: none;
+    color: #FFF;
+}
+
 .btn-wrapper {
     width: 272px;
     height: 48px;
@@ -443,7 +504,7 @@ const toOnlineConsultation = (keywords: string)=> {
 }
 
 
-.body2{
+.body2 {
     width: 420px;
     height: 800px;
     /* background-image: url('@/assets/images/body11.png'); */
@@ -592,5 +653,4 @@ const toOnlineConsultation = (keywords: string)=> {
     left: 235px;
     cursor: pointer;
 }
-
 </style>
