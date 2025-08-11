@@ -195,7 +195,7 @@ const handleWalletLogin = async () => {
         
         if (loginResponse.success) {
             // 记录到user store
-            userStore.setLogin(walletAddress, loginResponse.token);
+            userStore.setLogin(walletAddress, loginResponse.token, loginResponse.userId);
             // 显示登录成功提示
             ElMessage.success('钱包登录成功！');
         } else {
