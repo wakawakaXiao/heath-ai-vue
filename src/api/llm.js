@@ -71,3 +71,26 @@ export function getUserAuthStatus() {
     };
   }
 }
+
+/**
+ * 查询用户所有聊天会话的记录
+ * @param {number} userId - 用户ID
+ * @param {number} limit - 查询条数限制，默认20条，最大100条
+ * @returns {Promise<Array>} 返回聊天记录列表
+ */
+export function queryUserAllChatSessions(userId, limit = 20) {
+  try {
+    // 参数校验
+    if (!userId) {
+      return Promise.reject(new Error('用户ID不能为空'));
+    }
+    if (limit && (limit <= 0 || limit > 100)) {
+      return Promise.reject(new Error('查询条数限制必须在1-100之间'));
+    }
+    
+    const params = { limit };
+    return get(`${LLM_BASE_URL}/chat/session/${userId}`, params);
+  } catch (error) {
+    return Promise.reject(error);
+  }
+}
