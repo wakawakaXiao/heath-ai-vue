@@ -1,10 +1,10 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-08-02 18:17:02
- * @LastEditTime: 2025-08-04 00:05:30
+ * @LastEditTime: 2025-08-11 21:27:25
  * @LastEditors: JiangYK
  * @Description: 
- * @FilePath: \health\src\components\modal\vip-modal.vue
+ * @FilePath: \ai-healthn-vue\src\components\modal\vip-modal.vue
  * 
 -->
 <template>
@@ -90,6 +90,9 @@
             </template>
         </el-dialog>
 
+
+        <!-- 二维码 -->
+        <QrModal ref="QrModalRef" />
     </section>
 </template>
 
@@ -100,6 +103,16 @@ const isMobile = computed(() => {
     const storeage = localStorage.getItem('isMobile') as string
     return JSON.parse(storeage)?.value
 })
+
+const QrModalRef = ref()
+const openQrModal = ()=> {
+    QrModalRef.value.show()
+}
+
+
+
+
+
 
 const visible = ref(false)
 
@@ -113,6 +126,11 @@ const hide = () => {
 
 // 处理确定开通按钮点击
 const handleConfirmVip = async () => {
+
+    QrModalRef.value.show()
+    return
+
+
     try {
         console.log('🔄 开始打开钱包支付界面...')
         await openWalletPay()

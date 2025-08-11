@@ -29,6 +29,7 @@ declare module 'vue' {
     NTF: typeof import('./components/home/NTF.vue')['default']
     Partners: typeof import('./components/home/Partners.vue')['default']
     PhysicalAssess: typeof import('./components/chinese-medicine/physical-assess.vue')['default']
+    QrModal: typeof import('./components/modal/qr-modal.vue')['default']
     Record: typeof import('./components/dashboard/record.vue')['default']
     RecordModal: typeof import('./components/modal/record-modal.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
