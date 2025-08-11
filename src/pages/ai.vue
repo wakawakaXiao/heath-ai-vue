@@ -307,14 +307,107 @@ import { ElMessage } from 'element-plus'
 // @ts-ignore
 import { chatStream } from '@/api/llm.js'
 import router from '@/router'
+import { useUserStore } from '@/store/user.js'
 
 const route = useRoute()
+const userStore = useUserStore()
 
 const isMobile = computed(() => {
     const storeage = localStorage.getItem('isMobile') as string
     return JSON.parse(storeage)?.value
 })
 
+// 会话ID管理
+const currentSessionId = ref<string>('')
+const userAddress = ref<string>('')
+
+// 生成唯一的会话ID
+const generateSessionId = () => {
+    return `ai-session-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`
+}
+
+// 检查并更新会话ID
+const checkAndUpdateSessionId = () => {
+    // 只有登录用户才需要检查会话ID
+    if (!userStore.isLoggedIn) {
+        return
+    }
+    
+    const currentAddress = localStorage.getItem('auth_address') || ''
+    
+    // 如果用户地址发生变化（新用户登录或重新登录），重置会话ID
+    if (currentAddress !== userAddress.value) {
+        userAddress.value = currentAddress
+        if (currentAddress) {
+            // 新用户登录，生成新的会话ID
+            currentSessionId.value = generateSessionId()
+            saveSessionId() // 保存到localStorage
+            console.log('新用户登录，生成会话ID:', currentSessionId.value)
+        } else {
+            // 用户退出登录，清空会话ID
+            currentSessionId.value = ''
+            console.log('用户退出登录，清空会话ID')
+        }
+    }
+}
+
+// 监听用户登录状态变化
+watch(() => userStore.isLoggedIn, (newStatus) => {
+    if (newStatus) {
+        // 用户登录，检查是否需要生成新的会话ID
+        checkAndUpdateSessionId()
+    } else {
+        // 用户退出登录，清理会话ID但保留聊天记录
+        currentSessionId.value = ''
+        localStorage.removeItem('ai_session_id')
+        console.log('用户退出登录，清理会话ID')
+    }
+}, { immediate: true })
+
+// 初始化时检查会话ID
+onMounted(() => {
+    // 只有登录用户才需要检查会话ID
+    if (userStore.isLoggedIn) {
+        checkAndUpdateSessionId()
+        
+        // 从localStorage恢复会话ID（如果存在且用户已登录）
+        const savedSessionId = localStorage.getItem('ai_session_id')
+        const savedUserAddress = localStorage.getItem('auth_address')
+        
+        if (savedSessionId && savedUserAddress) {
+            currentSessionId.value = savedSessionId
+            userAddress.value = savedUserAddress
+            console.log('恢复会话ID:', currentSessionId.value)
+        }
+    }
+})
+
+// 保存会话ID到localStorage
+const saveSessionId = () => {
+    // 只有登录用户才保存会话ID
+    if (currentSessionId.value && userStore.isLoggedIn) {
+        localStorage.setItem('ai_session_id', currentSessionId.value)
+    }
+}
+
+// 清理会话ID和聊天记录
+const clearSessionAndChat = () => {
+    currentSessionId.value = ''
+    localStorage.removeItem('ai_session_id')
+    chatList.value = [
+        {
+            date: '05-04',
+            content: '你好，请问哪些症状呢？',
+            status: 0,
+            type: 0,
+            file: {
+                type: '',
+                url: '',
+            }
+        }
+    ]
+    console.log('清理会话和聊天记录')
+}
 
 // 跳转我的 -> 我的健康档案
 const toDashboard = ()=> {  
@@ -405,16 +498,24 @@ const onSend = async (keywords?: string) => {
     isLoading.value = true
     
     try {
-        // 构建完整的请求参数
-        const request = {
-            userId: 1, // 这里应该使用实际的用户ID
-            sessionId: 'ai-chat-session', // 这里应该使用实际的会话ID
-            modelName: 'gpt-3.5-turbo', // 默认模型，可以根据需要调整
+        // 构建请求参数，只有登录用户才发送会话ID
+        const request: any = {
             promptText: userMessage,
             extraParams: {
                 context: 'ai_health_consultation' // AI健康咨询上下文
             }
         };
+
+        // 只有登录用户才添加会话ID
+        if (userStore.isLoggedIn && currentSessionId.value) {
+            request.sessionId = currentSessionId.value
+        } else if (userStore.isLoggedIn && !currentSessionId.value) {
+            // 登录用户但没有会话ID，生成一个
+            currentSessionId.value = generateSessionId()
+            saveSessionId()
+            request.sessionId = currentSessionId.value
+        }
+        // 未登录用户不发送sessionId
 
         // 调用流式聊天接口
         await chatStream(

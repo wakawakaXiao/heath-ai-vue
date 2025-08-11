@@ -218,26 +218,27 @@ export function stream(url, data = {}, onMessage, onError, onComplete) {
 }
 
 /**
- * 构建用户请求参数，自动添加用户ID
+ * 构建用户请求参数，自动添加用户ID（如果用户已登录）
  * @param {Object} request - 原始请求参数
- * @returns {Object} 包含用户ID的完整请求参数
+ * @returns {Object} 请求参数，登录用户会包含用户ID
  */
 export function buildUserRequest(request) {
   // 从localStorage获取用户ID（避免循环依赖）
   const userId = localStorage.getItem('auth_user_id');
   
-  if (!userId) {
-    throw new Error('用户未登录，请先登录');
-  }
-  
   // 确保request是对象
   const requestData = request || {};
   
-  // 自动添加用户ID，如果请求中已有则使用请求中的值
-  return {
-    ...requestData,
-    userId: requestData.userId || parseInt(userId)
-  };
+  // 如果用户已登录且有用户ID，则添加用户ID
+  if (userId) {
+    return {
+      ...requestData,
+      userId: requestData.userId || parseInt(userId)
+    };
+  }
+  
+  // 如果用户未登录，直接返回原始请求参数，不添加用户ID
+  return requestData;
 }
 
 // 导出axios实例，以便需要时直接使用
