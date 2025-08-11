@@ -263,11 +263,11 @@
 
                                 <div class="flex-sub" style="overflow: auto;">
                                     <div style="padding: 20px; font-size: 14px;">
-                                        <div v-for="i in 10" class="flex flex-direction align-start"
+                                        <div v-for="(item, i) in historyList" :key="i" class="flex flex-direction align-start"
                                             style="margin-bottom: 20px;">
-                                            <div style="color: #A6AFD4; margin-bottom: 4px;">05-04</div>
+                                            <div style="color: #A6AFD4; margin-bottom: 4px;">{{ item.date }}</div>
                                             <div style="background-color: #2B3145; padding: 10px; border-radius: 12px;">
-                                                感冒发烧吃什么药？感冒发烧吃什么药？
+                                                {{ item.content }}
                                             </div>
                                         </div>
                                     </div>
@@ -316,6 +316,17 @@ const isMobile = computed(() => {
     const storeage = localStorage.getItem('isMobile') as string
     return JSON.parse(storeage)?.value
 })
+
+
+// 历史会话列表
+const historyList = ref([
+    {
+        date: '05-04',
+        content: '感冒发烧吃什么药？感冒发烧吃什么药？',
+    }
+])
+
+
 
 // 会话ID管理
 const currentSessionId = ref<string>('')
