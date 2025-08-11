@@ -266,11 +266,22 @@
 
                                 <div class="flex-sub" style="overflow: auto;">
                                     <div style="padding: 20px; font-size: 14px;">
-                                        <div v-for="(item, i) in historyList" :key="i" class="flex flex-direction align-start"
-                                            style="margin-bottom: 20px;">
-                                            <div style="color: #A6AFD4; margin-bottom: 4px;">{{ item.date }}</div>
-                                            <div style="background-color: #2B3145; padding: 10px; border-radius: 12px;">
-                                                {{ item.content }}
+                                        <div v-if="historyList.length === 0" style="text-align: center; color: #A6AFD4; padding: 40px 0;">
+                                            暂无历史对话记录
+                                        </div>
+                                        <div v-else v-for="(item, i) in historyList" :key="i" class="flex flex-direction align-start"
+                                            style="margin-bottom: 20px; cursor: pointer;" @click="restoreSession(item)">
+                                            <div style="color: #A6AFD4; margin-bottom: 4px;">
+                                                {{ item.date }}
+                                                <span v-if="item.messageCount" style="font-size: 12px; margin-left: 8px;">
+                                                    ({{ item.messageCount }}条消息)
+                                                </span>
+                                            </div>
+                                            <div style="background-color: #2B3145; padding: 10px; border-radius: 12px; width: 100%;">
+                                                <div style="margin-bottom: 5px;">{{ item.content }}</div>
+                                                <div v-if="item.firstResponseText" style="font-size: 12px; color: #A6AFD4; opacity: 0.8;">
+                                                    AI: {{ item.firstResponseText.length > 50 ? item.firstResponseText.substring(0, 50) + '...' : item.firstResponseText }}
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -308,7 +319,7 @@
 import ai001 from '@/assets/images/ai/ai001.png'
 import { ElMessage } from 'element-plus'
 // @ts-ignore
-import { chatStream } from '@/api/llm.js'
+import { chatStream, queryUserChatSessions } from '@/api/llm.js'
 import router from '@/router'
 import { useUserStore } from '@/store/user.js'
 
@@ -327,16 +338,98 @@ const isMobile = computed(() => {
 // const abc = ref(aaa)
 
 // 历史会话列表
-const historyList = ref([
+const historyList = ref<Array<{
+    date: string;
+    content: string;
+    sessionId: string;
+    createTime: Date | null;
+    updateTime: Date | null;
+    messageCount: number | null;
+    firstMessageId: number | null;
+    firstResponseText: string | null;
+    firstModelName: string | null;
+    firstSource: string | null;
+}>>([
     {
         date: '05-04',
         content: '感冒发烧吃什么药？感冒发烧吃什么药？',
+        sessionId: '',
+        createTime: null,
+        updateTime: null,
+        messageCount: null,
+        firstMessageId: null,
+        firstResponseText: null,
+        firstModelName: null,
+        firstSource: null
     }, {
         date: '05-04',
         content: '感冒发烧吃什么药？感冒发烧吃什么药？',
+        sessionId: '',
+        createTime: null,
+        updateTime: null,
+        messageCount: null,
+        firstMessageId: null,
+        firstResponseText: null,
+        firstModelName: null,
+        firstSource: null
     }, 
 ])
 
+// 查询用户会话列表
+const fetchUserChatSessions = async () => {
+    if (!userStore.isLoggedIn || !userStore.userId) {
+        console.log('用户未登录或无用户ID，跳过会话查询')
+        return
+    }
+    
+    try {
+        console.log('开始查询用户会话列表，用户ID:', userStore.userId)
+        const sessions = await queryUserChatSessions(userStore.userId, 10)
+        
+        if (sessions && Array.isArray(sessions)) {
+            // 转换后端数据格式为前端需要的格式
+            historyList.value = sessions.map(session => ({
+                date: session.sessionCreateTime ? new Date(session.sessionCreateTime).toLocaleDateString('zh-CN', { month: '2-digit', day: '2-digit' }) : '未知',
+                content: session.firstPromptText || '无内容',
+                sessionId: session.sessionId,
+                createTime: session.sessionCreateTime,
+                updateTime: session.sessionUpdateTime,
+                messageCount: session.messageCount,
+                firstMessageId: session.firstMessageId,
+                firstResponseText: session.firstResponseText,
+                firstModelName: session.firstModelName,
+                firstSource: session.firstSource
+            }))
+            console.log('获取用户会话列表成功，共', historyList.value.length, '条记录')
+        } else {
+            console.log('用户会话列表为空或格式不正确')
+            historyList.value = []
+        }
+    } catch (error) {
+        console.error('获取用户会话列表失败:', error)
+        // 不显示错误消息，避免影响用户体验
+        historyList.value = []
+    }
+}
+
+// 恢复选中的历史会话
+const restoreSession = (session: any) => {
+    if (!session.sessionId) {
+        ElMessage.warning('会话ID无效')
+        return
+    }
+    
+    // 设置当前会话ID
+    userStore.aiSessionId = session.sessionId
+    
+    // 显示成功消息
+    ElMessage.success(`已切换到会话: ${session.content.substring(0, 20)}...`)
+    
+    // 关闭历史对话窗口
+    HistoryChatVisbile.value = false
+    
+    console.log('恢复会话:', session.sessionId)
+}
 
 
 // 会话ID管理
@@ -358,6 +451,11 @@ watch(() => userStore.isLoggedIn, (newStatus) => {
     if (newStatus) {
         // 用户登录，检查是否需要生成新的会话ID
         checkAndUpdateSessionId()
+        // 查询用户会话列表
+        fetchUserChatSessions()
+    } else {
+        // 用户退出登录，清空历史会话列表
+        historyList.value = []
     }
 }, { immediate: true })
 
@@ -366,6 +464,8 @@ onMounted(() => {
     // 只有登录用户才需要检查会话ID
     if (userStore.isLoggedIn) {
         checkAndUpdateSessionId()
+        // 查询用户会话列表
+        fetchUserChatSessions()
     }
 })
 
@@ -531,6 +631,11 @@ const onSend = async (keywords?: string) => {
                 isLoading.value = false
                 isSending.value = false
                 scrollTo()
+                
+                // 如果是登录用户，更新历史会话列表
+                if (userStore.isLoggedIn) {
+                    fetchUserChatSessions()
+                }
             }
         )
     } catch (error) {

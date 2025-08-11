@@ -1,4 +1,5 @@
-import { stream, buildUserRequest } from '../utils/request.js';
+import { stream, buildUserRequest, get } from '../utils/request.js';
+import { useUserStore } from '../store/user.js';
 
 // 后端LLM服务根路径
 const LLM_BASE_URL = '/llm';
@@ -55,13 +56,12 @@ export function chatCompletion(request, onMessage, onError, onComplete) {
  */
 export function getUserAuthStatus() {
   try {
-    const userId = localStorage.getItem('auth_user_id');
-    const token = localStorage.getItem('auth_token');
-    const address = localStorage.getItem('auth_address');
+    // 使用 userStore 而不是直接访问 localStorage
+    const userStore = useUserStore()
     
     return {
-      isLoggedIn: !!(userId && token && address),
-      userId: userId ? parseInt(userId) : null
+      isLoggedIn: userStore.isLoggedIn,
+      userId: userStore.userInfo.userId
     };
   } catch (error) {
     return {
@@ -73,23 +73,23 @@ export function getUserAuthStatus() {
 }
 
 /**
- * 查询用户所有聊天会话的记录
+ * 查询用户会话列表
  * @param {number} userId - 用户ID
- * @param {number} limit - 查询条数限制，默认20条，最大100条
- * @returns {Promise<Array>} 返回聊天记录列表
+ * @param {number} limit - 查询条数限制，默认10条，最大50条
+ * @returns {Promise<Array>} 返回会话列表，每个会话包含第一条消息
  */
-export function queryUserAllChatSessions(userId, limit = 20) {
+export function queryUserChatSessions(userId, limit = 10) {
   try {
     // 参数校验
     if (!userId) {
       return Promise.reject(new Error('用户ID不能为空'));
     }
-    if (limit && (limit <= 0 || limit > 100)) {
-      return Promise.reject(new Error('查询条数限制必须在1-100之间'));
+    if (limit && (limit <= 0 || limit > 50)) {
+      return Promise.reject(new Error('查询条数限制必须在1-50之间'));
     }
     
     const params = { limit };
-    return get(`${LLM_BASE_URL}/chat/session/${userId}`, params);
+    return get(`/llm/chat/session/${userId}`, params);
   } catch (error) {
     return Promise.reject(error);
   }
