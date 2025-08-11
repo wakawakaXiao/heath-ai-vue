@@ -15,6 +15,7 @@ import ElementPlus from 'element-plus'
 
 import router from '@/router'
 import { createPinia } from 'pinia'
+import { useUserStore } from '@/store/user.js'
 
 import { createApp } from 'vue'
 import App from './App.vue'
@@ -35,6 +36,11 @@ app.use(VCalendar)
 app.use(pinia)
 app.use(router)
 app.use(ElementPlus)
+
+// 初始化用户状态
+const userStore = useUserStore()
+userStore.init()
+
 app.mount('#app')
 
 
