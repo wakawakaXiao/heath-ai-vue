@@ -66,6 +66,20 @@ export default defineConfig({
         exclude: ['@irys/query', '@irys/bundles']
     },
     server: {
+		host: '0.0.0.0',
+		allowedHosts: [
+		    'localhost',
+		    '127.0.0.1',
+		    '56.155.135.199',
+		    '.serveo.net',  // 以点开头表示允许所有子域名
+		    '.ngrok.io',
+		    '.trycloudflare.com'
+		],
+		cors: true,
+		headers: {
+			'Cross-Origin-Embedder-Policy': 'credentialless',
+			'Cross-Origin-Opener-Policy': 'same-origin'
+		},
         proxy: {
             '/api/v1': {
                 target: 'http://56.155.135.199:8080',
