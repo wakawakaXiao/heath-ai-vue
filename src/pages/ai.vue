@@ -502,7 +502,7 @@ const toDashboard = ()=> {
 const words = ref(route.query.keywords)
 const chatList = ref([
     {
-        date: '05-04',
+        date: new Date().toLocaleDateString('zh-CN', { month: '2-digit', day: '2-digit' }),
         // content: '你好，请问哪些症状呢？',
         content: '你好，请问哪些症状呢？',
 		status: 0,
