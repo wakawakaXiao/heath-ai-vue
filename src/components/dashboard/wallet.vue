@@ -13,26 +13,44 @@
         <div v-if="isMobile" style="width: 90%; margin: 0 auto; display: flex; flex-direction: column; ">
             <div class="flex justify-between align-center" style="font-size: 28px; font-weight: bold; line-height: 56px;">
                 <div>钱包明细</div>
-                <!-- <div>
-                    <el-button round class="ex-button">新增</el-button>         
-                </div> -->
+                <div>
+                    <el-button round class="ex-button" @click="refreshData" :loading="pageData.loading">
+                        刷新
+                    </el-button>         
+                </div>
             </div>
 
             <div class="flex flex-direction align-center"
                 style="height: auto; background-color: #111120; border-radius: 15px; padding: 20px; box-sizing: border-box; border: 1px solid #555;">
 
-                <el-table :data="tableData" :border="false" size="large" :height="300" style="width: 100%">
-                    <el-table-column label="收支类型" prop="a" />
-                    <el-table-column label="金额" prop="b" />
-                    <el-table-column label="时间" prop="c" />
-                    <el-table-column label="余额" prop="d" />
+                <el-table :data="tableData" :border="false" size="large" :height="300" style="width: 100%" v-loading="pageData.loading">
+                    <el-table-column label="收支类型" prop="a" sortable />
+                    <el-table-column label="金额" prop="b" sortable />
+                    <el-table-column label="时间" prop="c" sortable />
+                    <el-table-column label="余额" prop="d" sortable />
+                    
+                    <template #empty>
+                        <div style="text-align: center; color: #999; padding: 20px;">
+                            {{ pageData.loading ? '加载中...' : '暂无交易记录' }}
+                        </div>
+                    </template>
                 </el-table>
 
-                <!-- <div class="flex align-center" style="padding-top: 30px;">
-                    <div style="font-size: 14px; color: #595959; margin-right: 30px;">共 233 条数据 </div>
+                <div class="flex align-center" style="padding-top: 30px;">
+                    <div style="font-size: 14px; color: #595959; margin-right: 30px;">共 {{ pageData.total }} 条数据 </div>
 
-                    <el-pagination background layout="prev, pager, next" :total="50" />
-                </div> -->
+                    <el-pagination 
+                        background 
+                        layout="total, sizes, prev, pager, next" 
+                        :total="pageData.total"
+                        :current-page="pageData.page"
+                        :page-size="pageData.size"
+                        :page-sizes="[10, 20, 50]"
+                        @current-change="handlePageChange"
+                        @size-change="handleSizeChange"
+                        :disabled="pageData.loading"
+                    />
+                </div>
             </div>
         </div>
 
@@ -40,25 +58,43 @@
         <div v-else style="width: 100%; display: flex; flex-direction: column; ">
             <div class="flex justify-between align-center" style="font-size: 20px; font-weight: bold; line-height: 56px;">
                 <div>钱包明细</div>
-                <!-- <div>
-                    <el-button round class="ex-button">新增</el-button>         
-                </div> -->
+                <div>
+                    <el-button round class="ex-button" @click="refreshData" :loading="pageData.loading">
+                        刷新
+                    </el-button>         
+                </div>
             </div>
 
             <div class="flex flex-direction align-center"
                 style="height: auto; background-color: #111120; border-radius: 15px; padding: 20px; box-sizing: border-box; border: 1px solid #555;">
 
-                <el-table :data="tableData" :border="false" :height="300" style="width: 100%">
-                    <el-table-column label="收支类型" prop="a" />
-                    <el-table-column label="金额" prop="b" />
-                    <el-table-column label="时间" prop="c" />
-                    <el-table-column label="余额" prop="d" />
+                <el-table :data="tableData" :border="false" :height="300" style="width: 100%" v-loading="pageData.loading">
+                    <el-table-column label="收支类型" prop="a" sortable />
+                    <el-table-column label="金额" prop="b" sortable />
+                    <el-table-column label="时间" prop="c" sortable />
+                    <el-table-column label="余额" prop="d" sortable />
+                    
+                    <template #empty>
+                        <div style="text-align: center; color: #999; padding: 20px;">
+                            {{ pageData.loading ? '加载中...' : '暂无交易记录' }}
+                        </div>
+                    </template>
                 </el-table>
 
                 <div class="flex align-center" style="padding-top: 30px;">
-                    <div style="font-size: 14px; color: #595959; margin-right: 30px;">共 233 条数据 </div>
+                    <div style="font-size: 14px; color: #595959; margin-right: 30px;">共 {{ pageData.total }} 条数据 </div>
 
-                    <el-pagination background layout="prev, pager, next" :total="50" />
+                    <el-pagination 
+                        background 
+                        layout="total, sizes, prev, pager, next" 
+                        :total="pageData.total"
+                        :current-page="pageData.page"
+                        :page-size="pageData.size"
+                        :page-sizes="[10, 20, 50]"
+                        @current-change="handlePageChange"
+                        @size-change="handleSizeChange"
+                        :disabled="pageData.loading"
+                    />
                 </div>
             </div>
         </div>
@@ -66,28 +102,125 @@
 </template>
 
 <script setup lang="ts">
+import { ref, reactive, computed, onMounted } from 'vue'
+import { useUserStore } from '../../store/user.js'
+import { getTransactionRecords } from '../../api/payment.js'
+
+const userStore = useUserStore()
+
 const isMobile = computed(() => {
     const storeage = localStorage.getItem('isMobile') as string
     return JSON.parse(storeage)?.value
 })
 
+// 分页数据
 const pageData = reactive({
     page: 1,
-
+    size: 10,
+    total: 0,
+    loading: false
 })
 
-const tableData = [
-    {
-        a: '收入',
-        b: '233',
-        c: '2025-12-12',
-        d: '2233',
-    },
-]
-
-for (let i = 0; i < 10; i++) {
-    tableData.push(tableData[i])
+// 表格数据类型定义
+interface TableRow {
+    a: string
+    b: string
+    c: string
+    d: string
 }
+
+// 表格数据
+const tableData = ref<TableRow[]>([])
+
+// 获取交易记录
+const fetchTransactionRecords = async (retryCount = 0) => {
+    if (!userStore.isLoggedIn || !userStore.userId) {
+        console.warn('用户未登录，无法获取交易记录')
+        return
+    }
+
+    try {
+        pageData.loading = true
+        const params = {
+            page: pageData.page,
+            size: pageData.size,
+            userId: userStore.userId
+        }
+        
+        const response = await getTransactionRecords(params)
+        
+        if (response && response.records) {
+            // 转换数据格式以匹配表格列
+            tableData.value = response.records.map((record: any) => ({
+                a: record.transactionType === 'INCOME' ? '收入' : '支出',
+                b: record.amount?.toFixed(2) || '0.00',
+                c: formatDate(record.createTime),
+                d: record.balanceAfter?.toFixed(2) || '0.00'
+            }))
+            
+            pageData.total = response.total || 0
+        } else {
+            // 如果响应数据格式不正确，显示空数据
+            tableData.value = []
+            pageData.total = 0
+        }
+    } catch (error: unknown) {
+        console.error('获取交易记录失败:', error)
+        
+        // 如果是网络错误且重试次数少于3次，则重试
+        if (retryCount < 3 && error instanceof Error && error.message?.includes('网络')) {
+            console.log(`重试获取交易记录，第${retryCount + 1}次`)
+            setTimeout(() => {
+                fetchTransactionRecords(retryCount + 1)
+            }, 1000 * (retryCount + 1)) // 递增延迟
+            return
+        }
+        
+        // 如果API调用失败，显示空数据
+        tableData.value = []
+        pageData.total = 0
+        
+        // 可以在这里添加错误提示
+        // ElMessage.error('获取交易记录失败，请稍后重试')
+    } finally {
+        pageData.loading = false
+    }
+}
+
+// 格式化日期
+const formatDate = (dateString: string | null | undefined): string => {
+    if (!dateString) return ''
+    try {
+        const date = new Date(dateString)
+        return date.toLocaleDateString('zh-CN')
+    } catch (error) {
+        return dateString
+    }
+}
+
+// 处理分页变化
+const handlePageChange = (page: number): void => {
+    pageData.page = page
+    fetchTransactionRecords()
+}
+
+// 处理每页大小变化
+const handleSizeChange = (size: number): void => {
+    pageData.size = size
+    pageData.page = 1 // 重置到第一页
+    fetchTransactionRecords()
+}
+
+// 刷新数据
+const refreshData = (): void => {
+    pageData.page = 1 // 重置到第一页
+    fetchTransactionRecords()
+}
+
+// 组件挂载时获取数据
+onMounted(() => {
+    fetchTransactionRecords()
+})
 
 </script>
 
