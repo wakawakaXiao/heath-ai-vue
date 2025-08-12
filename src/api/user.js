@@ -1,5 +1,6 @@
 import {
-	post
+	post,
+	get
 } from '../utils/request.js';
 
 // 用户服务根路径
@@ -43,4 +44,14 @@ export function login(address, chain, nonce, signature, inviteCode = null) {
 	}
 
 	return post(`${USER_BASE_URL}/login`, loginData);
+}
+
+/**
+ * 查询被邀请用户列表
+ * 
+ * @param {number} userId - 邀请人用户ID
+ * @returns {Promise<Array>} 被邀请用户列表
+ */
+export function getInvitedUsers(userId) {
+	return get(`${USER_BASE_URL}/invited-users/${userId}`);
 }

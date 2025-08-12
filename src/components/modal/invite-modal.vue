@@ -95,22 +95,12 @@
 	import { Search } from '@element-plus/icons-vue'
 	import { useUserStore } from '@/store/user.js'
 	import { ElMessage } from 'element-plus'
+	import { getInvitedUsers } from '@/api/user.js'
 
 	const userStore = useUserStore()
 
 	const percentage = ref<number>(80)
-	const tableData = [
-		{
-			a: 'wdwkqkqlqliqiwqwiqiuiwensjna',
-			b: '激活',
-		}, {
-			a: 'wdwkqkqlqliqiwqwiqiuiwensjna',
-			b: '激活',
-		}, {
-			a: 'wdwkqkqlqliqiwqwiqiuiwensjna',
-			b: '激活',
-		},
-	]
+	const tableData = ref<Array<{a: string, b: string}>>([])
 
 	// 计算属性：用户自己的邀请码（用于分享）
 	const userInviteCode = computed(() => userStore.getMyInviteCode())
@@ -142,6 +132,31 @@ const displayInviteLink = computed(() => {
 
 	// 复制状态
 	const copyLoading = ref(false)
+
+	// 获取被邀请用户列表
+	const fetchInvitedUsers = async () => {
+		if (!userStore.isLoggedIn || !userStore.userId) {
+			console.log('用户未登录或无用户ID，无法获取被邀请用户列表')
+			return
+		}
+
+		try {
+			const invitedUsers = await getInvitedUsers(userStore.userId)
+			if (invitedUsers && Array.isArray(invitedUsers)) {
+				// 将后端数据转换为表格需要的格式
+				tableData.value = invitedUsers.map(user => ({
+					a: user.walletAddress || '未知地址',
+					b: user.isMember ? '激活' : '未激活'
+				}))
+			} else {
+				tableData.value = []
+			}
+		} catch (error) {
+			console.error('获取被邀请用户列表失败:', error)
+			ElMessage.error('获取被邀请用户列表失败')
+			tableData.value = []
+		}
+	}
 
 	// 复制邀请链接到剪贴板
 	const copyInviteLink = async () => {
@@ -185,6 +200,8 @@ const displayInviteLink = computed(() => {
 
 	const show = () => {
 		visible.value = true
+		// 显示模态框时获取被邀请用户列表
+		fetchInvitedUsers()
 	}
 
 	const hide = () => {
