@@ -8,330 +8,333 @@
  * 
 -->
 <template>
-    <div v-if="isMobile" class="mobile-bar">
+	<div v-if="isMobile" class="mobile-bar">
 
-        <div class="flex align-center">
-            <img :src="Logo" alt="" :width="72" :height="28" class="margin-right-xs">
-            <span class="text-bold" style="font-size: 24px;">HEALTH N</span>
-        </div>
+		<div class="flex align-center">
+			<img :src="Logo" alt="" :width="72" :height="28" class="margin-right-xs">
+			<span class="text-bold" style="font-size: 24px;">HEALTH N</span>
+		</div>
 
-        <div>
-            <el-dropdown>
-                <el-icon :size="30" style="color: #FFF;"><MoreFilled /></el-icon>
+		<div>
+			<el-dropdown>
+				<el-icon :size="30" style="color: #FFF;">
+					<MoreFilled />
+				</el-icon>
 
-                <template #dropdown>
-                    <el-dropdown-menu >
-                        <el-dropdown-item v-for="(nav, i) in navList" :key="i" @click="onNav(nav, i)">
-                            {{ nav.title }}
-                        </el-dropdown-item>
-                    </el-dropdown-menu>
-                </template>
-            </el-dropdown>
-        </div>
-    </div>
+				<template #dropdown>
+					<el-dropdown-menu>
+						<el-dropdown-item v-for="(nav, i) in navList" :key="i" @click="onNav(nav, i)">
+							{{ nav.title }}
+						</el-dropdown-item>
+					</el-dropdown-menu>
+				</template>
+			</el-dropdown>
+		</div>
+	</div>
 
 
-    <div v-else class="flex align-center justify-between text-white" style="height: 100%; width: 1520px; margin: 0 auto;">
-        <div class="flex align-center">
-            <img :src="Logo" alt="" :width="75" :height="32" class="margin-right-xs">
-            <span class="text-bold">HEALTH N</span>
-        </div>
+	<div v-else class="flex align-center justify-between text-white"
+		style="height: 100%; width: 1520px; margin: 0 auto;">
+		<div class="flex align-center">
+			<img :src="Logo" alt="" :width="75" :height="32" class="margin-right-xs">
+			<span class="text-bold">HEALTH N</span>
+		</div>
 
-        <div class="flex-sub flex justify-center">
-            <div class=" flex align-center justify-between" style="width: 425px;">
-                <el-button v-for="(nav, i) in navList" :key="i" round :class="['nav-btn', active == i ? 'button-shadow' : '']"
-                    @click="onNav(nav, i)">{{ nav.title }}</el-button>
-            </div>
-        </div>
+		<div class="flex-sub flex justify-center">
+			<div class=" flex align-center justify-between" style="width: 425px;">
+				<el-button v-for="(nav, i) in navList" :key="i" round
+					:class="['nav-btn', active == i ? 'button-shadow' : '']"
+					@click="onNav(nav, i)">{{ nav.title }}</el-button>
+			</div>
+		</div>
 
-        <div class="flex align-center">
-            <el-dropdown style="margin-right: 30px;">
-                <div class="text-white flex align-center">
-                    <span style="margin-right: 4px;">CN</span>
-                    <el-icon :size="16">
-                        <arrow-down />
-                    </el-icon>
-                </div>
+		<div class="flex align-center">
+			<el-dropdown style="margin-right: 30px;">
+				<div class="text-white flex align-center">
+					<span style="margin-right: 4px;">CN</span>
+					<el-icon :size="16">
+						<arrow-down />
+					</el-icon>
+				</div>
 
-                <template #dropdown>
-                    <el-dropdown-menu>
-                        <el-dropdown-item>中文</el-dropdown-item>
-                        <el-dropdown-item>英文</el-dropdown-item>
-                    </el-dropdown-menu>
-                </template>
-            </el-dropdown>
+				<template #dropdown>
+					<el-dropdown-menu>
+						<el-dropdown-item>中文</el-dropdown-item>
+						<el-dropdown-item>英文</el-dropdown-item>
+					</el-dropdown-menu>
+				</template>
+			</el-dropdown>
 
-            <div style="margin-right: 20px;">
-                <img :src="Icon02" :width="24" alt="">
-            </div>
+			<div style="margin-right: 20px;">
+				<img :src="Icon02" :width="24" alt="">
+			</div>
 
-            <el-button round style="margin-right: 10px;">代币购买</el-button>
-            <el-button 
-                v-if="!userStore.isLoggedIn" 
-                round 
-                class="ex-button" 
-                @click="handleWalletLogin"
-            >
-                钱包登录
-            </el-button>
-            <el-button 
-                v-else 
-                round 
-                class="wallet-info-button" 
-                @click="handleShowWallet"
-            >
-                钱包信息
-            </el-button>
-        </div>
+			<el-button round style="margin-right: 10px;">代币购买</el-button>
+			<el-button v-if="!userStore.isLoggedIn" round class="ex-button" @click="handleWalletLogin">
+				钱包登录
+			</el-button>
+			<el-button v-else round class="wallet-info-button" @click="handleShowWallet">
+				钱包信息
+			</el-button>
+		</div>
 
-        <LoginModal ref="LoginModalRef" />
-    </div>
+		<LoginModal ref="LoginModalRef" />
+	</div>
 </template>
 
 <script setup lang="ts">
-import Logo from '@/assets/images/logo.png'
-import Icon02 from '@/assets/images/icon02.png'
-import { computed, onMounted, onUnmounted, ref } from 'vue';
-import { ElMessage } from 'element-plus';
-import router from '@/router';
-import { useUserStore } from '../store/user.js';
-import { loginWallet, openWallet, logoutWallet, initWalletMonitor, onWalletStatusChange, offWalletStatusChange } from '../utils/reown.js';
-import { getChallenge, login } from '../api/user.js';
-import { SignatureUtils } from '../utils/signature.js';
-import LoginModal from '../components/modal/login-modal.vue';
+	import Logo from '@/assets/images/logo.png'
+	import Icon02 from '@/assets/images/icon02.png'
+	import { computed, onMounted, onUnmounted, ref } from 'vue';
+	import { ElMessage } from 'element-plus';
+	import router from '@/router';
+	import { useUserStore } from '../store/user.js';
+	import { loginWallet, openWallet, logoutWallet, initWalletMonitor, onWalletStatusChange, offWalletStatusChange } from '../utils/reown.js';
+	import { getChallenge, login } from '../api/user.js';
+	import { SignatureUtils } from '../utils/signature.js';
+	import LoginModal from '../components/modal/login-modal.vue';
 
-const storage = computed(()=> {
-    const sg = sessionStorage.getItem('nav') as string
-    return JSON.parse(sg)?.value || 0
-}) 
-
-
-const active = ref(storage.value)
-const navList = ref([
-    {
-        title: '首页',
-        path: '/',
-    }, {
-        title: '在线问诊',
-        path: '/ai',
-    }, {
-        title: '中医板块',
-        path: '/chinese-medicine',
-    }, {
-        title: '我的',
-        path: '/dashboard',
-    },
-])
-
-const onNav = (nav: any, index: number) => {
-    active.value = index
-
-    sessionStorage.setItem('nav', JSON.stringify({
-        value: active.value
-    }))
-
-    router.push({
-        path: nav.path
-    })
-}
-
-const isMobile = computed(()=> {
-    const storeage = localStorage.getItem('isMobile') as string
-    return JSON.parse(storeage)?.value
-})
+	const storage = computed(() => {
+		const sg = sessionStorage.getItem('nav') as string
+		return JSON.parse(sg)?.value || 0
+	})
 
 
-const userStore = useUserStore()
+	const active = ref(storage.value)
+	const navList = ref([
+		{
+			title: '首页',
+			path: '/',
+		}, {
+			title: '在线问诊',
+			path: '/ai',
+		}, {
+			title: '中医板块',
+			path: '/chinese-medicine',
+		}, {
+			title: '我的',
+			path: '/dashboard',
+		},
+	])
 
-// 钱包状态变化处理函数
-const handleWalletStatusChange = (status) => {
-    console.log('🔄 检测到钱包状态变化:', status);
-    
-    // 如果钱包断开连接且用户之前是登录状态
-    if (!status.isConnected && status.wasConnected && userStore.isLoggedIn) {
-        console.log('🚪 用户退出钱包，清除登录状态');
-        userStore.logout();
-    }
-}
+	const onNav = (nav : any, index : number) => {
+		active.value = index
 
-onMounted(() => {
-    userStore.init()
-    
-    // 初始化钱包监控
-    try {
-        initWalletMonitor()
-        // 添加钱包状态变化监听器
-        onWalletStatusChange(handleWalletStatusChange)
-    } catch (error) {
-        console.error('❌ 钱包监控初始化失败:', error)
-    }
-})
+		sessionStorage.setItem('nav', JSON.stringify({
+			value: active.value
+		}))
 
-onUnmounted(() => {
-    // 清理监听器
-    offWalletStatusChange(handleWalletStatusChange)
-})
+		router.push({
+			path: nav.path
+		})
+	}
 
-// 钱包登录按钮点击
-const handleWalletLogin = async () => {
-    let walletAddress: string | null = null;
-    
-    try {
-        // 调用钱包登录
-        walletAddress = await loginWallet();
-        
-        if (!walletAddress) {
-            throw new Error('钱包连接失败');
-        }
-        
-        // 获取后台challenge
-        const challenge = await getChallenge(walletAddress, 'solana');
-        
-        // 生成签名
-        const signature = SignatureUtils.signLoginRequest(walletAddress, 'solana', challenge.nonce);
-        
-        // 后台登录
-        const loginResponse = await login(walletAddress, 'solana', challenge.nonce, signature);
-        
-        if (loginResponse.success) {
-            // 记录到user store
-            userStore.setLogin(walletAddress, loginResponse.token, loginResponse.userId);
-            // 显示登录成功提示
-            ElMessage.success('钱包登录成功！');
-        } else {
-            throw new Error(loginResponse.message || '后台认证失败');
-        }
-    } catch (error) {
-        console.error('❌ 钱包登录失败:', error);
-        
-        const errorMessage = (error as any)?.message || '';
-        const errorStatus = (error as any)?.status || 0;
-        
-        // 显示用户友好的错误提示
-        let userMessage = '登录失败，请重试';
-        
-        if (errorMessage.includes('连接超时') || errorMessage.includes('超时')) {
-            userMessage = '钱包连接超时，请重试';
-        } else if (errorMessage.includes('challenge') || errorMessage.includes('挑战')) {
-            userMessage = '获取登录凭证失败，请稍后重试';
-        } else if (errorMessage.includes('签名') || errorMessage.includes('signature')) {
-            userMessage = '签名验证失败，请重试';
-        } else if (errorMessage.includes('认证') || errorMessage.includes('后台')) {
-            userMessage = '服务器认证失败，请稍后重试';
-        } else if (errorMessage.includes('网络') || errorStatus >= 500) {
-            userMessage = '网络连接异常，请检查网络后重试';
-        } else if (errorStatus === 401) {
-            userMessage = '身份验证失败，请重试';
-        } else if (errorStatus === 403) {
-            userMessage = '权限不足，请联系管理员';
-        } else if (errorStatus >= 400 && errorStatus < 500) {
-            userMessage = '请求参数错误，请重试';
-        } else if (errorMessage.includes('用户取消') || errorMessage.includes('cancelled')) {
-            userMessage = '用户取消登录';
-        }
-        
-        // 显示错误提示
-        ElMessage.error(userMessage);
-        
-        // 如果钱包已连接但后台服务失败，则退出钱包登录
-        if (walletAddress) {
-            const isBackendError = 
-                errorMessage.includes('challenge') || 
-                errorMessage.includes('登录') || 
-                errorMessage.includes('认证') ||
-                errorMessage.includes('后台') ||
-                errorMessage.includes('失败') ||
-                errorMessage.includes('错误') ||
-                errorStatus >= 400; // HTTP错误状态码
-            
-            if (isBackendError) {
-                console.log('🔄 检测到后台服务错误，正在退出钱包登录...');
-                try {
-                    await logoutWallet();
-                    console.log('✅ 已自动退出钱包登录');
-                } catch (logoutError) {
-                    console.error('❌ 自动退出钱包失败:', logoutError);
-                }
-            } else {
-                console.log('ℹ️ 钱包连接成功但存在其他错误，保持钱包连接状态');
-            }
-        }
-    }
-}
+	const isMobile = computed(() => {
+		const storeage = localStorage.getItem('isMobile') as string
+		return JSON.parse(storeage)?.value
+	})
 
-// 显示钱包信息按钮点击
-const handleShowWallet = async () => {
-    try {
-        await openWallet();
-    } catch (error) {
-        console.error('❌ 打开钱包失败:', error);
-        ElMessage.error('打开钱包界面失败，请重试');
-    }
-}
 
+	const userStore = useUserStore()
+
+	// 钱包状态变化处理函数
+	const handleWalletStatusChange = (status) => {
+		console.log('🔄 检测到钱包状态变化:', status);
+
+		// 如果钱包断开连接且用户之前是登录状态
+		if (!status.isConnected && status.wasConnected && userStore.isLoggedIn) {
+			console.log('🚪 用户退出钱包，清除登录状态');
+			userStore.logout();
+		}
+	}
+
+	onMounted(() => {
+		userStore.init()
+
+		// 初始化钱包监控
+		try {
+			initWalletMonitor()
+			// 添加钱包状态变化监听器
+			onWalletStatusChange(handleWalletStatusChange)
+		} catch (error) {
+			console.error('❌ 钱包监控初始化失败:', error)
+		}
+	})
+
+	onUnmounted(() => {
+		// 清理监听器
+		offWalletStatusChange(handleWalletStatusChange)
+	})
+
+	// 钱包登录按钮点击
+	const handleWalletLogin = async () => {
+		let walletAddress : string | null = null;
+
+		try {
+			// 调用钱包登录
+			walletAddress = await loginWallet();
+
+			if (!walletAddress) {
+				throw new Error('钱包连接失败');
+			}
+
+			// 获取后台challenge
+			const challenge = await getChallenge(walletAddress, 'solana');
+
+			// 生成签名
+			const signature = SignatureUtils.signLoginRequest(walletAddress, 'solana', challenge.nonce);
+
+			// 获取要使用的邀请码（来自URL，这是别人的邀请码）
+			const inviteCode = localStorage.getItem('invite_code');
+
+			// 注意：这里不使用 userStore.getInviteCode()，因为那是用户自己的邀请码
+			// 而登录时需要的是要使用的邀请码（别人的）
+			// 这个 invite_code 是从URL解析出来的，用于建立邀请关系
+
+			// 后台登录
+			const loginResponse = await login(walletAddress, 'solana', challenge.nonce, signature, inviteCode || undefined);
+
+			if (loginResponse.success) {
+				// 记录到user store，包含邀请信息
+				userStore.setLogin(
+					walletAddress,
+					loginResponse.token,
+					loginResponse.userId,
+					loginResponse.inviteCode,    // 用户B自己的邀请码
+					loginResponse.inviteLink     // 用户B自己的邀请链接
+				);
+				// 显示登录成功提示
+				ElMessage.success('钱包登录成功！');
+			} else {
+				throw new Error(loginResponse.message || '后台认证失败');
+			}
+		} catch (error) {
+			console.error('❌ 钱包登录失败:', error);
+
+			const errorMessage = (error as any)?.message || '';
+			const errorStatus = (error as any)?.status || 0;
+
+			// 显示用户友好的错误提示
+			let userMessage = '登录失败，请重试';
+
+			if (errorMessage.includes('连接超时') || errorMessage.includes('超时')) {
+				userMessage = '钱包连接超时，请重试';
+			} else if (errorMessage.includes('challenge') || errorMessage.includes('挑战')) {
+				userMessage = '获取登录凭证失败，请稍后重试';
+			} else if (errorMessage.includes('签名') || errorMessage.includes('signature')) {
+				userMessage = '签名验证失败，请重试';
+			} else if (errorMessage.includes('认证') || errorMessage.includes('后台')) {
+				userMessage = '服务器认证失败，请稍后重试';
+			} else if (errorMessage.includes('网络') || errorStatus >= 500) {
+				userMessage = '网络连接异常，请检查网络后重试';
+			} else if (errorStatus === 401) {
+				userMessage = '身份验证失败，请重试';
+			} else if (errorStatus === 403) {
+				userMessage = '权限不足，请联系管理员';
+			} else if (errorStatus >= 400 && errorStatus < 500) {
+				userMessage = '请求参数错误，请重试';
+			} else if (errorMessage.includes('用户取消') || errorMessage.includes('cancelled')) {
+				userMessage = '用户取消登录';
+			}
+
+			// 显示错误提示
+			ElMessage.error(userMessage);
+
+			// 如果钱包已连接但后台服务失败，则退出钱包登录
+			if (walletAddress) {
+				const isBackendError =
+					errorMessage.includes('challenge') ||
+					errorMessage.includes('登录') ||
+					errorMessage.includes('认证') ||
+					errorMessage.includes('后台') ||
+					errorMessage.includes('失败') ||
+					errorMessage.includes('错误') ||
+					errorStatus >= 400; // HTTP错误状态码
+
+				if (isBackendError) {
+					console.log('🔄 检测到后台服务错误，正在退出钱包登录...');
+					try {
+						await logoutWallet();
+						console.log('✅ 已自动退出钱包登录');
+					} catch (logoutError) {
+						console.error('❌ 自动退出钱包失败:', logoutError);
+					}
+				} else {
+					console.log('ℹ️ 钱包连接成功但存在其他错误，保持钱包连接状态');
+				}
+			}
+		}
+	}
+
+	// 显示钱包信息按钮点击
+	const handleShowWallet = async () => {
+		try {
+			await openWallet();
+		} catch (error) {
+			console.error('❌ 打开钱包失败:', error);
+			ElMessage.error('打开钱包界面失败，请重试');
+		}
+	}
 </script>
 
 <style lang="css" scoped>
-
-.mobile-bar {
-    height: 60px; 
-    display: flex; 
-    background-color: #02051B; 
-    color: #FFF; 
-    padding: 0 30px; 
-    box-sizing: border-box;
-    font-size: 32px;
-    align-items: center;
-    justify-content: space-between;
-}
-
-
-::v-deep(.nav-btn) {
-    background: transparent;
-    border: none;
-    color: #FFF;
-}   
-
-::v-deep(.button-shadow) {
-    border: 1px solid rgba(40, 86, 250, 1);
-    box-shadow: 0px 4px 11.2px 0px rgba(40, 86, 250, 0.8);
-}
+	.mobile-bar {
+		height: 60px;
+		display: flex;
+		background-color: #02051B;
+		color: #FFF;
+		padding: 0 30px;
+		box-sizing: border-box;
+		font-size: 32px;
+		align-items: center;
+		justify-content: space-between;
+	}
 
 
-::v-deep(.ex-button) {
-    background: rgba(40, 86, 250, 1);
-    border: none;
-    color: #FFF;
-}
+	::v-deep(.nav-btn) {
+		background: transparent;
+		border: none;
+		color: #FFF;
+	}
 
-::v-deep(.ex-button):hover {
-    color: #aaa;
-}
-
-::v-deep(.wallet-info-button) {
-    background: #67C23A;
-    border: none;
-    color: #FFF;
-}
-
-::v-deep(.wallet-info-button):hover {
-    background: #85CE61;
-    color: #FFF;
-}
+	::v-deep(.button-shadow) {
+		border: 1px solid rgba(40, 86, 250, 1);
+		box-shadow: 0px 4px 11.2px 0px rgba(40, 86, 250, 0.8);
+	}
 
 
-@media (min-width: 750) {
-    body {
-        display: flex;
-        place-items: center;
-    }
+	::v-deep(.ex-button) {
+		background: rgba(40, 86, 250, 1);
+		border: none;
+		color: #FFF;
+	}
 
-    #app {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        padding: 0 2rem;
-    }
-}
+	::v-deep(.ex-button):hover {
+		color: #aaa;
+	}
+
+	::v-deep(.wallet-info-button) {
+		background: #67C23A;
+		border: none;
+		color: #FFF;
+	}
+
+	::v-deep(.wallet-info-button):hover {
+		background: #85CE61;
+		color: #FFF;
+	}
 
 
+	@media (min-width: 750) {
+		body {
+			display: flex;
+			place-items: center;
+		}
+
+		#app {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			padding: 0 2rem;
+		}
+	}
 </style>

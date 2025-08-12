@@ -1,4 +1,6 @@
-import { post } from '../utils/request.js';
+import {
+	post
+} from '../utils/request.js';
 
 // 用户服务根路径
 const USER_BASE_URL = '/user';
@@ -11,10 +13,10 @@ const USER_BASE_URL = '/user';
  * @returns {Promise<object>} 挑战信息 { nonce, expire }
  */
 export function getChallenge(address, chain = 'solana') {
-  return post(`${USER_BASE_URL}/challenge`, {
-    address,
-    chain
-  });
+	return post(`${USER_BASE_URL}/challenge`, {
+		address,
+		chain
+	});
 }
 
 /**
@@ -24,13 +26,21 @@ export function getChallenge(address, chain = 'solana') {
  * @param {string} chain - 区块链网络
  * @param {string} nonce - 随机数
  * @param {string} signature - 签名
+ * @param {string} inviteCode - 邀请码（可选）
  * @returns {Promise<object>} 登录结果
  */
-export function login(address, chain, nonce, signature) {
-  return post(`${USER_BASE_URL}/login`, {
-    address,
-    chain,
-    nonce,
-    signature
-  });
+export function login(address, chain, nonce, signature, inviteCode = null) {
+	const loginData = {
+		address,
+		chain,
+		nonce,
+		signature
+	};
+
+	// 如果有邀请码，添加到请求数据中
+	if (inviteCode) {
+		loginData.inviteCode = inviteCode;
+	}
+
+	return post(`${USER_BASE_URL}/login`, loginData);
 }

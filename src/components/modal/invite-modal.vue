@@ -8,62 +8,72 @@
  * 
 -->
 <template>
-    <section>
-        <el-dialog v-model="visible" title="邀请好友" :width="880" :before-close="hide">
+	<section>
+		<el-dialog v-model="visible" title="邀请好友" :width="880" :before-close="hide">
 
-            <div class="flex flex-direction align-center justify-between" style="">
+			<div class="flex flex-direction align-center justify-between" style="">
 
-                <!-- <div class="b-title b-title--style" style="margin-bottom: 50px;">开通会员解锁，更多功能</div> -->
+				<!-- <div class="b-title b-title--style" style="margin-bottom: 50px;">开通会员解锁，更多功能</div> -->
 
-                <!-- <div style="display: flex; align-items: center; margin-bottom: 10px;">
+				<!-- <div style="display: flex; align-items: center; margin-bottom: 10px;">
                     <img src="@/assets/images/logo.png" :width="60" :height="22" alt="">
                     <div style="font-size: 20px; margin-left: 4px;">HEALTH N</div>
                 </div> -->
 
-                <div style="font-size: 24px; margin-bottom: 50px;">
-                    邀请
-                    <span style="color: #2856FA;">3位</span>
-                    好友可以免费铸造NFT！并获得
-                    <span style="color: #2856FA;">20HN</span>
-                    代币！
-                </div>
+				<div style="font-size: 24px; margin-bottom: 50px;">
+					邀请
+					<span style="color: #2856FA;">3位</span>
+					好友可以免费铸造NFT！并获得
+					<span style="color: #2856FA;">20HN</span>
+					代币！
+				</div>
 
-                <div style="width: 100%; margin-bottom: 30px;">
+				<!-- 邀请链接部分 - 只有登录用户且有邀请码时才显示 -->
+				<div v-if="userStore.isLoggedIn && userInviteCode" style="width: 100%; margin-bottom: 30px;">
 
-                    <div style="margin-bottom: 15px;">
-                        <div class="flex justify-end">
-                            <div style="font-size: 14px; color: #A6AFD4;">{{ percentage }}%</div>
-                        </div>
-                        <el-progress :stroke-width="12" color="#2856FA" striped :show-text="false"
-                            :percentage="percentage"></el-progress>
-                    </div>
+					<div style="margin-bottom: 15px;">
+						<div class="flex justify-end">
+							<div style="font-size: 14px; color: #A6AFD4;">{{ percentage }}%</div>
+						</div>
+						<el-progress :stroke-width="12" color="#2856FA" striped :show-text="false"
+							:percentage="percentage"></el-progress>
+					</div>
 
-                    <div class="flex align-center justify-between" style="width: 100%; height: 42px; font-size: 14px;">
-                        <div>您的邀请链接：whqidnakdjakdjajdkajdkajdkajdkadmkamlkaaa</div>
-                        <div>
-                            <el-button class="ex-button"
-                                style="width: 94px; height: 36px; border-radius: 50px;">复制</el-button>
-                        </div>
-                    </div>
-                </div>
+					<div class="flex align-center" style="width: 100%; height: 50px; font-size: 14px;">
+						<span style="white-space: nowrap; margin-right: 12px; font-size: 16px; color: #FFF;">您的邀请链接：</span>
+						<div class="invite-link-display" :title="inviteLink">
+							{{ displayInviteLink }}
+						</div>
+						<el-button class="ex-button" style="width: 94px; height: 36px; border-radius: 50px; margin-left: 15px;"
+							@click="copyInviteLink" :loading="copyLoading">
+							{{ copyLoading ? '复制中' : '复制' }}
+						</el-button>
+					</div>
+				</div>
 
-
-                <div class="flex flex-direction align-center"
-                    style="width: 100%; height: auto; background-color: rgba(255, 255, 255, 0.1); border-radius: 15px; padding: 15px; box-sizing: border-box; border: 1px solid #555;">
-
-                    <el-table :data="tableData" :border="false" :max-height="300" size="large" style="width: 100%">
-                        <el-table-column type="index" label="序号" width="100px" align="center" />
-                        <el-table-column label="地址" prop="a" />
-                        <el-table-column label="状态" prop="b" width="140px" />
-                    </el-table>
-
-                </div>
-
-                <!-- <div style="width: 100%;"> -->
+				<!-- 未登录或无邀请码时的提示 -->
+				<div v-else
+					style="width: 100%; margin-bottom: 30px; text-align: center; color: #A6AFD4; font-size: 14px;">
+					{{ userStore.isLoggedIn ? '暂无邀请码，请联系客服获取' : '请先登录后查看邀请链接' }}
+				</div>
 
 
+				<div class="flex flex-direction align-center"
+					style="width: 100%; height: auto; background-color: rgba(255, 255, 255, 0.1); border-radius: 15px; padding: 15px; box-sizing: border-box; border: 1px solid #555;">
 
-                    <!-- <div v-for="i in 4" style="margin-bottom: 15px;">
+					<el-table :data="tableData" :border="false" :max-height="300" size="large" style="width: 100%">
+						<el-table-column type="index" label="序号" width="100px" align="center" />
+						<el-table-column label="地址" prop="a" />
+						<el-table-column label="状态" prop="b" width="140px" />
+					</el-table>
+
+				</div>
+
+				<!-- <div style="width: 100%;"> -->
+
+
+
+				<!-- <div v-for="i in 4" style="margin-bottom: 15px;">
                         <div class="flex align-center justify-between" style="height: 62px; padding: 0 20px; background-color: #232331; border-radius: 15px;">
                             <div class="flex align-center">
                                 <img src="@/assets/images/login001.png" :width="28" :height="28" alt="">
@@ -75,106 +85,197 @@
                             </div>
                         </div>
                     </div> -->
-                <!-- </div> -->
-            </div>
-        </el-dialog>
-    </section>
+				<!-- </div> -->
+			</div>
+		</el-dialog>
+	</section>
 </template>
 
 <script setup lang="ts">
-import { Search } from '@element-plus/icons-vue'
+	import { Search } from '@element-plus/icons-vue'
+	import { useUserStore } from '@/store/user.js'
+	import { ElMessage } from 'element-plus'
 
+	const userStore = useUserStore()
 
+	const percentage = ref<number>(80)
+	const tableData = [
+		{
+			a: 'wdwkqkqlqliqiwqwiqiuiwensjna',
+			b: '激活',
+		}, {
+			a: 'wdwkqkqlqliqiwqwiqiuiwensjna',
+			b: '激活',
+		}, {
+			a: 'wdwkqkqlqliqiwqwiqiuiwensjna',
+			b: '激活',
+		},
+	]
 
+	// 计算属性：用户自己的邀请码（用于分享）
+	const userInviteCode = computed(() => userStore.getMyInviteCode())
 
-const percentage = ref<number>(80)
-const tableData = [
-    {
-        a: 'wdwkqkqlqliqiwqwiqiuiwensjna',
-        b: '激活',
-    }, {
-        a: 'wdwkqkqlqliqiwqwiqiuiwensjna',
-        b: '激活',
-    }, {
-        a: 'wdwkqkqlqliqiwqwiqiuiwensjna',
-        b: '激活',
-    },
-]
-
-
-
-
-const visible = ref(false)
-
-const show = () => {
-    visible.value = true
-}
-
-const hide = () => {
-    visible.value = false
-}
-
-
-defineExpose({
-    show, hide
+	// 计算属性：用户自己的邀请链接（用于分享）
+const inviteLink = computed(() => {
+	if (!userInviteCode.value) return ''
+	// 优先使用后端返回的邀请链接
+	const backendInviteLink = userStore.getMyInviteLink()
+	if (backendInviteLink) {
+		return backendInviteLink
+	}
+	// 如果没有后端链接，生成简单格式作为备选
+	const baseUrl = window.location.origin + window.location.pathname
+	return `${baseUrl}?invite=${userInviteCode.value}`
 })
 
+// 计算属性：显示的邀请链接（截断版本）
+const displayInviteLink = computed(() => {
+	if (!inviteLink.value) return ''
+	
+	// 如果链接长度超过45个字符，则截断显示
+	const maxLength = 45
+	if (inviteLink.value.length > maxLength) {
+		return inviteLink.value.substring(0, maxLength) + '...'
+	}
+	return inviteLink.value
+})
+
+	// 复制状态
+	const copyLoading = ref(false)
+
+	// 复制邀请链接到剪贴板
+	const copyInviteLink = async () => {
+		if (!inviteLink.value) return
+
+		copyLoading.value = true
+		try {
+			if (navigator.clipboard && window.isSecureContext) {
+				// 使用现代 Clipboard API
+				await navigator.clipboard.writeText(inviteLink.value)
+				ElMessage.success('邀请链接已复制到剪贴板')
+			} else {
+				// 降级到传统方法
+				const textArea = document.createElement('textarea')
+				textArea.value = inviteLink.value
+				textArea.style.position = 'fixed'
+				textArea.style.left = '-999999px'
+				textArea.style.top = '-999999px'
+				document.body.appendChild(textArea)
+				textArea.focus()
+				textArea.select()
+
+				const result = document.execCommand('copy')
+				document.body.removeChild(textArea)
+
+				if (result) {
+					ElMessage.success('邀请链接已复制到剪贴板')
+				} else {
+					ElMessage.error('复制失败，请手动复制')
+				}
+			}
+		} catch (error) {
+			console.error('复制邀请链接失败:', error)
+			ElMessage.error('复制失败，请手动复制')
+		} finally {
+			copyLoading.value = false
+		}
+	}
+
+	const visible = ref(false)
+
+	const show = () => {
+		visible.value = true
+	}
+
+	const hide = () => {
+		visible.value = false
+	}
+
+	defineExpose({
+		show, hide
+	})
 </script>
 
 
 <style lang="css" scoped>
-.ipt {
-    width: 100%;
-    height: 54px;
-    border-radius: 15px;
-    border: 1px solid #393948;
-    overflow: hidden;
+	.ipt {
+		width: 100%;
+		height: 54px;
+		border-radius: 15px;
+		border: 1px solid #393948;
+		overflow: hidden;
+	}
+
+	::v-deep(.el-dialog) {
+		background-color: #111120;
+		border-radius: 25px;
+		padding: 15px 30px 15px 30px;
+	}
+
+	::v-deep(.el-dialog__title) {
+		font-size: 20px;
+	}
+
+	::v-deep(.el-dialog__close) {
+		font-size: 24px;
+	}
+
+	::v-deep(.el-dialog__title),
+	::v-deep(.el-dialog__body) {
+		color: #FFF;
+	}
+
+	::v-deep(.el-form-item__label),
+	::v-deep(.el-input__inner) {
+		color: #ABAFBC;
+	}
+
+	::v-deep(.el-input__wrapper) {
+		color: #ABAFBC;
+		box-shadow: none;
+	}
+
+
+	::v-deep(.el-table) .el-table__header {
+		background-color: rgba(255, 255, 255, 0.1);
+		border-radius: 8px;
+	}
+
+	::v-deep(.el-table) td {
+		background-color: transparent !important;
+		border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+		color: #FFF;
+		font-size: 12px;
+	}
+
+	::v-deep(.el-progress-bar__outer) {
+	background-color: #232331;
 }
 
-::v-deep(.el-dialog) {
-    background-color: #111120;
-    border-radius: 25px;
-    padding: 15px 30px 15px 30px;
+.invite-link-display {
+	flex: 1;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	color: #FFFFFF;
+	font-family: 'Courier New', monospace;
+	font-size: 14px;
+	font-weight: 500;
+	background-color: rgba(40, 86, 250, 0.15);
+	padding: 8px 12px;
+	border-radius: 6px;
+	border: 2px solid rgba(40, 86, 250, 0.4);
+	cursor: pointer;
+	transition: all 0.3s ease;
+	line-height: 1.2;
+	letter-spacing: 0.3px;
+	text-shadow: 0 0 8px rgba(40, 86, 250, 0.3);
 }
 
-::v-deep(.el-dialog__title) {
-    font-size: 20px;
+.invite-link-display:hover {
+	background-color: rgba(40, 86, 250, 0.25);
+	border-color: rgba(40, 86, 250, 0.7);
+	box-shadow: 0 0 20px rgba(40, 86, 250, 0.3);
+	transform: translateY(-1px);
 }
-
-::v-deep(.el-dialog__close) {
-    font-size: 24px;
-}
-
-::v-deep(.el-dialog__title),
-::v-deep(.el-dialog__body) {
-    color: #FFF;
-}
-
-::v-deep(.el-form-item__label),
-::v-deep(.el-input__inner) {
-    color: #ABAFBC;
-}
-
-::v-deep(.el-input__wrapper) {
-    color: #ABAFBC;
-    box-shadow: none;
-}
-
-
-::v-deep(.el-table) .el-table__header {
-    background-color: rgba(255, 255, 255, 0.1);
-    border-radius: 8px;
-}
-
-::v-deep(.el-table) td {
-    background-color: transparent !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
-    color: #FFF;
-    font-size: 12px;
-}
-
-::v-deep(.el-progress-bar__outer) {
-    background-color: #232331;
-}
-
 </style>

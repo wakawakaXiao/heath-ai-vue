@@ -1,5 +1,11 @@
-import { stream, buildUserRequest, get } from '../utils/request.js';
-import { useUserStore } from '../store/user.js';
+import {
+	stream,
+	buildUserRequest,
+	get
+} from '../utils/request.js';
+import {
+	useUserStore
+} from '../store/user.js';
 
 // 后端LLM服务根路径
 const LLM_BASE_URL = '/llm';
@@ -18,13 +24,13 @@ const LLM_BASE_URL = '/llm';
  * @returns {Promise} 返回流式请求Promise
  */
 export function chatStream(request, onMessage, onError, onComplete) {
-  try {
-    const requestData = buildUserRequest(request);
-    return stream(`${LLM_BASE_URL}/chat/stream`, requestData, onMessage, onError, onComplete);
-  } catch (error) {
-    onError && onError(error);
-    return Promise.reject(error);
-  }
+	try {
+		const requestData = buildUserRequest(request);
+		return stream(`${LLM_BASE_URL}/chat/stream`, requestData, onMessage, onError, onComplete);
+	} catch (error) {
+		onError && onError(error);
+		return Promise.reject(error);
+	}
 }
 
 /**
@@ -41,13 +47,13 @@ export function chatStream(request, onMessage, onError, onComplete) {
  * @returns {Promise} 返回流式请求Promise
  */
 export function chatCompletion(request, onMessage, onError, onComplete) {
-  try {
-    const requestData = buildUserRequest(request);
-    return stream(`${LLM_BASE_URL}/chat/completion`, requestData, onMessage, onError, onComplete);
-  } catch (error) {
-    onError && onError(error);
-    return Promise.reject(error);
-  }
+	try {
+		const requestData = buildUserRequest(request);
+		return stream(`${LLM_BASE_URL}/chat/completion`, requestData, onMessage, onError, onComplete);
+	} catch (error) {
+		onError && onError(error);
+		return Promise.reject(error);
+	}
 }
 
 /**
@@ -55,21 +61,21 @@ export function chatCompletion(request, onMessage, onError, onComplete) {
  * @returns {Object} 用户认证信息
  */
 export function getUserAuthStatus() {
-  try {
-    // 使用 userStore 而不是直接访问 localStorage
-    const userStore = useUserStore()
-    
-    return {
-      isLoggedIn: userStore.isLoggedIn,
-      userId: userStore.userInfo.userId
-    };
-  } catch (error) {
-    return {
-      isLoggedIn: false,
-      userId: null,
-      error: error.message
-    };
-  }
+	try {
+		// 使用 userStore 而不是直接访问 localStorage
+		const userStore = useUserStore()
+
+		return {
+			isLoggedIn: userStore.isLoggedIn,
+			userId: userStore.userInfo.userId
+		};
+	} catch (error) {
+		return {
+			isLoggedIn: false,
+			userId: null,
+			error: error.message
+		};
+	}
 }
 
 /**
@@ -79,18 +85,20 @@ export function getUserAuthStatus() {
  * @returns {Promise<Array>} 返回会话列表，每个会话包含第一条消息
  */
 export function queryUserChatSessions(userId, limit = 10) {
-  try {
-    // 参数校验
-    if (!userId) {
-      return Promise.reject(new Error('用户ID不能为空'));
-    }
-    if (limit && (limit <= 0 || limit > 50)) {
-      return Promise.reject(new Error('查询条数限制必须在1-50之间'));
-    }
-    
-    const params = { limit };
-    return get(`/llm/chat/session/${userId}`, params);
-  } catch (error) {
-    return Promise.reject(error);
-  }
+	try {
+		// 参数校验
+		if (!userId) {
+			return Promise.reject(new Error('用户ID不能为空'));
+		}
+		if (limit && (limit <= 0 || limit > 50)) {
+			return Promise.reject(new Error('查询条数限制必须在1-50之间'));
+		}
+
+		const params = {
+			limit
+		};
+		return get(`/llm/chat/session/${userId}`, params);
+	} catch (error) {
+		return Promise.reject(error);
+	}
 }

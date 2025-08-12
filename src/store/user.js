@@ -11,75 +11,106 @@ export const useUserStore = defineStore('user', {
     // 是否已登录
     isLoggedIn: false,
     // AI会话ID
-    aiSessionId: ''
+    aiSessionId: '',
+    // 用户自己的邀请码（用于分享给其他人）
+    myInviteCode: '',
+    // 用户自己的邀请链接（用于分享给其他人）
+    myInviteLink: ''
   }),
   
-  getters: {
-    // 用户信息
-    userInfo: (state) => ({
-      address: state.address,
-      token: state.token,
-      userId: state.userId,
-      isLoggedIn: state.isLoggedIn
-    })
-  },
+           getters: {
+           // 用户信息
+           userInfo: (state) => ({
+             address: state.address,
+             token: state.token,
+             userId: state.userId,
+             isLoggedIn: state.isLoggedIn,
+             myInviteCode: state.myInviteCode,
+             myInviteLink: state.myInviteLink,
+             aiSessionId: state.aiSessionId
+           })
+         },
   
   actions: {
-    /**
-     * 设置登录状态
-     * @param {string} address - 钱包地址
-     * @param {string} token - 认证token
-     * @param {number} userId - 用户ID
-     */
-    setLogin(address, token, userId) {
-      this.address = address
-      this.token = token
-      this.userId = userId
-      this.isLoggedIn = true
-      
-      // 保存到本地存储
-      localStorage.setItem('auth_token', token)
-      localStorage.setItem('auth_address', address)
-      localStorage.setItem('auth_user_id', userId)
-      
-      // 为新用户生成AI会话ID
-      this.generateAiSessionId()
-    },
+         /**
+      * 设置登录状态
+      * @param {string} address - 钱包地址
+      * @param {string} token - 认证token
+      * @param {number} userId - 用户ID
+      * @param {string} myInviteCode - 用户自己的邀请码（可选）
+      * @param {string} myInviteLink - 用户自己的邀请链接（可选）
+      */
+          setLogin(address, token, userId, myInviteCode = null, myInviteLink = null) {
+        this.address = address
+        this.token = token
+        this.userId = userId
+        this.isLoggedIn = true
+        
+        // 保存用户自己的邀请信息（用于分享）
+        if (myInviteCode) {
+          this.myInviteCode = myInviteCode
+        }
+        if (myInviteLink) {
+          this.myInviteLink = myInviteLink
+        }
+        
+        // 保存token到localStorage，供request.js使用
+        localStorage.setItem('auth_token', token)
+        
+        // 为新用户生成AI会话ID
+        this.generateAiSessionId()
+      },
+    
+         /**
+      * 设置用户自己的邀请码
+      * @param {string} myInviteCode - 用户自己的邀请码
+      */
+     setMyInviteCode(myInviteCode) {
+       this.myInviteCode = myInviteCode
+     },
+     
+     /**
+      * 获取用户自己的邀请码
+      * @returns {string} 邀请码
+      */
+     getMyInviteCode() {
+       return this.myInviteCode
+     },
+     
+     /**
+      * 获取用户自己的邀请链接
+      * @returns {string} 邀请链接
+      */
+     getMyInviteLink() {
+       return this.myInviteLink
+     },
     
     /**
      * 退出登录
      */
-    logout() {
-      this.address = ''
-      this.token = ''
-      this.userId = null
-      this.isLoggedIn = false
-      
-      // 清理AI会话ID
-      this.clearAiSessionId()
-      
-      localStorage.removeItem('auth_token')
-      localStorage.removeItem('auth_address')
-      localStorage.removeItem('auth_user_id')
-    },
+         logout() {
+       this.address = ''
+       this.token = ''
+       this.userId = null
+       this.isLoggedIn = false
+       this.myInviteCode = ''
+       this.myInviteLink = ''
+       
+       // 清理localStorage中的token
+       localStorage.removeItem('auth_token')
+       
+       // 清理AI会话ID
+       this.clearAiSessionId()
+     },
     
     /**
-     * 初始化状态（从本地存储恢复）
+     * 初始化状态
+     * 注意：页面刷新后需要重新登录，状态不会持久化
      */
     init() {
-      const token = localStorage.getItem('auth_token')
-      const address = localStorage.getItem('auth_address')
-      const userId = localStorage.getItem('auth_user_id')
-      
-      if (token && address) {
-        this.token = token
-        this.address = address
-        this.userId = userId ? parseInt(userId) : null
-        this.isLoggedIn = true
-        
-        // 恢复AI会话ID
-        this.restoreAiSessionId()
-      }
+      // 页面刷新后，所有状态都会重置
+      // 用户需要重新登录才能获取状态
+      console.log('用户状态已初始化，需要重新登录')
     },
     
     /**
@@ -90,38 +121,8 @@ export const useUserStore = defineStore('user', {
       
       const sessionId = `ai-session-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`
       this.aiSessionId = sessionId
-      this.saveAiSessionId()
       console.log('生成新的AI会话ID:', sessionId)
       return sessionId
-    },
-    
-    /**
-     * 保存AI会话ID到localStorage
-     */
-    saveAiSessionId() {
-      if (this.aiSessionId && this.isLoggedIn) {
-        localStorage.setItem('ai_session_id', this.aiSessionId)
-        localStorage.setItem('ai_user_address', this.address)
-      }
-    },
-    
-    /**
-     * 从localStorage恢复AI会话ID
-     */
-    restoreAiSessionId() {
-      if (!this.isLoggedIn) return
-      
-      const savedSessionId = localStorage.getItem('ai_session_id')
-      const savedUserAddress = localStorage.getItem('ai_user_address')
-      
-      // 检查用户地址是否匹配
-      if (savedSessionId && savedUserAddress === this.address) {
-        this.aiSessionId = savedSessionId
-        console.log('恢复AI会话ID:', savedSessionId)
-      } else if (savedUserAddress !== this.address) {
-        // 用户地址不匹配，生成新的会话ID
-        this.generateAiSessionId()
-      }
     },
     
     /**
@@ -129,30 +130,6 @@ export const useUserStore = defineStore('user', {
      */
     clearAiSessionId() {
       this.aiSessionId = ''
-      localStorage.removeItem('ai_session_id')
-      localStorage.removeItem('ai_user_address')
-      console.log('清理AI会话ID')
-    },
-    
-    /**
-     * 检查并更新AI会话ID（用于检测用户切换）
-     */
-    checkAndUpdateAiSessionId() {
-      if (!this.isLoggedIn) return
-      
-      const currentAddress = localStorage.getItem('auth_address') || ''
-      
-      // 如果用户地址发生变化，重置会话ID
-      if (currentAddress !== this.address) {
-        this.address = currentAddress
-        if (currentAddress) {
-          // 新用户登录，生成新的会话ID
-          this.generateAiSessionId()
-        } else {
-          // 用户退出登录，清空会话ID
-          this.clearAiSessionId()
-        }
-      }
     }
   }
 })

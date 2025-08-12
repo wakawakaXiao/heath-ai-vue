@@ -1,7 +1,4 @@
 import axios from 'axios';
-import {
-	useUserStore
-} from '../store/user.js';
 
 // 创建axios实例
 const request = axios.create({
@@ -235,36 +232,6 @@ export function stream(url, data = {}, onMessage, onError, onComplete) {
 			console.error('流式请求失败:', error);
 			onError && onError(error);
 		});
-}
-
-/**
- * 构建用户请求参数，自动添加用户ID（如果用户已登录）
- * @param {Object} request - 原始请求参数
- * @returns {Object} 请求参数，登录用户会包含用户ID
- */
-export function buildUserRequest(request) {
-	try {
-		// 使用 userStore 而不是直接访问 localStorage
-		const userStore = useUserStore()
-
-		// 确保request是对象
-		const requestData = request || {}
-
-		// 如果用户已登录且有用户ID，则添加用户ID
-		if (userStore.isLoggedIn && userStore.userInfo.userId) {
-			return {
-				...requestData,
-				userId: requestData.userId || userStore.userInfo.userId
-			};
-		}
-
-		// 如果用户未登录，直接返回原始请求参数，不添加用户ID
-		return requestData;
-	} catch (error) {
-		console.error('构建用户请求参数失败:', error)
-		// 出错时返回原始请求参数
-		return request || {}
-	}
 }
 
 // 导出axios实例，以便需要时直接使用
