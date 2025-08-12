@@ -465,10 +465,7 @@ onMounted(() => {
     }
 })
 
-// 保存会话ID到localStorage - 现在由store自动处理
-const saveSessionId = () => {
-    userStore.saveAiSessionId()
-}
+
 
 // 清理会话ID和聊天记录
 const clearSessionAndChat = () => {

@@ -130,6 +130,20 @@ export const useUserStore = defineStore('user', {
      */
     clearAiSessionId() {
       this.aiSessionId = ''
-    }
+    },
+    
+    /**
+     * 检查并更新AI会话ID
+     * 如果会话ID不存在，则生成新的
+     */
+    checkAndUpdateAiSessionId() {
+      if (!this.isLoggedIn) return
+      
+      if (!this.aiSessionId) {
+        this.generateAiSessionId()
+      }
+    },
+    
+
   }
 })
