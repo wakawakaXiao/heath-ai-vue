@@ -102,3 +102,35 @@ export function queryUserChatSessions(userId, limit = 10) {
 		return Promise.reject(error);
 	}
 }
+
+/**
+ * 查询用户历史对话记录
+ * @param {number} userId - 用户ID
+ * @param {string} sessionId - 会话ID（可选，不指定则查询所有会话）
+ * @param {number} limit - 查询条数限制，默认20条，最大100条
+ * @returns {Promise<Array>} 返回聊天记录列表
+ */
+export function queryUserChatMessageList(userId, sessionId = null, limit = 20) {
+	try {
+		// 参数校验
+		if (!userId) {
+			return Promise.reject(new Error('用户ID不能为空'));
+		}
+		if (limit && (limit <= 0 || limit > 100)) {
+			return Promise.reject(new Error('查询条数限制必须在1-100之间'));
+		}
+
+		const params = {
+			limit
+		};
+		
+		// 如果指定了会话ID，添加到查询参数中
+		if (sessionId) {
+			params.sessionId = sessionId;
+		}
+		
+		return get(`/api/v1/llm/chat/message/${userId}`, params);
+	} catch (error) {
+		return Promise.reject(error);
+	}
+}

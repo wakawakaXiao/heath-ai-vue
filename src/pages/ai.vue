@@ -319,7 +319,7 @@
 import ai001 from '@/assets/images/ai/ai001.png'
 import { ElMessage } from 'element-plus'
 // @ts-ignore
-import { chatStream, queryUserChatSessions } from '@/api/llm.js'
+import { chatStream, queryUserChatSessions, queryUserChatMessageList } from '@/api/llm.js'
 import router from '@/router'
 import { useUserStore } from '@/store/user.js'
 
@@ -409,22 +409,107 @@ const fetchUserChatSessions = async () => {
 }
 
 // 恢复选中的历史会话
-const restoreSession = (session: any) => {
+const restoreSession = async (session: any) => {
     if (!session.sessionId) {
         ElMessage.warning('会话ID无效')
         return
     }
     
-    // 设置当前会话ID
-    userStore.aiSessionId = session.sessionId
+    if (!userStore.userInfo.userId) {
+        ElMessage.warning('用户ID无效，请重新登录')
+        return
+    }
     
-    // 显示成功消息
-    ElMessage.success(`已切换到会话: ${session.content.substring(0, 20)}...`)
-    
-    // 关闭历史对话窗口
-    HistoryChatVisbile.value = false
-    
-    console.log('恢复会话:', session.sessionId)
+    try {
+        // 显示加载状态
+        ElMessage.info('正在加载历史聊天记录...')
+        
+        // 获取该会话的历史聊天记录
+        const response = await queryUserChatMessageList(
+            userStore.userInfo.userId, 
+            session.sessionId, 
+            50 // 获取最近50条消息
+        )
+        
+        // 处理服务端返回的数据结构 - 响应拦截器已经处理过R对象
+        const chatMessages = response || []
+        
+        if (chatMessages && chatMessages.length > 0) {
+            // 转换聊天记录格式并设置到chatList
+            const formattedMessages: any[] = []
+            
+            chatMessages.forEach((msg: any) => {
+                // 如果有用户输入，添加用户消息
+                if (msg.promptText) {
+                    formattedMessages.push({
+                        date: new Date().toLocaleDateString('zh-CN', { month: '2-digit', day: '2-digit' }),
+                        content: msg.promptText,
+                        status: 1, // 用户消息
+                        type: 1,
+                        file: {
+                            type: '',
+                            url: '',
+                        }
+                    })
+                }
+                
+                // 如果有AI回复，添加AI消息
+                if (msg.responseText) {
+                    formattedMessages.push({
+                        date: new Date().toLocaleDateString('zh-CN', { month: '2-digit', day: '2-digit' }),
+                        content: msg.responseText,
+                        status: 0, // AI回复
+                        type: 0,
+                        file: {
+                            type: '',
+                            url: '',
+                        }
+                    })
+                }
+            })
+            
+            chatList.value = formattedMessages
+            
+            // 设置当前会话ID
+            userStore.aiSessionId = session.sessionId
+            
+            // 显示成功消息
+            ElMessage.success(`已恢复会话: ${session.content.substring(0, 20)}...`)
+            
+            // 关闭历史对话窗口
+            HistoryChatVisbile.value = false
+            
+            // 滚动到底部显示聊天记录
+            setTimeout(() => scrollTo(), 100)
+            
+            console.log('恢复会话成功:', session.sessionId, '共', chatMessages.length, '条消息')
+        } else {
+            // 如果没有历史记录，设置会话ID并显示默认消息
+            userStore.aiSessionId = session.sessionId
+            chatList.value = [
+                {
+                    date: new Date().toLocaleDateString('zh-CN', { month: '2-digit', day: '2-digit' }),
+                    content: '你好，请问哪些症状呢？',
+                    status: 0,
+                    type: 0,
+                    file: {
+                        type: '',
+                        url: '',
+                    }
+                }
+            ]
+            ElMessage.success(`已切换到会话: ${session.content.substring(0, 20)}...`)
+            HistoryChatVisbile.value = false
+        }
+    } catch (error) {
+        console.error('获取历史聊天记录失败:', error)
+        ElMessage.error('获取历史聊天记录失败，请重试')
+        
+        // 即使获取失败，也要设置会话ID
+        userStore.aiSessionId = session.sessionId
+        ElMessage.success(`已切换到会话: ${session.content.substring(0, 20)}...`)
+        HistoryChatVisbile.value = false
+    }
 }
 
 
