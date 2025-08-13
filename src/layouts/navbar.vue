@@ -94,13 +94,33 @@
 	import { SignatureUtils } from '../utils/signature.js';
 	import LoginModal from '../components/modal/login-modal.vue';
 
-	const storage = computed(() => {
+	// 创建一个响应式的导航状态
+	const active = ref(0)
+
+	// 从 sessionStorage 初始化状态
+	const initActiveState = () => {
 		const sg = sessionStorage.getItem('nav') as string
-		return JSON.parse(sg)?.value || 0
-	})
+		try {
+			const value = JSON.parse(sg)?.value || 0
+			active.value = value
+		} catch (error) {
+			console.error('解析导航状态失败:', error)
+			active.value = 0
+		}
+	}
 
+	// 更新导航状态的函数
+	const updateActiveState = (index: number) => {
+		active.value = index
+		sessionStorage.setItem('nav', JSON.stringify({ value: index }))
+	}
 
-	const active = ref(storage.value)
+	// 监听全局导航状态变化事件
+	const handleNavStateChange = (event: CustomEvent) => {
+		if (event.detail && typeof event.detail.value === 'number') {
+			updateActiveState(event.detail.value)
+		}
+	}
 	const navList = ref([
 		{
 			title: '首页',
@@ -118,11 +138,7 @@
 	])
 
 	const onNav = (nav : any, index : number) => {
-		active.value = index
-
-		sessionStorage.setItem('nav', JSON.stringify({
-			value: active.value
-		}))
+		updateActiveState(index)
 
 		router.push({
 			path: nav.path
@@ -159,11 +175,20 @@
 		} catch (error) {
 			console.error('❌ 钱包监控初始化失败:', error)
 		}
+
+		// 初始化导航状态
+		initActiveState()
+
+		// 添加全局导航状态变化监听器
+		window.addEventListener('navStateChange', handleNavStateChange as EventListener)
 	})
 
 	onUnmounted(() => {
 		// 清理监听器
 		offWalletStatusChange(handleWalletStatusChange)
+		
+		// 移除全局导航状态变化监听器
+		window.removeEventListener('navStateChange', handleNavStateChange as EventListener)
 	})
 
 	// 钱包登录按钮点击

@@ -106,7 +106,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, computed, onMounted } from 'vue'
+import { ref, reactive, computed, onMounted, watch } from 'vue'
 import { useUserStore } from '../../store/user.js'
 import { getTransactionRecords } from '../../api/payment.js'
 
@@ -232,6 +232,32 @@ const refreshData = (): void => {
 onMounted(() => {
     fetchTransactionRecords()
 })
+
+// 监听用户登录状态变化
+watch(() => userStore.isLoggedIn, (newIsLoggedIn, oldIsLoggedIn) => {
+    if (!newIsLoggedIn && oldIsLoggedIn) {
+        // 用户退出登录，清空数据
+        console.log('用户退出登录，清空钱包明细数据')
+        tableData.value = []
+        pageData.total = 0
+        pageData.pageNum = 1
+    } else if (newIsLoggedIn && !oldIsLoggedIn) {
+        // 用户重新登录，主动查询数据
+        console.log('用户重新登录，主动查询钱包明细数据')
+        pageData.pageNum = 1
+        fetchTransactionRecords()
+    }
+}, { immediate: false })
+
+// 监听用户ID变化
+watch(() => userStore.userId, (newUserId, oldUserId) => {
+    if (newUserId && newUserId !== oldUserId) {
+        // 用户ID变化（可能是切换账号），重新查询数据
+        console.log('用户ID变化，重新查询钱包明细数据')
+        pageData.pageNum = 1
+        fetchTransactionRecords()
+    }
+}, { immediate: false })
 
 </script>
 

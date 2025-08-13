@@ -473,9 +473,6 @@ const restoreSession = async (session: any) => {
             // 设置当前会话ID
             userStore.aiSessionId = session.sessionId
             
-            // 显示成功消息
-            ElMessage.success(`已恢复会话: ${session.content.substring(0, 20)}...`)
-            
             // 关闭历史对话窗口
             HistoryChatVisbile.value = false
             
@@ -571,8 +568,6 @@ const checkAndRestoreSession = () => {
                     chatList.value = data.chatMessages
                     console.log('恢复会话成功:', data.sessionId, '共', data.chatMessages.length, '条消息')
                     
-                    // 显示成功消息
-                    ElMessage.success(`已恢复会话: ${data.sessionContent?.substring(0, 20) || '未知会话'}...`)
                 } else {
                     // 如果没有历史记录，显示默认消息
                     chatList.value = [

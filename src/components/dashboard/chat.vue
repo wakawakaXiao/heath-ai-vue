@@ -201,9 +201,13 @@ const handleContinueChat = async (session: any) => {
                 chatMessages: formattedMessages,
                 sessionContent: session.content
             }))
+
             
-            // 显示成功消息
-            ElMessage.success(`正在跳转到AI问诊页面...`)
+            // 更新导航栏激活状态为"在线问诊"（索引1）
+            sessionStorage.setItem('nav', JSON.stringify({ value: 1 }))
+            
+            // 触发全局事件，通知导航栏更新状态
+            window.dispatchEvent(new CustomEvent('navStateChange', { detail: { value: 1 } }))
             
             // 跳转到AI问诊页面
             router.push('/ai')
@@ -220,7 +224,12 @@ const handleContinueChat = async (session: any) => {
                 sessionContent: session.content
             }))
             
-            ElMessage.success(`正在跳转到AI问诊页面...`)
+            
+            // 更新导航栏激活状态为"在线问诊"（索引1）
+            sessionStorage.setItem('nav', JSON.stringify({ value: 1 }))
+            
+            // 触发全局事件，通知导航栏更新状态
+            window.dispatchEvent(new CustomEvent('navStateChange', { detail: { value: 1 } }))
             
             // 跳转到AI问诊页面
             router.push('/ai')
@@ -239,7 +248,12 @@ const handleContinueChat = async (session: any) => {
             sessionContent: session.content
         }))
         
-        ElMessage.success(`正在跳转到AI问诊页面...`)
+        
+        // 更新导航栏激活状态为"在线问诊"（索引1）
+        sessionStorage.setItem('nav', JSON.stringify({ value: 1 }))
+        
+        // 触发全局事件，通知导航栏更新状态
+        window.dispatchEvent(new CustomEvent('navStateChange', { detail: { value: 1 } }))
         
         // 跳转到AI问诊页面
         router.push('/ai')
