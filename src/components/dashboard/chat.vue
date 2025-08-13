@@ -65,8 +65,9 @@
 
 <script setup lang="ts">
 import { ref, onMounted, watch } from 'vue'
+import { useRouter } from 'vue-router'
 import { useUserStore } from '@/store/user.js'
-import { queryUserChatSessions } from '@/api/llm.js'
+import { queryUserChatSessions, queryUserChatMessageList } from '@/api/llm.js'
 import { ElMessage } from 'element-plus'
 
 const isMobile = /iPhone|iPad|iPod|Android/i.test(window.navigator.userAgent);
@@ -76,6 +77,9 @@ localStorage.setItem('isMobile', JSON.stringify({
 
 // 用户store
 const userStore = useUserStore()
+
+// 路由实例
+const router = useRouter()
 
 // 表格数据，参考ai.vue中的historyList结构
 const tableData = ref<Array<{
@@ -129,20 +133,117 @@ const fetchUserChatSessions = async () => {
 }
 
 // 继续聊天处理
-const handleContinueChat = (session: any) => {
+const handleContinueChat = async (session: any) => {
     if (!session.sessionId) {
         ElMessage.warning('会话ID无效')
         return
     }
     
-    // 设置当前会话ID
-    userStore.aiSessionId = session.sessionId
+    if (!userStore.userInfo.userId) {
+        ElMessage.warning('用户ID无效，请重新登录')
+        return
+    }
     
-    // 显示成功消息
-    ElMessage.success(`已切换到会话: ${session.content.substring(0, 20)}...`)
-    
-    // 这里可以添加跳转到AI聊天页面的逻辑
-    // 例如：router.push('/ai')
+    try {
+        // 显示加载状态
+        ElMessage.info('正在加载历史聊天记录...')
+        
+        // 获取该会话的历史聊天记录
+        const response = await queryUserChatMessageList(
+            userStore.userInfo.userId, 
+            session.sessionId, 
+            50 // 获取最近50条消息
+        )
+        
+        // 处理服务端返回的数据结构 - 响应拦截器已经处理过R对象
+        const chatMessages = response || []
+        
+        if (chatMessages && chatMessages.length > 0) {
+            // 转换聊天记录格式
+            const formattedMessages: any[] = []
+            
+            chatMessages.forEach((msg: any) => {
+                // 如果有用户输入，添加用户消息
+                if (msg.promptText) {
+                    formattedMessages.push({
+                        date: new Date().toLocaleDateString('zh-CN', { month: '2-digit', day: '2-digit' }),
+                        content: msg.promptText,
+                        status: 1, // 用户消息
+                        type: 1,
+                        file: {
+                            type: '',
+                            url: '',
+                        }
+                    })
+                }
+                
+                // 如果有AI回复，添加AI消息
+                if (msg.responseText) {
+                    formattedMessages.push({
+                        date: new Date().toLocaleDateString('zh-CN', { month: '2-digit', day: '2-digit' }),
+                        content: msg.responseText,
+                        status: 0, // AI回复
+                        type: 0,
+                        file: {
+                            type: '',
+                            url: '',
+                        }
+                    })
+                }
+            })
+            
+            // 设置当前会话ID
+            userStore.aiSessionId = session.sessionId
+            
+            // 将聊天记录存储到 localStorage，供 AI 页面读取
+            localStorage.setItem('restoreSessionData', JSON.stringify({
+                sessionId: session.sessionId,
+                chatMessages: formattedMessages,
+                sessionContent: session.content
+            }))
+            
+            // 显示成功消息
+            ElMessage.success(`正在跳转到AI问诊页面...`)
+            
+            // 跳转到AI问诊页面
+            router.push('/ai')
+            
+            console.log('准备恢复会话:', session.sessionId, '共', chatMessages.length, '条消息')
+        } else {
+            // 如果没有历史记录，设置会话ID并准备跳转
+            userStore.aiSessionId = session.sessionId
+            
+            // 将会话信息存储到 localStorage
+            localStorage.setItem('restoreSessionData', JSON.stringify({
+                sessionId: session.sessionId,
+                chatMessages: [],
+                sessionContent: session.content
+            }))
+            
+            ElMessage.success(`正在跳转到AI问诊页面...`)
+            
+            // 跳转到AI问诊页面
+            router.push('/ai')
+        }
+    } catch (error) {
+        console.error('获取历史聊天记录失败:', error)
+        ElMessage.error('获取历史聊天记录失败，请重试')
+        
+        // 即使获取失败，也要设置会话ID并跳转
+        userStore.aiSessionId = session.sessionId
+        
+        // 将基本信息存储到 localStorage
+        localStorage.setItem('restoreSessionData', JSON.stringify({
+            sessionId: session.sessionId,
+            chatMessages: [],
+            sessionContent: session.content
+        }))
+        
+        ElMessage.success(`正在跳转到AI问诊页面...`)
+        
+        // 跳转到AI问诊页面
+        router.push('/ai')
+    }
 }
 
 // 监听用户登录状态变化

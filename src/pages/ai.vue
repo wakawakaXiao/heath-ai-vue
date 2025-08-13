@@ -547,10 +547,62 @@ onMounted(() => {
         checkAndUpdateSessionId()
         // 查询用户会话列表
         fetchUserChatSessions()
+        
+        // 检查是否有需要恢复的会话数据（从dashboard页面跳转过来）
+        checkAndRestoreSession()
     }
 })
 
 
+
+// 检查并恢复会话数据（从dashboard页面跳转过来）
+const checkAndRestoreSession = () => {
+    try {
+        const restoreData = localStorage.getItem('restoreSessionData')
+        if (restoreData) {
+            const data = JSON.parse(restoreData)
+            
+            if (data.sessionId && data.chatMessages) {
+                // 设置会话ID
+                userStore.aiSessionId = data.sessionId
+                
+                if (data.chatMessages && data.chatMessages.length > 0) {
+                    // 恢复聊天记录
+                    chatList.value = data.chatMessages
+                    console.log('恢复会话成功:', data.sessionId, '共', data.chatMessages.length, '条消息')
+                    
+                    // 显示成功消息
+                    ElMessage.success(`已恢复会话: ${data.sessionContent?.substring(0, 20) || '未知会话'}...`)
+                } else {
+                    // 如果没有历史记录，显示默认消息
+                    chatList.value = [
+                        {
+                            date: new Date().toLocaleDateString('zh-CN', { month: '2-digit', day: '2-digit' }),
+                            content: '你好，请问哪些症状呢？',
+                            status: 0,
+                            type: 0,
+                            file: {
+                                type: '',
+                                url: '',
+                            }
+                        }
+                    ]
+                    ElMessage.success(`已切换到会话: ${data.sessionContent?.substring(0, 20) || '未知会话'}...`)
+                }
+                
+                // 滚动到底部显示聊天记录
+                setTimeout(() => scrollTo(), 100)
+                
+                // 清除localStorage中的数据，避免重复恢复
+                localStorage.removeItem('restoreSessionData')
+            }
+        }
+    } catch (error) {
+        console.error('恢复会话数据失败:', error)
+        // 清除可能损坏的数据
+        localStorage.removeItem('restoreSessionData')
+    }
+}
 
 // 清理会话ID和聊天记录
 const clearSessionAndChat = () => {

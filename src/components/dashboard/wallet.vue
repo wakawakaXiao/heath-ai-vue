@@ -24,10 +24,10 @@
                 style="height: auto; background-color: #111120; border-radius: 15px; padding: 20px; box-sizing: border-box; border: 1px solid #555;">
 
                 <el-table :data="tableData" :border="false" size="large" :height="300" style="width: 100%" v-loading="pageData.loading">
-                    <el-table-column label="收支类型" prop="a" sortable />
+                    <el-table-column label="交易类型" prop="a" sortable />
                     <el-table-column label="金额" prop="b" sortable />
-                    <el-table-column label="时间" prop="c" sortable />
-                    <el-table-column label="余额" prop="d" sortable />
+                    <el-table-column label="交易时间" prop="c" sortable />
+                    <el-table-column label="货币" prop="d" sortable />
                     
                     <template #empty>
                         <div style="text-align: center; color: #999; padding: 20px;">
@@ -39,12 +39,14 @@
                 <div class="flex align-center" style="padding-top: 30px;">
                     <div style="font-size: 14px; color: #595959; margin-right: 30px;">共 {{ pageData.total }} 条数据 </div>
 
+                    <!-- 只有当数据量大于每页大小时才显示分页组件 -->
                     <el-pagination 
+                        v-if="pageData.total > pageData.pageSize"
                         background 
                         layout="total, sizes, prev, pager, next" 
                         :total="pageData.total"
-                        :current-page="pageData.page"
-                        :page-size="pageData.size"
+                        :current-page="pageData.pageNum"
+                        :page-size="pageData.pageSize"
                         :page-sizes="[10, 20, 50]"
                         @current-change="handlePageChange"
                         @size-change="handleSizeChange"
@@ -69,10 +71,10 @@
                 style="height: auto; background-color: #111120; border-radius: 15px; padding: 20px; box-sizing: border-box; border: 1px solid #555;">
 
                 <el-table :data="tableData" :border="false" :height="300" style="width: 100%" v-loading="pageData.loading">
-                    <el-table-column label="收支类型" prop="a" sortable />
+                    <el-table-column label="交易类型" prop="a" sortable />
                     <el-table-column label="金额" prop="b" sortable />
-                    <el-table-column label="时间" prop="c" sortable />
-                    <el-table-column label="余额" prop="d" sortable />
+                    <el-table-column label="交易时间" prop="c" sortable />
+                    <el-table-column label="货币" prop="d" sortable />
                     
                     <template #empty>
                         <div style="text-align: center; color: #999; padding: 20px;">
@@ -84,12 +86,14 @@
                 <div class="flex align-center" style="padding-top: 30px;">
                     <div style="font-size: 14px; color: #595959; margin-right: 30px;">共 {{ pageData.total }} 条数据 </div>
 
+                    <!-- 只有当数据量大于每页大小时才显示分页组件 -->
                     <el-pagination 
+                        v-if="pageData.total > pageData.pageSize"
                         background 
                         layout="total, sizes, prev, pager, next" 
                         :total="pageData.total"
-                        :current-page="pageData.page"
-                        :page-size="pageData.size"
+                        :current-page="pageData.pageNum"
+                        :page-size="pageData.pageSize"
                         :page-sizes="[10, 20, 50]"
                         @current-change="handlePageChange"
                         @size-change="handleSizeChange"
@@ -115,8 +119,8 @@ const isMobile = computed(() => {
 
 // 分页数据
 const pageData = reactive({
-    page: 1,
-    size: 10,
+    pageNum: 1,
+    pageSize: 10,
     total: 0,
     loading: false
 })
@@ -141,21 +145,28 @@ const fetchTransactionRecords = async (retryCount = 0) => {
 
     try {
         pageData.loading = true
-        const params = {
-            page: pageData.page,
-            size: pageData.size,
+        const queryDto = {
             userId: userStore.userId
         }
         
-        const response = await getTransactionRecords(params)
+        const pageQuery = {
+            pageNum: pageData.pageNum,
+            pageSize: pageData.pageSize,
+            orderByColumn: 'createTime',  // 默认按创建时间排序
+            isAsc: 'desc'                 // 默认降序，最新的在前
+        }
         
-        if (response && response.records) {
+        const response = await getTransactionRecords(queryDto, pageQuery)
+        
+        if (response && response.rows) {
             // 转换数据格式以匹配表格列
-            tableData.value = response.records.map((record: any) => ({
-                a: record.transactionType === 'INCOME' ? '收入' : '支出',
+            tableData.value = response.rows.map((record: any) => ({
+                a: record.transactionType === 'recharge' ? '充值' : 
+                   record.transactionType === 'withdraw' ? '提现' : 
+                   record.transactionType === 'INCOME' ? '收入' : '支出',
                 b: record.amount?.toFixed(2) || '0.00',
-                c: formatDate(record.createTime),
-                d: record.balanceAfter?.toFixed(2) || '0.00'
+                c: formatDate(record.transactionTime), // 使用 transactionTime 而不是 createTime
+                d: record.currency || 'CNY' // 显示货币类型而不是余额
             }))
             
             pageData.total = response.total || 0
@@ -200,20 +211,20 @@ const formatDate = (dateString: string | null | undefined): string => {
 
 // 处理分页变化
 const handlePageChange = (page: number): void => {
-    pageData.page = page
+    pageData.pageNum = page
     fetchTransactionRecords()
 }
 
 // 处理每页大小变化
 const handleSizeChange = (size: number): void => {
-    pageData.size = size
-    pageData.page = 1 // 重置到第一页
+    pageData.pageSize = size
+    pageData.pageNum = 1 // 重置到第一页
     fetchTransactionRecords()
 }
 
 // 刷新数据
 const refreshData = (): void => {
-    pageData.page = 1 // 重置到第一页
+    pageData.pageNum = 1 // 重置到第一页
     fetchTransactionRecords()
 }
 

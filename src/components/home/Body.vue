@@ -154,6 +154,12 @@ const onCase = (e?: any, index?: number) => {
 
 const drawLine = (div1: any) => {
     const div2 = document.getElementById('modal') as Element;
+    
+    // 检查必要的元素是否存在
+    if (!div1 || !div2) {
+        console.warn('必要的DOM元素不存在，无法绘制连线');
+        return;
+    }
 
     const ratio = Number(localStorage.getItem('ratio'))
 
@@ -192,6 +198,11 @@ const drawLine = (div1: any) => {
 
     // 更新连线位置函数
     function updateConnector() {
+        // 检查元素是否存在
+        if (!div1 || !div2) {
+            return;
+        }
+        
         const rect1 = div1.getBoundingClientRect();
         const rect2 = div2.getBoundingClientRect();
 

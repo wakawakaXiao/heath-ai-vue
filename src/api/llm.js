@@ -97,7 +97,7 @@ export function queryUserChatSessions(userId, limit = 10) {
 		const params = {
 			limit
 		};
-		return get(`/llm/chat/session/${userId}`, params);
+		return get(`${LLM_BASE_URL}/chat/session/${userId}`, params);
 	} catch (error) {
 		return Promise.reject(error);
 	}
@@ -129,7 +129,7 @@ export function queryUserChatMessageList(userId, sessionId = null, limit = 20) {
 			params.sessionId = sessionId;
 		}
 		
-		return get(`/api/v1/llm/chat/message/${userId}`, params);
+		return get(`${LLM_BASE_URL}/chat/message/${userId}`, params);
 	} catch (error) {
 		return Promise.reject(error);
 	}
