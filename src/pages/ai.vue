@@ -521,7 +521,9 @@ const generateSessionId = () => {
 
 // 检查并更新会话ID
 const checkAndUpdateSessionId = () => {
-    userStore.checkAndUpdateAiSessionId()
+    if (!userStore.aiSessionId) {
+        userStore.generateAiSessionId()
+    }
 }
 
 // 监听用户登录状态变化
@@ -601,7 +603,7 @@ const checkAndRestoreSession = () => {
 
 // 清理会话ID和聊天记录
 const clearSessionAndChat = () => {
-    userStore.clearAiSessionId()
+    userStore.aiSessionId = ''
     chatList.value = [
         {
             date: '05-04',

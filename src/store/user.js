@@ -1,4 +1,5 @@
 import { defineStore } from 'pinia'
+import { connectSSE, closeSSE } from '../api/notification.js'
 
 export const useUserStore = defineStore('user', {
   state: () => ({
@@ -15,7 +16,9 @@ export const useUserStore = defineStore('user', {
     // 用户自己的邀请码（用于分享给其他人）
     myInviteCode: '',
     // 用户自己的邀请链接（用于分享给其他人）
-    myInviteLink: ''
+    myInviteLink: '',
+    // SSE通知连接
+    notificationEventSource: null
   }),
   
            getters: {
@@ -59,6 +62,9 @@ export const useUserStore = defineStore('user', {
         
         // 为新用户生成AI会话ID
         this.generateAiSessionId()
+        
+        // 建立通知连接
+        this.connectNotification()
       },
     
          /**
@@ -99,19 +105,28 @@ export const useUserStore = defineStore('user', {
        // 清理localStorage中的token
        localStorage.removeItem('auth_token')
        
-       // 清理AI会话ID
-       this.clearAiSessionId()
+                // 清理AI会话ID
+         this.aiSessionId = ''
+       
+               // 断开通知连接
+        if (this.notificationEventSource) {
+          closeSSE(this.notificationEventSource)
+          this.notificationEventSource = null
+          console.log('通知连接已断开')
+        }
      },
     
     /**
      * 初始化状态
      * 注意：页面刷新后需要重新登录，状态不会持久化
      */
-    init() {
-      // 页面刷新后，所有状态都会重置
-      // 用户需要重新登录才能获取状态
-      console.log('用户状态已初始化，需要重新登录')
-    },
+         init() {
+       // 页面刷新后，所有状态都会重置
+       // 用户需要重新登录才能获取状态
+       console.log('用户状态已初始化，需要重新登录')
+     },
+    
+    
     
     /**
      * 生成唯一的AI会话ID
@@ -125,24 +140,92 @@ export const useUserStore = defineStore('user', {
       return sessionId
     },
     
-    /**
-     * 清理AI会话ID
-     */
-    clearAiSessionId() {
-      this.aiSessionId = ''
-    },
+    
     
     /**
-     * 检查并更新AI会话ID
-     * 如果会话ID不存在，则生成新的
+     * 建立通知连接
      */
-    checkAndUpdateAiSessionId() {
-      if (!this.isLoggedIn) return
+    connectNotification() {
+      if (!this.isLoggedIn || !this.userId) return
       
-      if (!this.aiSessionId) {
-        this.generateAiSessionId()
+      try {
+        // 如果已有连接，先断开
+        if (this.notificationEventSource) {
+          closeSSE(this.notificationEventSource)
+          this.notificationEventSource = null
+        }
+        
+                 // 建立新的通知连接，直接传递回调函数
+         this.notificationEventSource = connectSSE(this.userId, (data) => {
+           this.showNotificationAlert(data)
+         })
+         console.log('通知连接已建立，用户ID:', this.userId)
+        
+      } catch (error) {
+        console.error('建立通知连接失败:', error)
       }
     },
+    
+
+    
+    /**
+     * 显示通知提示
+     * @param {Object} notification - 通知数据
+     */
+    showNotificationAlert(notification) {
+      const { title, content } = notification
+      
+      // 如果title和content都为空，不显示提示
+      if (!title && !content) return
+      
+      // 构建提示内容
+      let message = ''
+      if (title) {
+        message += title
+      }
+      if (content) {
+        if (message) message += '\n\n'
+        message += content
+      }
+      
+      // 在页面顶部显示提示条
+      const toast = document.createElement('div')
+      toast.style.cssText = `
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        background: #007bff;
+        color: white;
+        padding: 12px 20px;
+        text-align: center;
+        font-size: 14px;
+        z-index: 9999;
+        transform: translateY(-100%);
+        transition: transform 0.3s ease;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      `
+      toast.textContent = message
+      
+      // 添加到页面
+      document.body.appendChild(toast)
+      
+      // 显示动画
+      setTimeout(() => {
+        toast.style.transform = 'translateY(0)'
+      }, 100)
+      
+      // 自动隐藏
+      setTimeout(() => {
+        toast.style.transform = 'translateY(-100%)'
+        setTimeout(() => {
+          if (document.body.contains(toast)) {
+            document.body.removeChild(toast)
+          }
+        }, 300)
+      }, 4000)
+    },
+    
     
 
   }
