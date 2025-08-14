@@ -1,196 +1,295 @@
-import { defineStore } from 'pinia'
-import { connectSSE, closeSSE } from '../api/notification.js'
+import {
+	defineStore
+} from 'pinia'
+import {
+	connectSSE,
+	closeSSE
+} from '../api/notification.js'
 
 export const useUserStore = defineStore('user', {
-  state: () => ({
-    // 钱包地址
-    address: '',
-    // 认证token
-    token: '',
-    // 用户ID
-    userId: null,
-    // 是否已登录
-    isLoggedIn: false,
-    // AI会话ID
-    aiSessionId: '',
-    // 用户自己的邀请码（用于分享给其他人）
-    myInviteCode: '',
-    // 用户自己的邀请链接（用于分享给其他人）
-    myInviteLink: '',
-    // SSE通知连接
-    notificationEventSource: null
-  }),
-  
-           getters: {
-           // 用户信息
-           userInfo: (state) => ({
-             address: state.address,
-             token: state.token,
-             userId: state.userId,
-             isLoggedIn: state.isLoggedIn,
-             myInviteCode: state.myInviteCode,
-             myInviteLink: state.myInviteLink,
-             aiSessionId: state.aiSessionId
-           })
-         },
-  
-  actions: {
-         /**
-      * 设置登录状态
-      * @param {string} address - 钱包地址
-      * @param {string} token - 认证token
-      * @param {number} userId - 用户ID
-      * @param {string} myInviteCode - 用户自己的邀请码（可选）
-      * @param {string} myInviteLink - 用户自己的邀请链接（可选）
-      */
-          setLogin(address, token, userId, myInviteCode = null, myInviteLink = null) {
-        this.address = address
-        this.token = token
-        this.userId = userId
-        this.isLoggedIn = true
-        
-        // 保存用户自己的邀请信息（用于分享）
-        if (myInviteCode) {
-          this.myInviteCode = myInviteCode
-        }
-        if (myInviteLink) {
-          this.myInviteLink = myInviteLink
-        }
-        
-        // 保存token到localStorage，供request.js使用
-        localStorage.setItem('auth_token', token)
-        
-        // 为新用户生成AI会话ID
-        this.generateAiSessionId()
-        
-        // 建立通知连接
-        this.connectNotification()
-      },
-    
-         /**
-      * 设置用户自己的邀请码
-      * @param {string} myInviteCode - 用户自己的邀请码
-      */
-     setMyInviteCode(myInviteCode) {
-       this.myInviteCode = myInviteCode
-     },
-     
-     /**
-      * 获取用户自己的邀请码
-      * @returns {string} 邀请码
-      */
-     getMyInviteCode() {
-       return this.myInviteCode
-     },
-     
-     /**
-      * 获取用户自己的邀请链接
-      * @returns {string} 邀请链接
-      */
-     getMyInviteLink() {
-       return this.myInviteLink
-     },
-    
-    /**
-     * 退出登录
-     */
-         logout() {
-       this.address = ''
-       this.token = ''
-       this.userId = null
-       this.isLoggedIn = false
-       this.myInviteCode = ''
-       this.myInviteLink = ''
-       
-       // 清理localStorage中的token
-       localStorage.removeItem('auth_token')
-       
-                // 清理AI会话ID
-         this.aiSessionId = ''
-       
-               // 断开通知连接
-        if (this.notificationEventSource) {
-          closeSSE(this.notificationEventSource)
-          this.notificationEventSource = null
-          console.log('通知连接已断开')
-        }
-     },
-    
-    /**
-     * 初始化状态
-     * 注意：页面刷新后需要重新登录，状态不会持久化
-     */
-         init() {
-       // 页面刷新后，所有状态都会重置
-       // 用户需要重新登录才能获取状态
-       console.log('用户状态已初始化，需要重新登录')
-     },
-    
-    
-    
-    /**
-     * 生成唯一的AI会话ID
-     */
-    generateAiSessionId() {
-      if (!this.isLoggedIn) return
-      
-      const sessionId = `ai-session-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`
-      this.aiSessionId = sessionId
-      console.log('生成新的AI会话ID:', sessionId)
-      return sessionId
-    },
-    
-    
-    
-    /**
-     * 建立通知连接
-     */
-    connectNotification() {
-      if (!this.isLoggedIn || !this.userId) return
-      
-      try {
-        // 如果已有连接，先断开
-        if (this.notificationEventSource) {
-          closeSSE(this.notificationEventSource)
-          this.notificationEventSource = null
-        }
-        
-                 // 建立新的通知连接，直接传递回调函数
-         this.notificationEventSource = connectSSE(this.userId, (data) => {
-           this.showNotificationAlert(data)
-         })
-         console.log('通知连接已建立，用户ID:', this.userId)
-        
-      } catch (error) {
-        console.error('建立通知连接失败:', error)
-      }
-    },
-    
+	state: () => ({
+		// 钱包地址
+		address: '',
+		// 认证token
+		token: '',
+		// 用户ID
+		userId: null,
+		// 是否已登录
+		isLoggedIn: false,
+		// AI会话ID
+		aiSessionId: '',
+		// 用户自己的邀请码（用于分享给其他人）
+		myInviteCode: '',
+		// 用户自己的邀请链接（用于分享给其他人）
+		myInviteLink: '',
+		// SSE通知连接
+		notificationEventSource: null,
+		// 重连定时器
+		reconnectTimer: null,
+		// 重连次数
+		reconnectCount: 0,
+		// 最大重连次数
+		maxReconnectAttempts: 10
+	}),
 
-    
-    /**
-     * 显示通知提示
-     * @param {Object} notification - 通知数据
-     */
-    showNotificationAlert(notification) {
-      const { title, content } = notification
-      
-      // 如果title和content都为空，不显示提示
-      if (!title && !content) return
-      
-      // 构建提示内容
-      let message = ''
-      if (title) {
-        message += title
-      }
-      if (content) {
-        if (message) message += '\n\n'
-        message += content
-      }
-      
-      // 在页面顶部显示提示条
-      const toast = document.createElement('div')
-      toast.style.cssText = `
+	getters: {
+		// 用户信息
+		userInfo: (state) => ({
+			address: state.address,
+			token: state.token,
+			userId: state.userId,
+			isLoggedIn: state.isLoggedIn,
+			myInviteCode: state.myInviteCode,
+			myInviteLink: state.myInviteLink,
+			aiSessionId: state.aiSessionId
+		})
+	},
+
+	actions: {
+		/**
+		 * 设置登录状态
+		 * @param {string} address - 钱包地址
+		 * @param {string} token - 认证token
+		 * @param {number} userId - 用户ID
+		 * @param {string} myInviteCode - 用户自己的邀请码（可选）
+		 * @param {string} myInviteLink - 用户自己的邀请链接（可选）
+		 */
+		setLogin(address, token, userId, myInviteCode = null, myInviteLink = null) {
+			this.address = address
+			this.token = token
+			this.userId = userId
+			this.isLoggedIn = true
+
+			// 保存用户自己的邀请信息（用于分享）
+			if (myInviteCode) {
+				this.myInviteCode = myInviteCode
+			}
+			if (myInviteLink) {
+				this.myInviteLink = myInviteLink
+			}
+
+			// 保存token到localStorage，供request.js使用
+			localStorage.setItem('auth_token', token)
+
+			// 为新用户生成AI会话ID
+			this.generateAiSessionId()
+
+			// 重置重连状态
+			this.resetReconnectState()
+
+			// 建立通知连接
+			this.connectNotification()
+		},
+
+		/**
+		 * 设置用户自己的邀请码
+		 * @param {string} myInviteCode - 用户自己的邀请码
+		 */
+		setMyInviteCode(myInviteCode) {
+			this.myInviteCode = myInviteCode
+		},
+
+		/**
+		 * 获取用户自己的邀请码
+		 * @returns {string} 邀请码
+		 */
+		getMyInviteCode() {
+			return this.myInviteCode
+		},
+
+		/**
+		 * 获取用户自己的邀请链接
+		 * @returns {string} 邀请链接
+		 */
+		getMyInviteLink() {
+			return this.myInviteLink
+		},
+
+		/**
+		 * 退出登录
+		 */
+		logout() {
+			this.address = ''
+			this.token = ''
+			this.userId = null
+			this.isLoggedIn = false
+			this.myInviteCode = ''
+			this.myInviteLink = ''
+
+			// 清理localStorage中的token
+			localStorage.removeItem('auth_token')
+
+			// 清理AI会话ID
+			this.aiSessionId = ''
+
+			// 断开通知连接
+			if (this.notificationEventSource) {
+				closeSSE(this.notificationEventSource)
+				this.notificationEventSource = null
+				console.log('通知连接已断开')
+			}
+
+			// 清理重连状态
+			this.resetReconnectState()
+		},
+
+		/**
+		 * 初始化状态
+		 * 注意：页面刷新后需要重新登录，状态不会持久化
+		 */
+		init() {
+			// 页面刷新后，所有状态都会重置
+			// 用户需要重新登录才能获取状态
+			console.log('用户状态已初始化，需要重新登录')
+		},
+
+
+
+		/**
+		 * 生成唯一的AI会话ID
+		 */
+		generateAiSessionId() {
+			if (!this.isLoggedIn) return
+
+			const sessionId = `ai-session-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`
+			this.aiSessionId = sessionId
+			console.log('生成新的AI会话ID:', sessionId)
+			return sessionId
+		},
+
+
+
+		/**
+		 * 建立通知连接
+		 */
+		connectNotification() {
+			if (!this.isLoggedIn || !this.userId) {
+				console.log('用户未登录，跳过通知连接')
+				return
+			}
+
+			try {
+				// 如果已有连接，先断开
+				if (this.notificationEventSource) {
+					closeSSE(this.notificationEventSource)
+					this.notificationEventSource = null
+				}
+
+				// 清除之前的重连定时器
+				if (this.reconnectTimer) {
+					clearTimeout(this.reconnectTimer)
+					this.reconnectTimer = null
+				}
+
+				// 建立新的通知连接，传递回调函数和错误处理函数
+				this.notificationEventSource = connectSSE(
+					this.userId,
+					(data) => this.showNotificationAlert(data),
+					(error) => this.handleConnectionError()
+				)
+
+				console.log('通知连接已建立，用户ID:', this.userId)
+
+			} catch (error) {
+				console.error('建立通知连接失败:', error)
+				// 连接失败，启动重连
+				this.scheduleReconnect()
+			}
+		},
+
+
+
+		/**
+		 * 处理连接错误
+		 */
+		handleConnectionError() {
+			// 重置连接状态
+			this.notificationEventSource = null
+
+			// 如果用户仍然登录，尝试重连
+			if (this.isLoggedIn && this.userId) {
+				this.scheduleReconnect()
+			} else {
+				// 用户已退出登录，清理重连状态
+				this.resetReconnectState()
+			}
+		},
+
+		/**
+		 * 安排重连
+		 */
+		scheduleReconnect() {
+			// 如果用户已退出登录，停止重连
+			if (!this.isLoggedIn || !this.userId) {
+				console.log('用户已退出登录，停止重连')
+				this.resetReconnectState()
+				return
+			}
+
+			// 如果已达到最大重连次数，停止重连
+			if (this.reconnectCount >= this.maxReconnectAttempts) {
+				console.error('已达到最大重连次数，停止重连')
+				return
+			}
+
+			// 计算重连延迟时间（指数退避）
+			const delay = Math.min(1000 * Math.pow(2, this.reconnectCount), 30000)
+
+			console.log(`安排重连，${delay}ms后重试，第${this.reconnectCount + 1}次`)
+
+			this.reconnectTimer = setTimeout(() => {
+				// 再次检查用户登录状态
+				if (!this.isLoggedIn || !this.userId) {
+					console.log('重连前检查：用户已退出登录，停止重连')
+					this.resetReconnectState()
+					return
+				}
+
+				this.reconnectCount++
+				console.log(`开始第${this.reconnectCount}次重连`)
+				this.connectNotification()
+			}, delay)
+		},
+
+		/**
+		 * 重置重连状态
+		 */
+		resetReconnectState() {
+			this.reconnectCount = 0
+			if (this.reconnectTimer) {
+				clearTimeout(this.reconnectTimer)
+				this.reconnectTimer = null
+			}
+		},
+
+
+
+		/**
+		 * 显示通知提示
+		 * @param {Object} notification - 通知数据
+		 */
+		showNotificationAlert(notification) {
+			const {
+				title,
+				content
+			} = notification
+
+			// 如果title和content都为空，不显示提示
+			if (!title && !content) return
+
+			// 构建提示内容
+			let message = ''
+			if (title) {
+				message += title
+			}
+			if (content) {
+				if (message) message += '\n\n'
+				message += content
+			}
+
+			// 在页面顶部显示提示条
+			const toast = document.createElement('div')
+			toast.style.cssText = `
         position: fixed;
         top: 0;
         left: 0;
@@ -205,28 +304,28 @@ export const useUserStore = defineStore('user', {
         transition: transform 0.3s ease;
         box-shadow: 0 2px 10px rgba(0,0,0,0.1);
       `
-      toast.textContent = message
-      
-      // 添加到页面
-      document.body.appendChild(toast)
-      
-      // 显示动画
-      setTimeout(() => {
-        toast.style.transform = 'translateY(0)'
-      }, 100)
-      
-      // 自动隐藏
-      setTimeout(() => {
-        toast.style.transform = 'translateY(-100%)'
-        setTimeout(() => {
-          if (document.body.contains(toast)) {
-            document.body.removeChild(toast)
-          }
-        }, 300)
-      }, 4000)
-    },
-    
-    
+			toast.textContent = message
 
-  }
+			// 添加到页面
+			document.body.appendChild(toast)
+
+			// 显示动画
+			setTimeout(() => {
+				toast.style.transform = 'translateY(0)'
+			}, 100)
+
+			// 自动隐藏
+			setTimeout(() => {
+				toast.style.transform = 'translateY(-100%)'
+				setTimeout(() => {
+					if (document.body.contains(toast)) {
+						document.body.removeChild(toast)
+					}
+				}, 300)
+			}, 4000)
+		},
+
+
+
+	}
 })

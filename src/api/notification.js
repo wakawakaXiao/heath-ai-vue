@@ -7,9 +7,10 @@
  * 建立SSE连接
  * @param {number} userId 用户ID
  * @param {Function} onNotification 通知回调函数，参数为通知数据
+ * @param {Function} onError 错误回调函数，参数为错误事件
  * @returns {EventSource} SSE事件源对象
  */
-export function connectSSE(userId, onNotification) {
+export function connectSSE(userId, onNotification, onError) {
     const eventSource = new EventSource(`/api/v1/notification/sse/connect/${userId}`);
     
     // 连接建立成功
@@ -57,6 +58,21 @@ export function connectSSE(userId, onNotification) {
     // 连接错误
     eventSource.onerror = (event) => {
         console.error('SSE连接错误:', event);
+        
+        // 调用错误回调函数
+        if (onError && typeof onError === 'function') {
+            onError(event);
+        }
+    };
+    
+    // 连接关闭
+    eventSource.onclose = (event) => {
+        console.log('SSE连接已关闭:', event);
+        
+        // 调用错误回调函数
+        if (onError && typeof onError === 'function') {
+            onError(event);
+        }
     };
     
     return eventSource;
