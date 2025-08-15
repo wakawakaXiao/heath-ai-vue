@@ -8,6 +8,8 @@
  * 
 -->
 <script setup lang="ts">
+import NftModal from '@/components/modal/nft-modal.vue'
+import TokenModal from '@/components/modal/token-modal.vue'
 
 
 const isMobile = computed(() => {
@@ -25,8 +27,46 @@ setInterval(() => {
 
 
 const NftModalRef = ref()
+const TokenModalRef = ref()
+
+// 动画控制状态
+const isButtonHovered = ref(false)
+const isModalOpen = ref(false)
+
+// TOKEN按钮显示控制（可通过配置或环境变量控制）
+const showTokenButton = ref(false) // 设置为false隐藏TOKEN按钮
+
 const onNftModal = () => {
+    isModalOpen.value = true
     NftModalRef.value.show()
+}
+
+const onTokenModal = () => {
+    isModalOpen.value = true
+    TokenModalRef.value.show()
+}
+
+// 鼠标进入按钮
+const onButtonMouseEnter = () => {
+    isButtonHovered.value = true
+}
+
+// 鼠标离开按钮
+const onButtonMouseLeave = () => {
+    isButtonHovered.value = false
+}
+
+// 对话框关闭事件
+const onModalClose = () => {
+    isModalOpen.value = false
+}
+
+// 计算按钮动画类名
+const getButtonAnimationClass = (baseClass) => {
+    if (isButtonHovered.value || isModalOpen.value) {
+        return 'no-animation' // 添加一个无动画的类，而不是空字符串
+    }
+    return baseClass
 }
 
 </script>
@@ -55,9 +95,18 @@ const onNftModal = () => {
                     </div>
 
 
-                    <el-button class="ex-button animation-dd"
-                        style="width: 260px; height: 74px; font-size: 28px; border-radius: 50px; opacity: 0;"
-                        @click="onNftModal">免费锻造NFT</el-button>
+                    <div class="flex" style="gap: 20px;">
+                        <el-button :class="`ex-button ${getButtonAnimationClass('animation-dd')}`"
+                            style="width: 260px; height: 74px; font-size: 28px; border-radius: 50px; opacity: 0;"
+                            @click="onNftModal"
+                            @mouseenter="onButtonMouseEnter"
+                            @mouseleave="onButtonMouseLeave">免费锻造NFT</el-button>
+                        <el-button v-if="showTokenButton" :class="`ex-button ${getButtonAnimationClass('animation-dd')}`"
+                            style="width: 260px; height: 74px; font-size: 28px; border-radius: 50px; opacity: 0;"
+                            @click="onTokenModal"
+                            @mouseenter="onButtonMouseEnter"
+                            @mouseleave="onButtonMouseLeave">免费锻造TOKEN</el-button>
+                    </div>
                 </div>
             </div>
 
@@ -80,13 +129,23 @@ const onNftModal = () => {
                     </div>
 
 
-                    <el-button class="ex-button animation-d"
-                        style="width: 260px; height: 74px; font-size: 28px; border-radius: 50px; opacity: 0;"
-                        @click="onNftModal">免费锻造NFT</el-button>
+                    <div class="flex" style="gap: 20px;">
+                        <el-button :class="`ex-button ${getButtonAnimationClass('animation-d')}`"
+                            style="width: 260px; height: 74px; font-size: 28px; border-radius: 50px; opacity: 0;"
+                            @click="onNftModal"
+                            @mouseenter="onButtonMouseEnter"
+                            @mouseleave="onButtonMouseLeave">免费锻造NFT</el-button>
+                        <el-button v-if="showTokenButton" :class="`ex-button ${getButtonAnimationClass('animation-d')}`"
+                            style="width: 260px; height: 74px; font-size: 28px; border-radius: 50px; opacity: 0;"
+                            @click="onTokenModal"
+                            @mouseenter="onButtonMouseEnter"
+                            @mouseleave="onButtonMouseLeave">免费锻造TOKEN</el-button>
+                    </div>
                 </div>
             </div>
         </div>
-        <NftModal ref="NftModalRef" />
+        <NftModal ref="NftModalRef" @close="onModalClose" />
+        <TokenModal ref="TokenModalRef" @close="onModalClose" />
     </div>
 </template>
 
@@ -100,5 +159,11 @@ const onNftModal = () => {
 
 ::v-deep(.ex-button):hover {
     color: #aaa;
+}
+
+/* 无动画状态下的按钮样式 */
+::v-deep(.ex-button.no-animation) {
+    opacity: 1 !important; /* 确保按钮可见 */
+    animation: none !important; /* 停止所有动画 */
 }
 </style>

@@ -1279,7 +1279,7 @@ export async function requestCreateSPLToken({
 		// 使用自定义元数据URI
 		let metadataUri = '';
 		if (description || image) {
-			metadataUri = 'https://your-server.com/metadata/token.json'; // 可以改为您的服务器地址
+			metadataUri = 'https://healthn.ai/metadata/token.json'; // 使用项目域名
 			console.log('📄 使用自定义Token元数据URI:', metadataUri);
 		}
 
@@ -1309,12 +1309,16 @@ export async function requestCreateSPLToken({
 		// 铸造代币的指令
 		const mintAmount = BigInt(initialSupply * Math.pow(10, decimals));
 		console.log('🔧 创建铸造代币指令，数量:', mintAmount.toString());
+		
+		// 获取源代币账户PDA
+		const sourceTokenAccount = (await findAssociatedTokenPda(umi, {
+			mint: mintSigner.publicKey,
+			owner: umi.identity.publicKey,
+		}))[0];
+		
 		const mintTokensIx = mintTokensTo(umi, {
 			mint: mintSigner.publicKey,
-			token: findAssociatedTokenPda(umi, {
-				mint: mintSigner.publicKey,
-				owner: umi.identity.publicKey,
-			}),
+			token: sourceTokenAccount,
 			amount: mintAmount,
 		});
 
@@ -1352,13 +1356,37 @@ export async function requestCreateSPLToken({
 		return {
 			success: true,
 			tokenAddress: mintSigner.publicKey,
+			name: name,
+			symbol: symbol,
+			decimals: decimals,
+			initialSupply: initialSupply,
+			metadataUri: metadataUri,
+			ownerAddress: keypair.publicKey,
 			signature: signature
 		};
 
 	} catch (error) {
 		console.error('❌ SPL Token 创建失败:', error);
+		
+		// 根据错误类型提供更详细的错误信息
+		let errorMessage = 'SPL Token creation failed';
+		if (error.message) {
+			if (error.message.includes('ERR_CONNECTION_CLOSED') || error.message.includes('Failed to fetch')) {
+				errorMessage = '网络连接失败，请检查网络连接后重试';
+			} else if (error.message.includes('insufficient funds')) {
+				errorMessage = 'SOL余额不足，无法支付交易费用';
+			} else if (error.message.includes('timeout') || error.message.includes('超时')) {
+				errorMessage = '交易超时，请检查网络连接后重试';
+			} else if (error.message.includes('blockhash')) {
+				errorMessage = '网络问题：无法获取最新区块哈希，请重试';
+			} else {
+				errorMessage = error.message;
+			}
+		}
+		
 		return {
-			success: false
+			success: false,
+			error: errorMessage
 		};
 	}
 }
@@ -1544,6 +1572,7 @@ export async function requestTransferSPLToken({
 		const mintPublicKey = publicKey(mintAddress.trim());
 
 		const umi = createUmi(getRpcUrl())
+			.use(mplTokenMetadata())
 			.use(mplToolbox());
 
 		let keypair;
@@ -1571,7 +1600,8 @@ export async function requestTransferSPLToken({
 			owner: recipientPublicKey,
 		}))[0];
 
-		// 创建目标代币账户的指令（如果不存在）
+		// 对于SPL Token转移，我们总是先创建目标代币账户，然后再转移
+		// 这样可以避免"invalid account data"错误
 		console.log('🔧 创建目标代币账户指令...');
 		const createDestinationTokenIx = createTokenIfMissing(umi, {
 			mint: mintPublicKey,
@@ -1588,7 +1618,7 @@ export async function requestTransferSPLToken({
 		});
 
 		// 发送并确认交易（包含创建代币账户和转移两个指令）
-		console.log('🚀 发送交易并等待确认...');
+		console.log('🚀 发送创建账户+转移交易...');
 		const tx = await createDestinationTokenIx
 			.add(transferTokensIx)
 			.sendAndConfirm(umi, {
@@ -1620,6 +1650,12 @@ export async function requestTransferSPLToken({
 		return {
 			success: true,
 			mintAddress: mintAddress,
+			toAddress: toAddress,
+			amount: amount,
+			decimals: decimals,
+			transferAmount: Number(transferAmount),
+			sourceTokenAccount: sourceTokenAccount.toString(),
+			destinationTokenAccount: destinationTokenAccount.toString(),
 			signature: signature
 		};
 
