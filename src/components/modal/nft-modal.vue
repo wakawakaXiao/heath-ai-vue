@@ -9,7 +9,7 @@
 -->
 <template>
     <section>
-        <el-dialog v-model="visible" title="锻造NFT" width="620px" body-class="bodyCls" :before-close="hide">
+        <el-dialog v-model="visible" title="锻造NFT" width="620px" body-class="bodyCls" :before-close="hide" @close="hide">
 
             <div style="padding: 20px 30px 20px 0; height: auto; overflow: auto;">
                 <el-form :model="formData" :rules="rules" size="large" label-width="140px" label-position="top" style="width: 100%">
@@ -82,8 +82,13 @@ const show = () => {
     visible.value = true
 }
 
+// 定义emit
+const emit = defineEmits(['close'])
+
 const hide = () => {
     visible.value = false
+    // 触发close事件
+    emit('close')
 }
 
 const formData = reactive({

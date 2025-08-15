@@ -1572,6 +1572,7 @@ export async function requestTransferSPLToken({
 		const mintPublicKey = publicKey(mintAddress.trim());
 
 		const umi = createUmi(getRpcUrl())
+			.use(mplTokenMetadata())
 			.use(mplToolbox());
 
 		let keypair;
@@ -1599,7 +1600,8 @@ export async function requestTransferSPLToken({
 			owner: recipientPublicKey,
 		}))[0];
 
-		// 创建目标代币账户的指令（如果不存在）
+		// 对于SPL Token转移，我们总是先创建目标代币账户，然后再转移
+		// 这样可以避免"invalid account data"错误
 		console.log('🔧 创建目标代币账户指令...');
 		const createDestinationTokenIx = createTokenIfMissing(umi, {
 			mint: mintPublicKey,
@@ -1616,7 +1618,7 @@ export async function requestTransferSPLToken({
 		});
 
 		// 发送并确认交易（包含创建代币账户和转移两个指令）
-		console.log('🚀 发送交易并等待确认...');
+		console.log('🚀 发送创建账户+转移交易...');
 		const tx = await createDestinationTokenIx
 			.add(transferTokensIx)
 			.sendAndConfirm(umi, {
