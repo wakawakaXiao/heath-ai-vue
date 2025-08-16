@@ -94,7 +94,7 @@ const hide = () => {
 const formData = reactive({
     name: 'HealthN AI 诊断报告',
     description: '基于人工智能的健康诊断报告 NFT，记录您的健康数据和诊断结果',
-    imageUrl: 'http://56.155.135.199/images/1560ae53f855fa7e5bfb1d5a46b34d8a.png',
+    imageUrl: 'https://images.pexels.com/photos/7567436/pexels-photo-7567436.jpeg',
     attributes: '',
 })
 
