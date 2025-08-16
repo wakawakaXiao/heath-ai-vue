@@ -126,7 +126,7 @@ export function queryUserNotificationList(queryDto = {}, pageQuery = {}) {
         headers['isAsc'] = defaultPageQuery.isAsc;
     }
     
-    return post('/api/v1/notification/user/list', queryDto, { headers });
+    return post('/notification/user/list', queryDto, { headers });
 }
 
 export default {
