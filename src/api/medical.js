@@ -1,6 +1,7 @@
 import {
 	get,
-	post
+	post,
+	put
 } from '../utils/request.js';
 
 // 医疗服务根路径
@@ -59,4 +60,44 @@ export function getHealthRecords(queryDto = {}, pageQuery = {}) {
 	};
 	
 	return post(`${MEDICAL_BASE_URL}/health/measurements`, queryDto, { params });
+}
+
+/**
+ * 根据用户ID查询患者档案
+ * 
+ * @param {number} userId - 用户ID
+ * @returns {Promise<Object>} 患者档案信息 (PatientProfileDto)
+ */
+export function getPatientProfile(userId) {
+	return get(`${MEDICAL_BASE_URL}/patient/profile/${userId}`);
+}
+
+/**
+ * 更新患者档案
+ * 
+ * @param {Object} patientProfileDto - 患者档案数据 (PatientProfileDto)
+ * @param {number} patientProfileDto.id - 患者档案ID (必填)
+ * @param {number} patientProfileDto.userId - 用户ID (必填)
+ * @param {string} patientProfileDto.patientCode - 患者编号
+ * @param {string} patientProfileDto.name - 患者姓名
+ * @param {number} patientProfileDto.heightCm - 身高(cm)
+ * @param {number} patientProfileDto.weightKg - 体重(kg)
+ * @param {number} patientProfileDto.age - 年龄
+ * @param {string} patientProfileDto.hasUnderlyingDisease - 是否有基础病：0否、1是
+ * @param {string} patientProfileDto.underlyingDisease - 基础病描述
+ * @param {string} patientProfileDto.otherDescription - 其他描述
+ * @param {string} patientProfileDto.patientType - 患者类型
+ * @param {string} patientProfileDto.insuranceInfo - 保险信息
+ * @param {string} patientProfileDto.emergencyContactRelationship - 紧急联系人关系
+ * @param {string} patientProfileDto.preferredLanguage - 首选语言
+ * @param {string} patientProfileDto.communicationPreference - 沟通偏好
+ * @param {string} patientProfileDto.medicalAlert - 医疗警示信息
+ * @param {string} patientProfileDto.dietaryRestrictions - 饮食限制
+ * @param {string} patientProfileDto.mobilityIssues - 行动不便情况
+ * @param {string} patientProfileDto.visionHearing - 视力听力情况
+ * @param {string} patientProfileDto.status - 状态
+ * @returns {Promise<Object>} 更新后的患者档案信息 (PatientProfileDto)
+ */
+export function updatePatientProfile(patientProfileDto) {
+	return post(`${MEDICAL_BASE_URL}/patient/profile`, patientProfileDto);
 }

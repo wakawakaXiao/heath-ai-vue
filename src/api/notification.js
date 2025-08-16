@@ -61,6 +61,9 @@ export function connectSSE(userId, onNotification, onError) {
     eventSource.onerror = (event) => {
         console.error('SSE连接错误:', event);
         
+        // 立即关闭连接，避免无限重连
+        eventSource.close();
+        
         // 调用错误回调函数
         if (onError && typeof onError === 'function') {
             onError(event);
