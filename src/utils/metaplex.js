@@ -1125,7 +1125,7 @@ export async function requestCreateNFT({
 		};
 
 		// 使用自定义元数据URI
-		const metadataUri = 'https://your-server.com/metadata/nft.json'; // 可以改为您的服务器地址
+		const metadataUri = 'https://pro.healthn.ai/nft_metadata.json'; // 可以改为您的服务器地址
 		console.log('📄 使用自定义元数据URI:', metadataUri);
 
 		// 生成NFT铸造者

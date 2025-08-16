@@ -332,7 +332,12 @@
 
 	// 通知相关状态
 	const notificationDialogVisible = ref(false);
-	const notifications = ref([]);
+	const notifications = ref<Array<{
+		title?: string;
+		createTime?: string;
+		content?: string;
+		[key: string]: any;
+	}>>([]);
 	const notificationLoading = ref(false);
 
 	// 显示通知对话框
