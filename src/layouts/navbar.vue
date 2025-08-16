@@ -66,7 +66,7 @@
 			</el-dropdown>
 
 			<div style="margin-right: 20px;">
-				<img :src="Icon02" :width="24" alt="">
+				<img :src="Icon02" :width="24" alt="" @click="showNotificationDialog" style="cursor: pointer;">
 			</div>
 
 			<el-button round style="margin-right: 10px;">代币购买</el-button>
@@ -79,6 +79,34 @@
 		</div>
 
 		<LoginModal ref="LoginModalRef" />
+		
+		<!-- 通知消息对话框 -->
+		<el-dialog
+			v-model="notificationDialogVisible"
+			title="通知消息"
+			width="600px"
+			:before-close="handleNotificationDialogClose">
+			<div v-if="notificationLoading" class="text-center">
+				<el-icon class="is-loading" :size="24">
+					<Loading />
+				</el-icon>
+				<p>加载中...</p>
+			</div>
+			<div v-else-if="notifications.length === 0" class="text-center">
+				<p>暂无通知消息</p>
+			</div>
+			<div v-else class="notification-list">
+				<div v-for="(notification, index) in notifications" :key="index" class="notification-item">
+					<div class="notification-header">
+						<span class="notification-title">{{ notification.title || '系统通知' }}</span>
+						<span class="notification-time">{{ formatNotificationTime(notification.createTime) }}</span>
+					</div>
+					<div class="notification-content">
+						{{ notification.content || '暂无内容' }}
+					</div>
+				</div>
+			</div>
+		</el-dialog>
 	</div>
 </template>
 
@@ -92,6 +120,7 @@
 	import { loginWallet, openWallet, logoutWallet, initWalletMonitor, onWalletStatusChange, offWalletStatusChange } from '../utils/reown.js';
 	import { getChallenge, login } from '../api/user.js';
 	import { SignatureUtils } from '../utils/signature.js';
+	import { queryUserNotificationList } from '../api/notification.js';
 	import LoginModal from '../components/modal/login-modal.vue';
 
 	// 创建一个响应式的导航状态
@@ -300,6 +329,71 @@
 			ElMessage.error('打开钱包界面失败，请重试');
 		}
 	}
+
+	// 通知相关状态
+	const notificationDialogVisible = ref(false);
+	const notifications = ref([]);
+	const notificationLoading = ref(false);
+
+	// 显示通知对话框
+	const showNotificationDialog = async () => {
+		if (!userStore.isLoggedIn) {
+			ElMessage.warning('请先登录后再查看通知消息');
+			return;
+		}
+		
+		notificationDialogVisible.value = true;
+		await fetchNotifications();
+	};
+
+	// 获取通知消息列表
+	const fetchNotifications = async () => {
+		try {
+			notificationLoading.value = true;
+			
+			const queryDto = {
+				userId: userStore.userId
+			};
+			
+			const pageQuery = {
+				pageNum: 1,
+				pageSize: 10,
+				orderByColumn: 'createTime',
+				isAsc: 'desc'
+			};
+			
+			const response = await queryUserNotificationList(queryDto, pageQuery);
+			
+			if (response && response.rows) {
+				notifications.value = response.rows;
+			} else {
+				notifications.value = [];
+			}
+		} catch (error) {
+			console.error('获取通知消息失败:', error);
+			ElMessage.error('获取通知消息失败，请稍后重试');
+			notifications.value = [];
+		} finally {
+			notificationLoading.value = false;
+		}
+	};
+
+	// 关闭通知对话框
+	const handleNotificationDialogClose = () => {
+		notificationDialogVisible.value = false;
+		notifications.value = [];
+	};
+
+	// 格式化通知时间
+	const formatNotificationTime = (timeString) => {
+		if (!timeString) return '';
+		try {
+			const date = new Date(timeString);
+			return date.toLocaleString('zh-CN');
+		} catch (error) {
+			return timeString;
+		}
+	};
 </script>
 
 <style lang="css" scoped>
@@ -361,5 +455,53 @@
 			grid-template-columns: 1fr 1fr;
 			padding: 0 2rem;
 		}
+	}
+
+	/* 通知对话框样式 */
+	.notification-list {
+		max-height: 400px;
+		overflow-y: auto;
+	}
+
+	.notification-item {
+		padding: 16px;
+		border-bottom: 1px solid #f0f0f0;
+		margin-bottom: 8px;
+	}
+
+	.notification-item:last-child {
+		border-bottom: none;
+		margin-bottom: 0;
+	}
+
+	.notification-header {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		margin-bottom: 8px;
+	}
+
+	.notification-title {
+		font-weight: bold;
+		color: #333;
+		font-size: 14px;
+	}
+
+	.notification-time {
+		color: #999;
+		font-size: 12px;
+	}
+
+	.notification-content {
+		color: #666;
+		font-size: 13px;
+		line-height: 1.5;
+		word-break: break-word;
+	}
+
+	.text-center {
+		text-align: center;
+		padding: 20px;
+		color: #999;
 	}
 </style>
