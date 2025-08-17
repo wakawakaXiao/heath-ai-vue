@@ -99,7 +99,7 @@ export default defineConfig({
     },
     proxy: {
       '/api/v1': {
-        target: 'http://localhost:8080',
+        target: 'http://56.155.135.199:8080',
         changeOrigin: true,
         secure: false,
         configure: (proxy: any, _options: any) => {
