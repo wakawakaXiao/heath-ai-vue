@@ -3,12 +3,13 @@
  * @Date: 2025-07-27 10:44:37
  * @LastEditTime: 2025-08-03 20:16:12
  * @LastEditors: JiangYK
- * @Description: 
+ * @Description:
  * @FilePath: \health\src\components\home\Timeline.vue
- * 
+ *
 -->
 <script setup lang="ts">
 import { computed, ref } from 'vue';
+import {getCMSSections} from "@/api/cms";
 
 
 const isMobile = computed(() => {
@@ -17,21 +18,22 @@ const isMobile = computed(() => {
 })
 
 const active = ref(2)
-const cards = ref([
-    {
-        year: '2022',
-        title: '第一季度 1月-3月',
-    }, {
-        year: '2023',
-        title: '第二季度 4月-6月',
-    }, {
-        year: '2024',
-        title: '第三季度 7月-9月',
-    }, {
-        year: '2025',
-        title: '第四季度 10月-12月',
-    },
-])
+// const cards = ref([
+//     {
+//         year: '2022',
+//         title: '第一季度 1月-3月',
+//     }, {
+//         year: '2023',
+//         title: '第二季度 4月-6月',
+//     }, {
+//         year: '2024',
+//         title: '第三季度 7月-9月',
+//     }, {
+//         year: '2025',
+//         title: '第四季度 10月-12月',
+//     },
+// ])
+const cards = ref<any>([])
 
 const onSelected = (index: number) => {
     active.value = index
@@ -66,6 +68,44 @@ const activities = [
     timestamp: '2018-04-03 20:46',
   },
 ]
+
+
+const loadData = async () => {
+    try {
+        const mainRes = await getCMSSections({
+            code: 'timeline',
+            parentId: 0
+        });
+
+        if (!mainRes.rows) return;
+
+        // 并行加载所有子节点
+        const subPromises = mainRes.rows.map(async (item) => {
+            const subRes = await getCMSSections({
+                code: 'timeline',
+                parentId: item.id // 假设 item 有 id 字段
+            });
+            return {
+                year: item.title,
+                title: item.description,
+                subs: subRes.rows || []
+            };
+        });
+
+        // 等待所有子节点加载完成
+        const cardsData = await Promise.all(subPromises);
+
+        // 更新 cards.value
+        cards.value = cardsData;
+    } catch (error) {
+        console.error('加载数据失败:', error);
+        // 可以添加用户友好的错误提示
+    }
+};
+
+onMounted(()=>{
+    loadData()
+})
 
 </script>
 
@@ -157,7 +197,7 @@ const activities = [
                 <el-timeline-item v-for="(activity, index) in cards" :key="index" placement="top"
                     type="primary" color="#2856FA" size="large" :hollow="true"
                     :timestamp="activity.year">
-                    
+
                     <div style="color: #FFF; background-color: #111120; border-radius: 15px;">
                         <div style="font-size: 18px; padding: 20px;">{{ activity.title }}</div>
 
@@ -278,16 +318,16 @@ const activities = [
                                         </div>
 
                                         <div style="flex: 1; display: flex; flex-direction: column; margin-top: 10px;">
-                                            <div v-for="i in 3"
-                                                style="flex: 1; display: flex; flex-direction: column; justify-content: center;">
+                                            <div v-for="(sub,subIndex) in card.subs" style="flex: 1; display: flex; flex-direction: column; justify-content: center;">
                                                 <div style="color: #FFF; font-size: 18px; line-height: 28px;">
                                                     <el-icon>
                                                         <CaretRight style="color: rgba(40, 86, 250, 1);" />
                                                     </el-icon>
-                                                    基础标题
+                                                    {{ sub.title }}
                                                 </div>
                                                 <div style="font-size: 16px; padding-left: 22px;">
-                                                    描述性文字小字，大概准备这一行。</div>
+                                                    {{sub.description}}
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
