@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-26 14:07:16
- * @LastEditTime: 2025-08-17 09:58:55
+ * @LastEditTime: 2025-08-17 22:38:37
  * @LastEditors: JiangYK
  * @Description: 
  * @FilePath: \ai-healthn-vue\src\layouts\navbar.vue
@@ -51,7 +51,7 @@
 		<div class="flex align-center">
 			<el-dropdown style="margin-right: 30px;">
 				<div class="text-white flex align-center">
-					<span style="margin-right: 4px;">CN</span>
+					<span style="margin-right: 4px;">{{ lang }}</span>
 					<el-icon :size="16">
 						<arrow-down />
 					</el-icon>
@@ -59,8 +59,7 @@
 
 				<template #dropdown>
 					<el-dropdown-menu>
-						<el-dropdown-item @click="switchLanguage('zh')">中文</el-dropdown-item>
-						<el-dropdown-item @click="switchLanguage('en')">英文</el-dropdown-item>
+						<el-dropdown-item v-for="(item, i) in locales" :key="i" @click="switchLanguage(item.value)">{{ item.text }}</el-dropdown-item>
 					</el-dropdown-menu>
 				</template>
 			</el-dropdown>
@@ -127,6 +126,29 @@
 	const global = inject('global') as any
 
 
+	// 中文可选项
+	const zhLocales = [
+		{ value: 'zh-CN', text: '中文' },
+		{ value: 'en', text: '英文' },
+	]
+
+	// 英文可选项
+	const enLocales = [
+		{ value: 'zh-CN', text: 'Chinese' },
+		{ value: 'en', text: 'English' },
+	]
+
+	// 当前语言
+	const lang = computed(()=> {
+		return global.$i18n.locale == 'zh-CN' ? '中文' : 'English'
+	})
+
+	// 根据当前语言 判断可选项
+	const locales = computed(()=> {
+		return global.$i18n.locale == 'zh-CN' ? zhLocales : enLocales
+	})
+
+
 	// 国际化切换
 	const switchLanguage = (lang: string)=> {
 		global.$i18n.locale = lang
@@ -171,6 +193,9 @@
 		}, {
 			title: '中医板块',
 			path: '/chinese-medicine',
+		}, {
+			title: '活动',
+			path: '/activity',
 		}, {
 			title: '我的',
 			path: '/dashboard',

@@ -1,7 +1,7 @@
 /*
  * @Author: JiangYK
  * @Date: 2025-07-26 13:31:34
- * @LastEditTime: 2025-08-17 09:57:19
+ * @LastEditTime: 2025-08-17 22:32:47
  * @LastEditors: JiangYK
  * @Description:
  * @FilePath: \ai-healthn-vue\src\main.ts
@@ -35,10 +35,9 @@ const messages = {
 } as any;
 
 const i18n = createI18n({
-    locale: "en", 
+    locale: navigator.language, // 默认 浏览器所用语言 zh-CN
     messages,
 });
-
 
 
 
