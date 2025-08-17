@@ -1,10 +1,10 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-26 14:07:16
- * @LastEditTime: 2025-08-04 00:45:11
+ * @LastEditTime: 2025-08-17 09:58:55
  * @LastEditors: JiangYK
  * @Description: 
- * @FilePath: \health\src\layouts\navbar.vue
+ * @FilePath: \ai-healthn-vue\src\layouts\navbar.vue
  * 
 -->
 <template>
@@ -44,7 +44,7 @@
 			<div class=" flex align-center justify-between" style="width: 425px;">
 				<el-button v-for="(nav, i) in navList" :key="i" round
 					:class="['nav-btn', active == i ? 'button-shadow' : '']"
-					@click="onNav(nav, i)">{{ nav.title }}</el-button>
+					@click="onNav(nav, i)">{{ $t(nav.title) }}</el-button>
 			</div>
 		</div>
 
@@ -59,8 +59,8 @@
 
 				<template #dropdown>
 					<el-dropdown-menu>
-						<el-dropdown-item>中文</el-dropdown-item>
-						<el-dropdown-item>英文</el-dropdown-item>
+						<el-dropdown-item @click="switchLanguage('zh')">中文</el-dropdown-item>
+						<el-dropdown-item @click="switchLanguage('en')">英文</el-dropdown-item>
 					</el-dropdown-menu>
 				</template>
 			</el-dropdown>
@@ -122,6 +122,17 @@
 	import { SignatureUtils } from '../utils/signature.js';
 	import { queryUserNotificationList } from '../api/notification.js';
 	import LoginModal from '../components/modal/login-modal.vue';
+
+
+	const global = inject('global') as any
+
+
+	// 国际化切换
+	const switchLanguage = (lang: string)=> {
+		global.$i18n.locale = lang
+	}
+
+
 
 	// 创建一个响应式的导航状态
 	const active = ref(0)
