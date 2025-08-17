@@ -1,3 +1,5 @@
+import { post } from '../utils/request.js';
+
 /**
  * 通知API接口
  * 提供SSE实时通知功能，用于接收交易通知等实时消息
@@ -59,6 +61,9 @@ export function connectSSE(userId, onNotification, onError) {
     eventSource.onerror = (event) => {
         console.error('SSE连接错误:', event);
         
+        // 立即关闭连接，避免无限重连
+        eventSource.close();
+        
         // 调用错误回调函数
         if (onError && typeof onError === 'function') {
             onError(event);
@@ -89,9 +94,46 @@ export function closeSSE(eventSource) {
     }
 }
 
-
+/**
+ * 查询用户通知列表
+ * 
+ * @param {Object} queryDto - 查询条件参数 (UserNotificationQueryDto)
+ * @param {Object} pageQuery - 分页查询参数 (PageQuery)
+ * @param {number} pageQuery.pageNum - 页码
+ * @param {number} pageQuery.pageSize - 每页大小
+ * @param {string} pageQuery.orderByColumn - 排序字段 (可选)
+ * @param {string} pageQuery.isAsc - 排序方向，'asc' 或 'desc' (可选)
+ * @returns {Promise<Object>} 分页结果 (TableDataInfo<UserNotificationResultDto>)
+ */
+export function queryUserNotificationList(queryDto = {}, pageQuery = {}) {
+    // 设置默认分页参数：查询最近10条通知消息
+    const defaultPageQuery = {
+        pageNum: 1,
+        pageSize: 10,
+        orderByColumn: 'createTime',
+        isAsc: 'desc',
+        ...pageQuery
+    };
+    
+    // 将 pageQuery 参数放在请求头中，queryDto 放在请求体中
+    const headers = {
+        'pageNum': defaultPageQuery.pageNum,
+        'pageSize': defaultPageQuery.pageSize
+    };
+    
+    // 如果有排序相关参数，也添加到请求头
+    if (defaultPageQuery.orderByColumn) {
+        headers['orderByColumn'] = defaultPageQuery.orderByColumn;
+    }
+    if (defaultPageQuery.isAsc) {
+        headers['isAsc'] = defaultPageQuery.isAsc;
+    }
+    
+    return post('/notification/user/list', queryDto, { headers });
+}
 
 export default {
     connectSSE,
-    closeSSE
+    closeSSE,
+    queryUserNotificationList
 };

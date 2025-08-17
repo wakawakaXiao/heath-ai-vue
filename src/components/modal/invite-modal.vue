@@ -22,7 +22,7 @@
 
 				<div style="font-size: 24px; margin-bottom: 50px;">
 					邀请
-					<span style="color: #2856FA;">3位</span>
+					<span style="color: #2856FA;">{{ requiredInviteCount }}位</span>
 					好友可以免费铸造NFT！并获得
 					<span style="color: #2856FA;">20HN</span>
 					代币！
@@ -99,7 +99,20 @@
 
 	const userStore = useUserStore()
 
-	const percentage = ref<number>(80)
+	// 从环境配置读取所需邀请人数
+	const requiredInviteCount = ref<number>(parseInt(import.meta.env.VITE_INVITE_REQUIRED_COUNT || '3'))
+
+	// 计算已激活的被邀请人数量
+	const activatedInviteCount = computed(() => {
+		return tableData.value.filter(item => item.b === '激活').length
+	})
+
+	// 计算进度百分比
+	const percentage = computed(() => {
+		if (requiredInviteCount.value <= 0) return 0
+		return Math.min(Math.round((activatedInviteCount.value / requiredInviteCount.value) * 100), 100)
+	})
+
 	const tableData = ref<Array<{a: string, b: string}>>([])
 
 	// 计算属性：用户自己的邀请码（用于分享）

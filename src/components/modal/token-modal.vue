@@ -97,7 +97,7 @@ const formData = reactive({
     name: 'HealthN AI Token X',
     symbol: 'HNAT',
     description: 'HealthN AI 生态系统代币，用于健康咨询和AI诊断服务',
-    imageUrl: 'http://56.155.135.199/images/1560ae53f855fa7e5bfb1d5a46b34d8a.png',
+    imageUrl: 'https://images.pexels.com/photos/5435844/pexels-photo-5435844.jpeg',
     initialSupply: 1000,
     decimals: 6,
 })
