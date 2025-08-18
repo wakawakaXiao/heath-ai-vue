@@ -25,48 +25,37 @@
 
 			<!-- Body -->
 			<div class="Body-wrapper anchor" :style="{ height: isMobile ? '1000px' : '1300px' }">
-
 				<Body />
 			</div>
-
 			<!-- More -->
 			<div class="More-wrapper">
-
 				<div class="anchor" :style="{ height: isMobile ? '600px' : '700px' }">
 					<Ask />
 				</div>
-
 				<!-- 数字健康点NTF -->
 				<div class="anchor" :style="{ height: isMobile ? '700px' : '700px' }">
 					<Dig-NTF />
 				</div>
-
 				<!-- 关于 -->
 				<div :style="{ height: isMobile ? '840px' : '1000px' }">
 					<About />
 				</div>
-
 				<!-- 线路图 -->
 				<div :style="{ height: isMobile ? '1580px' : '880px' }">
 					<Timeline />
 				</div>
-
 				<!-- 特色 -->
 				<div :style="{ height: isMobile ? '1340px' : '1240px' }">
 					<Features />
 				</div>
-
 				<!-- 说 -->
 				<div :style="{ height: isMobile ? '850px' : '850px' }">
 					<Say />
 				</div>
-
 				<!-- 新闻 -->
 				<div :style="{ height: isMobile ? '990px' : '990px' }">
 					<News />
 				</div>
-
-
 				<!-- 合作 -->
 				<div a="合作" :style="{ height: isMobile ? '1020px' : '720px' }">
 					<Partners />

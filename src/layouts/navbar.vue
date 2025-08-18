@@ -178,6 +178,12 @@
 	])
 
 	const onNav = (nav : any, index : number) => {
+		// 如果点击的是"我的"（个人中心），需要验证登录状态
+		if (nav.path === '/dashboard' && !userStore.isLoggedIn) {
+			ElMessage.warning('请先登录后再访问个人中心');
+			return;
+		}
+
 		updateActiveState(index)
 
 		router.push({

@@ -15,7 +15,7 @@
                 <div style="font-size: 28px; font-weight: bold; line-height: 72px;">关于中医</div>
                 <div class="flex flex-direction"
                     style="flex: 1; background-color: #111120; border-radius: 15px; padding: 20px; box-sizing: border-box;">
-                    <img src="@/assets/images/tcm/img01.png" width="100%" alt="" style="border-radius: 15px;">
+                    <img :src="aboutCM.thumbnailUrl || defImage" width="100%" alt="" style="border-radius: 15px;">
                     <div style="display: flex; flex-direction: column; justify-content: space-around;">
                         <div style="font-size: 28px; margin: 30px 0 20px 0;">{{ aboutCM.title }}</div>
                         <div
@@ -36,17 +36,17 @@
                         <div
                             style="height: 100%; display: flex; background-color: #111120; border-radius: 15px; padding: 20px; box-sizing: border-box;">
 
-                            <img src="@/assets/images/tcm/img01.png" width="25%" height="auto" alt="" style="border-radius: 15px; flex-shrink: 0;">
+                            <img :src="item.imageUrl || defImage" width="25%" height="auto" alt="" style="border-radius: 15px; flex-shrink: 0;">
 
 
                             <div style="flex: 1; ">
                                 <div style="display: flex; flex-direction: column; justify-content: space-around; margin-left: 30px;">
-                                    <div style="font-size: 24px;">{{ item. title }}</div>
+                                    <div style="font-size: 24px;">{{ item.title }}</div>
 
                                     <div
                                         style="color: rgba(152, 154, 169, 1); font-size: 16px; line-height: 36px; text-align: justify;">
                                         {{
-                                            item.description
+                                            item.content
                                         }}
                                     </div>
                                 </div>
@@ -65,12 +65,12 @@
                 <div style="font-size: 28px; font-weight: bold; line-height: 72px;">关于中医</div>
 
                 <div class="flex" style="flex: 1; background-color: #111120; border-radius: 15px; padding: 20px; box-sizing: border-box;">
-                    <img src="@/assets/images/tcm/img01.png" :height="320" alt="" style="border-radius: 15px;">
+                    <img :src="aboutCM.thumbnailUrl || defImage" :height="320" alt="" style="border-radius: 15px;">
 
                     <div style="margin-right: 30px;"></div>
 
                     <div style="display: flex; flex-direction: column; justify-content: space-around;">
-                        <div style="font-size: 28px;">{{ aboutCM.value }}</div>
+                        <div style="font-size: 28px;">{{ aboutCM.title }}</div>
 
                         <div
                             style="color: rgba(152, 154, 169, 1); font-size: 18px; line-height: 36px; text-align: justify;">
@@ -88,13 +88,13 @@
                 <el-row :gutter="20">
                     <el-col v-for="(item,index) in painSpots" :span="8" style="height: 530px;">
                         <div style="height: 100%; display: flex; flex-direction: column; background-color: #111120; border-radius: 15px; padding: 20px; box-sizing: border-box;">
-                            <img src="@/assets/images/tcm/img01.png" width="100%" alt="" style="border-radius: 15px;">
+                            <img :src="item.imageUrl || defImage" width="100%" alt="" style="border-radius: 15px;">
                             <div style="margin-bottom: 30px;"></div>
                             <div style="flex: 1; display: flex; flex-direction: column; justify-content: space-around;">
                                 <div style="font-size: 24px;">{{ item.title }}</div>
                                 <div
                                     style="color: rgba(152, 154, 169, 1); font-size: 16px; line-height: 36px; text-align: justify;">
-                                    {{ item.description }}
+                                    {{ item.content }}
                                 </div>
                             </div>
                         </div>
@@ -106,8 +106,8 @@
 </template>
 <script setup lang="ts">
 
-import {getCMSSections} from "@/api/cms";
-
+import {getCMSContents, getCMSSections} from "@/api/cms";
+import defImage from '@/assets/images/tcm/img01.png'
 const  painSpots = ref<any>([])
 const  aboutCM = ref<any>({
     title:'',
@@ -126,9 +126,21 @@ const loadData = ()=>{
         aboutCM.value = res.rows[0]
     })
     getCMSSections( {
-        code:'pain-spot'
+        code:'pain-spot',
+        pageId:2
     }).then(res=>{
-        painSpots.value = res.rows
+        if (res.rows){
+            loadContent(res.rows[0].id)
+        }
+    })
+}
+
+
+const loadContent = (id:any)=>{
+    getCMSContents({sectionId:id}).then(res=>{
+        if (res.rows){
+            painSpots.value = res.rows
+        }
     })
 }
 

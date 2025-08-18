@@ -7,20 +7,85 @@
  * @FilePath: \health\src\components\home\About.vue
  *
 -->
+<template>
+
+    <div v-if="isMobile" class="flex flex-direction justify-between text-white" style="height: 100%; padding: 0px 0; box-sizing: border-box;">
+
+        <div class="flex flex-direction align-center" style="font-size: 46px; font-weight: bold;">
+            <div class="flex align-center">
+                <div>关于</div>
+                <div style="color: rgba(40, 86, 250, 1);">{{sectionInfo.title || 'HEALTH N'}}</div>
+            </div>
+
+            <div style="color: rgba(152, 154, 169, 1); font-size: 16px; font-weight: normal; width: 56%; text-align: center; line-height: 32px;">
+                {{sectionInfo.description || '我们是一家致力于人工智能技术研发与应用的公司。作为业内领先的AI企业，我们致力于开发和提供最先进、最优秀的AI产品和服务，将人工智能技术应用于各个行业。'}}
+            </div>
+        </div>
+
+        <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+            <el-row :gutter="40" style="width: 100%;">
+                <el-col v-for="(card, i) in cards" :key="i" :xs="24" :sm="8" style="margin-bottom: 20px;">
+                    <div class="card-mb">
+                        <img :src="card.imageUrl || about01" alt="" style="width: 160px; flex-shrink: 0; margin-right: 20px;">
+
+                        <div style="text-align: justify;">
+                            <div style="font-size: 18px; font-weight: bold; margin-bottom: 15px;">{{ card.title }}</div>
+
+                            <div style="color: rgba(152, 154, 169, 1); font-size: 14px; line-height: 28px;">
+                                {{ card.content }}
+                            </div>
+                        </div>
+                    </div>
+                </el-col>
+            </el-row>
+        </div>
+    </div>
+
+
+    <div v-else class="flex flex-direction justify-between text-white" style="height: 100%; padding: 50px 0; box-sizing: border-box;">
+
+        <div class="flex flex-direction align-center" style="font-size: 46px; font-weight: bold;">
+            <div class="flex align-center">
+                <div>关于</div>
+                <div style="color: rgba(40, 86, 250, 1);">{{ sectionInfo.title || 'HEALTH N' }}</div>
+            </div>
+
+            <div style="color: rgba(152, 154, 169, 1); font-size: 16px; font-weight: normal; width: 750px; text-align: center; line-height: 32px;">
+                {{sectionInfo.description || '我们是一家致力于人工智能技术研发与应用的公司。作为业内领先的AI企业，我们致力于开发和提供最先进、最优秀的AI产品和服务，将人工智能技术应用于各个行业。'}}
+            </div>
+        </div>
+
+        <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+            <el-row :gutter="40" style="width: 1200px;">
+                <el-col v-for="(card, i) in cards" :key="i" :span="8">
+                    <div class="card">
+                        <img :src="card.imageUrl || about01" alt="">
+
+                        <div style="font-size: 28px; font-weight: bold;">{{ card.title }}</div>
+
+                        <div style="color: rgba(152, 154, 169, 1); font-size: 16px; line-height: 36px;">
+                            {{ card.content }}
+                        </div>
+                    </div>
+                </el-col>
+            </el-row>
+        </div>
+    </div>
+</template>
 <script setup lang="ts">
 import about01 from '@/assets/images/about01.png'
 import about02 from '@/assets/images/about02.png'
 import about03 from '@/assets/images/about03.png'
 import { computed, ref } from 'vue';
-import {getCMSSections} from "@/api/cms";
+import {getCMSContents, getCMSSections} from "@/api/cms";
 
 
 const isMobile = computed(()=> {
     const storeage = localStorage.getItem('isMobile') as string
     return JSON.parse(storeage)?.value
 })
-
-const cards = ref([]);
+const sectionInfo = ref<any>({});
+const cards = ref<any>([]);
 // const cards = ref([
 //     {
 //         src: about01,
@@ -40,18 +105,20 @@ const cards = ref([]);
 const loadData = ()=>{
     getCMSSections({
         code: 'about',
+        pageId: 1,
     }).then(res=>{
         if (res.rows && res.rows.length > 0) {
-            let vs:any = []
-            res.rows.forEach(item=>{
-                let v = {
-                    src:item.thumbnail || about01,
-                    title: item.title,
-                    content: item.description
-                }
-                vs.push(v)
-            })
-            cards.value = vs
+            sectionInfo.value = res.rows[0];
+            loadContents();
+        }
+    })
+}
+const loadContents = ()=>{
+    getCMSContents({
+        sectionId: sectionInfo.value.id
+    }).then(res=>{
+        if (res.rows && res.rows.length > 0) {
+            cards.value = res.rows
         }
     })
 }
@@ -62,101 +129,6 @@ onMounted(()=> {
 
 </script>
 
-
-<template>
-    <!-- <div v-if="isMobile" class="flex flex-direction justify-between text-white" style="height: 100%; padding: 50px 0; box-sizing: border-box;">
-
-        <div class="flex flex-direction align-center" style="font-size: 46px; font-weight: bold;">
-            <div class="flex align-center">
-                <div>关于</div>
-                <div style="color: rgba(40, 86, 250, 1);">HEALTH N</div>
-            </div>
-
-            <div style="color: rgba(152, 154, 169, 1); font-size: 16px; font-weight: normal; width: 56%; text-align: center; line-height: 32px;">
-                我们是一家致力于人工智能技术研发与应用的公司。作为业内领先的AI企业，我们致力于开发和提供最先进、最优秀的AI产品和服务，将人工智能技术应用于各个行业。
-            </div>
-        </div>
-
-        <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center;">
-            <el-row :gutter="40" style="width: 1200px;">
-                <el-col v-for="(card, i) in cards" :key="i" :span="8">
-                    <div class="card">
-                        <img :src="card.src" alt="">
-
-                        <div style="font-size: 28px; font-weight: bold;">{{ card.title }}</div>
-
-                        <div style="color: rgba(152, 154, 169, 1); font-size: 16px; line-height: 36px;">
-                           {{ card.content }}
-                        </div>
-                    </div>
-                </el-col>
-            </el-row>
-        </div>
-    </div> -->
-
-    <div v-if="isMobile" class="flex flex-direction justify-between text-white" style="height: 100%; padding: 0px 0; box-sizing: border-box;">
-
-        <div class="flex flex-direction align-center" style="font-size: 46px; font-weight: bold;">
-            <div class="flex align-center">
-                <div>关于</div>
-                <div style="color: rgba(40, 86, 250, 1);">HEALTH N</div>
-            </div>
-
-            <div style="color: rgba(152, 154, 169, 1); font-size: 16px; font-weight: normal; width: 56%; text-align: center; line-height: 32px;">
-                我们是一家致力于人工智能技术研发与应用的公司。作为业内领先的AI企业，我们致力于开发和提供最先进、最优秀的AI产品和服务，将人工智能技术应用于各个行业。
-            </div>
-        </div>
-
-        <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center;">
-            <el-row :gutter="40" style="width: 100%;">
-                <el-col v-for="(card, i) in cards" :key="i" :xs="24" :sm="8" style="margin-bottom: 20px;">
-                    <div class="card-mb">
-                        <img :src="card.src" alt="" style="width: 160px; flex-shrink: 0; margin-right: 20px;">
-
-                        <div style="text-align: justify;">
-                            <div style="font-size: 18px; font-weight: bold; margin-bottom: 15px;">{{ card.title }}</div>
-
-                            <div style="color: rgba(152, 154, 169, 1); font-size: 14px; line-height: 28px;">
-                            {{ card.content }}
-                            </div>
-                        </div>
-                    </div>
-                </el-col>
-            </el-row>
-        </div>
-    </div>
-
-
-    <div v-else class="flex flex-direction justify-between text-white" style="height: 100%; padding: 50px 0; box-sizing: border-box;">
-
-        <div class="flex flex-direction align-center" style="font-size: 46px; font-weight: bold;">
-            <div class="flex align-center">
-                <div>关于</div>
-                <div style="color: rgba(40, 86, 250, 1);">HEALTH N</div>
-            </div>
-
-            <div style="color: rgba(152, 154, 169, 1); font-size: 16px; font-weight: normal; width: 750px; text-align: center; line-height: 32px;">
-                我们是一家致力于人工智能技术研发与应用的公司。作为业内领先的AI企业，我们致力于开发和提供最先进、最优秀的AI产品和服务，将人工智能技术应用于各个行业。
-            </div>
-        </div>
-
-        <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center;">
-            <el-row :gutter="40" style="width: 1200px;">
-                <el-col v-for="(card, i) in cards" :key="i" :span="8">
-                    <div class="card">
-                        <img :src="card.src" alt="">
-
-                        <div style="font-size: 28px; font-weight: bold;">{{ card.title }}</div>
-
-                        <div style="color: rgba(152, 154, 169, 1); font-size: 16px; line-height: 36px;">
-                           {{ card.content }}
-                        </div>
-                    </div>
-                </el-col>
-            </el-row>
-        </div>
-    </div>
-</template>
 
 <style lang="css" scoped>
 .card-mb {
