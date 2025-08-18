@@ -209,7 +209,7 @@ onMounted(()=>{
                     <div class="card">
 
                         <div>
-                            <img :src="card.icon" :width="72" alt="">
+                            <img :src="card.imageUrl || features02" :height="72" :width="72" alt="">
                         </div>
 
                         <div style="">
