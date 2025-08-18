@@ -34,7 +34,7 @@
                         </div>
                     </div>
 
-                    <div style="font-size: 28px; margin-top: 30px;">Jane cooper</div>
+                    <div style="font-size: 28px; margin-top: 30px;">{{ patientProfile?.name || '未设置姓名' }}</div>
                 </div>
 
                 <!-- 数值 -->
@@ -43,7 +43,7 @@
                         <div class="flex-sub flex flex-direction align-center justify-around"
                             >
                             <div style="font-size: 20px; color: #989AA9;">身高</div>
-                            <div style="font-size: 22px; color: #F8FBFB;">187 cm</div>
+                            <div style="font-size: 22px; color: #F8FBFB;">{{ patientProfile?.heightCm || '--' }} cm</div>
                         </div>
                     </div>
 
@@ -51,7 +51,7 @@
                         <div class="flex-sub flex flex-direction align-center justify-around"
                             style="border-left: 1px solid #232331;">
                             <div style="font-size: 20px; color: #989AA9; ">体重</div>
-                            <div style="font-size: 22px; color: #F8FBFB;">88 kg</div>
+                            <div style="font-size: 22px; color: #F8FBFB;">{{ patientProfile?.weightKg || '--' }} kg</div>
                         </div>
                     </div>
 
@@ -59,7 +59,7 @@
                         <div class="flex-sub flex flex-direction align-center justify-around"
                             style="border-left: 1px solid #232331;">
                             <div style="font-size: 20px; color: #989AA9; ">年龄</div>
-                            <div style="font-size: 22px; color: #F8FBFB;">23 岁</div>
+                            <div style="font-size: 22px; color: #F8FBFB;">{{ patientProfile?.age || '--' }} 岁</div>
                         </div>
                     </div>
                 </div>
@@ -69,7 +69,7 @@
                         <div class="flex-sub flex flex-direction align-center justify-around"
                             >
                             <div style="font-size: 20px; color: #989AA9; ">是否有基础病</div>
-                            <div style="font-size: 22px; color: #F8FBFB;">否</div>
+                            <div style="font-size: 22px; color: #F8FBFB;">{{ patientProfile?.hasUnderlyingDisease === '1' ? '是' : '否' }}</div>
                         </div>
                     </div>
 
@@ -77,7 +77,7 @@
                         <div class="flex-sub flex flex-direction align-center justify-around"
                             style="border-left: 1px solid #232331;">
                             <div style="font-size: 20px; color: #989AA9; ">基础病</div>
-                            <div style="font-size: 22px; color: #F8FBFB;">心脏病</div>
+                            <div style="font-size: 22px; color: #F8FBFB;">{{ patientProfile?.underlyingDisease || '无' }}</div>
                         </div>
                     </div>
 
@@ -85,7 +85,7 @@
                         <div class="flex-sub flex flex-direction align-center justify-around"
                             style="border-left: 1px solid #232331;">
                             <div style="font-size: 20px; color: #989AA9; ">其他描述</div>
-                            <div style="font-size: 22px; color: #F8FBFB;">无</div>
+                            <div style="font-size: 22px; color: #F8FBFB;">{{ patientProfile?.otherDescription || '无' }}</div>
                         </div>
                     </div>
                 </div>
@@ -118,7 +118,7 @@
                         </div>
                     </div>
 
-                    <div style="font-size: 14px;">Jane cooper</div>
+                    <div style="font-size: 14px;">{{ patientProfile?.name || '未设置姓名' }}</div>
                 </div>
 
                 <!-- 数值 -->
@@ -126,7 +126,7 @@
                     <div class="flex-sub flex flex-direction align-center justify-around"
                         style="border-left: 1px solid #232331;">
                         <div style="font-size: 16px; color: #989AA9; ">身高</div>
-                        <div style="font-size: 18px; color: #F8FBFB;">187 cm</div>
+                        <div style="font-size: 18px; color: #F8FBFB;">{{ patientProfile?.heightCm || '--' }} cm</div>
                     </div>
                 </div>
 
@@ -134,7 +134,7 @@
                     <div class="flex-sub flex flex-direction align-center justify-around"
                         style="border-left: 1px solid #232331;">
                         <div style="font-size: 16px; color: #989AA9; ">体重</div>
-                        <div style="font-size: 18px; color: #F8FBFB;">88 kg</div>
+                        <div style="font-size: 18px; color: #F8FBFB;">{{ patientProfile?.weightKg || '--' }} kg</div>
                     </div>
                 </div>
 
@@ -142,7 +142,7 @@
                     <div class="flex-sub flex flex-direction align-center justify-around"
                         style="border-left: 1px solid #232331;">
                         <div style="font-size: 16px; color: #989AA9; ">年龄</div>
-                        <div style="font-size: 18px; color: #F8FBFB;">23 岁</div>
+                        <div style="font-size: 18px; color: #F8FBFB;">{{ patientProfile?.age || '--' }} 岁</div>
                     </div>
                 </div>
 
@@ -150,7 +150,7 @@
                     <div class="flex-sub flex flex-direction align-center justify-around"
                         style="border-left: 1px solid #232331;">
                         <div style="font-size: 16px; color: #989AA9; ">是否有基础病</div>
-                        <div style="font-size: 18px; color: #F8FBFB;">否</div>
+                        <div style="font-size: 18px; color: #F8FBFB;">{{ patientProfile?.hasUnderlyingDisease === '1' ? '是' : '否' }}</div>
                     </div>
                 </div>
 
@@ -158,7 +158,7 @@
                     <div class="flex-sub flex flex-direction align-center justify-around"
                         style="border-left: 1px solid #232331;">
                         <div style="font-size: 16px; color: #989AA9; ">基础病</div>
-                        <div style="font-size: 18px; color: #F8FBFB;">心脏病</div>
+                        <div style="font-size: 18px; color: #F8FBFB;">{{ patientProfile?.underlyingDisease || '无' }}</div>
                     </div>
                 </div>
 
@@ -166,29 +166,94 @@
                     <div class="flex-sub flex flex-direction align-center justify-around"
                         style="border-left: 1px solid #232331;">
                         <div style="font-size: 16px; color: #989AA9; ">其他描述</div>
-                        <div style="font-size: 18px; color: #F8FBFB;">无</div>
+                        <div style="font-size: 18px; color: #F8FBFB;">{{ patientProfile?.otherDescription || '无' }}</div>
                     </div>
                 </div>
             </div>
         </div>
 
         <!-- 弹窗 -->
-        <RecordModal ref="RecordModalRef" />
+        <RecordModal ref="RecordModalRef" @profile-updated="loadPatientProfile" />
     </div>
 </template>
 
 <script setup lang="ts">
+import { ref, computed, onMounted, watch } from 'vue'
+import { ElMessage } from 'element-plus'
+import { getPatientProfile } from '@/api/medical.js'
+import { useUserStore } from '@/store/user.js'
+
+const userStore = useUserStore()
+
 const isMobile = computed(() => {
     const storeage = localStorage.getItem('isMobile') as string
     return JSON.parse(storeage)?.value
 })
 
-
 const RecordModalRef = ref()
-const openRecordModal = ()=> {
-    RecordModalRef.value.show()
+const patientProfile = ref<any>(null)
+const loading = ref(false)
+
+// 获取患者档案
+const loadPatientProfile = async () => {
+    if (!userStore.userId) {
+        console.warn('用户未登录，无法获取档案')
+        return
+    }
+    
+    try {
+        loading.value = true
+        console.log('开始获取患者档案，用户ID:', userStore.userId)
+        
+        const data = await getPatientProfile(userStore.userId)
+        console.log('API返回的原始数据:', data)
+        
+        // 检查数据是否为空或undefined
+        if (data && Object.keys(data).length > 0) {
+            patientProfile.value = data
+            console.log('设置患者档案数据成功:', patientProfile.value)
+        } else {
+            console.log('API返回空数据，设置为null')
+            patientProfile.value = null
+        }
+    } catch (error) {
+        console.error('获取患者档案失败:', error)
+        // 如果档案不存在，设置为null
+        patientProfile.value = null
+    } finally {
+        loading.value = false
+    }
 }
 
+const openRecordModal = () => {
+    if (!userStore.userId) {
+        ElMessage.warning('请先登录')
+        return
+    }
+    
+    // 确保使用正确的用户ID，而不是档案数据中可能错误的userId
+    const profileDataToSend = patientProfile.value ? {
+        ...patientProfile.value,
+        userId: userStore.userId  // 强制使用当前登录用户的ID
+    } : null
+    
+    // 传递修正后的档案数据到弹窗
+    RecordModalRef.value.show(profileDataToSend)
+}
+
+// 组件挂载时获取档案
+onMounted(() => {
+    loadPatientProfile()
+})
+
+// 监听用户登录状态变化
+watch(() => userStore.userId, (newUserId) => {
+    if (newUserId) {
+        loadPatientProfile()
+    } else {
+        patientProfile.value = null
+    }
+})
 </script>
 
 

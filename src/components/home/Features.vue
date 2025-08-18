@@ -3,9 +3,9 @@
  * @Date: 2025-07-26 14:21:42
  * @LastEditTime: 2025-08-03 19:37:22
  * @LastEditors: JiangYK
- * @Description: 
+ * @Description:
  * @FilePath: \health\src\components\home\Features.vue
- * 
+ *
 -->
 <script setup lang="ts">
 import features02 from '@/assets/images/features02.png'
@@ -14,60 +14,81 @@ import features04 from '@/assets/images/features04.png'
 import features05 from '@/assets/images/features05.png'
 import features07 from '@/assets/images/features07.png'
 import { ref } from 'vue';
+import {getCMSSections} from "@/api/cms";
 
 const isMobile = /iPhone|iPad|iPod|Android/i.test(window.navigator.userAgent);
 localStorage.setItem('isMobile', JSON.stringify({
     value: isMobile
 }))
 
+const cards = ref<any>([])
+// const cards = ref([
+//     {
+//         icon: features02,
+//         title: '全球健康ID理念',
+//         content: 'The concept of Global Health ID',
+//     }, {
+//         icon: features03,
+//         title: '个人数据库',
+//         content: 'Personal database',
+//     },{
+//         icon: features04,
+//         title: 'AI健康咨询',
+//         content: 'AI Health consultation',
+//     },{
+//         icon: features05,
+//         title: 'AI智能分析',
+//         content: 'AI intelligent analysis',
+//     },{
+//         icon: features05,
+//         title: '健康日历推送',
+//         content: 'Health Calendar push',
+//     },{
+//         icon: features07,
+//         title: '健康管理',
+//         content: 'Health management',
+//     },
+// ])
 
-const cards = ref([
-    {
-        icon: features02,
-        title: '全球健康ID理念',
-        content: 'The concept of Global Health ID',
-    }, {
-        icon: features03,
-        title: '个人数据库',
-        content: 'Personal database',
-    },{
-        icon: features04,
-        title: 'AI健康咨询',
-        content: 'AI Health consultation',
-    },{
-        icon: features05,
-        title: 'AI智能分析',
-        content: 'AI intelligent analysis',
-    },{
-        icon: features05,
-        title: '健康日历推送',
-        content: 'Health Calendar push',
-    },{
-        icon: features07,
-        title: '健康管理',
-        content: 'Health management',
-    },
-])
-
+const loadData = () => {
+  getCMSSections( {
+      code:'features'
+  }).then(res=>{
+      if (res.rows){
+          let v:any = []
+          res.rows.forEach(item=>{
+              v.push({
+                  icon: item.thumbnail || features02,
+                  title: item.title,
+                  content: item.description,
+              })
+          })
+          cards.value = v
+      }
+  })
+}
+onMounted(()=>{
+    loadData()
+})
 </script>
 
 
 <template>
     <!-- <div v-if="isMobile" class="flex flex-direction justify-between text-white" style="height: 100%; padding: 60px 0; box-sizing: border-box;">
-        
+
         <div class="flex flex-direction align-center" style="font-size: 72px; font-weight: bold;">
             <div class="flex">
                 <div>项目</div>
                 <div style="color: rgba(40, 86, 250, 1);">特色</div>
             </div>
-            
+
             <div style="color: rgba(152, 154, 169, 1); font-size: 32px; font-weight: normal; line-height: 64px;">
                 PROJECT FEATURES
             </div>
         </div>
-        
+
         <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding-top: 80px; box-sizing: border-box;">
-            
+
             <el-row :gutter="30" style="width: 1320px;">
                 <el-col v-for="(card, i) in cards" :key="i" :span="12" style="margin-top: 40px;">
                     <div class="card" style="height: 340px;">
@@ -110,20 +131,20 @@ const cards = ref([
 
 
     <div v-if="isMobile" class="flex flex-direction justify-between text-white" style="width: 90%; margin: 0 auto; height: 100%; padding: 60px 0; box-sizing: border-box;">
-        
+
         <div class="flex flex-direction align-center" style="font-size: 46px; font-weight: bold;">
             <div class="flex">
                 <div>项目</div>
                 <div style="color: rgba(40, 86, 250, 1);">特色</div>
             </div>
-            
+
             <div style="color: rgba(152, 154, 169, 1); font-size: 16px; font-weight: normal; line-height: 32px;">
                 PROJECT FEATURES
             </div>
         </div>
-        
+
         <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding-top: 80px; box-sizing: border-box;">
-            
+
             <el-row :gutter="20" style="width: 100%;">
                 <el-col v-for="(card, i) in cards" :key="i" :span="12" style="margin-bottom: 20px;">
                     <div class="card-mb">
@@ -165,22 +186,22 @@ const cards = ref([
         </div>
     </div>
 
-    
+
     <div v-else class="flex flex-direction justify-between text-white" style="height: 100%; padding: 60px 0; box-sizing: border-box;">
-        
+
         <div class="flex flex-direction align-center" style="font-size: 46px; font-weight: bold;">
             <div class="flex">
                 <div>项目</div>
                 <div style="color: rgba(40, 86, 250, 1);">特色</div>
             </div>
-            
+
             <div style="color: rgba(152, 154, 169, 1); font-size: 16px; font-weight: normal; line-height: 32px;">
                 PROJECT FEATURES
             </div>
         </div>
-        
+
         <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding-top: 80px; box-sizing: border-box;">
-            
+
             <el-row :gutter="20" style="width: 1200px;">
                 <el-col v-for="(card, i) in cards" :key="i" :span="8" style="margin-top: 20px;">
                     <div class="card">
@@ -227,8 +248,8 @@ const cards = ref([
 <style lang="css" scoped>
 
 .card {
-    width: 100%; 
-    height: 280px; 
+    width: 100%;
+    height: 280px;
     border-radius: 25px;
     background-image: url('@/assets/images/features01.png');
     background-size: cover;
@@ -242,8 +263,8 @@ const cards = ref([
 }
 
 .card-mb {
-    width: 100%; 
-    height: 160px; 
+    width: 100%;
+    height: 160px;
     border-radius: 25px;
     background-image: url('@/assets/images/features01.png');
     background-size: 100% 100%;
@@ -276,7 +297,7 @@ const cards = ref([
     background-image: url('@/assets/images/features09.png');
     background-size: cover;
     background-repeat: no-repeat;
-    
+
 }
 
 .bar-content {

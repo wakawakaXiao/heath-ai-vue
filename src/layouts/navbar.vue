@@ -1,10 +1,10 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-26 14:07:16
- * @LastEditTime: 2025-08-04 00:45:11
+ * @LastEditTime: 2025-08-17 09:58:55
  * @LastEditors: JiangYK
  * @Description: 
- * @FilePath: \health\src\layouts\navbar.vue
+ * @FilePath: \ai-healthn-vue\src\layouts\navbar.vue
  * 
 -->
 <template>
@@ -44,7 +44,7 @@
 			<div class=" flex align-center justify-between" style="width: 425px;">
 				<el-button v-for="(nav, i) in navList" :key="i" round
 					:class="['nav-btn', active == i ? 'button-shadow' : '']"
-					@click="onNav(nav, i)">{{ nav.title }}</el-button>
+					@click="onNav(nav, i)">{{ $t(nav.title) }}</el-button>
 			</div>
 		</div>
 
@@ -59,14 +59,14 @@
 
 				<template #dropdown>
 					<el-dropdown-menu>
-						<el-dropdown-item>中文</el-dropdown-item>
-						<el-dropdown-item>英文</el-dropdown-item>
+						<el-dropdown-item @click="switchLanguage('zh')">中文</el-dropdown-item>
+						<el-dropdown-item @click="switchLanguage('en')">英文</el-dropdown-item>
 					</el-dropdown-menu>
 				</template>
 			</el-dropdown>
 
 			<div style="margin-right: 20px;">
-				<img :src="Icon02" :width="24" alt="">
+				<img :src="Icon02" :width="24" alt="" @click="showNotificationDialog" style="cursor: pointer;">
 			</div>
 
 			<el-button round style="margin-right: 10px;">代币购买</el-button>
@@ -79,6 +79,34 @@
 		</div>
 
 		<LoginModal ref="LoginModalRef" />
+		
+		<!-- 通知消息对话框 -->
+		<el-dialog
+			v-model="notificationDialogVisible"
+			title="通知消息"
+			width="600px"
+			:before-close="handleNotificationDialogClose">
+			<div v-if="notificationLoading" class="text-center">
+				<el-icon class="is-loading" :size="24">
+					<Loading />
+				</el-icon>
+				<p>加载中...</p>
+			</div>
+			<div v-else-if="notifications.length === 0" class="text-center">
+				<p>暂无通知消息</p>
+			</div>
+			<div v-else class="notification-list">
+				<div v-for="(notification, index) in notifications" :key="index" class="notification-item">
+					<div class="notification-header">
+						<span class="notification-title">{{ notification.title || '系统通知' }}</span>
+						<span class="notification-time">{{ formatNotificationTime(notification.createTime) }}</span>
+					</div>
+					<div class="notification-content">
+						{{ notification.content || '暂无内容' }}
+					</div>
+				</div>
+			</div>
+		</el-dialog>
 	</div>
 </template>
 
@@ -92,7 +120,19 @@
 	import { loginWallet, openWallet, logoutWallet, initWalletMonitor, onWalletStatusChange, offWalletStatusChange } from '../utils/reown.js';
 	import { getChallenge, login } from '../api/user.js';
 	import { SignatureUtils } from '../utils/signature.js';
+	import { queryUserNotificationList } from '../api/notification.js';
 	import LoginModal from '../components/modal/login-modal.vue';
+
+
+	const global = inject('global') as any
+
+
+	// 国际化切换
+	const switchLanguage = (lang: string)=> {
+		global.$i18n.locale = lang
+	}
+
+
 
 	// 创建一个响应式的导航状态
 	const active = ref(0)
@@ -138,6 +178,12 @@
 	])
 
 	const onNav = (nav : any, index : number) => {
+		// 如果点击的是"我的"（个人中心），需要验证登录状态
+		if (nav.path === '/dashboard' && !userStore.isLoggedIn) {
+			ElMessage.warning('请先登录后再访问个人中心');
+			return;
+		}
+
 		updateActiveState(index)
 
 		router.push({
@@ -300,6 +346,76 @@
 			ElMessage.error('打开钱包界面失败，请重试');
 		}
 	}
+
+	// 通知相关状态
+	const notificationDialogVisible = ref(false);
+	const notifications = ref<Array<{
+		title?: string;
+		createTime?: string;
+		content?: string;
+		[key: string]: any;
+	}>>([]);
+	const notificationLoading = ref(false);
+
+	// 显示通知对话框
+	const showNotificationDialog = async () => {
+		if (!userStore.isLoggedIn) {
+			ElMessage.warning('请先登录后再查看通知消息');
+			return;
+		}
+		
+		notificationDialogVisible.value = true;
+		await fetchNotifications();
+	};
+
+	// 获取通知消息列表
+	const fetchNotifications = async () => {
+		try {
+			notificationLoading.value = true;
+			
+			const queryDto = {
+				userId: userStore.userId
+			};
+			
+			const pageQuery = {
+				pageNum: 1,
+				pageSize: 10,
+				orderByColumn: 'createTime',
+				isAsc: 'desc'
+			};
+			
+			const response = await queryUserNotificationList(queryDto, pageQuery);
+			
+			if (response && response.rows) {
+				notifications.value = response.rows;
+			} else {
+				notifications.value = [];
+			}
+		} catch (error) {
+			console.error('获取通知消息失败:', error);
+			ElMessage.error('获取通知消息失败，请稍后重试');
+			notifications.value = [];
+		} finally {
+			notificationLoading.value = false;
+		}
+	};
+
+	// 关闭通知对话框
+	const handleNotificationDialogClose = () => {
+		notificationDialogVisible.value = false;
+		notifications.value = [];
+	};
+
+	// 格式化通知时间
+	const formatNotificationTime = (timeString) => {
+		if (!timeString) return '';
+		try {
+			const date = new Date(timeString);
+			return date.toLocaleString('zh-CN');
+		} catch (error) {
+			return timeString;
+		}
+	};
 </script>
 
 <style lang="css" scoped>
@@ -361,5 +477,79 @@
 			grid-template-columns: 1fr 1fr;
 			padding: 0 2rem;
 		}
+	}
+
+	/* 通知对话框样式 */
+	.notification-list {
+		max-height: 400px;
+		overflow-y: auto;
+		background-color: #1a1a1a;
+		border-radius: 8px;
+		padding: 8px;
+		border: 1px solid #333;
+	}
+
+	.notification-item {
+		padding: 16px;
+		border-bottom: 1px solid #333;
+		margin-bottom: 8px;
+		background-color: #2a2a2a;
+		border-radius: 6px;
+		transition: all 0.2s ease;
+		border: 1px solid #3a3a3a;
+	}
+
+	.notification-item:hover {
+		background-color: #333;
+		border-color: #2856FA;
+		transform: translateY(-1px);
+		box-shadow: 0 4px 12px rgba(40, 86, 250, 0.2);
+	}
+
+	.notification-item:last-child {
+		border-bottom: none;
+		margin-bottom: 0;
+	}
+
+	.notification-header {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		margin-bottom: 8px;
+	}
+
+	.notification-title {
+		font-weight: bold;
+		color: #ffffff;
+		font-size: 15px;
+	}
+
+	.notification-time {
+		color: #b0b0b0;
+		font-size: 12px;
+		background-color: #333;
+		padding: 4px 8px;
+		border-radius: 12px;
+		font-weight: 500;
+		border: 1px solid #444;
+	}
+
+	.notification-content {
+		color: #e0e0e0;
+		font-size: 14px;
+		line-height: 1.6;
+		word-break: break-word;
+		background-color: #222;
+		padding: 12px;
+		border-radius: 4px;
+		border-left: 3px solid #2856FA;
+		border: 1px solid #3a3a3a;
+	}
+
+	.text-center {
+		text-align: center;
+		padding: 20px;
+		color: #b0b0b0;
+		font-size: 14px;
 	}
 </style>

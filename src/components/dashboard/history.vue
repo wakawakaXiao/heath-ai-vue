@@ -21,21 +21,58 @@
             <div class="flex align-center"
                 style="height: 340px; background-color: #111120; border-radius: 15px; padding: 20px; box-sizing: border-box; border: 1px solid #555;">
 
-                <el-table :data="tableData" :border="false" :height="300" style="width: 100%">
-                    <el-table-column label="时间" prop="a" />
-                    <el-table-column label="身高" prop="b" />
-                    <el-table-column label="体重" prop="b" />
+                <el-table :data="healthRecords" :border="false" :height="300" style="width: 100%" v-loading="loading">
+                    <el-table-column label="记录时间" prop="recordTime" width="180">
+                        <template #default="scope">
+                            {{ formatDateTime(scope.row.recordTime) }}
+                        </template>
+                    </el-table-column>
+                    <el-table-column label="身高" prop="heightCm">
+                        <template #default="scope">
+                            {{ scope.row.heightCm ? `${scope.row.heightCm} cm` : '-' }}
+                        </template>
+                    </el-table-column>
+                    <el-table-column label="体重" prop="weightKg">
+                        <template #default="scope">
+                            {{ scope.row.weightKg ? `${scope.row.weightKg} kg` : '-' }}
+                        </template>
+                    </el-table-column>
                     
-                    <!-- <el-table-column label="体温" prop="c" />
-                    <el-table-column label="血糖" prop="d" />
-                    <el-table-column label="血压" prop="e" />
-                    <el-table-column label="心率" prop="f" />
-                    <el-table-column label="睡眠时间" prop="g" />
-                    <el-table-column label="肠胃情况" prop="h" />
-                    <el-table-column label="皮肤情况" prop="i" />
-                    <el-table-column label="心理健康" prop="j" />
-                    <el-table-column label="呼吸情况" prop="k" />
-                    <el-table-column label="性生活情况" prop="l" width="180px" /> -->
+                    <!-- <el-table-column label="体温" prop="bodyTempC">
+                        <template #default="scope">
+                            {{ scope.row.bodyTempC ? `${scope.row.bodyTempC}°C` : '-' }}
+                        </template>
+                    </el-table-column>
+                    <el-table-column label="血糖" prop="bloodGlucoseMmol">
+                        <template #default="scope">
+                            {{ scope.row.bloodGlucoseMmol ? `${scope.row.bloodGlucoseMmol} mmol/L` : '-' }}
+                        </template>
+                    </el-table-column>
+                    <el-table-column label="收缩压" prop="bpSystolic">
+                        <template #default="scope">
+                            {{ scope.row.bpSystolic ? `${scope.row.bpSystolic} mmHg` : '-' }}
+                        </template>
+                    </el-table-column>
+                    <el-table-column label="舒张压" prop="bpDiastolic">
+                        <template #default="scope">
+                            {{ scope.row.bpDiastolic ? `${scope.row.bpDiastolic} mmHg` : '-' }}
+                        </template>
+                    </el-table-column>
+                    <el-table-column label="心率" prop="heartRateBpm">
+                        <template #default="scope">
+                            {{ scope.row.heartRateBpm ? `${scope.row.heartRateBpm} bpm` : '-' }}
+                        </template>
+                    </el-table-column>
+                    <el-table-column label="睡眠时间" prop="sleepMinutes">
+                        <template #default="scope">
+                            {{ formatSleepTime(scope.row.sleepMinutes) }}
+                        </template>
+                    </el-table-column>
+                    <el-table-column label="肠胃情况" prop="giStatus" />
+                    <el-table-column label="皮肤情况" prop="skinStatus" />
+                    <el-table-column label="心理健康" prop="mentalHealth" />
+                    <el-table-column label="呼吸情况" prop="respirationStatus" />
+                    <el-table-column label="性生活情况" prop="sexActivityDesc" width="180px" /> -->
                     <el-table-column label="操作" width="70px">
                         <template #default="scope">
                             <span style="margin-right: 8px; cursor: pointer;">
@@ -63,19 +100,57 @@
             <div class="flex align-center"
                 style="height: 340px; background-color: #111120; border-radius: 15px; padding: 20px; box-sizing: border-box; border: 1px solid #555;">
 
-                <el-table :data="tableData" :border="false" :height="300" style="width: 100%">
-                    <el-table-column label="记录时间" prop="a" />
-                    <el-table-column label="体重" prop="b" />
-                    <el-table-column label="体温" prop="c" />
-                    <el-table-column label="血糖" prop="d" />
-                    <el-table-column label="血压" prop="e" />
-                    <el-table-column label="心率" prop="f" />
-                    <el-table-column label="睡眠时间" prop="g" />
-                    <el-table-column label="肠胃情况" prop="h" />
-                    <el-table-column label="皮肤情况" prop="i" />
-                    <el-table-column label="心理健康" prop="j" />
-                    <el-table-column label="呼吸情况" prop="k" />
-                    <el-table-column label="性生活情况" prop="l" width="180px" />
+                <el-table :data="healthRecords" :border="false" :height="300" style="width: 100%" v-loading="loading">
+                    <el-table-column label="记录时间" prop="createTime" width="180">
+                        <template #default="scope">
+                            {{ formatDateTime(scope.row.createTime) }}
+                        </template>
+                    </el-table-column>
+                    <el-table-column label="身高" prop="heightCm">
+                        <template #default="scope">
+                            {{ scope.row.heightCm ? `${scope.row.heightCm} cm` : '-' }}
+                        </template>
+                    </el-table-column>
+                    <el-table-column label="体重" prop="weightKg">
+                        <template #default="scope">
+                            {{ scope.row.weightKg ? `${scope.row.weightKg} kg` : '-' }}
+                        </template>
+                    </el-table-column>
+                    <el-table-column label="体温" prop="bodyTempC">
+                        <template #default="scope">
+                            {{ scope.row.bodyTempC ? `${scope.row.bodyTempC}°C` : '-' }}
+                        </template>
+                    </el-table-column>
+                    <el-table-column label="血糖" prop="bloodGlucoseMmol">
+                        <template #default="scope">
+                            {{ scope.row.bloodGlucoseMmol ? `${scope.row.bloodGlucoseMmol} mmol/L` : '-' }}
+                        </template>
+                    </el-table-column>
+                    <el-table-column label="收缩压" prop="bpSystolic">
+                        <template #default="scope">
+                            {{ scope.row.bpSystolic ? `${scope.row.bpSystolic} mmHg` : '-' }}
+                        </template>
+                    </el-table-column>
+                    <el-table-column label="舒张压" prop="bpDiastolic">
+                        <template #default="scope">
+                            {{ scope.row.bpDiastolic ? `${scope.row.bpDiastolic} mmHg` : '-' }}
+                        </template>
+                    </el-table-column>
+                    <el-table-column label="心率" prop="heartRateBpm">
+                        <template #default="scope">
+                            {{ scope.row.heartRateBpm ? `${scope.row.heartRateBpm} bpm` : '-' }}
+                        </template>
+                    </el-table-column>
+                    <el-table-column label="睡眠时间" prop="sleepMinutes">
+                        <template #default="scope">
+                            {{ formatSleepTime(scope.row.sleepMinutes) }}
+                        </template>
+                    </el-table-column>
+                    <el-table-column label="肠胃情况" prop="giStatus" />
+                    <el-table-column label="皮肤情况" prop="skinStatus" />
+                    <el-table-column label="心理健康" prop="mentalHealth" />
+                    <el-table-column label="呼吸情况" prop="respirationStatus" />
+                    <el-table-column label="性生活情况" prop="sexActivityDesc" width="180px" />
                     <el-table-column label="操作" width="70px">
                         <template #default="scope">
                             <!-- :size="size" :color="color" -->
@@ -102,43 +177,166 @@
         </div>
 
         <!-- 新增 -->
-        <HistoryModal ref="HistoryModalRef" />
+        <HistoryModal ref="HistoryModalRef" @success="fetchHealthRecords" />
     </div>
 </template>
 
 <script setup lang="ts">
+import { ref, onMounted, watch } from 'vue'
+import { getHealthRecords } from '../../api/medical.js'
+import { useUserStore } from '../../store/user.js'
+
 const isMobile = /iPhone|iPad|iPod|Android/i.test(window.navigator.userAgent);
 localStorage.setItem('isMobile', JSON.stringify({
     value: isMobile
 }))
 
-const tableData = [
-    {
-        a: '2025-12-12',
-        b: '75 kg',
-        c: '36.5',
-        d: '33',
-        e: '33',
-        f: '33',
-        g: '33',
-        h: '舒适',
-        i: '良好',
-        j: '抑郁',
-        k: '正常',
-        l: '1-5分钟、勃起正常',
-    },
-]
+// 获取用户状态
+const userStore = useUserStore()
 
-for (let i = 0; i < 10; i++) {
-    tableData.push(tableData[i])
+// 定义健康记录的类型，与后端HealthMeasurementResultDto保持一致
+interface HealthRecord {
+    id?: number
+    patientId?: number
+    userId?: number
+    recordTime?: string
+    heightCm?: number
+    weightKg?: number
+    bodyTempC?: number
+    bloodGlucoseMmol?: number
+    bpSystolic?: number
+    bpDiastolic?: number
+    heartRateBpm?: number
+    sleepMinutes?: number
+    giStatus?: string
+    skinStatus?: string
+    mentalHealth?: string
+    respirationStatus?: string
+    sexActivityDesc?: string
+    extra?: Record<string, any>
+    createTime?: string
+    [key: string]: any
 }
 
+// 响应式数据
+const healthRecords = ref<HealthRecord[]>([])
+const loading = ref(false)
+
+// 格式化血压显示
+const formatBloodPressure = (systolic?: number, diastolic?: number) => {
+    if (systolic && diastolic) {
+        return `${systolic}/${diastolic} mmHg`
+    } else if (systolic) {
+        return `${systolic} mmHg`
+    } else if (diastolic) {
+        return `${diastolic} mmHg`
+    }
+    return '-'
+}
+
+// 格式化睡眠时间显示
+const formatSleepTime = (minutes?: number) => {
+    if (!minutes) return '-'
+    const hours = Math.floor(minutes / 60)
+    const mins = minutes % 60
+    if (hours > 0 && mins > 0) {
+        return `${hours}小时${mins}分钟`
+    } else if (hours > 0) {
+        return `${hours}小时`
+    } else {
+        return `${mins}分钟`
+    }
+}
+
+// 格式化日期时间显示
+const formatDateTime = (timestamp?: string) => {
+    if (!timestamp) return '-'
+    const date = new Date(timestamp)
+    const year = date.getFullYear()
+    const month = String(date.getMonth() + 1).padStart(2, '0')
+    const day = String(date.getDate()).padStart(2, '0')
+    const hours = String(date.getHours()).padStart(2, '0')
+    const minutes = String(date.getMinutes()).padStart(2, '0')
+    return `${year}-${month}-${day} ${hours}:${minutes}`
+}
+
+// 获取健康记录数据
+const fetchHealthRecords = async () => {
+    // 检查用户是否已登录
+    if (!userStore.isLoggedIn || !userStore.userId) {
+        console.log('用户未登录，跳过健康记录查询')
+        healthRecords.value = []
+        return
+    }
+
+    try {
+        loading.value = true
+        // 使用当前登录用户的ID查询健康记录
+        const result = await getHealthRecords({ 
+            patientId: String(userStore.userId), 
+            userId: String(userStore.userId) 
+        }, { pageNum: 1, pageSize: 10 })
+        
+        if (result && result.rows) {
+            healthRecords.value = result.rows
+        } else {
+            healthRecords.value = []
+        }
+    } catch (error) {
+        console.error('获取健康记录失败:', error)
+        // 如果接口调用失败，清空数据
+        healthRecords.value = []
+    } finally {
+        loading.value = false
+    }
+}
+
+// 清空健康记录数据
+const clearHealthRecords = () => {
+    healthRecords.value = []
+    loading.value = false
+}
+
+// 监听用户登录状态变化
+watch(
+    () => userStore.isLoggedIn,
+    (newIsLoggedIn) => {
+        if (newIsLoggedIn) {
+            // 用户登录后，获取健康记录
+            console.log('用户已登录，开始获取健康记录')
+            fetchHealthRecords()
+        } else {
+            // 用户退出登录后，清空数据显示
+            console.log('用户已退出登录，清空健康记录')
+            clearHealthRecords()
+        }
+    },
+    { immediate: true }
+)
+
+// 监听用户ID变化
+watch(
+    () => userStore.userId,
+    (newUserId) => {
+        if (newUserId && userStore.isLoggedIn) {
+            // 用户ID变化且已登录，重新获取健康记录
+            console.log('用户ID变化，重新获取健康记录')
+            fetchHealthRecords()
+        }
+    }
+)
 
 const HistoryModalRef = ref()
 const openHistoryModal = ()=> {
     HistoryModalRef.value.show()
 }
 
+// 组件挂载时检查登录状态并获取数据
+onMounted(() => {
+    if (userStore.isLoggedIn && userStore.userId) {
+        fetchHealthRecords()
+    }
+})
 </script>
 
 <style lang="css" scoped>

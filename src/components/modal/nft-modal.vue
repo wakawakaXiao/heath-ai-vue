@@ -9,7 +9,7 @@
 -->
 <template>
     <section>
-        <el-dialog v-model="visible" title="锻造NFT" width="620px" body-class="bodyCls" :before-close="hide">
+        <el-dialog v-model="visible" title="锻造NFT" width="620px" body-class="bodyCls" :before-close="hide" @close="hide">
 
             <div style="padding: 20px 30px 20px 0; height: auto; overflow: auto;">
                 <el-form :model="formData" :rules="rules" size="large" label-width="140px" label-position="top" style="width: 100%">
@@ -82,14 +82,19 @@ const show = () => {
     visible.value = true
 }
 
+// 定义emit
+const emit = defineEmits(['close'])
+
 const hide = () => {
     visible.value = false
+    // 触发close事件
+    emit('close')
 }
 
 const formData = reactive({
     name: 'HealthN AI 诊断报告',
     description: '基于人工智能的健康诊断报告 NFT，记录您的健康数据和诊断结果',
-    imageUrl: 'http://56.155.135.199/images/1560ae53f855fa7e5bfb1d5a46b34d8a.png',
+    imageUrl: 'https://images.pexels.com/photos/7567436/pexels-photo-7567436.jpeg',
     attributes: '',
 })
 

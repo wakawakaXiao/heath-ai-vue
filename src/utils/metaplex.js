@@ -31,8 +31,9 @@ import {
 import {
 	createUmi
 } from "@metaplex-foundation/umi-bundle-defaults";
-// 暂时注释掉 Irys 上传器，使用简单的图片处理
-// import { irysUploader } from "@metaplex-foundation/umi-uploader-irys";
+import {
+	irysUploader
+} from "@metaplex-foundation/umi-uploader-irys";
 
 import bs58 from 'bs58';
 
@@ -1087,9 +1088,8 @@ export async function requestCreateNFT({
 		// 设置Umi实例
 		const umi = createUmi(getRpcUrl())
 			.use(mplTokenMetadata())
-			.use(mplToolbox());
-		// 暂时移除 Irys 上传器
-		// .use(irysUploader());
+			.use(mplToolbox())
+			.use(irysUploader());
 
 		// 设置签名者
 		let keypair;
@@ -1124,9 +1124,11 @@ export async function requestCreateNFT({
 			},
 		};
 
-		// 使用自定义元数据URI
-		const metadataUri = 'https://your-server.com/metadata/nft.json'; // 可以改为您的服务器地址
-		console.log('📄 使用自定义元数据URI:', metadataUri);
+		console.log('📤 上传NFT元数据...');
+		const metadataUri = await umi.uploader.uploadJson(metadata);
+		console.log('✅ 元数据上传成功:', metadataUri);
+		// const metadataUri = 'https://pro.healthn.ai/nft_metadata.json'; 
+		// console.log('📄 使用自定义元数据URI:', metadataUri);
 
 		// 生成NFT铸造者
 		const mintSigner = generateSigner(umi);
@@ -1247,9 +1249,8 @@ export async function requestCreateSPLToken({
 		// 设置Umi实例
 		const umi = createUmi(getRpcUrl())
 			.use(mplTokenMetadata())
-			.use(mplToolbox());
-		// 暂时移除 Irys 上传器
-		// .use(irysUploader());
+			.use(mplToolbox())
+			.use(irysUploader());
 
 		// 设置签名者
 		let keypair;
@@ -1276,12 +1277,9 @@ export async function requestCreateSPLToken({
 			image: imageUri,
 		};
 
-		// 使用自定义元数据URI
-		let metadataUri = '';
-		if (description || image) {
-			metadataUri = 'https://healthn.ai/metadata/token.json'; // 使用项目域名
-			console.log('📄 使用自定义Token元数据URI:', metadataUri);
-		}
+		console.log('📤 上传TOKEN元数据...');
+		const metadataUri = await umi.uploader.uploadJson(metadata);
+		console.log('✅ 元数据上传成功:', metadataUri);
 
 		// 生成代币铸造者
 		const mintSigner = generateSigner(umi);
@@ -1572,6 +1570,7 @@ export async function requestTransferSPLToken({
 		const mintPublicKey = publicKey(mintAddress.trim());
 
 		const umi = createUmi(getRpcUrl())
+			.use(mplTokenMetadata())
 			.use(mplToolbox());
 
 		let keypair;
@@ -1599,7 +1598,8 @@ export async function requestTransferSPLToken({
 			owner: recipientPublicKey,
 		}))[0];
 
-		// 创建目标代币账户的指令（如果不存在）
+		// 对于SPL Token转移，我们总是先创建目标代币账户，然后再转移
+		// 这样可以避免"invalid account data"错误
 		console.log('🔧 创建目标代币账户指令...');
 		const createDestinationTokenIx = createTokenIfMissing(umi, {
 			mint: mintPublicKey,
@@ -1616,7 +1616,7 @@ export async function requestTransferSPLToken({
 		});
 
 		// 发送并确认交易（包含创建代币账户和转移两个指令）
-		console.log('🚀 发送交易并等待确认...');
+		console.log('🚀 发送创建账户+转移交易...');
 		const tx = await createDestinationTokenIx
 			.add(transferTokensIx)
 			.sendAndConfirm(umi, {

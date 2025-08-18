@@ -1,47 +1,69 @@
 /*
  * @Author: JiangYK
  * @Date: 2025-07-26 13:31:34
- * @LastEditTime: 2025-08-03 23:44:26
+ * @LastEditTime: 2025-08-17 09:57:19
  * @LastEditors: JiangYK
- * @Description: 
- * @FilePath: \health\src\main.ts
- * 
+ * @Description:
+ * @FilePath: \ai-healthn-vue\src\main.ts
+ *
  */
 
-import './assets/main.css'
+import "./assets/main.css";
 
-import ElementPlus from 'element-plus'
+import ElementPlus from "element-plus";
 // import 'element-plus/dist/index.css'
 
-import router from '@/router'
-import { createPinia } from 'pinia'
-import { useUserStore } from '@/store/user.js'
+import router from "@/router";
+import { createPinia } from "pinia";
+import { useUserStore } from "@/store/user.js";
 
-import { createApp } from 'vue'
-import App from './App.vue'
-import * as ElementPlusIconsVue from '@element-plus/icons-vue'
+import { createApp } from "vue";
+import App from "./App.vue";
+import * as ElementPlusIconsVue from "@element-plus/icons-vue";
+
+import VCalendar from "v-calendar";
+import "v-calendar/style.css";
+
+// 导入语言环境文件
+import { createI18n } from "vue-i18n";
+import en from "@/assets/locales/en.json";
+import zh from "@/assets/locales/zh.json";
+
+const messages = {
+    en,
+    zh,
+} as any;
+
+const i18n = createI18n({
+    locale: "en", 
+    messages,
+});
 
 
-import VCalendar from 'v-calendar'
-import 'v-calendar/style.css';
 
-const pinia = createPinia()
 
-const app = createApp(App)
+const pinia = createPinia();
+
+const app = createApp(App);
 for (const [key, component] of Object.entries(ElementPlusIconsVue)) {
-  app.component(key, component)
+    app.component(key, component);
 }
 
-app.use(VCalendar)
-app.use(pinia)
-app.use(router)
-app.use(ElementPlus)
+
+app.config.globalProperties.$t = i18n as any
+app.provide('global', app.config.globalProperties)
+
+ 
+app.use(VCalendar);
+app.use(pinia);
+app.use(router);
+app.use(ElementPlus);
+app.use(i18n);
 
 // 初始化用户状态
-const userStore = useUserStore()
-userStore.init()
+const userStore = useUserStore();
+userStore.init();
 
-app.mount('#app')
-
+app.mount("#app");
 
 // createApp(App).mount('#app')

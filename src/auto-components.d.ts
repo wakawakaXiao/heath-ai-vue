@@ -36,6 +36,7 @@ declare module 'vue' {
     RouterView: typeof import('vue-router')['RouterView']
     Say: typeof import('./components/home/Say.vue')['default']
     Timeline: typeof import('./components/home/Timeline.vue')['default']
+    TokenModal: typeof import('./components/modal/token-modal.vue')['default']
     Trends: typeof import('./components/dashboard/trends.vue')['default']
     VipModal: typeof import('./components/modal/vip-modal.vue')['default']
     Wallet: typeof import('./components/dashboard/wallet.vue')['default']

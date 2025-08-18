@@ -110,6 +110,7 @@
 	import Icon01 from '@/assets/images/icon01.png'
 	import { handleInviteLink } from '@/utils/inviteLink.js'
 	import { useUserStore } from '@/store/user.js'
+    import {getCMSSections} from "@/api/cms";
 	// import bg001 from '@/assets/images/bg001.gif'
 
 	const isMobile = computed(() => {
@@ -165,6 +166,9 @@
 	const shortcuts = ref(false)
 
 	// const openShortcuts
+    onMounted(() => {
+
+	})
 </script>
 
 <style lang="css" scoped>
