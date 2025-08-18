@@ -14,13 +14,14 @@
             <div style="width: 100%; height: auto; display: flex; flex-direction: column; margin-bottom: 60px;">
                 <div style="font-size: 28px; font-weight: bold; line-height: 72px;">关于中医</div>
                 <div class="flex flex-direction"
+                      v-for="(aboutCM,index) in aboutCMs"
                     style="flex: 1; background-color: #111120; border-radius: 15px; padding: 20px; box-sizing: border-box;">
-                    <img :src="aboutCM.thumbnailUrl || defImage" width="100%" alt="" style="border-radius: 15px;">
+                    <img :src="aboutCM.imageUrl || defImage" width="100%" alt="" style="border-radius: 15px;">
                     <div style="display: flex; flex-direction: column; justify-content: space-around;">
                         <div style="font-size: 28px; margin: 30px 0 20px 0;">{{ aboutCM.title }}</div>
                         <div
                             style="color: rgba(152, 154, 169, 1); font-size: 18px; line-height: 36px; text-align: justify;">
-                            {{aboutCM.description}}}
+                            {{aboutCM.content}}}
                         </div>
                     </div>
                 </div>
@@ -64,17 +65,16 @@
 
                 <div style="font-size: 28px; font-weight: bold; line-height: 72px;">关于中医</div>
 
-                <div class="flex" style="flex: 1; background-color: #111120; border-radius: 15px; padding: 20px; box-sizing: border-box;">
-                    <img :src="aboutCM.thumbnailUrl || defImage" :height="320" alt="" style="border-radius: 15px;">
-
+                <div class="flex"
+                     v-for="(aboutCM,index) in aboutCMs" :key="index"
+                     style="flex: 1; background-color: #111120; border-radius: 15px; padding: 20px; box-sizing: border-box;">
+                    <img :src="aboutCM.imageUrl || defImage" :height="320" alt="" style="border-radius: 15px;">
                     <div style="margin-right: 30px;"></div>
-
                     <div style="display: flex; flex-direction: column; justify-content: space-around;">
                         <div style="font-size: 28px;">{{ aboutCM.title }}</div>
-
                         <div
                             style="color: rgba(152, 154, 169, 1); font-size: 18px; line-height: 36px; text-align: justify;">
-                            {{ aboutCM.description }}
+                            {{ aboutCM.content }}
                         </div>
                     </div>
                 </div>
@@ -105,14 +105,10 @@
     </section>
 </template>
 <script setup lang="ts">
-
 import {getCMSContents, getCMSSections} from "@/api/cms";
 import defImage from '@/assets/images/tcm/img01.png'
 const  painSpots = ref<any>([])
-const  aboutCM = ref<any>({
-    title:'',
-    description:''
-})
+const  aboutCMs = ref<any>([])
 const isMobile = computed(() => {
     const storeage = localStorage.getItem('isMobile') as string
     return JSON.parse(storeage)?.value
@@ -122,24 +118,29 @@ const loadData = ()=>{
     getCMSSections( {
         code:'aboutCM'
     }).then(res=>{
-        if (res.rows && res.rows.length > 0)
-        aboutCM.value = res.rows[0]
+        if (res.rows && res.rows.length > 0) {
+            loadContent(0,res.rows[0].id)
+        }
     })
     getCMSSections( {
         code:'pain-spot',
         pageId:2
     }).then(res=>{
         if (res.rows){
-            loadContent(res.rows[0].id)
+            loadContent(1,res.rows[0].id)
         }
     })
 }
 
 
-const loadContent = (id:any)=>{
+const loadContent = (type : number,id:any)=>{
     getCMSContents({sectionId:id}).then(res=>{
         if (res.rows){
-            painSpots.value = res.rows
+            if (type === 0){
+                aboutCMs.value = res.rows
+            }else{
+                painSpots.value = res.rows
+            }
         }
     })
 }

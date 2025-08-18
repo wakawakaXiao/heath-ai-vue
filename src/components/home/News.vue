@@ -19,7 +19,11 @@ const isMobile = computed(()=> {
 })
 
 const active = ref(0)
-const list = ref<any>([])
+
+const sections = ref<any>([])
+const newMaps = ref<any>({})
+const selectNews = ref<any>([])
+
 const contentInfo = ref<any>({
     title:'',
     content:''
@@ -28,14 +32,15 @@ const contentInfo = ref<any>({
 
 const onNewsItem = (index: number,item:any) => {
     active.value = index
-    getContentData(item.id)
+    selectNews.value = newMaps.value[item]
 }
 
-const getNewsList = () => {
+const loadData = () => {
     getCMSSections({
-        code:'news'
+        code:'news',
+        pageId:1
     }).then(res=>{
-        list.value = res.rows
+        //list.value = res.rows
         getContentData(res.rows[0].id)
     })
 }
@@ -46,13 +51,35 @@ const getContentData = (sectionId) => {
         sectionId: sectionId
     }).then(res=>{
         if (res.rows.length > 0){
-            contentInfo.value = res.rows[0]
+            //contentInfo.value = res.rows[0]
+            buildData(res.rows)
+            selectNews.value = newMaps.value[sections.value[0]]
         }
     })
 }
 
+const buildData = (datas:any) => {
+    if (datas==null || datas.length == 0){
+        return
+    }
+    let titleArray:any = []
+    let maps:any = {}
+    datas.forEach(item=>{
+        let summary = item.summary;
+        const list  = maps[summary]
+        if (list==null){
+            titleArray.push(summary)
+            maps[summary] = [item]
+        }else{
+            list.push(item)
+        }
+    })
+    sections.value = titleArray
+    newMaps.value = maps
+}
+
 onMounted(()=>{
-    getNewsList()
+    loadData()
 })
 </script>
 
@@ -117,22 +144,22 @@ onMounted(()=>{
 
                 <div style="flex: 1;">
                     <el-row :gutter="30" style="margin-bottom: 30px;">
-                        <el-col v-for="(item, i) in list" :key="i" :span="6">
+                        <el-col v-for="(item, i) in sections" :key="i" :span="6"  @click="onNewsItem(i,item)">
                             <div style="width: 100%; height: 42px;">
-                                <el-button round :class="['news-item-mb', active == i ? 'news-item--active' : '']" style="width: 100%; height: 100%; color: #FFF;">{{ item.title }}</el-button>
+                                <el-button round :class="['news-item-mb', active == i ? 'news-item--active' : '']" style="width: 100%; height: 100%; color: #FFF;">{{ item }}</el-button>
                             </div>
                         </el-col>
                     </el-row>
                 </div>
 
-                <div style="flex: 1;">
-                    <div style="font-size: 24px; margin-bottom: 20px;">{{contentInfo.title}}</div>
+                <div style="flex: 1;" v-for="(news,index) in selectNews" :key="index">
+                    <div style="font-size: 24px; margin-bottom: 20px;">{{news.title}}</div>
 
                     <div style="font-size: 16px; color: rgba(152, 154, 169, 1); margin-bottom: 30px; text-align: justify;">
-                        {{ contentInfo.content }}
+                        {{ news.content }}
                     </div>
 
-                    <img :src="news01" width="100%"  alt="">
+                    <img :src="news.imageUrl || news01" width="100%"  alt="">
                 </div>
             </div>
         </div>
@@ -160,8 +187,8 @@ onMounted(()=>{
 
                 <div style="flex: 1;">
                     <div class="news-list">
-                        <div v-for="(item, i) in list" :key="i" :class="['news-item', active == i ? 'news-item--active' : '']" @click="onNewsItem(i,item)">
-                            <div>{{ item.title }}</div>
+                        <div v-for="(item, i) in sections" :key="i" :class="['news-item', active == i ? 'news-item--active' : '']" @click="onNewsItem(i,item)">
+                            <div>{{ item }}</div>
                             <div>
                                 <el-icon :size="32"><CaretRight /></el-icon>
                             </div>
@@ -169,14 +196,14 @@ onMounted(()=>{
                     </div>
                 </div>
 
-                <div style="flex: 1;">
-                    <div style="font-size: 24px; margin-bottom: 20px;">{{contentInfo.title}}</div>
+                <div style="flex: 1;" v-for="(item, index) in selectNews">
+                    <div style="font-size: 24px; margin-bottom: 20px;">{{item.title}}</div>
 
                     <div style="font-size: 16px; color: rgba(152, 154, 169, 1); margin-bottom: 30px; text-align: justify;">
-                        {{contentInfo.content}}
+                        {{item.content}}
                     </div>
 
-                    <img :src="news01" :width="630" :height="417" alt="">
+                    <img :src="item.imageUrl || news01" :width="630" :height="417" alt="">
                 </div>
             </div>
         </div>
