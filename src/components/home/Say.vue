@@ -17,7 +17,7 @@ import say06 from '@/assets/images/say06.png'
 import logo from '@/assets/images/logo.png'
 
 import { computed, ref, watch } from 'vue';
-import {getCMSSections} from "@/api/cms";
+import {getCMSContents, getCMSSections} from "@/api/cms";
 import features02 from "@/assets/images/features02.png";
 
 const isMobile = computed(()=> {
@@ -26,7 +26,9 @@ const isMobile = computed(()=> {
 })
 
 const active = ref(0)
-const  cards = ref<any>([])
+
+const sectionInfo = ref<any>({});
+const cards = ref<any>([])
 
 // const cards = ref([
 //     {
@@ -59,18 +61,21 @@ const handleCarouselChanged = (index: number) => {
 
 const loadData = () => {
     getCMSSections( {
-        code:'say'
+        code:'say',
+        pageId:1
     }).then(res=>{
         if (res.rows){
-            let v:any = []
-            res.rows.forEach(item=>{
-                v.push({
-                    icon: item.thumbnail || say01,
-                    title: item.title,
-                    content: item.description,
-                })
-            })
-            cards.value = v
+            sectionInfo.value = res.rows[0];
+            loadContents();
+        }
+    })
+}
+const loadContents = () => {
+    getCMSContents( {
+        sectionId: sectionInfo.value.id
+    }).then(res=>{
+        if (res.rows){
+            cards.value = res.rows;
         }
     })
 }
@@ -162,7 +167,7 @@ onMounted(()=>{
 
                         <div class="card-content"
                             style="width: 300px; height: 100%; position: relative; overflow: hidden; border-radius: 25px;">
-                            <img :src="card.icon" alt="" style="width: 100%; height: 100%;">
+                            <img :src="card.imageUrl || say01" alt="" style="width: 100%; height: 100%;">
 
                             <div :class="['inner-card', active == i ? '' : 'mask']">
 
@@ -217,7 +222,7 @@ onMounted(()=>{
 
                         <div class="card-content"
                             style="width: 300px; height: 100%; position: relative; overflow: hidden; border-radius: 25px;">
-                            <img :src="card.icon" alt="" style="width: 100%; height: 100%;">
+                            <img :src="card.imageUrl || say01" alt="" style="width: 100%; height: 100%;">
 
                             <div :class="['inner-card', active == i ? '' : 'mask']">
 

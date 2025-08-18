@@ -12,7 +12,7 @@ import bg04 from '@/assets/images/bg04.png'
 import router from '@/router'
 import { computed, onMounted, ref } from 'vue'
 import { Vue3Marquee } from 'vue3-marquee'
-import {getCMSSections} from "@/api/cms";
+import {getCMSContents, getCMSSections} from "@/api/cms";
 
 
 const isMobile = computed(() => {
@@ -21,15 +21,12 @@ const isMobile = computed(() => {
 })
 
 
-const cards = ref<any>([
-    {
-        text: '糖尿病患者可以吃水果吗？糖尿病患者可以吃水果吗？',
-    }
-])
+const sectionInfo = ref<any>({});
+const cards = ref<any>([]);
 
-for (let i = 0; i < 10; i++) {
-    cards.value.push(cards[i])
-}
+// for (let i = 0; i < 10; i++) {
+//     cards.value.push(cards[i])
+// }
 
 
 
@@ -54,12 +51,24 @@ const toOnlineConsultation = (keywords: string)=> {
 }
 function loadData(){
     getCMSSections({
-        code: 'aks'
+        code: 'ask',
+        pageId: 1
+    }).then((res: any)=>{
+        if (res.rows && res.rows.length > 0) {
+            sectionInfo.value = res.rows[0];
+            loadContents()
+        }
+    })
+}
+
+function loadContents(){
+    getCMSContents({
+        sectionId: sectionInfo.value.id
     }).then((res: any)=>{
         let akss:any[] = []
         res.rows.forEach((item: any) => {
             akss.push({
-                text: item.title,
+                text: item.content,
             })
         })
         if (akss.length < 10) {

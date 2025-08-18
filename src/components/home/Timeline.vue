@@ -33,7 +33,8 @@ const active = ref(2)
 //         title: '第四季度 10月-12月',
 //     },
 // ])
-const cards = ref<any>([])
+const sectionInfo = ref<any>({});
+const cards = ref<any>([]);
 
 const onSelected = (index: number) => {
     active.value = index
@@ -70,37 +71,10 @@ const activities = [
 ]
 
 
-const loadData = async () => {
-    try {
-        const mainRes = await getCMSSections({
-            code: 'timeline',
-            parentId: 0
-        });
-
-        if (!mainRes.rows) return;
-
-        // 并行加载所有子节点
-        const subPromises = mainRes.rows.map(async (item) => {
-            const subRes = await getCMSSections({
-                code: 'timeline',
-                parentId: item.id // 假设 item 有 id 字段
-            });
-            return {
-                year: item.title,
-                title: item.description,
-                subs: subRes.rows || []
-            };
-        });
-
-        // 等待所有子节点加载完成
-        const cardsData = await Promise.all(subPromises);
-
-        // 更新 cards.value
-        cards.value = cardsData;
-    } catch (error) {
-        console.error('加载数据失败:', error);
-        // 可以添加用户友好的错误提示
-    }
+const loadData =  () => {
+    getCMSSections({
+        code: 'timeline'
+    })
 };
 
 onMounted(()=>{

@@ -14,13 +14,13 @@ import features04 from '@/assets/images/features04.png'
 import features05 from '@/assets/images/features05.png'
 import features07 from '@/assets/images/features07.png'
 import { ref } from 'vue';
-import {getCMSSections} from "@/api/cms";
+import {getCMSContents, getCMSSections} from "@/api/cms";
 
 const isMobile = /iPhone|iPad|iPod|Android/i.test(window.navigator.userAgent);
 localStorage.setItem('isMobile', JSON.stringify({
     value: isMobile
 }))
-
+const sectionInfo = ref<any>({});
 const cards = ref<any>([])
 // const cards = ref([
 //     {
@@ -49,21 +49,23 @@ const cards = ref<any>([])
 //         content: 'Health management',
 //     },
 // ])
-
 const loadData = () => {
-  getCMSSections( {
-      code:'features'
+    getCMSSections( {
+        code:'features',
+        pageId:1
+    }).then(res=>{
+        if (res.rows){
+            sectionInfo.value = res.rows[0];
+            loadContent();
+        }
+    })
+}
+const loadContent = () => {
+  getCMSContents( {
+      sectionId:sectionInfo.value.id
   }).then(res=>{
       if (res.rows){
-          let v:any = []
-          res.rows.forEach(item=>{
-              v.push({
-                  icon: item.thumbnail || features02,
-                  title: item.title,
-                  content: item.description,
-              })
-          })
-          cards.value = v
+          cards.value = res.rows;
       }
   })
 }
@@ -150,7 +152,7 @@ onMounted(()=>{
                     <div class="card-mb">
 
                         <div>
-                            <img :src="card.icon" :height="48" alt="">
+                            <img :src="card.imageUrl || features02" :height="48" alt="">
                         </div>
 
                         <div style="">
