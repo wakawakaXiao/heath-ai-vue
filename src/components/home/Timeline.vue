@@ -9,7 +9,7 @@
 -->
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import {getCMSSections} from "@/api/cms";
+import {getCMSContents, getCMSSections} from "@/api/cms";
 
 
 const isMobile = computed(() => {
@@ -17,7 +17,7 @@ const isMobile = computed(() => {
     return JSON.parse(storeage)?.value
 })
 
-const active = ref(2)
+const active = ref('2025-2')
 // const cards = ref([
 //     {
 //         year: '2022',
@@ -33,10 +33,13 @@ const active = ref(2)
 //         title: '第四季度 10月-12月',
 //     },
 // ])
-const cards = ref<any>([])
+const sectionInfo = ref<any>({});
+const cards = ref<any>([]);
 
-const onSelected = (index: number) => {
-    active.value = index
+const onSelected = (year: number,q:number) => {
+    const s = year+"-"+q
+    console.log(s)
+    active.value = s;
 }
 
 
@@ -70,38 +73,94 @@ const activities = [
 ]
 
 
-const loadData = async () => {
-    try {
-        const mainRes = await getCMSSections({
-            code: 'timeline',
-            parentId: 0
-        });
-
-        if (!mainRes.rows) return;
-
-        // 并行加载所有子节点
-        const subPromises = mainRes.rows.map(async (item) => {
-            const subRes = await getCMSSections({
-                code: 'timeline',
-                parentId: item.id // 假设 item 有 id 字段
-            });
-            return {
-                year: item.title,
-                title: item.description,
-                subs: subRes.rows || []
-            };
-        });
-
-        // 等待所有子节点加载完成
-        const cardsData = await Promise.all(subPromises);
-
-        // 更新 cards.value
-        cards.value = cardsData;
-    } catch (error) {
-        console.error('加载数据失败:', error);
-        // 可以添加用户友好的错误提示
-    }
+const loadData =  () => {
+    getCMSSections({
+        code: 'timeline',
+        pageId:1
+    }).then(res=>{
+        if (res.rows){
+            sectionInfo.value = res.rows[0];
+            loadContents();
+        }
+    })
 };
+
+const loadContents = () => {
+    getCMSContents( {sectionId: sectionInfo.value.id}).then(res=>{
+        if (res.rows){
+            let years = buildTree(res.rows)
+            cards.value = years;
+        }
+    })
+}
+
+const buildTree = (data: any) => {
+    const years: any[] = [];
+    const yearMap = new Map<string, any>(); // year -> { year, children: quarterMap }
+    const quarterMapMap = new Map<string, Map<string, any>>(); // year -> (quarter -> { quarter, children: [...] })
+
+    // 先按 summary 排序，保证顺序
+    data
+        .sort((a, b) => {
+            const sa = a.summary.split('-');
+            const sb = b.summary.split('-');
+            if (sa[0] !== sb[0]) return parseInt(sa[0]) - parseInt(sb[0]); // 年
+            if (sa[1] !== sb[1]) return parseInt(sa[1].slice(1)) - parseInt(sb[1].slice(1)); // Q1 -> 1
+            return parseInt(sa[2]) - parseInt(sb[2]); // 月
+        })
+        .forEach(item => {
+            const summary = item.summary;
+            const ss = summary.split('-');
+            if (ss.length !== 3) return; // 忽略格式错误的数据
+
+            const yearStr = ss[0];
+            const quarterStr = ss[1]; // Q1, Q2...
+            const monthStr = ss[2];
+
+            // 获取年节点
+            if (!yearMap.has(yearStr)) {
+                const yearNode = {
+                    year: yearStr,
+                    children: []
+                };
+                yearMap.set(yearStr, yearNode);
+                years.push(yearNode);
+
+                quarterMapMap.set(yearStr, new Map());
+            }
+            const yearNode = yearMap.get(yearStr);
+            const quarterMap = quarterMapMap.get(yearStr)!;
+
+            // 获取季度节点
+            if (!quarterMap.has(quarterStr)) {
+                const quarterNode = {
+                    quarter: quarterStr,
+                    children: []
+                };
+                quarterMap.set(quarterStr, quarterNode);
+                yearNode.children.push(quarterNode);
+            }
+            const quarterNode = quarterMap.get(quarterStr);
+
+            // 添加月节点
+            quarterNode.children.push({
+                month: monthStr,
+                title: item.title,
+                content: item.content,
+            });
+        });
+
+    // 对年、季度、月进行排序（虽然插入时已排序，但确保顺序）
+    years.sort((a, b) => parseInt(a.year) - parseInt(b.year));
+
+    years.forEach(yearNode => {
+        yearNode.children.sort((a: any, b: any) =>
+            parseInt(a.quarter.slice(1)) - parseInt(b.quarter.slice(1))
+        );
+    });
+
+    return years;
+ }
 
 onMounted(()=>{
     loadData()
@@ -194,26 +253,26 @@ onMounted(()=>{
 
         <div style="flex: 1; width: 90%;">
             <el-timeline >
-                <el-timeline-item v-for="(activity, index) in cards" :key="index" placement="top"
+                <el-timeline-item v-for="(year, index) in cards" :key="index" placement="top"
                     type="primary" color="#2856FA" size="large" :hollow="true"
-                    :timestamp="activity.year">
+                    :timestamp="year.year">
 
-                    <div style="color: #FFF; background-color: #111120; border-radius: 15px;">
-                        <div style="font-size: 18px; padding: 20px;">{{ activity.title }}</div>
+                    <div style="color: #FFF; background-color: #111120; border-radius: 15px;" v-for="(quarter,qIndex) in year.children">
+                        <div style="font-size: 18px; padding: 20px;">{{ quarter.quarter }}季度</div>
 
                         <div>
                             <div style="display: flex; flex-direction: column; padding: 10px;">
-                                <div v-for="i in 3"
+                                <div v-for="(month,mIndex) in quarter.children" :key="mIndex"
                                     style="flex: 1; display: flex; flex-direction: column; justify-content: center; margin-bottom: 20px;">
                                     <div style="color: #FFF; font-size: 16px; line-height: 28px; color: #bbb;">
                                         <el-icon>
                                             <CaretRight style="color: rgba(40, 86, 250, 1);" />
                                         </el-icon>
-                                        基础标题
+                                        {{ month.title }}
                                     </div>
                                     <div
                                         style="font-size: 14px; padding-left: 22px; color: #666;">
-                                        描述性文字小字，大概准备这一行。</div>
+                                        {{ month.content }}</div>
                                 </div>
                             </div>
                         </div>
@@ -295,45 +354,45 @@ onMounted(()=>{
 
                 <div style="width: 1480px; margin: 0 auto;">
                     <el-row :gutter="40">
-                        <el-col v-for="(card, i) in cards" :key="i" :span="6"
-                            style="display: flex; flex-direction: column; align-items: center;" @click="onSelected(i)">
-                            <div class="dig">
-                                <div class="lt-dig"></div>
-                            </div>
+                        <template v-for="(card, i) in cards" :key="i">
+                            <el-col v-for="(quarter, qIndex) in card.children" :span="6" style="display: flex; flex-direction: column; align-items: center;" @click="onSelected(card.year,quarter.quarter)">
+                                <div class="dig">
+                                    <div class="lt-dig"></div>
+                                </div>
 
-                            <div :class="['card', active == i ? 'card-active' : '']">
+                                <div :class="['card', active === (card.year+'-'+quarter.quarter) ? 'card-active' : '']">
 
-                                <div :class="[active == i ? 'inner-card-active' : '']"
-                                    style="display: flex; flex-direction: column; width: 100%; height: 100%;">
-                                    <div
-                                        style="font-size: 32px; text-indent: 1em; color: rgba(40, 86, 250, 1); font-weight: bold;">
-                                        {{ card.year }}
-                                    </div>
-
-                                    <div
-                                        style="flex: 1; display: flex; flex-direction: column; padding: 20px; box-sizing: border-box;">
+                                    <div :class="[active === (card.year+'-'+quarter.quarter) ? 'inner-card-active' : '']"
+                                         style="display: flex; flex-direction: column; width: 100%; height: 100%;">
                                         <div
-                                            style="font-size: 24px; border-bottom: 1px solid #FFf; height: 60px; line-height: 60px;">
-                                            {{ card.title }}
+                                            style="font-size: 32px; text-indent: 1em; color: rgba(40, 86, 250, 1); font-weight: bold;">
+                                            {{ card.year }}
                                         </div>
 
-                                        <div style="flex: 1; display: flex; flex-direction: column; margin-top: 10px;">
-                                            <div v-for="(sub,subIndex) in card.subs" style="flex: 1; display: flex; flex-direction: column; justify-content: center;">
-                                                <div style="color: #FFF; font-size: 18px; line-height: 28px;">
-                                                    <el-icon>
-                                                        <CaretRight style="color: rgba(40, 86, 250, 1);" />
-                                                    </el-icon>
-                                                    {{ sub.title }}
-                                                </div>
-                                                <div style="font-size: 16px; padding-left: 22px;">
-                                                    {{sub.description}}
+                                        <div style="flex: 1; display: flex; flex-direction: column; padding: 20px; box-sizing: border-box;">
+                                            <div
+                                                style="font-size: 24px; border-bottom: 1px solid #FFf; height: 60px; line-height: 60px;">
+                                                {{ quarter.quarter }} 季度
+                                            </div>
+
+                                            <div style="flex: 1; display: flex; flex-direction: column; margin-top: 10px;">
+                                                <div v-for="(sub,subIndex) in quarter.children" style="flex: 1; display: flex; flex-direction: column; justify-content: center;">
+                                                    <div style="color: #FFF; font-size: 18px; line-height: 28px;">
+                                                        <el-icon>
+                                                            <CaretRight style="color: rgba(40, 86, 250, 1);" />
+                                                        </el-icon>
+                                                        {{ sub.title }}
+                                                    </div>
+                                                    <div style="font-size: 16px; padding-left: 22px;">
+                                                        {{sub.content}}
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                        </el-col>
+                            </el-col>
+                        </template>
                     </el-row>
                 </div>
             </div>

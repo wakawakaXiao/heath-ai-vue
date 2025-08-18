@@ -3,14 +3,13 @@
  * @Date: 2025-08-02 09:50:10
  * @LastEditTime: 2025-08-08 23:02:36
  * @LastEditors: JiangYK
- * @Description: 
+ * @Description:
  * @FilePath: \ai-healthn-vue\src\pages\ai.vue
- * 
+ *
 -->
 <template>
     <section style="width: 100%; height: 100%;">
         <div v-if="isMobile" class="flex flex-direction justify-between" style="width: 100%; height: 100%; background-image: linear-gradient(#10072C, rgba(23, 25, 35, 0.8));">
-
 
             <div class="content flex flex-direction justify-center align-center text-white">
                 <div class="flex flex-direction justify-center align-center"
@@ -35,12 +34,12 @@
                     style="width: 100%; height: 100%; display: flex; flex-direction: column;">
                     <div class="chat-wrapper-mb" style="flex: 1; width: 100%; padding: 0px; display: flex; align-items: flex-end;">
 
-                        
+
                         <div class="flex" style="width: 100%; height: 65%; overflow: hidden;">
                             <div class="" style="width: 35%; position: relative;">
                                 <img src="@/assets/images/ai/ai001.png" alt="" style="position: absolute; bottom: -400px; left: -10px;">
                             </div>
-                            
+
 
                             <div ref="ChatWindowRef" class="chat-window" style="height: 100%;">
                                 <div v-for="(chat, i) in chatList" :key="i" class="chat-item" style="margin-bottom: 30px;">
@@ -76,7 +75,7 @@
                     </div>
 
 
-                    
+
                     <div class="chat-input-mb" style="width: 100%;">
                         <div class="chat-input-inner">
                             <el-input v-model="words" type="textarea" placeholder="输入您的问题，帮您深度解答"
@@ -186,7 +185,7 @@
                                                     style="color: #A6AFD4; font-size: 16px; line-height: 28px;">
                                                     {{ chat.date }}</div>
                                                 <div class="text" style="color: #FFF; font-size: 14px;">
-                                                    
+
                                                     <!-- 换行标签 -->
                                                     <pre style="white-space: pre-wrap;">{{ chat.content }}</pre>
 
@@ -368,7 +367,7 @@ const historyList = ref<Array<{
         firstResponseText: null,
         firstModelName: null,
         firstSource: null
-    }, 
+    },
 ])
 
 // 查询用户会话列表
@@ -377,11 +376,11 @@ const fetchUserChatSessions = async () => {
         console.log('用户未登录或无用户ID，跳过会话查询')
         return
     }
-    
+
     try {
         console.log('开始查询用户会话列表，用户ID:', userStore.userId)
         const sessions = await queryUserChatSessions(userStore.userId, 10)
-        
+
         if (sessions && Array.isArray(sessions)) {
             // 转换后端数据格式为前端需要的格式
             historyList.value = sessions.map(session => ({
@@ -414,30 +413,30 @@ const restoreSession = async (session: any) => {
         ElMessage.warning('会话ID无效')
         return
     }
-    
+
     if (!userStore.userInfo.userId) {
         ElMessage.warning('用户ID无效，请重新登录')
         return
     }
-    
+
     try {
         // 显示加载状态
         ElMessage.info('正在加载历史聊天记录...')
-        
+
         // 获取该会话的历史聊天记录
         const response = await queryUserChatMessageList(
-            userStore.userInfo.userId, 
-            session.sessionId, 
+            userStore.userInfo.userId,
+            session.sessionId,
             50 // 获取最近50条消息
         )
-        
+
         // 处理服务端返回的数据结构 - 响应拦截器已经处理过R对象
         const chatMessages = response || []
-        
+
         if (chatMessages && chatMessages.length > 0) {
             // 转换聊天记录格式并设置到chatList
             const formattedMessages: any[] = []
-            
+
             chatMessages.forEach((msg: any) => {
                 // 如果有用户输入，添加用户消息
                 if (msg.promptText) {
@@ -452,7 +451,7 @@ const restoreSession = async (session: any) => {
                         }
                     })
                 }
-                
+
                 // 如果有AI回复，添加AI消息
                 if (msg.responseText) {
                     formattedMessages.push({
@@ -467,18 +466,18 @@ const restoreSession = async (session: any) => {
                     })
                 }
             })
-            
+
             chatList.value = formattedMessages
-            
+
             // 设置当前会话ID
             userStore.aiSessionId = session.sessionId
-            
+
             // 关闭历史对话窗口
             HistoryChatVisbile.value = false
-            
+
             // 滚动到底部显示聊天记录
             setTimeout(() => scrollTo(), 100)
-            
+
             console.log('恢复会话成功:', session.sessionId, '共', chatMessages.length, '条消息')
         } else {
             // 如果没有历史记录，设置会话ID并显示默认消息
@@ -501,7 +500,7 @@ const restoreSession = async (session: any) => {
     } catch (error) {
         console.error('获取历史聊天记录失败:', error)
         ElMessage.error('获取历史聊天记录失败，请重试')
-        
+
         // 即使获取失败，也要设置会话ID
         userStore.aiSessionId = session.sessionId
         ElMessage.success(`已切换到会话: ${session.content.substring(0, 20)}...`)
@@ -546,7 +545,7 @@ onMounted(() => {
         checkAndUpdateSessionId()
         // 查询用户会话列表
         fetchUserChatSessions()
-        
+
         // 检查是否有需要恢复的会话数据（从dashboard页面跳转过来）
         checkAndRestoreSession()
     }
@@ -560,16 +559,16 @@ const checkAndRestoreSession = () => {
         const restoreData = localStorage.getItem('restoreSessionData')
         if (restoreData) {
             const data = JSON.parse(restoreData)
-            
+
             if (data.sessionId && data.chatMessages) {
                 // 设置会话ID
                 userStore.aiSessionId = data.sessionId
-                
+
                 if (data.chatMessages && data.chatMessages.length > 0) {
                     // 恢复聊天记录
                     chatList.value = data.chatMessages
                     console.log('恢复会话成功:', data.sessionId, '共', data.chatMessages.length, '条消息')
-                    
+
                 } else {
                     // 如果没有历史记录，显示默认消息
                     chatList.value = [
@@ -586,10 +585,10 @@ const checkAndRestoreSession = () => {
                     ]
                     ElMessage.success(`已切换到会话: ${data.sessionContent?.substring(0, 20) || '未知会话'}...`)
                 }
-                
+
                 // 滚动到底部显示聊天记录
                 setTimeout(() => scrollTo(), 100)
-                
+
                 // 清除localStorage中的数据，避免重复恢复
                 localStorage.removeItem('restoreSessionData')
             }
@@ -620,7 +619,7 @@ const clearSessionAndChat = () => {
 }
 
 // 跳转我的 -> 我的健康档案
-const toDashboard = ()=> {  
+const toDashboard = ()=> {
     router.push({
         name: '我的',
     })
@@ -653,15 +652,15 @@ const ChatWindowRef = ref()
 const onSend = async (keywords?: string) => {
     // 防抖处理
     if (isSending.value) return
-    
+
     const userMessage = words.value as string || keywords
     if (!userMessage?.trim()) {
         ElMessage.warning('请输入您的问题')
         return
     }
-    
+
     isSending.value = true
-    
+
     // 添加用户消息
     chatList.value.push({
         date: new Date().toLocaleDateString('zh-CN', { month: '2-digit', day: '2-digit' }),
@@ -676,10 +675,10 @@ const onSend = async (keywords?: string) => {
 
     // 清空输入框
     words.value = ''
-    
+
     // 滚动到底部
     scrollTo()
-    
+
     // 添加AI回复占位
     const aiMessageIndex = chatList.value.length
     chatList.value.push({
@@ -692,13 +691,13 @@ const onSend = async (keywords?: string) => {
             url: '',
         }
     })
-    
+
     // 立即滚动到底部显示AI回复占位
     scrollTo()
-    
+
     // 设置加载状态
     isLoading.value = true
-    
+
     try {
         // 构建请求参数，只有登录用户才发送会话ID
         const request: any = {
@@ -750,7 +749,7 @@ const onSend = async (keywords?: string) => {
                 isLoading.value = false
                 isSending.value = false
                 scrollTo()
-                
+
                 // 如果是登录用户，更新历史会话列表
                 if (userStore.isLoggedIn) {
                     fetchUserChatSessions()
@@ -905,7 +904,7 @@ const openHistoryChatModal = () => {
 .chat-wrapper-mb {
     width: 100%;
     height: 640px;
-    
+
     /* border: 1px solid #999; */
     border-radius: 25px;
     display: flex;

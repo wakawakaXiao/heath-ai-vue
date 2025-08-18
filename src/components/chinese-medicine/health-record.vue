@@ -3,34 +3,25 @@
  * @Date: 2025-07-31 23:51:37
  * @LastEditTime: 2025-08-03 20:47:07
  * @LastEditors: JiangYK
- * @Description: 
+ * @Description:
  * @FilePath: \health\src\components\chinese-medicine\health-record.vue
- * 
+ *
 -->
 <template>
-
     <section>
-        
         <div v-if="isMobile" class="text-white" style="width: 90%; margin: 0 auto;">
-
             <!-- 关于中医 -->
             <div style="width: 100%; height: auto; display: flex; flex-direction: column; margin-bottom: 60px;">
-
                 <div style="font-size: 28px; font-weight: bold; line-height: 72px;">关于中医</div>
-
                 <div class="flex flex-direction"
+                      v-for="(aboutCM,index) in aboutCMs"
                     style="flex: 1; background-color: #111120; border-radius: 15px; padding: 20px; box-sizing: border-box;">
-
-                    <img src="@/assets/images/tcm/img01.png" width="100%" alt="" style="border-radius: 15px;">
-
+                    <img :src="aboutCM.imageUrl || defImage" width="100%" alt="" style="border-radius: 15px;">
                     <div style="display: flex; flex-direction: column; justify-content: space-around;">
-                        <div style="font-size: 28px; margin: 30px 0 20px 0;">中医介绍</div>
-
+                        <div style="font-size: 28px; margin: 30px 0 20px 0;">{{ aboutCM.title }}</div>
                         <div
                             style="color: rgba(152, 154, 169, 1); font-size: 18px; line-height: 36px; text-align: justify;">
-                            在医疗智能化浪潮中，本项目应运而生。我们融合前沿 AI 技术与深厚医学知识，打造精准高效的 AI
-                            问诊系统，旨在重塑就医模式，为用户提供便捷、个性化的诊疗建议，引领医疗科技新风向，开启健康新纪元。在医疗智能化浪潮中，本项目应运而生。我们融合前沿 AI
-                            技术与深厚医学知识，打造精准高效的 AI 问诊系统，旨在重塑就医模式，为用户提供便捷、个性化的诊疗建议，引领医疗科技新风向，开启健康新纪元。
+                            {{aboutCM.content}}}
                         </div>
                     </div>
                 </div>
@@ -42,21 +33,22 @@
                 <div style="font-size: 28px; font-weight: bold; line-height: 72px;">场景痛点</div>
 
                 <el-row :gutter="20">
-                    <el-col v-for="i in 3" :span="24" style="margin-bottom: 20px;">
+                    <el-col v-for="(item,index) in painSpots" :span="24" style="margin-bottom: 20px;">
                         <div
                             style="height: 100%; display: flex; background-color: #111120; border-radius: 15px; padding: 20px; box-sizing: border-box;">
-                            
-                            <img src="@/assets/images/tcm/img01.png" width="25%" height="auto" alt="" style="border-radius: 15px; flex-shrink: 0;">
+
+                            <img :src="item.imageUrl || defImage" width="25%" height="auto" alt="" style="border-radius: 15px; flex-shrink: 0;">
 
 
                             <div style="flex: 1; ">
                                 <div style="display: flex; flex-direction: column; justify-content: space-around; margin-left: 30px;">
-                                    <div style="font-size: 24px;">{{ `痛点${i}` }}</div>
+                                    <div style="font-size: 24px;">{{ item.title }}</div>
 
                                     <div
                                         style="color: rgba(152, 154, 169, 1); font-size: 16px; line-height: 36px; text-align: justify;">
-                                        在医疗智能化浪潮中，本项目应运而生。我们融合前沿 AI 技术与深厚医学知识，打造精准高效的 AI 问诊系统，旨在重塑开启健康新纪元。在医疗智能化浪潮中，我们融合前沿
-                                        AI 技术与深厚医学。
+                                        {{
+                                            item.content
+                                        }}
                                     </div>
                                 </div>
                             </div>
@@ -74,20 +66,15 @@
                 <div style="font-size: 28px; font-weight: bold; line-height: 72px;">关于中医</div>
 
                 <div class="flex"
-                    style="flex: 1; background-color: #111120; border-radius: 15px; padding: 20px; box-sizing: border-box;">
-
-                    <img src="@/assets/images/tcm/img01.png" :height="320" alt="" style="border-radius: 15px;">
-
+                     v-for="(aboutCM,index) in aboutCMs" :key="index"
+                     style="flex: 1; background-color: #111120; border-radius: 15px; padding: 20px; box-sizing: border-box;">
+                    <img :src="aboutCM.imageUrl || defImage" :height="320" alt="" style="border-radius: 15px;">
                     <div style="margin-right: 30px;"></div>
-
                     <div style="display: flex; flex-direction: column; justify-content: space-around;">
-                        <div style="font-size: 28px;">中医介绍</div>
-
+                        <div style="font-size: 28px;">{{ aboutCM.title }}</div>
                         <div
                             style="color: rgba(152, 154, 169, 1); font-size: 18px; line-height: 36px; text-align: justify;">
-                            在医疗智能化浪潮中，本项目应运而生。我们融合前沿 AI 技术与深厚医学知识，打造精准高效的 AI
-                            问诊系统，旨在重塑就医模式，为用户提供便捷、个性化的诊疗建议，引领医疗科技新风向，开启健康新纪元。在医疗智能化浪潮中，本项目应运而生。我们融合前沿 AI
-                            技术与深厚医学知识，打造精准高效的 AI 问诊系统，旨在重塑就医模式，为用户提供便捷、个性化的诊疗建议，引领医疗科技新风向，开启健康新纪元。
+                            {{ aboutCM.content }}
                         </div>
                     </div>
                 </div>
@@ -99,21 +86,15 @@
                 <div style="font-size: 28px; font-weight: bold; line-height: 72px;">场景痛点</div>
 
                 <el-row :gutter="20">
-                    <el-col v-for="i in 3" :span="8" style="height: 530px;">
-                        <div
-                            style="height: 100%; display: flex; flex-direction: column; background-color: #111120; border-radius: 15px; padding: 20px; box-sizing: border-box;">
-
-                            <img src="@/assets/images/tcm/img01.png" width="100%" alt="" style="border-radius: 15px;">
-
+                    <el-col v-for="(item,index) in painSpots" :span="8" style="height: 530px;">
+                        <div style="height: 100%; display: flex; flex-direction: column; background-color: #111120; border-radius: 15px; padding: 20px; box-sizing: border-box;">
+                            <img :src="item.imageUrl || defImage" width="100%" alt="" style="border-radius: 15px;">
                             <div style="margin-bottom: 30px;"></div>
-
                             <div style="flex: 1; display: flex; flex-direction: column; justify-content: space-around;">
-                                <div style="font-size: 24px;">{{ `痛点${i}` }}</div>
-
+                                <div style="font-size: 24px;">{{ item.title }}</div>
                                 <div
                                     style="color: rgba(152, 154, 169, 1); font-size: 16px; line-height: 36px; text-align: justify;">
-                                    在医疗智能化浪潮中，本项目应运而生。我们融合前沿 AI 技术与深厚医学知识，打造精准高效的 AI 问诊系统，旨在重塑开启健康新纪元。在医疗智能化浪潮中，我们融合前沿
-                                    AI 技术与深厚医学。
+                                    {{ item.content }}
                                 </div>
                             </div>
                         </div>
@@ -124,13 +105,49 @@
     </section>
 </template>
 <script setup lang="ts">
-
-
+import {getCMSContents, getCMSSections} from "@/api/cms";
+import defImage from '@/assets/images/tcm/img01.png'
+const  painSpots = ref<any>([])
+const  aboutCMs = ref<any>([])
 const isMobile = computed(() => {
     const storeage = localStorage.getItem('isMobile') as string
     return JSON.parse(storeage)?.value
 })
 
+const loadData = ()=>{
+    getCMSSections( {
+        code:'aboutCM'
+    }).then(res=>{
+        if (res.rows && res.rows.length > 0) {
+            loadContent(0,res.rows[0].id)
+        }
+    })
+    getCMSSections( {
+        code:'pain-spot',
+        pageId:2
+    }).then(res=>{
+        if (res.rows){
+            loadContent(1,res.rows[0].id)
+        }
+    })
+}
+
+
+const loadContent = (type : number,id:any)=>{
+    getCMSContents({sectionId:id}).then(res=>{
+        if (res.rows){
+            if (type === 0){
+                aboutCMs.value = res.rows
+            }else{
+                painSpots.value = res.rows
+            }
+        }
+    })
+}
+
+onMounted(()=>{
+    loadData()
+})
 
 </script>
 

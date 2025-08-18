@@ -3,36 +3,50 @@
  * @Date: 2025-07-26 14:21:42
  * @LastEditTime: 2025-08-03 19:47:18
  * @LastEditors: JiangYK
- * @Description: 
+ * @Description:
  * @FilePath: \health\src\components\home\Partners.vue
- * 
+ *
 -->
 <script setup lang="ts">
 
 import { computed, ref } from 'vue';
+import {getCMSContents, getCMSSections} from "@/api/cms";
+
+const datas = ref<any>([])
 
 const isMobile = computed(()=> {
     const storeage = localStorage.getItem('isMobile') as string
     return JSON.parse(storeage)?.value
 })
 
+const loadData = ()=>{
+    getCMSSections( {pageId:1, code:'partners'}).then(res=>{
+        if (res.rows && res.rows.length > 0) {
+            loadContents(res.rows[0].id)
+        }
+    })
+}
 
-const active = ref(0)
-const list = ref([
-    {
-        title: '新闻模块1',
-    }, {
-        title: '新闻模块2',
-    }, {
-        title: '新闻模块3',
-    }, {
-        title: '新闻模块4',
-    },
-])
+const loadContents = (id)=>{
+    getCMSContents({
+        sectionId:id
+    }).then(res=>{
+        if (res.rows && res.rows.length > 0) {
+            datas.value = res.rows
+        }
+    })
+}
 
+onMounted(()=>{
+    loadData()
+})
 
-const onNewsItem = (index: number) => {
-    active.value = index
+function goTo(item:any){
+    console.log('linkTo:'+item.linkTo)
+    if (item.linkTo==null||item.linkTo==''){
+        return
+    }
+    window.location.href = item.linkTo
 }
 
 </script>
@@ -59,7 +73,7 @@ const onNewsItem = (index: number) => {
                 <el-row :gutter="12" style="display: flex; flex-wrap: wrap;">
                     <div v-for="i in 10" style="width: 50%; height: 268px; padding: 20px; box-sizing: border-box;">
                         <div style="width: 100%; height: 100%; background-color: #111120; border-radius: 25px; border: 1px solid #444;">
- 
+
                         </div>
                     </div>
                 </el-row>
@@ -88,9 +102,12 @@ const onNewsItem = (index: number) => {
             <div style="width: 90%;">
 
                 <el-row :gutter="12" style="display: flex; flex-wrap: wrap;">
-                    <div v-for="i in 10" style="width: 50%; height: 164px; padding: 10px; box-sizing: border-box;">
-                        <div style="width: 100%; height: 100%; background-color: #111120; border-radius: 15px; border: 1px solid #444;">
- 
+                    <div v-for="(item, index) in datas" :key="index"
+                         @click="goTo(item)"
+                         style="width: 50%; height: 164px; padding: 10px; box-sizing: border-box;">
+                        <div style="width: 100%; height: 100%; background-color: #111120; border-radius: 15px; border: 1px solid #444;overflow: clip;cursor: pointer;">
+                            <img v-if="item.imageUrl!=null&&item.imageUrl!=''" :src="item.imageUrl" style="width: 100%; height: 100%;" :alt="item.title"/>
+                            <span v-else style="width: 100%; height: 100%;text-align: center;display: flex;align-items: center;justify-content: center;">{{item.title}}</span>
                         </div>
                     </div>
                 </el-row>
@@ -118,9 +135,12 @@ const onNewsItem = (index: number) => {
             <div style="width: 1200px;">
 
                 <el-row :gutter="12" style="display: flex; flex-wrap: wrap;">
-                    <div v-for="i in 10" style="width: 20%; height: 132px; padding: 10px; box-sizing: border-box;">
-                        <div style="width: 100%; height: 100%; background-color: #111120; border-radius: 15px; border: 1px solid #444;">
- 
+                    <div v-for="(item,index) in datas" style="width: 20%; height: 132px; padding: 10px; box-sizing: border-box;"
+                         :key="index"
+                         @click="goTo(item)">
+                        <div style="width: 100%; height: 100%; background-color: #111120; border-radius: 15px; border: 1px solid #444;overflow: clip;cursor: pointer;">
+                            <img v-if="item.imageUrl!=null&&item.imageUrl!=''" :src="item.imageUrl" style="width: 100%; height: 100%;" :alt="item.title"/>
+                            <span v-else style="width: 100%; height: 100%;text-align: center;display: flex;align-items: center;justify-content: center;">{{item.title}}</span>
                         </div>
                     </div>
                 </el-row>
