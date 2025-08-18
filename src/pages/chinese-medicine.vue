@@ -5,11 +5,10 @@
  * @LastEditors: JiangYK
  * @Description: 中医板块
  * @FilePath: \health\src\pages\chinese-medicine.vue
- * 
+ *
 -->
 <template>
     <section>
-
         <div v-if="isMobile" class="bg1-mb" style="width: 100%; height: auto;">
             <div class="content flex flex-direction align-center text-white"
                 style="width: 100%; height: 100%; padding: 30px 0; box-sizing: border-box;">
