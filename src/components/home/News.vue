@@ -3,42 +3,57 @@
  * @Date: 2025-07-26 14:21:42
  * @LastEditTime: 2025-08-03 19:46:42
  * @LastEditors: JiangYK
- * @Description: 
+ * @Description:
  * @FilePath: \health\src\components\home\News.vue
- * 
+ *
 -->
 <script setup lang="ts">
 import news01 from '@/assets/images/news01.png'
 
 
 import { computed, ref } from 'vue';
-
-
-
+import {getCMSContents, getCMSSections} from "@/api/cms";
 const isMobile = computed(()=> {
     const storeage = localStorage.getItem('isMobile') as string
     return JSON.parse(storeage)?.value
 })
 
-
 const active = ref(0)
-const list = ref([
-    {
-        title: '新闻模块1',
-    }, {
-        title: '新闻模块2',
-    }, {
-        title: '新闻模块3',
-    }, {
-        title: '新闻模块4',
-    },
-])
+const list = ref<any>([])
+const contentInfo = ref<any>({
+    title:'',
+    content:''
+})
 
 
-const onNewsItem = (index: number) => {
+const onNewsItem = (index: number,item:any) => {
     active.value = index
+    getContentData(item.id)
 }
 
+const getNewsList = () => {
+    getCMSSections({
+        code:'news'
+    }).then(res=>{
+        list.value = res.rows
+        getContentData(res.rows[0].id)
+    })
+}
+
+const getContentData = (sectionId) => {
+    console.log(sectionId)
+    getCMSContents({
+        sectionId: sectionId
+    }).then(res=>{
+        if (res.rows.length > 0){
+            contentInfo.value = res.rows[0]
+        }
+    })
+}
+
+onMounted(()=>{
+    getNewsList()
+})
 </script>
 
 
@@ -111,10 +126,10 @@ const onNewsItem = (index: number) => {
                 </div>
 
                 <div style="flex: 1;">
-                    <div style="font-size: 24px; margin-bottom: 20px;">新闻标题1</div>
+                    <div style="font-size: 24px; margin-bottom: 20px;">{{contentInfo.title}}</div>
 
                     <div style="font-size: 16px; color: rgba(152, 154, 169, 1); margin-bottom: 30px; text-align: justify;">
-                        这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容
+                        {{ contentInfo.content }}
                     </div>
 
                     <img :src="news01" width="100%"  alt="">
@@ -145,7 +160,7 @@ const onNewsItem = (index: number) => {
 
                 <div style="flex: 1;">
                     <div class="news-list">
-                        <div v-for="(item, i) in list" :key="i" :class="['news-item', active == i ? 'news-item--active' : '']" @click="onNewsItem(i)">
+                        <div v-for="(item, i) in list" :key="i" :class="['news-item', active == i ? 'news-item--active' : '']" @click="onNewsItem(i,item)">
                             <div>{{ item.title }}</div>
                             <div>
                                 <el-icon :size="32"><CaretRight /></el-icon>
@@ -155,10 +170,10 @@ const onNewsItem = (index: number) => {
                 </div>
 
                 <div style="flex: 1;">
-                    <div style="font-size: 24px; margin-bottom: 20px;">新闻标题1</div>
+                    <div style="font-size: 24px; margin-bottom: 20px;">{{contentInfo.title}}</div>
 
                     <div style="font-size: 16px; color: rgba(152, 154, 169, 1); margin-bottom: 30px; text-align: justify;">
-                        这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容
+                        {{contentInfo.content}}
                     </div>
 
                     <img :src="news01" :width="630" :height="417" alt="">

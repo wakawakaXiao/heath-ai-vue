@@ -3,9 +3,9 @@
  * @Date: 2025-07-26 14:21:42
  * @LastEditTime: 2025-07-28 00:49:25
  * @LastEditors: JiangYK
- * @Description: 
+ * @Description:
  * @FilePath: \health\src\components\home\Say.vue
- * 
+ *
 -->
 <script setup lang="ts">
 import say01 from '@/assets/images/say01.png'
@@ -17,6 +17,8 @@ import say06 from '@/assets/images/say06.png'
 import logo from '@/assets/images/logo.png'
 
 import { computed, ref, watch } from 'vue';
+import {getCMSSections} from "@/api/cms";
+import features02 from "@/assets/images/features02.png";
 
 const isMobile = computed(()=> {
     const storeage = localStorage.getItem('isMobile') as string
@@ -24,34 +26,57 @@ const isMobile = computed(()=> {
 })
 
 const active = ref(0)
-const cards = ref([
-    {
-        icon: say01,
-        title: '将我们的健康掌握在自己的手里，非常方便，太酷了！',
-        content: 'The concept of Global Health ID',
-    }, {
-        icon: say03,
-        title: '将我们的健康掌握在自己的手里，非常方便，太酷了！',
-        content: 'Personal database',
-    }, {
-        icon: say05,
-        title: '将我们的健康掌握在自己的手里，非常方便，太酷了！',
-        content: 'AI Health consultation',
-    }, {
-        icon: say04,
-        title: '将我们的健康掌握在自己的手里，非常方便，太酷了！',
-        content: 'AI intelligent analysis',
-    }, {
-        icon: say02,
-        title: '将我们的健康掌握在自己的手里，非常方便，太酷了！',
-        content: 'Health Calendar push',
-    }
-])
+const  cards = ref<any>([])
+
+// const cards = ref([
+//     {
+//         icon: say01,
+//         title: '将我们的健康掌握在自己的手里，非常方便，太酷了！',
+//         content: 'The concept of Global Health ID',
+//     }, {
+//         icon: say03,
+//         title: '将我们的健康掌握在自己的手里，非常方便，太酷了！',
+//         content: 'Personal database',
+//     }, {
+//         icon: say05,
+//         title: '将我们的健康掌握在自己的手里，非常方便，太酷了！',
+//         content: 'AI Health consultation',
+//     }, {
+//         icon: say04,
+//         title: '将我们的健康掌握在自己的手里，非常方便，太酷了！',
+//         content: 'AI intelligent analysis',
+//     }, {
+//         icon: say02,
+//         title: '将我们的健康掌握在自己的手里，非常方便，太酷了！',
+//         content: 'Health Calendar push',
+//     }
+// ])
 
 
 const handleCarouselChanged = (index: number) => {
     active.value = index
 }
+
+const loadData = () => {
+    getCMSSections( {
+        code:'say'
+    }).then(res=>{
+        if (res.rows){
+            let v:any = []
+            res.rows.forEach(item=>{
+                v.push({
+                    icon: item.thumbnail || say01,
+                    title: item.title,
+                    content: item.description,
+                })
+            })
+            cards.value = v
+        }
+    })
+}
+onMounted(()=>{
+    loadData()
+})
 
 </script>
 
@@ -88,7 +113,7 @@ const handleCarouselChanged = (index: number) => {
 
                                 <div style="display: flex; flex-direction: column; justify-content: space-between;">
                                     <div style="font-size: 28px;">{{ card.title }}</div>
-                                    
+
                                     <div style="display: flex; align-items: center; margin-top: 40px;">
                                         <div style="background-color: black; width: 72px; height: 62px; border-radius: 100%; display: flex; align-items: center; justify-content: center;">
                                             <img :src="logo" :width="24" :height="14" alt="">
@@ -142,14 +167,14 @@ const handleCarouselChanged = (index: number) => {
                             <div :class="['inner-card', active == i ? '' : 'mask']">
 
                                 <div style="padding-right: 15px;">
-                                    <div style="font-size: 14px;">{{ card.title }}</div>
-                                    
+                                    <div style="font-size: 14px;">{{ card.content }}</div>
+
                                     <div style="display: flex; align-items: center; margin-top: 20px;">
                                         <div style="background-color: black; width: 36px; height: 36px; border-radius: 100%; display: flex; align-items: center; justify-content: center;">
                                             <img :src="logo" :width="24" :height="14" alt="">
                                         </div>
                                         <div style="font-size: 16px; margin-left: 4px;">
-                                            HEALTH N
+                                            {{ card.title }}
                                         </div>
                                         <el-button size="small" style="margin-left: 15px;">订阅</el-button>
                                     </div>
@@ -197,14 +222,14 @@ const handleCarouselChanged = (index: number) => {
                             <div :class="['inner-card', active == i ? '' : 'mask']">
 
                                 <div style="padding-right: 15px;">
-                                    <div style="font-size: 14px;">{{ card.title }}</div>
-                                    
+                                    <div style="font-size: 14px;">{{ card.content }}</div>
+
                                     <div style="display: flex; align-items: center; margin-top: 20px;">
                                         <div style="background-color: black; width: 36px; height: 36px; border-radius: 100%; display: flex; align-items: center; justify-content: center;">
                                             <img :src="logo" :width="24" :height="14" alt="">
                                         </div>
                                         <div style="font-size: 16px; margin-left: 4px;">
-                                            HEALTH N
+                                            {{ card.title }}
                                         </div>
                                         <el-button size="small" style="margin-left: 15px;">订阅</el-button>
                                     </div>
@@ -243,8 +268,8 @@ const handleCarouselChanged = (index: number) => {
 /* rgba(40, 86, 250, 0.6509803922) */
 
 /* .card {
-    width: 380px; 
-    height: 280px; 
+    width: 380px;
+    height: 280px;
     border-radius: 25px;
     background-image: url('@/assets/images/features01.png');
     background-size: cover;
@@ -277,7 +302,7 @@ const handleCarouselChanged = (index: number) => {
     background-image: url('@/assets/images/features09.png');
     background-size: cover;
     background-repeat: no-repeat;
-    
+
 }
 
 .bar-content {
