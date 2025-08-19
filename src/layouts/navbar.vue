@@ -3,9 +3,9 @@
  * @Date: 2025-07-26 14:07:16
  * @LastEditTime: 2025-08-17 22:38:37
  * @LastEditors: JiangYK
- * @Description: 
+ * @Description:
  * @FilePath: \ai-healthn-vue\src\layouts\navbar.vue
- * 
+ *
 -->
 <template>
 	<div v-if="isMobile" class="mobile-bar">
@@ -78,7 +78,7 @@
 		</div>
 
 		<LoginModal ref="LoginModalRef" />
-		
+
 		<!-- 通知消息对话框 -->
 		<el-dialog
 			v-model="notificationDialogVisible"
@@ -121,10 +121,11 @@
 	import { SignatureUtils } from '../utils/signature.js';
 	import { queryUserNotificationList } from '../api/notification.js';
 	import LoginModal from '../components/modal/login-modal.vue';
+    import {useI18nStore} from "@/store/i18n";
 
 
 	const global = inject('global') as any
-
+    const i18nStore = useI18nStore()
 
 	// 中文可选项
 	const zhLocales = [
@@ -132,7 +133,7 @@
 		{ value: 'zh-TW', text: '中文繁体' },
 		{ value: 'en', text: '英文' },
 	]
-	
+
 	// 中文繁体可选项
 	const zhTWLocales = [
 		{ value: 'zh-CN', text: '中文簡體' },
@@ -180,6 +181,7 @@
 	// 国际化切换
 	const switchLanguage = (lang: string)=> {
 		global.$i18n.locale = lang
+        i18nStore.setLocale(lang)
 	}
 
 
@@ -285,7 +287,7 @@
 	onUnmounted(() => {
 		// 清理监听器
 		offWalletStatusChange(handleWalletStatusChange)
-		
+
 		// 移除全局导航状态变化监听器
 		window.removeEventListener('navStateChange', handleNavStateChange as EventListener)
 	})
@@ -416,7 +418,7 @@
 			ElMessage.warning('请先登录后再查看通知消息');
 			return;
 		}
-		
+
 		notificationDialogVisible.value = true;
 		await fetchNotifications();
 	};
@@ -425,20 +427,20 @@
 	const fetchNotifications = async () => {
 		try {
 			notificationLoading.value = true;
-			
+
 			const queryDto = {
 				userId: userStore.userId
 			};
-			
+
 			const pageQuery = {
 				pageNum: 1,
 				pageSize: 10,
 				orderByColumn: 'createTime',
 				isAsc: 'desc'
 			};
-			
+
 			const response = await queryUserNotificationList(queryDto, pageQuery);
-			
+
 			if (response && response.rows) {
 				notifications.value = response.rows;
 			} else {
