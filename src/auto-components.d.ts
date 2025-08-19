@@ -28,7 +28,6 @@ declare module 'vue' {
     NftModal: typeof import('./components/modal/nft-modal.vue')['default']
     NTF: typeof import('./components/home/NTF.vue')['default']
     Partners: typeof import('./components/home/Partners.vue')['default']
-    Party1tModal: typeof import('./components/modal/party1t-modal.vue')['default']
     PhysicalAssess: typeof import('./components/chinese-medicine/physical-assess.vue')['default']
     QrModal: typeof import('./components/modal/qr-modal.vue')['default']
     Record: typeof import('./components/dashboard/record.vue')['default']

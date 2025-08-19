@@ -130,22 +130,13 @@ const handleConfirmVip = async () => {
     QrModalRef.value.show()
     return
 
-
-    try {
-        console.log('🔄 开始打开钱包支付界面...')
-        await openWalletPay()
-        console.log('✅ 钱包支付界面已打开')
-        
-        // 这里可以添加会员开通的具体逻辑
-        // 例如：调用后端 API 处理支付等
-        
-        // 关闭模态框
-        hide()
-    } catch (error) {
-        console.error('❌ 打开钱包支付失败:', error)
-        // 这里可以添加错误提示，比如使用 Element Plus 的 Message 组件
-        // ElMessage.error('打开钱包支付失败，请重试')
-    }
+	// 先不打开Reown对话框
+    // try {
+    //     await openWalletPay()
+    //     hide()
+    // } catch (error) {
+    //     console.error('❌ 打开钱包支付失败:', error)
+    // }
 }
 
 defineExpose({
