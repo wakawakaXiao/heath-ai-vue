@@ -31,7 +31,7 @@
                         <div style="text-align: justify;">
                             <div style="font-size: 18px; font-weight: bold; margin-bottom: 15px;">{{ card.title }}</div>
 
-                            <div style="color: rgba(152, 154, 169, 1); font-size: 14px; line-height: 28px;">
+                            <div style="color: rgba(152, 154, 169, 1); font-size: 14px; line-height: 28px;max-lines: 5;">
                                 {{ card.content }}
                             </div>
                         </div>
@@ -63,7 +63,7 @@
 
                         <div style="font-size: 28px; font-weight: bold;">{{ card.title }}</div>
 
-                        <div style="color: rgba(152, 154, 169, 1); font-size: 16px; line-height: 36px;">
+                        <div style="color: rgba(152, 154, 169, 1); font-size: 16px; line-height: 36px;max-lines: 5;">
                             {{ card.content }}
                         </div>
                     </div>

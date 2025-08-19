@@ -29,12 +29,13 @@ import { createI18n } from "vue-i18n";
 import en from "@/assets/locales/en.json";
 import zh from "@/assets/locales/zh.json";
 import zhTW from "@/assets/locales/zhTW.json";
+import {useI18nStore} from "@/store/i18n";
 const messages = {
 	'en': en,
-	'en-US': en,
+	'en_US': en,
 	'zh': zh,
-	'zh-CN': zh,
-	'zh-TW': zhTW,
+	'zh_CN': zh,
+	'zh_TW': zhTW,
 } as any;
 
 const i18n = createI18n({
@@ -61,7 +62,16 @@ app.use(pinia);
 app.use(router);
 app.use(ElementPlus);
 app.use(i18n);
-
+// 读取语言环境 同步 Store 到 i18n
+const i18nStore = useI18nStore();
+const savedLocale = localStorage.getItem('i18n_locale');
+if (savedLocale) {
+    i18nStore.locale = savedLocale;
+    i18n.global.locale.value = savedLocale;
+} else {
+    // 否则同步 Store 到 i18n
+    i18nStore.locale = i18n.global.locale.value;
+}
 // 初始化用户状态
 const userStore = useUserStore();
 userStore.init();

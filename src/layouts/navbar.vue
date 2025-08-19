@@ -129,33 +129,33 @@
 
 	// 中文可选项
 	const zhLocales = [
-		{ value: 'zh-CN', text: '中文' },
-		{ value: 'zh-TW', text: '中文繁体' },
-		{ value: 'en', text: '英文' },
+		{ value: 'zh_CN', text: '中文' },
+		{ value: 'zh_TW', text: '中文繁体' },
+		{ value: 'en_US', text: '英文' },
 	]
 
 	// 中文繁体可选项
 	const zhTWLocales = [
-		{ value: 'zh-CN', text: '中文簡體' },
-		{ value: 'zh-TW', text: '中文繁體' },
-		{ value: 'en', text: '英文' },
+		{ value: 'zh_CN', text: '中文簡體' },
+		{ value: 'zh_TW', text: '中文繁體' },
+		{ value: 'en_US', text: '英文' },
 	]
 
 	// 英文可选项
 	const enLocales = [
-		{ value: 'zh-CN', text: 'Chinese' },
-		{ value: 'zh-TW', text: 'Traditional Chinese' },
-		{ value: 'en', text: 'English' },
+		{ value: 'zh_CN', text: 'Chinese' },
+		{ value: 'zh_TW', text: 'Traditional Chinese' },
+		{ value: 'en_US', text: 'English' },
 	]
 
 	// 当前语言
 	const lang = computed(()=> {
 		switch(global.$i18n.locale){
-			case 'zh-CN':
+			case 'zh_CN':
 				return '中文'
-			case 'zh-TW':
+			case 'zh_TW':
 				return '中文繁體'
-			case 'en':
+			case 'en_US':
 				return 'English'
 			default:
 				return 'English'
@@ -166,11 +166,11 @@
 	// 根据当前语言 判断可选项
 	const locales = computed(()=> {
 		switch(global.$i18n.locale){
-			case 'zh-CN':
+			case 'zh_CN':
 				return zhLocales
-			case 'zh-TW':
+			case 'zh_TW':
 				return zhTWLocales
-			case 'en':
+			case 'en_US':
 				return enLocales
 			default:
 				return enLocales
