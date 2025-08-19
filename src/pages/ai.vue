@@ -157,14 +157,14 @@
                             <div class="flex flex-direction justify-center align-center"
                                 style="font-size: 62px; font-weight: bold; padding-top: 100px; ">
                                 <div class="flex animation-a" style="opacity: 0; margin-bottom: 50px;">
-                                    <div>智能</div>
-                                    <div style="color: rgba(40, 86, 250, 1);">AI问诊</div>
-                                    <div>, 健康咨询触手可及</div>
+                                    <div>{{ t('home.ai.ai') }}</div>
+                                    <div style="color: rgba(40, 86, 250, 1);">{{ t('home.ai.title') }}</div>
+                                    <div>, {{ t('home.ai.subTitle') }}</div>
                                 </div>
 
                                 <div class="animation-c text-center"
                                     style="opacity: 0; color: rgba(152, 154, 169, 1); font-size: 18px; font-weight: normal; margin-bottom: 80px; width: 650px;">
-                                    依托全球前沿人工智能与深度医学知识图谱，为您提供超越时空界限的精准健康初筛与专业级风险评估，开启智慧医疗新范式。
+                                    {{ t('home.ai.content') }}
                                 </div>
                             </div>
                         </div>
@@ -321,7 +321,9 @@ import { ElMessage } from 'element-plus'
 import { chatStream, queryUserChatSessions, queryUserChatMessageList } from '@/api/llm.js'
 import router from '@/router'
 import { useUserStore } from '@/store/user.js'
+import {useI18n} from "vue-i18n";
 
+const {t} = useI18n()
 const route = useRoute()
 // 会话ID管理 - 直接使用store中的状态
 const userStore = useUserStore()

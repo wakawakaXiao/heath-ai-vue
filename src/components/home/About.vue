@@ -13,12 +13,12 @@
 
         <div class="flex flex-direction align-center" style="font-size: 46px; font-weight: bold;">
             <div class="flex align-center">
-                <div>关于</div>
-                <div style="color: rgba(40, 86, 250, 1);">{{sectionInfo.title || 'HEALTH N'}}</div>
+                <div>{{ t('home.about.title') }}</div>
+                <div style="color: rgba(40, 86, 250, 1);">{{ t('home.about.title') }}</div>
             </div>
 
             <div style="color: rgba(152, 154, 169, 1); font-size: 16px; font-weight: normal; width: 56%; text-align: center; line-height: 32px;">
-                {{sectionInfo.description || '我们是一家致力于人工智能技术研发与应用的公司。作为业内领先的AI企业，我们致力于开发和提供最先进、最优秀的AI产品和服务，将人工智能技术应用于各个行业。'}}
+                {{t('home.about.content')}}
             </div>
         </div>
 
@@ -46,12 +46,12 @@
 
         <div class="flex flex-direction align-center" style="font-size: 46px; font-weight: bold;">
             <div class="flex align-center">
-                <div>关于</div>
-                <div style="color: rgba(40, 86, 250, 1);">{{ sectionInfo.title || 'HEALTH N' }}</div>
+                <div>{{t('home.about.title')}}</div>
+                <div style="color: rgba(40, 86, 250, 1);">{{t('home.about.subTitle')}}</div>
             </div>
 
             <div style="color: rgba(152, 154, 169, 1); font-size: 16px; font-weight: normal; width: 750px; text-align: center; line-height: 32px;">
-                {{sectionInfo.description || '我们是一家致力于人工智能技术研发与应用的公司。作为业内领先的AI企业，我们致力于开发和提供最先进、最优秀的AI产品和服务，将人工智能技术应用于各个行业。'}}
+                {{t('home.about.content')}}
             </div>
         </div>
 
@@ -79,7 +79,8 @@ import about03 from '@/assets/images/about03.png'
 import {computed, ref, watch} from 'vue';
 import {getCMSContents, getCMSSections} from "@/api/cms";
 import {useI18nStore} from "@/store/i18n";
-
+import {useI18n} from "vue-i18n";
+const {t} = useI18n()
 const i18nStore = useI18nStore()
 // 监听语言切换
 watch(() => i18nStore.locale, (newValue) => {
