@@ -13,10 +13,13 @@ import features03 from '@/assets/images/features03.png'
 import features04 from '@/assets/images/features04.png'
 import features05 from '@/assets/images/features05.png'
 import features07 from '@/assets/images/features07.png'
-import {ref, watch} from 'vue';
+import {ref, watch, nextTick, onMounted} from 'vue';
 import {getCMSContents, getCMSSections} from "@/api/cms";
 import {useI18nStore} from "@/store/i18n";
+import { useI18n } from 'vue-i18n';
 const i18nStore = useI18nStore()
+const { t } = useI18n()
+
 // 监听语言切换
 watch(() => i18nStore.locale, (newValue) => {
     //刷新组件
@@ -88,8 +91,8 @@ onMounted(()=>{
 
         <div class="flex flex-direction align-center" style="font-size: 72px; font-weight: bold;">
             <div class="flex">
-                <div>项目</div>
-                <div style="color: rgba(40, 86, 250, 1);">特色</div>
+                <div>{{ t('项目') }}</div>
+                <div style="color: rgba(40, 86, 250, 1);">{{ t('特色') }}</div>
             </div>
 
             <div style="color: rgba(152, 154, 169, 1); font-size: 32px; font-weight: normal; line-height: 64px;">
@@ -125,11 +128,11 @@ onMounted(()=>{
                     <div class="bar-inner" style="background-size: cover; background-position: center 30px;">
                         <div class="bar-content" style="flex-direction: column; align-items: start">
                             <div>
-                                <div style="font-size: 48px; margin-bottom: 15px;">累积注册量</div>
+                                <div style="font-size: 48px; margin-bottom: 15px;">{{ t('累积注册量') }}</div>
                                 <div style="font-size: 132px;">154312</div>
                             </div>
                             <div style="align-self: flex-end;">
-                                <div style="font-size: 48px; margin-bottom: 15px;">当月注册量</div>
+                                <div style="font-size: 48px; margin-bottom: 15px;">{{ t('当月注册量') }}</div>
                                 <div style="font-size: 132px;">3423</div>
                             </div>
                         </div>
@@ -144,8 +147,8 @@ onMounted(()=>{
 
         <div class="flex flex-direction align-center" style="font-size: 46px; font-weight: bold;">
             <div class="flex">
-                <div>项目</div>
-                <div style="color: rgba(40, 86, 250, 1);">特色</div>
+                <div>{{ t('项目') }}</div>
+                <div style="color: rgba(40, 86, 250, 1);">{{ t('特色') }}</div>
             </div>
 
             <div style="color: rgba(152, 154, 169, 1); font-size: 16px; font-weight: normal; line-height: 32px;">
@@ -182,11 +185,11 @@ onMounted(()=>{
                     <div class="bar-inner-mb">
                         <div class="bar-content-mb ">
                             <div style="align-self: flex-start;">
-                                <div style="font-size: 24px; margin-bottom: 15px;">累积注册量</div>
+                                <div style="font-size: 24px; margin-bottom: 15px;">{{ t('累积注册量') }}</div>
                                 <div style="font-size: 68px;">154312</div>
                             </div>
                             <div style="align-self: flex-end;">
-                                <div style="font-size: 24px; margin-bottom: 15px;">当月注册量</div>
+                                <div style="font-size: 24px; margin-bottom: 15px;">{{ t('当月注册量') }}</div>
                                 <div style="font-size: 68px;">3423</div>
                             </div>
                         </div>
@@ -201,8 +204,8 @@ onMounted(()=>{
 
         <div class="flex flex-direction align-center" style="font-size: 46px; font-weight: bold;">
             <div class="flex">
-                <div>项目</div>
-                <div style="color: rgba(40, 86, 250, 1);">特色</div>
+                <div>{{ t('项目') }}</div>
+                <div style="color: rgba(40, 86, 250, 1);">{{ t('特色') }}</div>
             </div>
 
             <div style="color: rgba(152, 154, 169, 1); font-size: 16px; font-weight: normal; line-height: 32px;">
@@ -239,11 +242,11 @@ onMounted(()=>{
                     <div class="bar-inner">
                         <div class="bar-content">
                             <div>
-                                <div style="font-size: 24px; margin-bottom: 15px;">累积注册量</div>
+                                <div style="font-size: 24px; margin-bottom: 15px;">{{ t('累积注册量') }}</div>
                                 <div style="font-size: 68px;">154312</div>
                             </div>
                             <div>
-                                <div style="font-size: 24px; margin-bottom: 15px;">当月注册量</div>
+                                <div style="font-size: 24px; margin-bottom: 15px;">{{ t('当月注册量') }}</div>
                                 <div style="font-size: 68px;">3423</div>
                             </div>
                         </div>

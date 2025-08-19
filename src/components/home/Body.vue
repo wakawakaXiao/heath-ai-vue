@@ -27,7 +27,6 @@ import {useI18n} from "vue-i18n";
 
 const { t } = useI18n()
 
-
 const isMobile = computed(() => {
     const storeage = localStorage.getItem('isMobile') as string
     return JSON.parse(storeage)?.value
@@ -37,83 +36,83 @@ const isMobile = computed(() => {
 // 病例数据集合
 const caseData = [
     {
-        title: '肺常见病例',
+        title: t('肺常见病例'),
         image: body03,
         cases: [
-            '慢性阻塞性肺疾病 (COPD)',
-            '支气管哮喘',
-            '肺炎',
-            '肺结核',
-            '肺栓塞'
+            t('慢性阻塞性肺疾病 (COPD)'),
+            t('支气管哮喘'),
+            t('肺炎'),
+            t('肺结核'),
+            t('肺栓塞')
         ]
     },
     {
-        title: '心脏常见病例',
+        title: t('心脏常见病例'),
         image: body04,
         cases: [
-            '冠状动脉疾病 (冠心病)',
-            '心脏电活动异常导致的心跳节律或速率不规则',
-            '心脏泵血功能下降，无法满足身体代谢需要',
-            '心脏瓣膜病',
-            '心肌病'
+            t('冠状动脉疾病 (冠心病)'),
+            t('心脏电活动异常导致的心跳节律或速率不规则'),
+            t('心脏泵血功能下降，无法满足身体代谢需要'),
+            t('心脏瓣膜病'),
+            t('心肌病')
         ]
     },
     {
-        title: '肝脏常见病例',
+        title: t('肝脏常见病例'),
         image: body05,
         cases: [
-            '病毒性肝炎',
-            '脂肪肝',
-            '肝硬化',
-            '肝细胞癌',
-            '自身免疫性肝病'
+            t('病毒性肝炎'),
+            t('脂肪肝'),
+            t('肝硬化'),
+            t('肝细胞癌'),
+            t('自身免疫性肝病')
         ]
     },
     {
-        title: '胃常见病例',
+        title: t('胃常见病例'),
         image: body06,
         cases: [
-            '慢性胃炎',
-            '胃溃疡',
-            '胃食管反流病',
-            '胃癌',
-            '功能性消化不良'
+            t('慢性胃炎'),
+            t('胃溃疡'),
+            t('胃食管反流病'),
+            t('胃癌'),
+            t('功能性消化不良')
         ]
     },
     {
-        title: '肠道常见病例',
+        title: t('肠道常见病例'),
         image: body07,
         cases: [
-            '炎症性肠病',
-            '肠易激综合征',
-            '结肠息肉',
-            '结肠癌',
-            '克罗恩病'
+            t('炎症性肠病'),
+            t('肠易激综合征'),
+            t('结肠息肉'),
+            t('结肠癌'),
+            t('克罗恩病')
         ]
     },
     {
-        title: '泌尿常见病例',
+        title: t('泌尿常见病例'),
         image: body08,
         cases: [
-            '尿路感染',
-            '肾结石',
-            '慢性肾病',
-            '前列腺增生',
-            '膀胱炎'
+            t('尿路感染'),
+            t('肾结石'),
+            t('慢性肾病'),
+            t('前列腺增生'),
+                         t('膀胱炎')
         ]
     },
 ]
 
 
 const girl = {
-    title: '乳房常见病例',
+    title: t('乳房常见病例'),
     image: body12,
     cases: [
-        '乳腺增生症',
-        '急性乳腺炎',
-        '乳腺纤维腺瘤',
-        '乳腺囊肿',
-        '乳腺癌'
+        t('乳腺增生症'),
+        t('急性乳腺炎'),
+        t('乳腺纤维腺瘤'),
+        t('乳腺囊肿'),
+        t('乳腺癌')
     ]
 }
 
@@ -425,10 +424,10 @@ const onInviteModal = ()=> {
             <div class="flex align-center">
                 <img src="@/assets/images/body14.png" :width="165" alt="" style="margin-right: 30px;">
 
-                <div style="font-size: 26px;">邀请好友获得免费
-                    <span style="color: rgba(40, 86, 250, 1);">铸造NFT</span>
+                <div style="font-size: 26px;">{{ t('邀请好友获得免费') }}
+                    <span style="color: rgba(40, 86, 250, 1);">{{ t('铸造NFT') }}</span>
                 </div>
-                <div style="font-size: 16px; color: #989AA9;">一行说明文字，一行说明文字</div>
+                <div style="font-size: 16px; color: #989AA9;">{{ t('一行说明文字，一行说明文字') }}</div>
             </div>
 
             <!-- @click="onNftModal" -->
@@ -437,7 +436,7 @@ const onInviteModal = ()=> {
 
             <!-- border-radius: 50px; opacity: 0; -->
             <el-button class="ex-button"
-                style="width: 230px; height: 62px; font-size: 22px; border-radius: 50px;" @click="onInviteModal">去邀请好友</el-button>
+                style="width: 230px; height: 62px; font-size: 22px; border-radius: 50px;" @click="onInviteModal">{{ t('去邀请好友') }}</el-button>
         </div>
     </div>
 

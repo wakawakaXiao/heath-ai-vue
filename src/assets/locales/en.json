@@ -1,4 +1,23 @@
 {
+	"home": {
+	    "ai": {
+	        "ai": "Intelligent",
+	        "title": "AI Consultation",
+	        "subTitle": "Health advice at your fingertips",
+	        "content": "Relying on cutting-edge artificial intelligence and deep medical knowledge graphs worldwide, we provide you with precise health screening and professional risk assessment beyond the limits of time and space, ushering in a new paradigm of smart healthcare."
+	    },
+	    "body":{
+	        "title": "where are you not feeling well? Click on body parts for common problem answers!",
+	        "man": "man",
+	        "woman": "woman",
+	        "meridians": "meridians"
+	    },
+	    "about": {
+	        "title": "About Us",
+	        "subTitle": "HEALTH N",
+	        "content": "We are a company dedicated to the research and application of artificial intelligence technology. As a leading AI enterprise in the industry, we are committed to developing and providing the most advanced and excellent AI products and services, applying artificial intelligence technology to various industries."
+	    }
+	},
     "首页": "HOME",
     "在线问诊": "AI",
     "中医板块": "TCM",
@@ -332,24 +351,5 @@
     "开通vip": "Activate VIP",
     "这里有点不舒服": "I feel a bit uncomfortable here",
     "暂无数据": "No Data",
-    "未知时间": "Unknown Time",
-    "home": {
-        "ai": {
-            "ai": "Intelligent",
-            "title": "AI Consultation",
-            "subTitle": "Health advice at your fingertips",
-            "content": "Relying on cutting-edge artificial intelligence and deep medical knowledge graphs worldwide, we provide you with precise health screening and professional risk assessment beyond the limits of time and space, ushering in a new paradigm of smart healthcare."
-        },
-        "body":{
-            "title": "where are you not feeling well? Click on body parts for common problem answers!",
-            "man": "man",
-            "woman": "woman",
-            "meridians": "meridians"
-        },
-        "about": {
-            "title": "About Us",
-            "subTitle": "HEALTH N",
-            "content": "We are a company dedicated to the research and application of artificial intelligence technology. As a leading AI enterprise in the industry, we are committed to developing and providing the most advanced and excellent AI products and services, applying artificial intelligence technology to various industries."
-        }
-    }
+    "未知时间": "Unknown Time"
 }
