@@ -1,11 +1,11 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-26 14:07:16
- * @LastEditTime: 2025-08-17 09:58:55
+ * @LastEditTime: 2025-08-17 22:38:37
  * @LastEditors: JiangYK
- * @Description:
+ * @Description: 
  * @FilePath: \ai-healthn-vue\src\layouts\navbar.vue
- *
+ * 
 -->
 <template>
 	<div v-if="isMobile" class="mobile-bar">
@@ -51,7 +51,7 @@
 		<div class="flex align-center">
 			<el-dropdown style="margin-right: 30px;">
 				<div class="text-white flex align-center">
-					<span style="margin-right: 4px;">CN</span>
+					<span style="margin-right: 4px;">{{ lang }}</span>
 					<el-icon :size="16">
 						<arrow-down />
 					</el-icon>
@@ -59,8 +59,7 @@
 
 				<template #dropdown>
 					<el-dropdown-menu>
-						<el-dropdown-item @click="switchLanguage('zh')">中文</el-dropdown-item>
-						<el-dropdown-item @click="switchLanguage('en')">英文</el-dropdown-item>
+						<el-dropdown-item v-for="(item, i) in locales" :key="i" @click="switchLanguage(item.value)">{{ item.text }}</el-dropdown-item>
 					</el-dropdown-menu>
 				</template>
 			</el-dropdown>
@@ -79,7 +78,7 @@
 		</div>
 
 		<LoginModal ref="LoginModalRef" />
-
+		
 		<!-- 通知消息对话框 -->
 		<el-dialog
 			v-model="notificationDialogVisible"
@@ -117,20 +116,70 @@
 	import { ElMessage } from 'element-plus';
 	import router from '@/router';
 	import { useUserStore } from '../store/user.js';
-    import { useI18nStore } from "@/store/i18n.js";
 	import { loginWallet, openWallet, logoutWallet, initWalletMonitor, onWalletStatusChange, offWalletStatusChange } from '../utils/reown.js';
 	import { getChallenge, login } from '../api/user.js';
 	import { SignatureUtils } from '../utils/signature.js';
 	import { queryUserNotificationList } from '../api/notification.js';
 	import LoginModal from '../components/modal/login-modal.vue';
 
+
 	const global = inject('global') as any
 
-    const i18nStore = useI18nStore()
+
+	// 中文可选项
+	const zhLocales = [
+		{ value: 'zh-CN', text: '中文' },
+		{ value: 'zh-TW', text: '中文繁体' },
+		{ value: 'en', text: '英文' },
+	]
+	
+	// 中文繁体可选项
+	const zhTWLocales = [
+		{ value: 'zh-CN', text: '中文簡體' },
+		{ value: 'zh-TW', text: '中文繁體' },
+		{ value: 'en', text: '英文' },
+	]
+
+	// 英文可选项
+	const enLocales = [
+		{ value: 'zh-CN', text: 'Chinese' },
+		{ value: 'zh-TW', text: 'Traditional Chinese' },
+		{ value: 'en', text: 'English' },
+	]
+
+	// 当前语言
+	const lang = computed(()=> {
+		switch(global.$i18n.locale){
+			case 'zh-CN':
+				return '中文'
+			case 'zh-TW':
+				return '中文繁體'
+			case 'en':
+				return 'English'
+			default:
+				return 'English'
+		}
+	})
+
+
+	// 根据当前语言 判断可选项
+	const locales = computed(()=> {
+		switch(global.$i18n.locale){
+			case 'zh-CN':
+				return zhLocales
+			case 'zh-TW':
+				return zhTWLocales
+			case 'en':
+				return enLocales
+			default:
+				return enLocales
+		}
+	})
+
+
 	// 国际化切换
 	const switchLanguage = (lang: string)=> {
 		global.$i18n.locale = lang
-        i18nStore.setLocale(lang)
 	}
 
 
@@ -172,6 +221,9 @@
 		}, {
 			title: '中医板块',
 			path: '/chinese-medicine',
+		}, {
+			title: '活动',
+			path: '/activity',
 		}, {
 			title: '我的',
 			path: '/dashboard',
@@ -233,7 +285,7 @@
 	onUnmounted(() => {
 		// 清理监听器
 		offWalletStatusChange(handleWalletStatusChange)
-
+		
 		// 移除全局导航状态变化监听器
 		window.removeEventListener('navStateChange', handleNavStateChange as EventListener)
 	})
@@ -364,7 +416,7 @@
 			ElMessage.warning('请先登录后再查看通知消息');
 			return;
 		}
-
+		
 		notificationDialogVisible.value = true;
 		await fetchNotifications();
 	};
@@ -373,20 +425,20 @@
 	const fetchNotifications = async () => {
 		try {
 			notificationLoading.value = true;
-
+			
 			const queryDto = {
 				userId: userStore.userId
 			};
-
+			
 			const pageQuery = {
 				pageNum: 1,
 				pageSize: 10,
 				orderByColumn: 'createTime',
 				isAsc: 'desc'
 			};
-
+			
 			const response = await queryUserNotificationList(queryDto, pageQuery);
-
+			
 			if (response && response.rows) {
 				notifications.value = response.rows;
 			} else {

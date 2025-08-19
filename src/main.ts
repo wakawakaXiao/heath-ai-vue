@@ -1,7 +1,7 @@
 /*
  * @Author: JiangYK
  * @Date: 2025-07-26 13:31:34
- * @LastEditTime: 2025-08-17 09:57:19
+ * @LastEditTime: 2025-08-17 22:32:47
  * @LastEditors: JiangYK
  * @Description:
  * @FilePath: \ai-healthn-vue\src\main.ts
@@ -28,18 +28,19 @@ import "v-calendar/style.css";
 import { createI18n } from "vue-i18n";
 import en from "@/assets/locales/en.json";
 import zh from "@/assets/locales/zh.json";
-import {useI18nStore} from "@/store/i18n";
-
+import zhTW from "@/assets/locales/zhTW.json";
 const messages = {
-    en,
-    zh,
+	'en': en,
+	'en-US': en,
+	'zh': zh,
+	'zh-CN': zh,
+	'zh-TW': zhTW,
 } as any;
 
 const i18n = createI18n({
-    locale: "en",
-    messages,
+	locale: navigator.language, // 默认 浏览器所用语言 zh-CN
+	messages,
 });
-
 
 
 
@@ -47,7 +48,7 @@ const pinia = createPinia();
 
 const app = createApp(App);
 for (const [key, component] of Object.entries(ElementPlusIconsVue)) {
-    app.component(key, component);
+	app.component(key, component);
 }
 
 

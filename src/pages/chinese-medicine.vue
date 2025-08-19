@@ -10,16 +10,13 @@
 <template>
     <section>
         <div v-if="isMobile" class="bg1-mb" style="width: 100%; height: auto;">
-            <div class="content flex flex-direction align-center text-white"
-                style="width: 100%; height: 100%; padding: 30px 0; box-sizing: border-box;">
-
+            <div class="content flex flex-direction align-center text-white" style="width: 100%; height: 100%; padding: 30px 0; box-sizing: border-box;">
                 <div style="font-size: 48px; font-weight: bold; padding-top: 140px; text-align: center;">
                     <div>独特强大的Ai技术</div>
                     <div>解锁个性化<span style="color: rgba(40, 86, 250, 1);">中医</span>技术新高度</div>
                 </div>
 
-                <div class=""
-                    style="color: rgba(152, 154, 169, 1); font-size: 18px; font-weight: normal; margin: 30px 0; width: 56%; text-align: center;">
+                <div class="" style="color: rgba(152, 154, 169, 1); font-size: 18px; font-weight: normal; margin: 30px 0; width: 56%; text-align: center;">
                     依托全球前沿人工智能与深度医学知识图谱，为您提供超越时空界限的精准健康初筛与专业级风险评估，开启智慧医疗新范式。
                 </div>
 
@@ -35,18 +32,13 @@
             </div>
 
             <div style="margin-top: 30px;">
-
                 <div class="">
-
                     <!-- 3D健康档案 -->
                     <HealthRecord v-if="active == 0" class="animation-ee" style="opacity: 0;" />
-
                     <!-- 3D人体百科 -->
                     <BodyEncyc v-if="active == 1" class="animation-ee" style="opacity: 0;" />
-
                     <!-- 体态评估 -->
                     <PhysicalAssess v-if="active == 2" class="animation-ee" style="opacity: 0;" />
-
                 </div>
             </div>
 
