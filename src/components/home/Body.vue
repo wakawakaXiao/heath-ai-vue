@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-27 08:54:30
- * @LastEditTime: 2025-08-10 09:19:19
+ * @LastEditTime: 2025-08-19 20:11:54
  * @LastEditors: JiangYK
  * @Description: 
  * @FilePath: \ai-healthn-vue\src\components\home\Body.vue
@@ -365,8 +365,8 @@ const onInviteModal = ()=> {
                     </div>
                     <div :class="['btn-item', genderIndex == 0 ? 'btn-active' : '']" @click="onSwitchGender(0)">我是女生
                     </div>
-                    <div :class="['btn-item', genderIndex == 2 ? 'btn-active' : '']" @click="onSwitchGender(2)">经络视频
-                    </div>
+                    <!-- <div :class="['btn-item', genderIndex == 2 ? 'btn-active' : '']" @click="onSwitchGender(2)">经络视频
+                    </div> -->
                 </div>
             </div>
         </div>
@@ -374,28 +374,28 @@ const onInviteModal = ()=> {
         <div
             style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding-top: 10px; box-sizing: border-box; position: relative;">
 
-            <div v-if="genderIndex < 2"
+            <!-- <div v-if="genderIndex < 2"
                 style="width: 178px; height: 98px; position: absolute; bottom: 0; left: 884px; background-size: contain; background-repeat: no-repeat;box-sizing: border-box;"
                 :style="{ backgroundImage: `url(${body10})` }">
                 <img :src="body09" style="width: 100%; height: 100%; margin-top: -10px;">
-            </div>
+            </div> -->
 
             <div v-if="genderIndex == 1" class="body">
-                <img v-for="i in caseData.length" :src="body02" :width="32" alt="" :class="[`pos${i}`]"
-                    style="position: absolute;" @mouseenter="onCase($event, i)">
+                <!-- <img v-for="i in caseData.length" :src="body02" :width="32" alt="" :class="[`pos${i}`]"
+                    style="position: absolute;" @mouseenter="onCase($event, i)"> -->
             </div>
 
 
             <div v-else-if="genderIndex == 0" class="body0">
-                <img v-for="i in (caseData.length + 1)" :src="body02" :width="32" alt="" :class="[`pos2${i}`]"
-                    style="position: absolute;" @mouseenter="onCase($event, i)">
+                <!-- <img v-for="i in (caseData.length + 1)" :src="body02" :width="32" alt="" :class="[`pos2${i}`]"
+                    style="position: absolute;" @mouseenter="onCase($event, i)"> -->
             </div>
 
-            <div v-else="genderIndex == 2" class="body2">
+            <!-- <div v-else="genderIndex == 2" class="body2">
                 <video src="@/assets/v001.mp4" autoplay loop style="width: 100%; height: 100%;"></video>
-            </div>
+            </div> -->
 
-            <div id="modal" @mouseleave="onCase(null)">
+            <!-- <div id="modal" @mouseleave="onCase(null)">
                 <div v-for="(item, i) in (genderIndex == 0 ? [...caseData, girl] : caseData)" :key="i">
                     <div v-show="active == i" class="case-modal">
                         <div class="img-wrapper">
@@ -414,7 +414,7 @@ const onInviteModal = ()=> {
                         </div>
                     </div>
                 </div>
-            </div>
+            </div> -->
         </div>
 
         <div class="invite">
@@ -427,11 +427,6 @@ const onInviteModal = ()=> {
                 <div style="font-size: 16px; color: #989AA9;">一行说明文字，一行说明文字</div>
             </div>
 
-            <!-- @click="onNftModal" -->
-
-            <!-- ex-button animation-dd -->
-
-            <!-- border-radius: 50px; opacity: 0; -->
             <el-button class="ex-button"
                 style="width: 230px; height: 62px; font-size: 22px; border-radius: 50px;" @click="onInviteModal">去邀请好友</el-button>
         </div>
@@ -467,7 +462,7 @@ const onInviteModal = ()=> {
 }
 
 .btn-wrapper {
-    width: 272px;
+    width: 210px;
     height: 48px;
     background-color: rgba(32, 35, 45, 0.6);
     border-radius: 50px;
@@ -499,19 +494,27 @@ const onInviteModal = ()=> {
 .body {
     width: 440px;
     height: 800px;
-    background-image: url('@/assets/images/body01.png');
+    background-image: url('@/assets/images/body001.png');
     background-size: cover;
     background-repeat: no-repeat;
     position: relative;
 }
 
+.body:hover {
+    background-image: url('@/assets/images/body001a.png');
+}
+
 .body0 {
     width: 420px;
     height: 800px;
-    background-image: url('@/assets/images/body11.png');
+    background-image: url('@/assets/images/body002.png');
     background-size: cover;
     background-repeat: no-repeat;
     position: relative;
+}
+
+.body0:hover {
+    background-image: url('@/assets/images/body002a.png');
 }
 
 

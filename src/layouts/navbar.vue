@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-26 14:07:16
- * @LastEditTime: 2025-08-17 22:38:37
+ * @LastEditTime: 2025-08-19 19:46:22
  * @LastEditors: JiangYK
  * @Description: 
  * @FilePath: \ai-healthn-vue\src\layouts\navbar.vue
@@ -11,8 +11,8 @@
 	<div v-if="isMobile" class="mobile-bar">
 
 		<div class="flex align-center">
-			<img :src="Logo" alt="" :width="72" :height="28" class="margin-right-xs">
-			<span class="text-bold" style="font-size: 24px;">HEALTH N</span>
+			<img :src="Logo" alt="" :height="32" class="margin-right-xs">
+			<!-- <span class="text-bold" style="font-size: 24px;">HEALTH N</span> -->
 		</div>
 
 		<div>
@@ -36,8 +36,8 @@
 	<div v-else class="flex align-center justify-between text-white"
 		style="height: 100%; width: 1520px; margin: 0 auto;">
 		<div class="flex align-center">
-			<img :src="Logo" alt="" :width="75" :height="32" class="margin-right-xs">
-			<span class="text-bold">HEALTH N</span>
+			<img :src="Logo" alt="" :height="32" class="margin-right-xs">
+			<!-- <span class="text-bold">HEALTH N</span> -->
 		</div>
 
 		<div class="flex-sub flex justify-center">

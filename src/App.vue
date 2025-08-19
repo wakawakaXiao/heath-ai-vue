@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-26 13:31:34
- * @LastEditTime: 2025-08-17 22:47:04
+ * @LastEditTime: 2025-08-19 19:39:38
  * @LastEditors: JiangYK
  * @Description: 
  * @FilePath: \ai-healthn-vue\src\App.vue
@@ -12,6 +12,7 @@ import { createAppKit } from "@reown/appkit/vue";
 import { solanaWeb3JsAdapter, networks, projectId } from "./config/reown";
 import { ScreenAdapter, ScreenAdapterMode } from "@jyostudio/screen-adapter";
 import { onMounted } from "vue";
+import router from "./router";
 
 try {
     createAppKit({
@@ -110,7 +111,7 @@ onMounted(() => {
 
                     <!-- 悬浮框 -->
                     <div class="shortcuts">
-                        <div class="shortcuts-item">
+                        <div class="shortcuts-item" @click="router.push('/ai')">
                             <img
                                 src="@/assets/images/shortcuts001.png"
                                 :width="32"

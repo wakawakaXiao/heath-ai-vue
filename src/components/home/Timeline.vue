@@ -1,10 +1,10 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-27 10:44:37
- * @LastEditTime: 2025-08-03 20:16:12
+ * @LastEditTime: 2025-08-19 19:44:11
  * @LastEditors: JiangYK
  * @Description:
- * @FilePath: \health\src\components\home\Timeline.vue
+ * @FilePath: \ai-healthn-vue\src\components\home\Timeline.vue
  *
 -->
 <script setup lang="ts">
@@ -355,14 +355,18 @@ onMounted(()=>{
                 <div style="width: 1480px; margin: 0 auto;">
                     <el-row :gutter="40">
                         <template v-for="(card, i) in cards" :key="i">
-                            <el-col v-for="(quarter, qIndex) in card.children" :span="6" style="display: flex; flex-direction: column; align-items: center;" @click="onSelected(card.year,quarter.quarter)">
+
+                            <!-- @click="onSelected(card.year,quarter.quarter)" -->
+                            <el-col v-for="(quarter, qIndex) in card.children" :span="6" style="display: flex; flex-direction: column; align-items: center;" >
                                 <div class="dig">
                                     <div class="lt-dig"></div>
                                 </div>
 
-                                <div :class="['card', active === (card.year+'-'+quarter.quarter) ? 'card-active' : '']">
+                                <!-- :class="['card', active === (card.year+'-'+quarter.quarter) ? 'card-active' : '']" -->
+                                <div class="card">
 
-                                    <div :class="[active === (card.year+'-'+quarter.quarter) ? 'inner-card-active' : '']"
+                                    <!-- :class="[active === (card.year+'-'+quarter.quarter) ? 'inner-card-active' : '']" -->
+                                    <div class="inner-card" 
                                          style="display: flex; flex-direction: column; width: 100%; height: 100%;">
                                         <div
                                             style="font-size: 32px; text-indent: 1em; color: rgba(40, 86, 250, 1); font-weight: bold;">
@@ -441,16 +445,24 @@ onMounted(()=>{
     color: rgba(152, 154, 169, 1);
 }
 
-
-
-.card-active {
+.card:hover {
     background-image: url('@/assets/images/timeline01.png');
     margin-top: 40px;
     color: #bbb !important;
 }
 
-.inner-card-active {
+.inner-card:hover {
     background-image: url('@/assets/images/timeline02.png');
+}
+
+/* .card-active {
+    background-image: url('@/assets/images/timeline01.png');
+    margin-top: 40px;
+    color: #bbb !important;
+} */
+
+.inner-card-active {
+    
 }
 
 ::v-deep(.el-timeline) {

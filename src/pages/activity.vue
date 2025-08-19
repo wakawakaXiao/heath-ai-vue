@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-31 23:07:45
- * @LastEditTime: 2025-08-18 00:59:51
+ * @LastEditTime: 2025-08-19 19:54:30
  * @LastEditors: JiangYK
  * @Description: 中医板块
  * @FilePath: \ai-healthn-vue\src\pages\activity.vue
@@ -9,74 +9,25 @@
 -->
 <template>
     <section>
+        <div style="width: 100%; height: 748px;">
+            <div class=" flex text-white"
+                style="width: 1300px; height: 100%; padding-top: 100px; box-sizing: border-box; margin: 0 auto;">
 
-        <div v-if="isMobile" class="bg1-mb" style="width: 100%; height: auto;">
-            <div class="content flex flex-direction align-center text-white"
-                style="width: 100%; height: 100%; padding: 30px 0; box-sizing: border-box;">
+                <div style="flex: 1; ">
+                    <div style="font-size: 62px; font-weight: bold; padding-top: 140px;">
+                        <div>您的健康</div>
+                        <div><span style="color: rgba(40, 86, 250, 1);">我买单</span></div>
+                    </div>
 
-                <div style="font-size: 48px; font-weight: bold; padding-top: 140px; text-align: center;">
-                    <div>您的健康</div>
-                    <div><span style="color: rgba(40, 86, 250, 1);">我买单</span></div>
-                </div>
-
-                <div class=""
-                    style="color: rgba(152, 154, 169, 1); font-size: 18px; font-weight: normal; margin: 30px 0; width: 56%; text-align: center;">
-                    依托全球前沿人工智能与深度医学知识图谱，为您提供超越时空界限的精准健康初筛与专业级风险评估，开启智慧医疗新范式。
-                </div>
-
-                <el-row style="width: 90%; margin: 30px auto;">
-                    <el-col v-for="(sector, i) in sectors" :key="i" :span="8">
-                        <div>
-                            <el-button :class="['ex-button', active == i ? 'ex-button-active' : '']"
-                                style="width: 90%; height: 60px; font-size: 28px; border-radius: 50px; margin: 0 20px;"
-                                @click="onSector(sector, i)">{{ sector.title }}</el-button>
-                        </div>
-                    </el-col>
-                </el-row>
-            </div>
-
-            <div style="margin-top: 30px;">
-
-                <div class="">
-
-                    <!-- 3D健康档案 -->
-                    <HealthRecord v-if="active == 0" class="animation-ee" style="opacity: 0;" />
-
-                    <!-- 3D人体百科 -->
-                    <BodyEncyc v-if="active == 1" class="animation-ee" style="opacity: 0;" />
-
-                    <!-- 体态评估 -->
-                    <PhysicalAssess v-if="active == 2" class="animation-ee" style="opacity: 0;" />
+                    <div class=""
+                        style="font-size: 18px; font-weight: normal; margin-top: 50px; width: 500px; text-align: justify;">
+                        HEALTH N致力于健康管理领域，我们用我们的方式一直守护您的健康，那么下面我们会用我们的方式来改变您的身体状态及您对您的身体状态的监控及管理
+                    </div>
 
                 </div>
-            </div>
 
-            <div :style="{ height: isMobile ? '560px' : '360px' }">
-                <Footer />
-            </div>
-        </div>
-
-
-        <div v-else class="bg1" style="width: 100%; height: 748px;">
-            <div class="content flex flex-direction justify-between text-white"
-                style="width: 100%; height: 100%; padding: 60px 0; box-sizing: border-box;">
-
-                <!-- style="opacity: 0" -->
-                <div style="font-size: 62px; font-weight: bold; padding-top: 140px;">
-                    <div>您的健康</div>
-                    <div><span style="color: rgba(40, 86, 250, 1);">我买单</span></div>
-                </div>
-
-                <div class=""
-                    style="color: rgba(152, 154, 169, 1); font-size: 18px; font-weight: normal; margin-bottom: 80px; width: 740px; text-align: justify;">
-                   HEALTH N致力于健康管理领域，我们用我们的方式一直守护您的健康，那么下面我们会用我们的方式来改变您的身体状态及您对您的身体状态的监控及管理
-                </div>
-
-                <div class="">
-                    <el-button v-for="(sector, i) in sectors" :key="i"
-                        :class="['ex-button', active == i ? 'ex-button-active' : '']"
-                        style="width: 230px; height: 74px; font-size: 28px; border-radius: 50px; margin: 0 20px;"
-                        @click="onSector(sector, i)">{{ sector.title }}</el-button>
+                <div style="flex: 1; display: flex; align-items: flex-end;">
+                    <img src="@/assets/images/activity/img18.png" width="100%" alt="">
                 </div>
             </div>
 
@@ -86,8 +37,9 @@
                 <!-- 守护健康 -->
                 <div class="safe-health">
                     <div class="safe-health-left">
-                        
-                        <div class="flex flex-direction align-center justify-center" style="flex: 1.5; font-size: 20px; ">
+
+                        <div class="flex flex-direction align-center justify-center"
+                            style="flex: 1.5; font-size: 20px; ">
                             <div style="color: #FFF; line-height: 60px;">
                                 <span style="font-size: 60px; font-family: JCHEadA;">12</span>
                                 <span>(天)</span>
@@ -130,7 +82,8 @@
                         </div>
 
                         <div style="flex: 1; display: flex; justify-content: flex-end;">
-                            <el-button class="ex-btn btn--primary" style="width: 200px; height: 50px; font-size: 22px; border-radius: 25px;">邀请1人激活</el-button>
+                            <el-button class="ex-btn btn--primary"
+                                style="width: 200px; height: 50px; font-size: 22px; border-radius: 25px;">邀请1人激活</el-button>
                         </div>
                     </div>
                 </div>
@@ -143,7 +96,7 @@
                     <div class="reward">
 
                         <!-- 7天 -->
-                        <div class="reward-item reward-item--bg1">
+                        <div class="reward-item reward-item--bg1" @mouseenter="rewardIndex = '7'" @mouseleave="rewardIndex = ''">
                             <div class="flex-sub flex">
                                 <img src="@/assets/images/activity/img02.png" :height="88" alt="">
                                 <span style="font-size: 20px; align-self: center; padding-top: 30px;">(天)</span>
@@ -159,11 +112,15 @@
                                     <span style="color: #40A3FF;">100美元</span>
                                     的奖励仅需保证金10USDT
                                 </div>
+
+                                <div v-if="rewardIndex == '7'" style="margin-top: 10px;">
+                                    <el-button round class="ex-btn btn--primary">确认购买</el-button>  
+                                </div>
                             </div>
-                        </div>    
+                        </div>
 
                         <!-- 21天 -->
-                        <div class="reward-item reward-item--bg2">
+                        <div class="reward-item reward-item--bg2" @mouseenter="rewardIndex = '21'" @mouseleave="rewardIndex = ''">
                             <div class="flex-sub flex">
                                 <img src="@/assets/images/activity/img03.png" :height="98" alt="">
                                 <span style="font-size: 20px; align-self: center; padding-top: 30px;">(天)</span>
@@ -179,39 +136,69 @@
                                     <span style="color: #40A3FF;">100美元</span>
                                     的奖励仅需保证金10USDT
                                 </div>
+
+                                <div v-if="rewardIndex == '21'" style="margin-top: 10px;">
+                                    <el-button round class="ex-btn btn--primary">确认购买</el-button>  
+                                </div>
                             </div>
                         </div>
 
                         <!-- 180天 -->
-                        <div class="reward-item reward-item--bg3">
+                        <div class="reward-item reward-item--bg3" @mouseenter="rewardIndex = '180'" @mouseleave="rewardIndex = ''">
                             <div class="flex-sub">
                                 <img src="@/assets/images/activity/img04.png" :height="68" alt="">
                                 <span style="font-size: 20px; align-self: center; padding-top: 30px;">(天)</span>
                             </div>
 
-                            <div style="width: 200px; display: flex; flex-direction: column; justify-content: space-between;">
+                            <div
+                                style="width: 200px; display: flex; flex-direction: column; justify-content: space-between;">
                                 <div>
                                     <img src="@/assets/images/activity/img01.png" alt="">
                                 </div>
 
-                                <div >
-                                    <el-button class="ex-btn btn--primary" style="width: 126px; height: 40px; font-size: 20px; border-radius: 25px;">确认购买</el-button>
+                                <div style="font-size: 15px; color: #999; margin-top: 10px; width: 90%;">
+                                    包含价值
+                                    <span style="color: #40A3FF;">100美元</span>
+                                    的奖励仅需保证金10USDT
+                                </div>
+
+                                <div v-if="rewardIndex == '180'" style="margin-top: 10px;">
+                                    <el-button round class="ex-btn btn--primary">确认购买</el-button>  
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                
+
                 <!-- 打卡 -->
-                <div class="clock-in">
-                    <div style="width: 374px;">
-                        <img src="@/assets/images/activity/img05.png" alt="">
+                <div class="clock-in" style="color: #FFF;">
+                    <div class="flex flex-direction align-center justify-center" style="width: 374px;">
+                        <img src="@/assets/images/activity/img05.png" alt="" style="margin-bottom: 20px;">
+
+                        <div style="font-size: 26px;">
+                            今日未打卡
+                        </div>
+
+                        <div style="font-size: 20px; color: #999; margin-bottom: 30px;">
+                            填写今日身体数据完成打卡
+                        </div>
+
+                        <div>
+                            <el-button class="ex-btn"
+                                style="width: 142px; height: 42px; border-radius: 25px; font-size: 20px;">去补卡</el-button>
+                        </div>
                     </div>
 
                     <div style="flex: 1; display: flex; flex-direction: column;">
                         <div style="color: #6DBAFF; font-size: 16px; line-height: 45px;">签到日历</div>
-                        <div class="clock-in-calendar"></div>
+                        <div class="clock-in-calendar">
+
+                            <!-- border: 1px solid #2542A4; -->
+                            <!-- borderless -->
+                            <VCalendar isDark transparent expanded borderless title-position="left" :attributes="attrs"
+                                :select-attribute="onCalendarSelect" />
+                        </div>
                     </div>
                 </div>
 
@@ -224,24 +211,93 @@
                         <img class="invite-bg" src="@/assets/images/activity/bg06.png" alt=""></img>
 
                         <div class="invite-content">
-                            <div style="padding-top: 80px;">
+                            <div style="padding-top: 20px;">
                                 <img src="@/assets/images/activity/img06.png" alt=""></img>
                             </div>
-                            
+
                             <div style="color: #D8D8D8; font-size: 20px;">
                                 <span>再邀请一人即可获得</span>
                                 <span>20HAN</span>
                             </div>
 
-                            <div>
-                                
+                            <div class="invite-progress">
+                                <div v-for="(item, i) in steps" :key="i" class="invite-progress-item"
+                                    >
+                                    <div
+                                        :class="['invite-progress-item-badge', current >= i ? 'invite-progress-item-badge--active' : '', current == i ? 'invite-progress-item-badge--current' : '']" @click="onReceive(i)">
+                                        <span>{{ stepText(item, i) }}</span>
+                                    </div>
+
+                                    <div>
+                                        <img v-if="current >= i" src="@/assets/images/activity/img17.png" :width="28"
+                                            alt="" />
+                                        <img v-else src="@/assets/images/activity/img09.png" :width="28" alt="" />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="invite-btn">
+
+                                <el-button type="primary" class="ex-btn"
+                                    style="width: 268px; height: 42px; border-radius: 25px;">
+                                    <img src="@/assets/images/activity/img11.png" :height="20" alt="" srcset=""
+                                        style="margin-right: 10px;">
+                                    复制链接邀请好友
+                                </el-button>
+
+                                <el-button type="primary" class="ex-btn--dark"
+                                    style="width: 148px; height: 42px; border-radius: 25px;">
+                                    <img src="@/assets/images/activity/img12.png" :height="18" alt="" srcset=""
+                                        style="margin-right: 10px;">
+                                    生成海报
+                                </el-button>
                             </div>
                         </div>
-                        
                     </div>
 
                     <div class="invite-right">
-                        
+                        <div style="color: #6DBAFF; font-size: 16px; line-height: 45px;">已邀请好友</div>
+
+                        <el-table :data="tableData" :border="false" :max-height="240" size="large" style="width: 100%">
+                            <el-table-column type="index" label="序号" width="100px" align="center" />
+                            <el-table-column label="地址" prop="addr" align="center" />
+                            <el-table-column label="状态" prop="status" width="140px" />
+                        </el-table>
+                    </div>
+                </div>
+
+                <!-- 关注 -->
+                <div class="attention">
+
+                    <div>
+                        <img src="@/assets/images/activity/img13.png" alt="">
+                    </div>
+
+                    <div>
+                        <img src="@/assets/images/activity/img14.png" alt="">
+                    </div>
+
+                    <div class="flex align-center">
+                        <img src="@/assets/images/activity/img15.png" :width="34" :height="28" alt=""
+                            style="margin-right: 20px;">
+                        <div class="flex flex-direction">
+                            <div>09548709234840238.com</div>
+
+                            <div>
+                                <el-button type="text">去关注推特账号 ></el-button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex align-center">
+                        <img src="@/assets/images/activity/img16.png" alt="" style="margin-right: 20px;">
+                        <div class="flex flex-direction">
+                            <div>09548709234840238.com</div>
+
+                            <div>
+                                <el-button type="text">去关注YouaTube账号 ></el-button>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -262,30 +318,96 @@ const isMobile = computed(() => {
 })
 
 
-const active = ref(0)
-const sectors = ref([
+
+const rewardIndex = ref()
+
+
+// 未打卡
+// const notSignedDates = ref<any[]>([])
+// for(let i = 1; i <= 31; i ++) {
+//     notSignedDates.value.push(
+//         new Date(2025, 7, i)
+//     )
+// }
+
+
+// 日历
+const attrs = ref([
     {
-        title: '3D健康档案',
-        conponent: '',
+        key: 'test',
+        highlight: true,
+        dates: [ // 今天
+            new Date()
+        ],
+    },
+    // { 
+    //     dot: {
+    //         color: 'red',
+    //     },
+    //     dates: notSignedDates,
+    // }
+]);
+
+const onCalendarSelect = () => {
+    console.log(234234)
+}
+
+
+// 当前步骤
+const current = ref<number>(1)
+const steps = ref([
+    {
+        value: 60,
     }, {
-        title: '3D人体百科',
-        conponent: '',
+        value: 60,
     }, {
-        title: '体态评估',
-        conponent: '',
+        value: 60,
+    }, {
+        value: 60,
     },
 ])
 
-const onSector = (sector: any, index: number) => {
-    active.value = index
+// 格式化显示文本
+const stepText = (item, i) => {
+    if (current.value == i) {
+        return '领取奖励'
+    }
+    else if (current.value > i) {
+        return '已领取'
+    }
+    else {
+        return item.value + 'HAN'
+    }
 }
+
+const onReceive = (index: number) => {
+    if(current.value == index) {
+        current.value++
+    }
+}
+
+
+
+const tableData = ref([
+    {
+        addr: 'sajhfdshfudsh09548709234840238',
+        status: '已激活'
+    }, {
+        addr: 'sajhfdshfudsh09548709234840238',
+        status: '已激活'
+    }, {
+        addr: 'sajhfdshfudsh09548709234840238',
+        status: '已激活'
+    },
+])
+
+
+
 
 </script>
 
 
 <style lang="css" scoped>
-
-
 .safe-health {
     width: 100%;
     height: 150px;
@@ -334,6 +456,11 @@ const onSector = (sector: any, index: number) => {
     box-sizing: border-box;
 }
 
+.reward .reward-item:hover {
+    transform: scale(1.2);
+    transition: .4s;
+}
+
 .reward .reward-item--bg1 {
     background-image: url('@/assets/images/activity/bg03.png');
     background-size: contain;
@@ -354,19 +481,26 @@ const onSector = (sector: any, index: number) => {
 
 .clock-in {
     width: 100%;
-    height: 400px;
+    height: 440px;
     margin-top: 70px;
-    border: 1px solid #FFF;
+    /* border: 1px solid #FFF; */
     display: flex;
+    background-color: #182357;
+    background-image: linear-gradient(#0A0F27, #011749);
 }
 
 .clock-in .clock-in-calendar {
-    background: rgba(3,6,20,0.18);
-    box-shadow: inset 0px 1px 0px 0px rgba(255,255,255,0.35);
-    border-radius: 8px;
-    border: 1px solid #2542A4;
+    /* background: rgba(3,6,20,0.18); */
     height: 336px;
+    box-sizing: border-box;
 }
+
+::v-deep(.clock-in-calendar--active) {
+    background-image: url('@/assets/images/activity/img17.png');
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
 
 .invite {
     width: 100%;
@@ -375,19 +509,15 @@ const onSector = (sector: any, index: number) => {
     border-radius: 0px 8px 8px 0px;
     border: 1px solid #355BEE;
     border-left: none;
+    display: flex;
+    background-color: #08102d;
 }
 
 .invite .invite-left {
     width: 520px;
     height: 100%;
     position: relative;
-
-    /* background-image: url('@/assets/images/activity/bg06.png');
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: -20px -55px;
-    padding: 30px;
-    box-sizing: border-box; */
+    flex-shrink: 0;
 }
 
 .invite .invite-bg {
@@ -403,45 +533,144 @@ const onSector = (sector: any, index: number) => {
     top: 0;
     left: 0;
     z-index: 66;
+    padding: 30px;
+}
+
+.invite .invite-progress {
+    position: relative;
+    width: 400px;
+    height: 105px;
+    font-size: 14px;
+    color: #FFF;
+    margin-left: 20px;
+
+    background-image: url('@/assets/images/activity/img07.png');
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: bottom;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.invite .invite-progress-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: -4px;
+    position: relative;
+}
+
+.invite .invite-progress-item-badge {
+    position: absolute;
+    top: -40px;
+    left: -25px;
+    z-index: 55;
+    width: 76px;
+    height: 34px;
+    background-image: url('@/assets/images/activity/img10.png');
+    text-align: center;
+    line-height: 32px;
+}
+
+.invite .invite-progress-item-badge--active {
+    background-image: url('@/assets/images/activity/img08.png');
+}
+
+.invite .invite-progress-item-badge--current {
+    cursor: pointer;
+}
+
+.invite-btn {
+    margin-top: 30px;
 }
 
 
 .invite .invite-right {
-    
+    padding: 0 30px;
+    flex: 1;
 }
 
 
-.bg1-mb {
-    background-image: url('@/assets/images/tcm/img13.png');
-    background-size: contain;
-    background-position: top;
-    background-repeat: no-repeat;
+.attention {
     width: 100%;
-    height: 100%;
+    height: 85px;
+    background-color: #0A0F27;
+    background-image: linear-gradient(#182357, #011749);
+    margin-top: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    font-size: 14px;
+    color: #FFF;
 }
 
 
-.bg1 {
-    background-image: url('@/assets/images/tcm/img03.png');
-    background-size: 100% auto;
-    background-position: center;
-    background-repeat: no-repeat;
-    width: 100%;
-    height: 100%;
+
+
+/*  */
+::v-deep(.vc-weekday) {
+    font-size: 22px;
 }
 
-.bg2 {
-    background-image: url('@/assets/images/tcm/img04.png');
-    background-size: contain;
-    background-position: top;
-    background-repeat: no-repeat;
-    width: 100%;
-    height: 100%;
+::v-deep(.vc-weekdays) {
+    margin-top: 30px;
+}
+
+/* vc-weekdays */
+
+::v-deep(.vc-day) {
+    height: 44px !important;
+}
+
+::v-deep(.vc-day-content) {
+    font-size: 20px;
+}
+
+::v-deep(.vc-highlight) {
+    height: 36px;
+    width: 36px;
+}
+
+::v-deep(.vc-title) {
+    font-size: 20px;
+    height: 40px;
+    padding: 0 16px;
+}
+
+::v-deep(.vc-arrow) {
+    font-size: 40px;
+    height: 40px;
+    width: 40px;
+}
+
+
+::v-deep(button) {
+    background-color: #111e5b;
+    color: #FFF;
+}
+
+::v-deep(.vc-header) {
+    width: 30%;
+    padding-left: 30px;
+}
+
+
+::v-deep(.el-table) .el-table__header {
+    background-color: #111e5b;
+    border-radius: 8px;
 }
 
 
 ::v-deep(.ex-btn) {
-    background:linear-gradient(#029AFF, #0B3CFF);
+    background: linear-gradient(#029AFF, #0B3CFF);
+    border: none;
+    color: #FFF;
+}
+
+::v-deep(.ex-btn--dark) {
+    background: rgba(0, 0, 0, 0.5);
     border: none;
     color: #FFF;
 }
