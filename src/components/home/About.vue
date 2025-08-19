@@ -13,7 +13,7 @@
 
         <div class="flex flex-direction align-center" style="font-size: 46px; font-weight: bold;">
             <div class="flex align-center">
-                <div>关于</div>
+                <div>{{ t('关于') }}</div>
                 <div style="color: rgba(40, 86, 250, 1);">{{sectionInfo.title || 'HEALTH N'}}</div>
             </div>
 
@@ -46,7 +46,7 @@
 
         <div class="flex flex-direction align-center" style="font-size: 46px; font-weight: bold;">
             <div class="flex align-center">
-                <div>关于</div>
+                <div>{{ t('关于') }}</div>
                 <div style="color: rgba(40, 86, 250, 1);">{{ sectionInfo.title || 'HEALTH N' }}</div>
             </div>
 
@@ -76,11 +76,14 @@
 import about01 from '@/assets/images/about01.png'
 import about02 from '@/assets/images/about02.png'
 import about03 from '@/assets/images/about03.png'
-import {computed, ref, watch} from 'vue';
+import {computed, ref, watch, nextTick, onMounted} from 'vue';
 import {getCMSContents, getCMSSections} from "@/api/cms";
 import {useI18nStore} from "@/store/i18n";
+import { useI18n } from 'vue-i18n';
 
 const i18nStore = useI18nStore()
+const { t } = useI18n()
+
 // 监听语言切换
 watch(() => i18nStore.locale, (newValue) => {
     //刷新组件

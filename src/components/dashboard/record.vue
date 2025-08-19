@@ -14,9 +14,9 @@
 
             <div class="flex justify-between align-center"
                 style="font-size: 28px; font-weight: bold; line-height: 56px;">
-                <div>我的档案</div>
+                <div>{{ t('我的档案') }}</div>
                 <div>
-                    <el-button round class="ex-button" style="width: 108px; height: 40px; font-size: 20px;" @click="openRecordModal">编辑</el-button>
+                    <el-button round class="ex-button" style="width: 108px; height: 40px; font-size: 20px;" @click="openRecordModal">{{ t('编辑') }}</el-button>
                 </div>
             </div>
 
@@ -34,7 +34,7 @@
                         </div>
                     </div>
 
-                    <div style="font-size: 28px; margin-top: 30px;">{{ patientProfile?.name || '未设置姓名' }}</div>
+                    <div style="font-size: 28px; margin-top: 30px;">{{ patientProfile?.name || t('未设置姓名') }}</div>
                 </div>
 
                 <!-- 数值 -->
@@ -42,24 +42,24 @@
                     <div class="flex-sub flex" style="height: 100%; padding: 30px 0; box-sizing: border-box; ">
                         <div class="flex-sub flex flex-direction align-center justify-around"
                             >
-                            <div style="font-size: 20px; color: #989AA9;">身高</div>
-                            <div style="font-size: 22px; color: #F8FBFB;">{{ patientProfile?.heightCm || '--' }} cm</div>
+                            <div style="font-size: 20px; color: #989AA9;">{{ t('身高') }}</div>
+                            <div style="font-size: 22px; color: #F8FBFB;">{{ patientProfile?.heightCm || '--' }} {{ t('cm') }}</div>
                         </div>
                     </div>
 
                     <div class="flex-sub flex" style="height: 100%; padding: 30px 0; box-sizing: border-box; ">
                         <div class="flex-sub flex flex-direction align-center justify-around"
                             style="border-left: 1px solid #232331;">
-                            <div style="font-size: 20px; color: #989AA9; ">体重</div>
-                            <div style="font-size: 22px; color: #F8FBFB;">{{ patientProfile?.weightKg || '--' }} kg</div>
+                            <div style="font-size: 20px; color: #989AA9; ">{{ t('体重') }}</div>
+                            <div style="font-size: 22px; color: #F8FBFB;">{{ patientProfile?.weightKg || '--' }} {{ t('kg') }}</div>
                         </div>
                     </div>
 
                     <div class="flex-sub flex" style="height: 100%; padding: 30px 0; box-sizing: border-box; ">
                         <div class="flex-sub flex flex-direction align-center justify-around"
                             style="border-left: 1px solid #232331;">
-                            <div style="font-size: 20px; color: #989AA9; ">年龄</div>
-                            <div style="font-size: 22px; color: #F8FBFB;">{{ patientProfile?.age || '--' }} 岁</div>
+                            <div style="font-size: 20px; color: #989AA9; ">{{ t('年龄') }}</div>
+                            <div style="font-size: 22px; color: #F8FBFB;">{{ patientProfile?.age || '--' }} {{ t('岁') }}</div>
                         </div>
                     </div>
                 </div>
@@ -68,24 +68,24 @@
                     <div class="flex-sub flex" style="height: 100%; padding: 30px 0; box-sizing: border-box; ">
                         <div class="flex-sub flex flex-direction align-center justify-around"
                             >
-                            <div style="font-size: 20px; color: #989AA9; ">是否有基础病</div>
-                            <div style="font-size: 22px; color: #F8FBFB;">{{ patientProfile?.hasUnderlyingDisease === '1' ? '是' : '否' }}</div>
+                            <div style="font-size: 20px; color: #989AA9; ">{{ t('是否有基础病') }}</div>
+                            <div style="font-size: 22px; color: #F8FBFB;">{{ patientProfile?.hasUnderlyingDisease === '1' ? t('是') : t('否') }}</div>
                         </div>
                     </div>
 
                     <div class="flex-sub flex" style="height: 100%; padding: 30px 0; box-sizing: border-box; ">
                         <div class="flex-sub flex flex-direction align-center justify-around"
                             style="border-left: 1px solid #232331;">
-                            <div style="font-size: 20px; color: #989AA9; ">基础病</div>
-                            <div style="font-size: 22px; color: #F8FBFB;">{{ patientProfile?.underlyingDisease || '无' }}</div>
+                            <div style="font-size: 20px; color: #989AA9; ">{{ t('基础病') }}</div>
+                            <div style="font-size: 22px; color: #F8FBFB;">{{ patientProfile?.underlyingDisease || t('无') }}</div>
                         </div>
                     </div>
 
                     <div class="flex-sub flex" style="height: 100%; padding: 30px 0; box-sizing: border-box; ">
                         <div class="flex-sub flex flex-direction align-center justify-around"
                             style="border-left: 1px solid #232331;">
-                            <div style="font-size: 20px; color: #989AA9; ">其他描述</div>
-                            <div style="font-size: 22px; color: #F8FBFB;">{{ patientProfile?.otherDescription || '无' }}</div>
+                            <div style="font-size: 20px; color: #989AA9; ">{{ t('其他描述') }}</div>
+                            <div style="font-size: 22px; color: #F8FBFB;">{{ patientProfile?.otherDescription || t('无') }}</div>
                         </div>
                     </div>
                 </div>
@@ -98,9 +98,9 @@
 
             <div class="flex justify-between align-center"
                 style="font-size: 20px; font-weight: bold; line-height: 56px;">
-                <div>我的档案</div>
+                <div>{{ t('我的档案') }}</div>
                 <div>
-                    <el-button round class="ex-button" style="width: 86px;" @click="openRecordModal">编辑</el-button>
+                    <el-button round class="ex-button" style="width: 86px;" @click="openRecordModal">{{ t('编辑') }}</el-button>
                 </div>
             </div>
 
@@ -118,55 +118,55 @@
                         </div>
                     </div>
 
-                    <div style="font-size: 14px;">{{ patientProfile?.name || '未设置姓名' }}</div>
+                    <div style="font-size: 14px;">{{ patientProfile?.name || t('未设置姓名') }}</div>
                 </div>
 
                 <!-- 数值 -->
                 <div class="flex-sub flex" style="height: 100%; padding: 20px 0; box-sizing: border-box; ">
                     <div class="flex-sub flex flex-direction align-center justify-around"
                         style="border-left: 1px solid #232331;">
-                        <div style="font-size: 16px; color: #989AA9; ">身高</div>
-                        <div style="font-size: 18px; color: #F8FBFB;">{{ patientProfile?.heightCm || '--' }} cm</div>
+                        <div style="font-size: 16px; color: #989AA9; ">{{ t('身高') }}</div>
+                        <div style="font-size: 18px; color: #F8FBFB;">{{ patientProfile?.heightCm || '--' }} {{ t('cm') }}</div>
                     </div>
                 </div>
 
                 <div class="flex-sub flex" style="height: 100%; padding: 20px 0; box-sizing: border-box; ">
                     <div class="flex-sub flex flex-direction align-center justify-around"
                         style="border-left: 1px solid #232331;">
-                        <div style="font-size: 16px; color: #989AA9; ">体重</div>
-                        <div style="font-size: 18px; color: #F8FBFB;">{{ patientProfile?.weightKg || '--' }} kg</div>
+                        <div style="font-size: 16px; color: #989AA9; ">{{ t('体重') }}</div>
+                        <div style="font-size: 18px; color: #F8FBFB;">{{ patientProfile?.weightKg || '--' }} {{ t('kg') }}</div>
                     </div>
                 </div>
 
                 <div class="flex-sub flex" style="height: 100%; padding: 20px 0; box-sizing: border-box; ">
                     <div class="flex-sub flex flex-direction align-center justify-around"
                         style="border-left: 1px solid #232331;">
-                        <div style="font-size: 16px; color: #989AA9; ">年龄</div>
-                        <div style="font-size: 18px; color: #F8FBFB;">{{ patientProfile?.age || '--' }} 岁</div>
+                        <div style="font-size: 16px; color: #989AA9; ">{{ t('年龄') }}</div>
+                        <div style="font-size: 18px; color: #F8FBFB;">{{ patientProfile?.age || '--' }} {{ t('岁') }}</div>
                     </div>
                 </div>
 
                 <div class="flex-sub flex" style="height: 100%; padding: 20px 0; box-sizing: border-box; ">
                     <div class="flex-sub flex flex-direction align-center justify-around"
                         style="border-left: 1px solid #232331;">
-                        <div style="font-size: 16px; color: #989AA9; ">是否有基础病</div>
-                        <div style="font-size: 18px; color: #F8FBFB;">{{ patientProfile?.hasUnderlyingDisease === '1' ? '是' : '否' }}</div>
+                        <div style="font-size: 16px; color: #989AA9; ">{{ t('是否有基础病') }}</div>
+                        <div style="font-size: 18px; color: #F8FBFB;">{{ patientProfile?.hasUnderlyingDisease === '1' ? t('是') : t('no') }}</div>
                     </div>
                 </div>
 
                 <div class="flex-sub flex" style="height: 100%; padding: 20px 0; box-sizing: border-box; ">
                     <div class="flex-sub flex flex-direction align-center justify-around"
                         style="border-left: 1px solid #232331;">
-                        <div style="font-size: 16px; color: #989AA9; ">基础病</div>
-                        <div style="font-size: 18px; color: #F8FBFB;">{{ patientProfile?.underlyingDisease || '无' }}</div>
+                        <div style="font-size: 16px; color: #989AA9; ">{{ t('基础病') }}</div>
+                        <div style="font-size: 18px; color: #F8FBFB;">{{ patientProfile?.underlyingDisease || t('无') }}</div>
                     </div>
                 </div>
 
                 <div class="flex-sub flex" style="height: 100%; padding: 20px 0; box-sizing: border-box; ">
                     <div class="flex-sub flex flex-direction align-center justify-around"
                         style="border-left: 1px solid #232331;">
-                        <div style="font-size: 16px; color: #989AA9; ">其他描述</div>
-                        <div style="font-size: 18px; color: #F8FBFB;">{{ patientProfile?.otherDescription || '无' }}</div>
+                        <div style="font-size: 16px; color: #989AA9; ">{{ t('其他描述') }}</div>
+                        <div style="font-size: 18px; color: #F8FBFB;">{{ patientProfile?.otherDescription || t('无') }}</div>
                     </div>
                 </div>
             </div>
@@ -182,6 +182,9 @@ import { ref, computed, onMounted, watch } from 'vue'
 import { ElMessage } from 'element-plus'
 import { getPatientProfile } from '@/api/medical.js'
 import { useUserStore } from '@/store/user.js'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 const userStore = useUserStore()
 

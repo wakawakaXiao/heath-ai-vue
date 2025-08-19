@@ -9,12 +9,15 @@
 -->
 <script setup lang="ts">
 import router from '@/router'
-import { computed, watch, onMounted, ref } from 'vue'
+import { computed, watch, onMounted, ref, nextTick } from 'vue'
 import { Vue3Marquee } from 'vue3-marquee'
 import {getCMSContents, getCMSSections} from "@/api/cms";
 import {useI18nStore} from "@/store/i18n";
+import { useI18n } from 'vue-i18n';
 
 const i18nStore = useI18nStore()
+const { t } = useI18n()
+
 // 监听语言切换
 watch(() => i18nStore.locale, (newValue) => {
     //刷新组件
@@ -101,8 +104,8 @@ onMounted(()=>{
         style="height: 100%; padding: 60px 0; box-sizing: border-box;">
         <div class="flex flex-direction align-center" style="font-size: 46px; font-weight: bold;">
             <div class="flex">
-                <div>你可能</div>
-                <div style="color: rgba(40, 86, 250, 1);">会问的</div>
+                <div>{{ t('你可能') }}</div>
+                <div style="color: rgba(40, 86, 250, 1);">{{ t('会问的') }}</div>
             </div>
 
             <div style="color: rgba(152, 154, 169, 1); font-size: 16px; font-weight: normal; line-height: 32px;">
@@ -152,8 +155,8 @@ onMounted(()=>{
         style="height: 100%; padding: 60px 0; box-sizing: border-box;">
         <div class="flex flex-direction align-center" style="font-size: 46px; font-weight: bold;">
             <div class="flex">
-                <div>你可能</div>
-                <div style="color: rgba(40, 86, 250, 1);">会问的</div>
+                <div>{{ t('你可能') }}</div>
+                <div style="color: rgba(40, 86, 250, 1);">{{ t('会问的') }}</div>
             </div>
 
             <div style="color: rgba(152, 154, 169, 1); font-size: 16px; font-weight: normal; line-height: 32px;">

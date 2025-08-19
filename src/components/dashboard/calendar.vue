@@ -13,9 +13,9 @@
         <div v-if="isMobile" style="width: 90%; margin: 0 auto; display: flex; flex-direction: column; ">
             <div class="flex justify-between align-center"
                 style="font-size: 28px; font-weight: bold; line-height: 56px;">
-                <div>会员健康日历</div>
+                <div>{{ t('会员健康日历') }}</div>
                 <div>
-                    <el-button round class="ex-button" style="width: 108px; height: 40px; font-size: 20px;" @click="openVipModal">开通会员</el-button>
+                    <el-button round class="ex-button" style="width: 108px; height: 40px; font-size: 20px;" @click="openVipModal">{{ t('开通会员') }}</el-button>
                 </div>
             </div>
 
@@ -31,12 +31,12 @@
                     <div >
                         <div class="flex align-center" style="margin-bottom: 20px;">
                             <img src="@/assets/images/dashboard/img11.png" :width="30" alt="" style="margin-right: 4px;">
-                            <div style="font-size: 24px;">AI健康建议</div>
-                            <div style="font-size: 14px; color: #999; background-color: rgba(255, 255, 255, 0.1); padding: 5px 15px; border-radius: 8px; margin-left: 20px;">定时推送当天身体保养方式及膳食</div>
+                            <div style="font-size: 24px;">{{ t('AI健康建议') }}</div>
+                            <div style="font-size: 14px; color: #999; background-color: rgba(255, 255, 255, 0.1); padding: 5px 15px; border-radius: 8px; margin-left: 20px;">{{ t('定时推送当天身体保养方式及膳食') }}</div>
                         </div>
 
                         <div style="font-size: 16px; color: #999; text-align: justify;line-height: 32px;">
-                             补充钙和维生素D（如牛奶、豆制品、鱼类），适量晒太阳，进行负重运动（如步行、跳绳），避免吸烟和过量饮酒。 补充钙和维生素D（如牛奶、豆制品、鱼类），适量晒太阳，进行负重运动（如步行、跳绳），避免吸烟和过量饮酒。 补充钙和维生素D（如牛奶、豆制品、鱼类），适量晒太阳，进行负重运动（如步行、跳绳），避免吸烟和过量饮酒。
+                            {{ t('补充钙和维生素D（如牛奶、豆制品、鱼类），适量晒太阳，进行负重运动（如步行、跳绳），避免吸烟和过量饮酒。') }} {{ t('补充钙和维生素D（如牛奶、豆制品、鱼类），适量晒太阳，进行负重运动（如步行、跳绳），避免吸烟和过量饮酒。') }} {{ t('补充钙和维生素D（如牛奶、豆制品、鱼类），适量晒太阳，进行负重运动（如步行、跳绳），避免吸烟和过量饮酒。') }}
                         </div>
                     </div>
                 </div>
@@ -47,9 +47,9 @@
         <div v-else style="width: 100%; display: flex; flex-direction: column; ">
             <div class="flex justify-between align-center"
                 style="font-size: 20px; font-weight: bold; line-height: 56px;">
-                <div>会员健康日历</div>
+                <div>{{ t('会员健康日历') }}</div>
                 <div>
-                    <el-button round class="ex-button" @click="openVipModal">开通会员</el-button>
+                    <el-button round class="ex-button" @click="openVipModal">{{ t('开通会员') }}</el-button>
                 </div>
             </div>
 
@@ -65,12 +65,12 @@
                     <div style="padding-left: 70px;">
                         <div class="flex align-center" style="margin-bottom: 20px;">
                             <img src="@/assets/images/dashboard/img11.png" :width="30" alt="" style="margin-right: 4px;">
-                            <div style="font-size: 20px;">AI健康建议</div>
-                            <div style="font-size: 14px; color: #999; background-color: rgba(255, 255, 255, 0.1); padding: 5px 15px; border-radius: 8px; margin-left: 20px;">定时推送当天身体保养方式及膳食</div>
+                            <div style="font-size: 20px;">{{ t('AI健康建议') }}</div>
+                            <div style="font-size: 14px; color: #999; background-color: rgba(255, 255, 255, 0.1); padding: 5px 15px; border-radius: 8px; margin-left: 20px;">{{ t('定时推送当天身体保养方式及膳食') }}</div>
                         </div>
 
                         <div style="font-size: 16px; color: #999; text-align: justify;line-height: 32px;">
-                             补充钙和维生素D（如牛奶、豆制品、鱼类），适量晒太阳，进行负重运动（如步行、跳绳），避免吸烟和过量饮酒。 补充钙和维生素D（如牛奶、豆制品、鱼类），适量晒太阳，进行负重运动（如步行、跳绳），避免吸烟和过量饮酒。 补充钙和维生素D（如牛奶、豆制品、鱼类），适量晒太阳，进行负重运动（如步行、跳绳），避免吸烟和过量饮酒。
+                            {{ t('补充钙和维生素D（如牛奶、豆制品、鱼类），适量晒太阳，进行负重运动（如步行、跳绳），避免吸烟和过量饮酒。') }} {{ t('补充钙和维生素D（如牛奶、豆制品、鱼类），适量晒太阳，进行负重运动（如步行、跳绳），避免吸烟和过量饮酒。') }} {{ t('补充钙和维生素D（如牛奶、豆制品、鱼类），适量晒太阳，进行负重运动（如步行、跳绳），避免吸烟和过量饮酒。') }}
                         </div>
                     </div>
                 </div>
@@ -84,6 +84,11 @@
 </template>
 
 <script setup lang="ts">
+import { ref, computed } from 'vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 const isMobile = computed(() => {
     const storeage = localStorage.getItem('isMobile') as string
     return JSON.parse(storeage)?.value
@@ -104,7 +109,7 @@ const calendarValue = ref()
 const tableData = [
     {
         a: '2025-12-12',
-        b: '这里有点不舒服',
+        b: t('这里有点不舒服'),
     },
 ]
 
