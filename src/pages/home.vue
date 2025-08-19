@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-26 13:54:38
- * @LastEditTime: 2025-08-10 10:39:21
+ * @LastEditTime: 2025-08-19 20:31:59
  * @LastEditors: JiangYK
  * @Description:
  * @FilePath: \ai-healthn-vue\src\pages\home.vue
@@ -24,7 +24,7 @@
 			</div>
 
 			<!-- Body -->
-			<div class="Body-wrapper anchor" :style="{ height: isMobile ? '1000px' : '1300px' }">
+			<div class="Body-wrapper anchor" :style="{ height: isMobile ? '1000px' : '1400px' }">
 				<Body />
 			</div>
 			<!-- More -->
@@ -69,40 +69,7 @@
 
 
 
-		<!-- 悬浮框 -->
-		<div class="shortcuts">
-			<div class="shortcuts-item">
-				<img src="@/assets/images/shortcuts001.png" :width="32" alt="">
-			</div>
 
-			<div class="shortcuts-item" @click="shortcuts = true">
-				<img src="@/assets/images/shortcuts002.png" :width="32" alt="">
-			</div>
-		</div>
-
-		<!-- 悬浮框 弹出层 -->
-		<div v-if="shortcuts" class="shortcuts-extend">
-			<div class="shortcuts-extend-title">
-				<span>领取任务</span>
-				<el-icon :size="16" style="color: #666; cursor: pointer;" @click="shortcuts = false">
-					<ArrowRightBold />
-				</el-icon>
-			</div>
-
-			<div class="shortcuts-extend-content">
-				<div v-for="i in 2" class="shortcuts-extend-item">
-					<div class="shortcuts-extend-label">
-						<div class="shortcuts-extend-dot">{{ i }}</div>
-						<div>关注X</div>
-					</div>
-
-					<div>
-						<el-button class="ex-button"
-							style="width: 70px; height: 31px; font-size: 12px; border-radius: 50px;">去关注</el-button>
-					</div>
-				</div>
-			</div>
-		</div>
 	</section>
 </template>
 
@@ -111,6 +78,7 @@
 	import { handleInviteLink } from '@/utils/inviteLink.js'
 	import { useUserStore } from '@/store/user.js'
     import {getCMSSections} from "@/api/cms";
+    import {useI18nStore} from "@/store/i18n";
 	// import bg001 from '@/assets/images/bg001.gif'
 
 	const isMobile = computed(() => {
@@ -119,6 +87,7 @@
 	})
 
 	const userStore = useUserStore()
+
 
 	// 在页面加载时处理邀请链接
 	onMounted(() => {
@@ -162,8 +131,7 @@
 	}, 100000)
 
 
-	// 悬浮框
-	const shortcuts = ref(false)
+
 
 	// const openShortcuts
     onMounted(() => {
@@ -193,77 +161,6 @@
 
 
 
-	.shortcuts {
-		position: fixed;
-		right: 20px;
-		top: 40%;
-		z-index: 999;
-	}
-
-	.shortcuts-item {
-		width: 50px;
-		height: 50px;
-		border-radius: 100%;
-		background-image: linear-gradient(#2E59ED, #1D255B);
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		margin-bottom: 15px;
-		cursor: pointer;
-	}
-
-	.shortcuts-extend {
-		position: fixed;
-		right: 0;
-		top: 40%;
-		z-index: 9999;
-		width: 186px;
-		height: auto;
-		background-color: #343A4D;
-		border-radius: 15px 0 0 15px;
-		color: #FFF;
-		max-height: 320px;
-		overflow: hidden;
-	}
-
-	.shortcuts-extend-title {
-		font-size: 16px;
-		border-bottom: 1px solid #999;
-		padding: 10px 15px;
-		font-weight: bold;
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-	}
-
-	.shortcuts-extend-content {
-		max-height: 240px;
-		overflow: auto;
-	}
-
-	.shortcuts-extend-item {
-		padding: 15px;
-		box-sizing: border-box;
-	}
-
-	.shortcuts-extend-dot {
-		width: 16px;
-		height: 16px;
-		background-color: #FFF;
-		border-radius: 100%;
-		color: #000;
-		text-align: center;
-		line-height: 16px;
-		margin-right: 10px;
-		font-size: 12px;
-	}
-
-	.shortcuts-extend-label {
-		font-size: 14px;
-		display: flex;
-		align-items: center;
-		margin-bottom: 10px;
-	}
 
 	::v-deep(.ex-button) {
 		background: rgba(40, 86, 250, 1);

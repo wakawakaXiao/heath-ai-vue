@@ -1,91 +1,106 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-26 13:31:34
- * @LastEditTime: 2025-08-10 10:13:24
+ * @LastEditTime: 2025-08-19 19:39:38
  * @LastEditors: JiangYK
  * @Description: 
  * @FilePath: \ai-healthn-vue\src\App.vue
  * 
 -->
 <script setup lang="ts">
-import { createAppKit } from '@reown/appkit/vue';
-import { solanaWeb3JsAdapter, networks, projectId } from './config/reown';
-import { ScreenAdapter, ScreenAdapterMode } from '@jyostudio/screen-adapter';
-import { onMounted } from 'vue';
+import { createAppKit } from "@reown/appkit/vue";
+import { solanaWeb3JsAdapter, networks, projectId } from "./config/reown";
+import { ScreenAdapter, ScreenAdapterMode } from "@jyostudio/screen-adapter";
+import { onMounted } from "vue";
+import router from "./router";
 
 try {
-  createAppKit({
-    adapters: [solanaWeb3JsAdapter],
-    networks: networks as any,
-    projectId,
-    themeMode: 'dark',
-    features: {
-      analytics: true, // Optional - defaults to your Cloud configuration
-      email: false,
-      socials: []
-    },
-    metadata: {
-      name: 'AI HEALTHN',
-      description: 'AI HEALTHN',
-      url: window.location.origin,
-      icons: ['https://avatars.githubusercontent.com/u/179229932?s=200&v=4']
-    },
-    themeVariables: {
-      '--w3m-accent': '#2856FA',
+    createAppKit({
+        adapters: [solanaWeb3JsAdapter],
+        networks: networks as any,
+        projectId,
+        themeMode: "dark",
+        features: {
+            analytics: true, // Optional - defaults to your Cloud configuration
+            email: false,
+            socials: [],
+        },
+        metadata: {
+            name: "AI HEALTHN",
+            description: "AI HEALTHN",
+            url: window.location.origin,
+            icons: [
+                "https://avatars.githubusercontent.com/u/179229932?s=200&v=4",
+            ],
+        },
+        themeVariables: {
+            "--w3m-accent": "#2856FA",
+        },
+    });
+
+    // 在生产环境中添加额外的错误监听
+    if (import.meta.env.PROD) {
+        console.log("🔗 AppKit initialized for production");
+        console.log("🌐 Current origin:", window.location.origin);
+        console.log("🔑 Project ID:", projectId.substring(0, 8) + "...");
     }
-  });
-  
-  // 在生产环境中添加额外的错误监听
-  if (import.meta.env.PROD) {
-    console.log('🔗 AppKit initialized for production');
-    console.log('🌐 Current origin:', window.location.origin);
-    console.log('🔑 Project ID:', projectId.substring(0, 8) + '...');
-  }
 } catch (error) {
-  console.error('❌ Failed to initialize AppKit:', error);
-  
-  // 提供用户友好的错误提示
-  const errorMessage = error instanceof Error ? error.message : String(error);
-  if (errorMessage && errorMessage.includes('not found on Allowlist')) {
-    console.error('💡 解决方案: 请在 https://cloud.reown.com 的项目设置中添加当前域名到白名单');
-  }
+    console.error("❌ Failed to initialize AppKit:", error);
+
+    // 提供用户友好的错误提示
+    const errorMessage = error instanceof Error ? error.message : String(error);
+    if (errorMessage && errorMessage.includes("not found on Allowlist")) {
+        console.error(
+            "💡 解决方案: 请在 https://cloud.reown.com 的项目设置中添加当前域名到白名单"
+        );
+    }
 }
 
 const isMobile = /iPhone|iPad|iPod|Android/i.test(window.navigator.userAgent);
-localStorage.setItem('isMobile', JSON.stringify({
-    value: isMobile
-}))
+localStorage.setItem(
+    "isMobile",
+    JSON.stringify({
+        value: isMobile,
+    })
+);
+
+
+
+// 悬浮框
+const shortcuts = ref(false)
+
 
 onMounted(() => {
-    const screenAdapter = new ScreenAdapter('#container');
+    const screenAdapter = new ScreenAdapter("#container");
 
     if (isMobile) {
         screenAdapter.setMode(ScreenAdapterMode.fixedWidth, {
             width: 750,
-            height: 1334
+            height: 1334,
         });
-    }
-    else {
+    } else {
         screenAdapter.setMode(ScreenAdapterMode.fixedWidth, {
             width: 1920,
-            height: 1080
+            height: 1080,
         });
     }
 
-    window.addEventListener('resize', (event: any) => {
-        localStorage.setItem('ratio', window.devicePixelRatio + '')
+    window.addEventListener("resize", (event: any) => {
+        localStorage.setItem("ratio", window.devicePixelRatio + "");
 
-        if (isMobile != /iPhone|iPad|iPod|Android/i.test(window.navigator.userAgent)) {
-            window.location.reload()
+        if (
+            isMobile !=
+            /iPhone|iPad|iPod|Android/i.test(window.navigator.userAgent)
+        ) {
+            window.location.reload();
         }
-    })
-})
+    });
+});
 </script>
 
 <template>
-     <div id="container">
-         <div class="full" style="position: absolute; background-color: #000;">
-
+    <div id="container">
+        <div class="full" style="position: absolute; background-color: #000">
             <div class="full flex flex-direction">
                 <div class="header">
                     <Navbar />
@@ -93,10 +108,67 @@ onMounted(() => {
 
                 <div id="main" class="main">
                     <router-view />
+
+                    <!-- 悬浮框 -->
+                    <div class="shortcuts">
+                        <div class="shortcuts-item" @click="router.push('/ai')">
+                            <img
+                                src="@/assets/images/shortcuts001.png"
+                                :width="32"
+                                alt=""
+                            />
+                        </div>
+
+                        <div class="shortcuts-item" @click="shortcuts = true">
+                            <img
+                                src="@/assets/images/shortcuts002.png"
+                                :width="32"
+                                alt=""
+                            />
+                        </div>
+                    </div>
+
+                    <!-- 悬浮框 弹出层 -->
+                    <div v-if="shortcuts" class="shortcuts-extend">
+                        <div class="shortcuts-extend-title">
+                            <span>领取任务</span>
+                            <el-icon
+                                :size="16"
+                                style="color: #666; cursor: pointer"
+                                @click="shortcuts = false"
+                            >
+                                <ArrowRightBold />
+                            </el-icon>
+                        </div>
+
+                        <div class="shortcuts-extend-content">
+                            <div v-for="i in 2" class="shortcuts-extend-item">
+                                <div class="shortcuts-extend-label">
+                                    <div class="shortcuts-extend-dot">
+                                        {{ i }}
+                                    </div>
+                                    <div>关注X</div>
+                                </div>
+
+                                <div>
+                                    <el-button
+                                        class="ex-button"
+                                        style="
+                                            width: 70px;
+                                            height: 31px;
+                                            font-size: 12px;
+                                            border-radius: 50px;
+                                        "
+                                        >去关注</el-button
+                                    >
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
-         </div>
-     </div>
+        </div>
+    </div>
 </template>
 
 <style lang="css">
@@ -123,6 +195,78 @@ onMounted(() => {
     overflow: hidden;
 }
 
+.shortcuts {
+    position: fixed;
+    right: 20px;
+    top: 40%;
+    z-index: 999;
+}
+
+.shortcuts-item {
+    width: 50px;
+    height: 50px;
+    border-radius: 100%;
+    background-image: linear-gradient(#2e59ed, #1d255b);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+    cursor: pointer;
+}
+
+.shortcuts-extend {
+    position: fixed;
+    right: 0;
+    top: 40%;
+    z-index: 9999;
+    width: 186px;
+    height: auto;
+    background-color: #343a4d;
+    border-radius: 15px 0 0 15px;
+    color: #fff;
+    max-height: 320px;
+    overflow: hidden;
+}
+
+.shortcuts-extend-title {
+    font-size: 16px;
+    border-bottom: 1px solid #999;
+    padding: 10px 15px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.shortcuts-extend-content {
+    max-height: 240px;
+    overflow: auto;
+}
+
+.shortcuts-extend-item {
+    padding: 15px;
+    box-sizing: border-box;
+}
+
+.shortcuts-extend-dot {
+    width: 16px;
+    height: 16px;
+    background-color: #fff;
+    border-radius: 100%;
+    color: #000;
+    text-align: center;
+    line-height: 16px;
+    margin-right: 10px;
+    font-size: 12px;
+}
+
+.shortcuts-extend-label {
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
 .animation-a {
     overflow: hidden;
     animation: scrollText 0.5s linear forwards;
@@ -146,7 +290,6 @@ onMounted(() => {
     animation-delay: 1.5s;
 }
 
-
 @keyframes scrollText {
     from {
         transform: translateX(10%);
@@ -158,7 +301,6 @@ onMounted(() => {
         opacity: 1;
     }
 }
-
 
 .animation-aa {
     white-space: nowrap;
@@ -186,7 +328,6 @@ onMounted(() => {
     animation: scrollText-y 1.5s linear forwards;
     animation-delay: 0.8s;
 }
-
 
 .animation-ee {
     overflow: hidden;
@@ -216,5 +357,4 @@ onMounted(() => {
         opacity: 1;
     }
 }
-
-</style> 
+</style>

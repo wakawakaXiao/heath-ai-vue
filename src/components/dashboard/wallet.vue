@@ -12,10 +12,10 @@
 
         <div v-if="isMobile" style="width: 90%; margin: 0 auto; display: flex; flex-direction: column; ">
             <div class="flex justify-between align-center" style="font-size: 28px; font-weight: bold; line-height: 56px;">
-                <div>钱包明细</div>
+                <div>{{ t('钱包明细') }}</div>
                 <div>
                     <el-button round class="ex-button" @click="refreshData" :loading="pageData.loading">
-                        刷新
+                        {{ t('刷新') }}
                     </el-button>         
                 </div>
             </div>
@@ -24,20 +24,20 @@
                 style="height: auto; background-color: #111120; border-radius: 15px; padding: 20px; box-sizing: border-box; border: 1px solid #555;">
 
                 <el-table :data="tableData" :border="false" size="large" :height="300" style="width: 100%" v-loading="pageData.loading">
-                    <el-table-column label="交易类型" prop="a" sortable />
-                    <el-table-column label="金额" prop="b" sortable />
-                    <el-table-column label="交易时间" prop="c" sortable />
-                    <el-table-column label="货币" prop="d" sortable />
+                    <el-table-column :label="t('交易类型')" prop="a" sortable />
+                    <el-table-column :label="t('金额')" prop="b" sortable />
+                    <el-table-column :label="t('交易时间')" prop="c" sortable />
+                    <el-table-column :label="t('货币')" prop="d" sortable />
                     
                     <template #empty>
                         <div style="text-align: center; color: #999; padding: 20px;">
-                            {{ pageData.loading ? '加载中...' : '暂无交易记录' }}
+                            {{ pageData.loading ? t('加载中...') : t('暂无交易记录') }}
                         </div>
                     </template>
                 </el-table>
 
                 <div class="flex align-center" style="padding-top: 30px;">
-                    <div style="font-size: 14px; color: #595959; margin-right: 30px;">共 {{ pageData.total }} 条数据 </div>
+                    <div style="font-size: 14px; color: #595959; margin-right: 30px;">{{ t('共') }} {{ pageData.total }} {{ t('条数据') }} </div>
 
                     <!-- 只有当数据量大于每页大小时才显示分页组件 -->
                     <el-pagination 
@@ -59,10 +59,10 @@
 
         <div v-else style="width: 100%; display: flex; flex-direction: column; ">
             <div class="flex justify-between align-center" style="font-size: 20px; font-weight: bold; line-height: 56px;">
-                <div>钱包明细</div>
+                <div>{{ t('钱包明细') }}</div>
                 <div>
                     <el-button round class="ex-button" @click="refreshData" :loading="pageData.loading">
-                        刷新
+                        {{ t('刷新') }}
                     </el-button>         
                 </div>
             </div>
@@ -71,20 +71,20 @@
                 style="height: auto; background-color: #111120; border-radius: 15px; padding: 20px; box-sizing: border-box; border: 1px solid #555;">
 
                 <el-table :data="tableData" :border="false" :height="300" style="width: 100%" v-loading="pageData.loading">
-                    <el-table-column label="交易类型" prop="a" sortable />
-                    <el-table-column label="金额" prop="b" sortable />
-                    <el-table-column label="交易时间" prop="c" sortable />
-                    <el-table-column label="货币" prop="d" sortable />
+                    <el-table-column :label="t('交易类型')" prop="a" sortable />
+                    <el-table-column :label="t('金额')" prop="b" sortable />
+                    <el-table-column :label="t('交易时间')" prop="c" sortable />
+                    <el-table-column :label="t('货币')" prop="d" sortable />
                     
                     <template #empty>
                         <div style="text-align: center; color: #999; padding: 20px;">
-                            {{ pageData.loading ? '加载中...' : '暂无交易记录' }}
+                            {{ pageData.loading ? t('加载中...') : t('暂无交易记录') }}
                         </div>
                     </template>
                 </el-table>
 
                 <div class="flex align-center" style="padding-top: 30px;">
-                    <div style="font-size: 14px; color: #595959; margin-right: 30px;">共 {{ pageData.total }} 条数据 </div>
+                    <div style="font-size: 14px; color: #595959; margin-right: 30px;">{{ t('共') }} {{ pageData.total }} {{ t('条数据') }} </div>
 
                     <!-- 只有当数据量大于每页大小时才显示分页组件 -->
                     <el-pagination 
@@ -109,6 +109,9 @@
 import { ref, reactive, computed, onMounted, watch } from 'vue'
 import { useUserStore } from '../../store/user.js'
 import { getTransactionRecords } from '../../api/payment.js'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 const userStore = useUserStore()
 

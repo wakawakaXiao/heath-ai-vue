@@ -110,7 +110,7 @@
 
             <!-- 特色功能 -->
             <div style="margin-bottom: 60px;">
-                <div style="font-size: 28px; font-weight: bold; line-height: 72px;">特色功能</div>
+                <div style="font-size: 28px; font-weight: bold; line-height: 72px;">{{ t('特色功能') }}</div>
 
                 <el-row :gutter="20">
                     <el-col v-for="(item,index) in features" :span="24" style="margin-bottom: 20px;">
@@ -170,7 +170,7 @@
 
             <!-- 人体九大系统 -->
             <div style="width: 100%; display: flex; flex-direction: column;">
-                <div style="font-size: 28px; font-weight: bold; line-height: 72px;">人体九大系统</div>
+                <div style="font-size: 28px; font-weight: bold; line-height: 72px;">{{ t('人体九大系统') }}</div>
                 <el-row>
                     <el-col v-for="(item,index) in bodySystems" :key="index" :span="24" style="margin-bottom: 20px;">
                         <div
@@ -192,7 +192,7 @@
 
 
                                 <div style="flex: 1; display: flex; justify-content: center;">
-                                    <span style="font-size: 20px;">{{ item.slug || 0}}个</span>
+                                    <span style="font-size: 20px;">{{ item.slug || 0}}{{ t('个') }}</span>
                                 </div>
 
                             </div>
@@ -214,7 +214,7 @@
 
             <!-- 特色功能 -->
             <div style="margin-bottom: 60px;">
-                <div style="font-size: 28px; font-weight: bold; line-height: 72px;">特色功能</div>
+                <div style="font-size: 28px; font-weight: bold; line-height: 72px;">{{ t('特色功能') }}</div>
 
                 <el-row :gutter="20">
                     <el-col v-for="(item,index) in features" :key="index" :span="12" style="margin-bottom: 20px;">
@@ -273,7 +273,7 @@
             <!-- 人体九大系统 -->
             <div style="width: 100%; display: flex; flex-direction: column;">
 
-                <div style="font-size: 28px; font-weight: bold; line-height: 72px;">人体九大系统</div>
+                <div style="font-size: 28px; font-weight: bold; line-height: 72px;">{{ t('人体九大系统') }}</div>
                 <el-row>
                     <el-col v-for="(item,index) in bodySystems" :key="index" :span="24" style="height: 150px; margin-bottom: 20px;">
                         <div
@@ -292,7 +292,7 @@
 
 
                             <div style="flex: 1; display: flex; justify-content: center;">
-                                <span style="font-size: 20px;">{{ item.slug }}个</span>
+                                <span style="font-size: 20px;">{{ item.slug }}{{ t('个') }}</span>
                             </div>
 
                             <div style="width: 690px; height: 100%; display: flex; flex-direction: column;">
@@ -314,9 +314,23 @@
 
 import {getCMSContents, getCMSSections} from "@/api/cms";
 import img02 from '@/assets/images/tcm/img02.png'
+import {useI18nStore} from "@/store/i18n";
+import {watch, computed, ref, nextTick, onMounted} from "vue";
+import { useI18n } from 'vue-i18n';
 const isMobile = computed(() => {
     const storeage = localStorage.getItem('isMobile') as string
     return JSON.parse(storeage)?.value
+})
+
+const i18nStore = useI18nStore()
+const { t } = useI18n()
+
+// 监听语言切换
+watch(() => i18nStore.locale, (newValue) => {
+    //刷新组件
+    nextTick(() => {
+        loadData()
+    })
 })
 
 const features = ref<any>([])
