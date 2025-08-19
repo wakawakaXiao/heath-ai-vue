@@ -127,7 +127,7 @@
 
 	const global = inject('global') as any
     const i18nStore = useI18nStore()
-	const { t } = useI18n()
+	const { t, locale } = useI18n()
 
 	// 中文可选项
 	const zhLocales = [
@@ -140,7 +140,7 @@
 	const zhTWLocales = [
 		{ value: 'zh-CN', text: t('中文簡體') },
 		{ value: 'zh-TW', text: t('中文繁體') },
-		{ value: 'en', text: t('英文') },
+		{ value: 'en', text: t('English') },
 	]
 
 	// 英文可选项
@@ -152,7 +152,7 @@
 
 	// 当前语言
 	const lang = computed(()=> {
-		switch(global.$i18n.locale){
+		switch(locale.value){
 			case 'zh-CN':
 				return t('中文')
 			case 'zh-TW':
@@ -167,7 +167,7 @@
 
 	// 根据当前语言 判断可选项
 	const locales = computed(()=> {
-		switch(global.$i18n.locale){
+		switch(locale.value){
 			case 'zh-CN':
 				return zhLocales
 			case 'zh-TW':
@@ -182,7 +182,9 @@
 
 	// 国际化切换
 	const switchLanguage = (lang: string)=> {
-		global.$i18n.locale = lang
+		console.log("语言切换：" + lang);
+		// 使用正确的i18n实例
+		locale.value = lang
         i18nStore.setLocale(lang)
 	}
 

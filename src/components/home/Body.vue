@@ -3,9 +3,9 @@
  * @Date: 2025-07-27 08:54:30
  * @LastEditTime: 2025-08-10 09:19:19
  * @LastEditors: JiangYK
- * @Description: 
+ * @Description:
  * @FilePath: \ai-healthn-vue\src\components\home\Body.vue
- * 
+ *
 -->
 <script setup lang="ts">
 import body01 from '@/assets/images/body01.png'
@@ -22,13 +22,10 @@ import body10 from '@/assets/images/body10.png'
 import body12 from '@/assets/images/body12.png'
 import router from '@/router'
 
-
 import { computed, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 const { t } = useI18n();
-
-
 
 const isMobile = computed(() => {
     const storeage = localStorage.getItem('isMobile') as string
@@ -157,7 +154,7 @@ const onCase = (e?: any, index?: number) => {
 
 const drawLine = (div1: any) => {
     const div2 = document.getElementById('modal') as Element;
-    
+
     // 检查必要的元素是否存在
     if (!div1 || !div2) {
         console.warn('必要的DOM元素不存在，无法绘制连线');
@@ -205,7 +202,7 @@ const drawLine = (div1: any) => {
         if (!div1 || !div2) {
             return;
         }
-        
+
         const rect1 = div1.getBoundingClientRect();
         const rect2 = div2.getBoundingClientRect();
 

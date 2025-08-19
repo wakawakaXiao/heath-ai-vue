@@ -29,6 +29,7 @@ import { createI18n } from "vue-i18n";
 import en from "@/assets/locales/en.json";
 import zh from "@/assets/locales/zh.json";
 import zhTW from "@/assets/locales/zhTW.json";
+import {useI18nStore} from "@/store/i18n";
 const messages = {
 	'en': en,
 	'en-US': en,
@@ -61,7 +62,18 @@ app.use(pinia);
 app.use(router);
 app.use(ElementPlus);
 app.use(i18n);
-
+// 读取语言环境 同步 Store 到 i18n
+const i18nStore = useI18nStore();
+const savedLocale = localStorage.getItem('i18n_locale');
+if (savedLocale) {
+    i18nStore.locale = savedLocale;
+    i18n.global.locale.value = savedLocale;
+} else {
+    // 设置默认语言为中文简体
+    const defaultLocale = 'zh-CN';
+    i18nStore.locale = defaultLocale;
+    i18n.global.locale.value = defaultLocale;
+}
 // 初始化用户状态
 const userStore = useUserStore();
 userStore.init();
