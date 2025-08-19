@@ -9,8 +9,18 @@
 -->
 <script setup lang="ts">
 
-import { computed, ref } from 'vue';
+import {computed, ref, watch} from 'vue';
 import {getCMSContents, getCMSSections} from "@/api/cms";
+import {useI18nStore} from "@/store/i18n";
+
+const i18nStore = useI18nStore()
+// 监听语言切换
+watch(() => i18nStore.locale, (newValue) => {
+    //刷新组件
+    nextTick(() => {
+        loadData()
+    })
+})
 
 const datas = ref<any>([])
 

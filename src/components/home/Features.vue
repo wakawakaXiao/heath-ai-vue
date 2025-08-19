@@ -13,9 +13,17 @@ import features03 from '@/assets/images/features03.png'
 import features04 from '@/assets/images/features04.png'
 import features05 from '@/assets/images/features05.png'
 import features07 from '@/assets/images/features07.png'
-import { ref } from 'vue';
+import {ref, watch} from 'vue';
 import {getCMSContents, getCMSSections} from "@/api/cms";
-
+import {useI18nStore} from "@/store/i18n";
+const i18nStore = useI18nStore()
+// 监听语言切换
+watch(() => i18nStore.locale, (newValue) => {
+    //刷新组件
+    nextTick(() => {
+        loadData()
+    })
+})
 const isMobile = /iPhone|iPad|iPod|Android/i.test(window.navigator.userAgent);
 localStorage.setItem('isMobile', JSON.stringify({
     value: isMobile

@@ -8,12 +8,20 @@
  *
 -->
 <script setup lang="ts">
-import bg04 from '@/assets/images/bg04.png'
 import router from '@/router'
-import { computed, onMounted, ref } from 'vue'
+import { computed, watch, onMounted, ref } from 'vue'
 import { Vue3Marquee } from 'vue3-marquee'
 import {getCMSContents, getCMSSections} from "@/api/cms";
+import {useI18nStore} from "@/store/i18n";
 
+const i18nStore = useI18nStore()
+// 监听语言切换
+watch(() => i18nStore.locale, (newValue) => {
+    //刷新组件
+    nextTick(() => {
+        loadData()
+    })
+})
 
 const isMobile = computed(() => {
     const storeage = localStorage.getItem('isMobile') as string
