@@ -25,7 +25,7 @@
         <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center;">
             <el-row :gutter="40" style="width: 100%;">
                 <el-col v-for="(card, i) in cards" :key="i" :xs="24" :sm="8" style="margin-bottom: 20px;">
-                    <div class="card-mb">
+                    <div class="card-mb" style="overflow: clip;">
                         <img :src="card.imageUrl || about01" alt="" style="width: 160px; flex-shrink: 0; margin-right: 20px;">
 
                         <div style="text-align: justify;">
@@ -58,12 +58,12 @@
         <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center;">
             <el-row :gutter="40" style="width: 1200px;">
                 <el-col v-for="(card, i) in cards" :key="i" :span="8">
-                    <div class="card">
+                    <div class="card" style="overflow: clip;">
                         <img :src="card.imageUrl || about01" alt="">
 
                         <div style="font-size: 28px; font-weight: bold;">{{ card.title }}</div>
 
-                        <div style="color: rgba(152, 154, 169, 1); font-size: 16px; line-height: 36px;max-lines: 5;">
+                        <div style="color: rgba(152, 154, 169, 1); font-size: 16px; line-height: 36px;">
                             {{ card.content }}
                         </div>
                     </div>

@@ -3,9 +3,9 @@
  * @Date: 2025-07-27 08:54:30
  * @LastEditTime: 2025-08-10 09:19:19
  * @LastEditors: JiangYK
- * @Description: 
+ * @Description:
  * @FilePath: \ai-healthn-vue\src\components\home\Body.vue
- * 
+ *
 -->
 <script setup lang="ts">
 import body01 from '@/assets/images/body01.png'
@@ -22,9 +22,10 @@ import body10 from '@/assets/images/body10.png'
 import body12 from '@/assets/images/body12.png'
 import router from '@/router'
 
-
 import { computed, onMounted, ref, watch } from 'vue';
+import {useI18n} from "vue-i18n";
 
+const { t } = useI18n()
 
 
 const isMobile = computed(() => {
@@ -154,7 +155,7 @@ const onCase = (e?: any, index?: number) => {
 
 const drawLine = (div1: any) => {
     const div2 = document.getElementById('modal') as Element;
-    
+
     // 检查必要的元素是否存在
     if (!div1 || !div2) {
         console.warn('必要的DOM元素不存在，无法绘制连线');
@@ -202,7 +203,7 @@ const drawLine = (div1: any) => {
         if (!div1 || !div2) {
             return;
         }
-        
+
         const rect1 = div1.getBoundingClientRect();
         const rect2 = div2.getBoundingClientRect();
 
@@ -289,16 +290,16 @@ const onInviteModal = ()=> {
 
         <div class="flex flex-direction align-center" style="font-size: 30px; font-weight: bold;">
             <div class="flex">
-                <div>哪里不舒服？点击身体部位，常见问题解答！</div>
+                <div>{{ t('home.body.title') }}</div>
             </div>
 
             <div style="color: rgba(152, 154, 169, 1); font-weight: normal; line-height: 32px; margin-top: 20px;">
                 <div class="btn-wrapper">
-                    <div :class="['btn-item', genderIndex == 1 ? 'btn-active' : '']" @click="onSwitchGender(1)">我是男生
+                    <div :class="['btn-item', genderIndex == 1 ? 'btn-active' : '']" @click="onSwitchGender(1)">{{ t('home.body.man') }}
                     </div>
-                    <div :class="['btn-item', genderIndex == 0 ? 'btn-active' : '']" @click="onSwitchGender(0)">我是女生
+                    <div :class="['btn-item', genderIndex == 0 ? 'btn-active' : '']" @click="onSwitchGender(0)">{{ t('home.body.woman') }}
                     </div>
-                    <div :class="['btn-item', genderIndex == 2 ? 'btn-active' : '']" @click="onSwitchGender(2)">经络视频
+                    <div :class="['btn-item', genderIndex == 2 ? 'btn-active' : '']" @click="onSwitchGender(2)">{{ t('home.body.meridians') }}
                     </div>
                 </div>
             </div>
@@ -356,16 +357,19 @@ const onInviteModal = ()=> {
 
         <div class="flex flex-direction align-center" style="font-size: 30px; font-weight: bold;">
             <div class="flex">
-                <div>哪里不舒服？点击身体部位，常见问题解答！</div>
+                <div>{{ t('home.body.title') }}</div>
             </div>
 
             <div style="color: rgba(152, 154, 169, 1); font-weight: normal; line-height: 32px; margin-top: 20px;">
                 <div class="btn-wrapper">
-                    <div :class="['btn-item', genderIndex == 1 ? 'btn-active' : '']" @click="onSwitchGender(1)">我是男生
+                    <div :class="['btn-item', genderIndex == 1 ? 'btn-active' : '']" @click="onSwitchGender(1)">
+                        {{ t('home.body.man') }}
                     </div>
-                    <div :class="['btn-item', genderIndex == 0 ? 'btn-active' : '']" @click="onSwitchGender(0)">我是女生
+                    <div :class="['btn-item', genderIndex == 0 ? 'btn-active' : '']" @click="onSwitchGender(0)">
+                        {{ t('home.body.woman')}}
                     </div>
-                    <div :class="['btn-item', genderIndex == 2 ? 'btn-active' : '']" @click="onSwitchGender(2)">经络视频
+                    <div :class="['btn-item', genderIndex == 2 ? 'btn-active' : '']" @click="onSwitchGender(2)">
+                        {{ t('home.body.meridians')}}
                     </div>
                 </div>
             </div>

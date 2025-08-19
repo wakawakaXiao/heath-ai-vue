@@ -1,4 +1,12 @@
 {
     "首页": "HOME",
-	"在线问诊": "AI"
+	"在线问诊": "AI",
+    "home": {
+        "body":{
+            "title": "where are you not feeling well? Click on body parts for common problem answers!",
+            "man": "man",
+            "woman": "woman",
+            "meridians": "meridians"
+        }
+    }
 }
