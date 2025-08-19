@@ -1,12 +1,3 @@
-<!--
- * @Author: JiangYK
- * @Date: 2025-07-26 14:21:42
- * @LastEditTime: 2025-08-03 19:46:42
- * @LastEditors: JiangYK
- * @Description:
- * @FilePath: \health\src\components\home\News.vue
- *
--->
 <script setup lang="ts">
 import news01 from '@/assets/images/news01.png'
 
