@@ -3,9 +3,9 @@
  * @Date: 2025-07-26 14:07:16
  * @LastEditTime: 2025-08-17 09:58:55
  * @LastEditors: JiangYK
- * @Description: 
+ * @Description:
  * @FilePath: \ai-healthn-vue\src\layouts\navbar.vue
- * 
+ *
 -->
 <template>
 	<div v-if="isMobile" class="mobile-bar">
@@ -79,7 +79,7 @@
 		</div>
 
 		<LoginModal ref="LoginModalRef" />
-		
+
 		<!-- 通知消息对话框 -->
 		<el-dialog
 			v-model="notificationDialogVisible"
@@ -117,19 +117,20 @@
 	import { ElMessage } from 'element-plus';
 	import router from '@/router';
 	import { useUserStore } from '../store/user.js';
+    import { useI18nStore } from "@/store/i18n.js";
 	import { loginWallet, openWallet, logoutWallet, initWalletMonitor, onWalletStatusChange, offWalletStatusChange } from '../utils/reown.js';
 	import { getChallenge, login } from '../api/user.js';
 	import { SignatureUtils } from '../utils/signature.js';
 	import { queryUserNotificationList } from '../api/notification.js';
 	import LoginModal from '../components/modal/login-modal.vue';
 
-
 	const global = inject('global') as any
 
-
+    const i18nStore = useI18nStore()
 	// 国际化切换
 	const switchLanguage = (lang: string)=> {
 		global.$i18n.locale = lang
+        i18nStore.setLocale(lang)
 	}
 
 
@@ -232,7 +233,7 @@
 	onUnmounted(() => {
 		// 清理监听器
 		offWalletStatusChange(handleWalletStatusChange)
-		
+
 		// 移除全局导航状态变化监听器
 		window.removeEventListener('navStateChange', handleNavStateChange as EventListener)
 	})
@@ -363,7 +364,7 @@
 			ElMessage.warning('请先登录后再查看通知消息');
 			return;
 		}
-		
+
 		notificationDialogVisible.value = true;
 		await fetchNotifications();
 	};
@@ -372,20 +373,20 @@
 	const fetchNotifications = async () => {
 		try {
 			notificationLoading.value = true;
-			
+
 			const queryDto = {
 				userId: userStore.userId
 			};
-			
+
 			const pageQuery = {
 				pageNum: 1,
 				pageSize: 10,
 				orderByColumn: 'createTime',
 				isAsc: 'desc'
 			};
-			
+
 			const response = await queryUserNotificationList(queryDto, pageQuery);
-			
+
 			if (response && response.rows) {
 				notifications.value = response.rows;
 			} else {

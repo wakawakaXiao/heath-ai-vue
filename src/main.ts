@@ -28,6 +28,7 @@ import "v-calendar/style.css";
 import { createI18n } from "vue-i18n";
 import en from "@/assets/locales/en.json";
 import zh from "@/assets/locales/zh.json";
+import {useI18nStore} from "@/store/i18n";
 
 const messages = {
     en,
@@ -35,7 +36,7 @@ const messages = {
 } as any;
 
 const i18n = createI18n({
-    locale: "en", 
+    locale: "en",
     messages,
 });
 
@@ -53,7 +54,7 @@ for (const [key, component] of Object.entries(ElementPlusIconsVue)) {
 app.config.globalProperties.$t = i18n as any
 app.provide('global', app.config.globalProperties)
 
- 
+
 app.use(VCalendar);
 app.use(pinia);
 app.use(router);
