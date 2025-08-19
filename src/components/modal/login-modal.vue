@@ -20,15 +20,15 @@
                     <div style="font-size: 20px; margin-left: 4px;">HEALTH N</div>
                 </div>
 
-                <div style="font-size: 24px; margin-bottom: 50px;">登录与注册</div>
+                <div style="font-size: 24px; margin-bottom: 50px;">{{ t('登录与注册') }}</div>
 
                 <div style="width: 100%; margin-bottom: 30px;">
                     <div class="ipt" style="margin-bottom: 15px;">
-                        <el-input v-model="keywords" style="width: 100%; height: 100%;" size="large" placeholder="搜索钱包" :prefix-icon="Search"  />
+                        <el-input v-model="keywords" style="width: 100%; height: 100%;" size="large" :placeholder="t('搜索钱包')" :prefix-icon="Search"  />
                     </div>
 
                     <div class="flex align-center justify-center" style="width: 100%; height: 42px; background-color: rgba(255, 59, 48, 0.1);">
-                        <span style="color: #FF4D4D;">用户拒绝了请求</span>
+                        <span style="color: #FF4D4D;">{{ t('用户拒绝了请求') }}</span>
                     </div>
                 </div>
 
@@ -41,7 +41,7 @@
                             </div>
                             
                             <div>
-                                <el-button round>Recommended</el-button>
+                                <el-button round>{{ t('Recommended') }}</el-button>
                             </div>
                         </div>
                     </div>
@@ -82,6 +82,10 @@
 
 <script setup lang="ts">
 import { Search } from '@element-plus/icons-vue'
+import { ref } from 'vue'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 
 const keywords = ref()

@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-31 23:07:45
- * @LastEditTime: 2025-08-19 19:54:30
+ * @LastEditTime: 2025-08-19 20:27:55
  * @LastEditors: JiangYK
  * @Description: 中医板块
  * @FilePath: \ai-healthn-vue\src\pages\activity.vue
@@ -52,15 +52,15 @@
 
                         <div class="flex flex-direction justify-around" style=" width: 220px;">
                             <div class="flex">
-                                <div style="font-size: 18px; color: #B3A2FF; width: 6em;">总奖励</div>
+                                <div style="font-size: 18px; color: #B3A2FF; width: 6em;">{{ t('总奖励') }}</div>
                                 <div style="font-size: 20px; color: #FFF;">10HAN</div>
                             </div>
                             <div class="flex">
-                                <div style="font-size: 18px; color: #B3A2FF; width: 6em;">已领取</div>
+                                <div style="font-size: 18px; color: #B3A2FF; width: 6em;">{{ t('已领取') }}</div>
                                 <div style="font-size: 20px; color: #FFF;">10HAN</div>
                             </div>
                             <div class="flex">
-                                <div style="font-size: 18px; color: #B3A2FF; width: 6em;">剩余可领</div>
+                                <div style="font-size: 18px; color: #B3A2FF; width: 6em;">{{ t('剩余可领') }}</div>
                                 <div style="font-size: 20px; color: #FFF;">10HAN</div>
                             </div>
                         </div>
@@ -70,14 +70,14 @@
 
                         <div class="flex flex-direction justify-between" style="flex: 1; height: 100%; color: #FFF;">
                             <div class="flex align-center">
-                                <div style="font-size: 24px; margin-right: 1em;">健康奖励体验包</div>
-                                <div style="font-size: 20px; color: #999;">未激活</div>
+                                <div style="font-size: 24px; margin-right: 1em;">{{ t('健康奖励体验包') }}</div>
+                                <div style="font-size: 20px; color: #999;">{{ t('未激活') }}</div>
                             </div>
 
                             <div style="font-size: 20px;">
-                                完成21天打卡，可获得
+                                {{ t('完成21天打卡，可获得') }}
                                 <span style="color: #40A3FF;">10</span>
-                                美元奖励
+                                {{ t('美元奖励') }}
                             </div>
                         </div>
 
@@ -91,7 +91,7 @@
 
                 <!-- 更多奖励 -->
                 <div style="color: #FFF; margin-top: 90px;">
-                    <div style="font-size: 26px; margin-bottom: 30px; text-align: center;">升级更多奖励</div>
+                    <div style="font-size: 26px; margin-bottom: 30px; text-align: center;">{{ t('升级更多奖励') }}</div>
 
                     <div class="reward">
 
@@ -99,7 +99,7 @@
                         <div class="reward-item reward-item--bg1" @mouseenter="rewardIndex = '7'" @mouseleave="rewardIndex = ''">
                             <div class="flex-sub flex">
                                 <img src="@/assets/images/activity/img02.png" :height="88" alt="">
-                                <span style="font-size: 20px; align-self: center; padding-top: 30px;">(天)</span>
+                                <span style="font-size: 20px; align-self: center; padding-top: 30px;">({{ t('天') }})</span>
                             </div>
 
                             <div style="width: 200px;">
@@ -108,9 +108,9 @@
                                 </div>
 
                                 <div style="font-size: 15px; color: #999; margin-top: 10px; width: 90%;">
-                                    包含价值
-                                    <span style="color: #40A3FF;">100美元</span>
-                                    的奖励仅需保证金10USDT
+                                    {{ t('包含价值') }}
+                                    <span style="color: #40A3FF;">{{ t('100美元') }}</span>
+                                    {{ t('的奖励仅需保证金10USDT') }}
                                 </div>
 
                                 <div v-if="rewardIndex == '7'" style="margin-top: 10px;">
@@ -123,7 +123,7 @@
                         <div class="reward-item reward-item--bg2" @mouseenter="rewardIndex = '21'" @mouseleave="rewardIndex = ''">
                             <div class="flex-sub flex">
                                 <img src="@/assets/images/activity/img03.png" :height="98" alt="">
-                                <span style="font-size: 20px; align-self: center; padding-top: 30px;">(天)</span>
+                                <span style="font-size: 20px; align-self: center; padding-top: 30px;">({{ t('天') }})</span>
                             </div>
 
                             <div style="width: 200px;">
@@ -132,9 +132,9 @@
                                 </div>
 
                                 <div style="font-size: 15px; color: #999; margin-top: 10px; width: 90%;">
-                                    包含价值
-                                    <span style="color: #40A3FF;">100美元</span>
-                                    的奖励仅需保证金10USDT
+                                    {{ t('包含价值') }}
+                                    <span style="color: #40A3FF;">{{ t('100美元') }}</span>
+                                    {{ t('的奖励仅需保证金10USDT') }}
                                 </div>
 
                                 <div v-if="rewardIndex == '21'" style="margin-top: 10px;">
@@ -147,7 +147,7 @@
                         <div class="reward-item reward-item--bg3" @mouseenter="rewardIndex = '180'" @mouseleave="rewardIndex = ''">
                             <div class="flex-sub">
                                 <img src="@/assets/images/activity/img04.png" :height="68" alt="">
-                                <span style="font-size: 20px; align-self: center; padding-top: 30px;">(天)</span>
+                                <span style="font-size: 20px; align-self: center; padding-top: 30px;">({{ t('天') }})</span>
                             </div>
 
                             <div
@@ -216,7 +216,7 @@
                             </div>
 
                             <div style="color: #D8D8D8; font-size: 20px;">
-                                <span>再邀请一人即可获得</span>
+                                <span>{{ t('再邀请一人即可获得') }}</span>
                                 <span>20HAN</span>
                             </div>
 
@@ -311,6 +311,10 @@
 
 
 <script setup lang="ts">
+
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 const isMobile = computed(() => {
     const storeage = localStorage.getItem('isMobile') as string

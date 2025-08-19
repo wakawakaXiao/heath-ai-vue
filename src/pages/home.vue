@@ -69,7 +69,7 @@
 
 
 
-		
+
 	</section>
 </template>
 
@@ -78,6 +78,7 @@
 	import { handleInviteLink } from '@/utils/inviteLink.js'
 	import { useUserStore } from '@/store/user.js'
     import {getCMSSections} from "@/api/cms";
+    import {useI18nStore} from "@/store/i18n";
 	// import bg001 from '@/assets/images/bg001.gif'
 
 	const isMobile = computed(() => {
@@ -86,6 +87,7 @@
 	})
 
 	const userStore = useUserStore()
+
 
 	// 在页面加载时处理邀请链接
 	onMounted(() => {
@@ -129,7 +131,7 @@
 	}, 100000)
 
 
-	
+
 
 	// const openShortcuts
     onMounted(() => {
@@ -159,7 +161,7 @@
 
 
 
-	
+
 	::v-deep(.ex-button) {
 		background: rgba(40, 86, 250, 1);
 		border: none;

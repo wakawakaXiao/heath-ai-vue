@@ -106,6 +106,9 @@ import img06 from '@/assets/images/dashboard/img06.png'
 import * as echarts from 'echarts'
 import { getHealthRecords } from '../../api/medical.js'
 import { useUserStore } from '../../store/user.js'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 const isMobile = /iPhone|iPad|iPod|Android/i.test(window.navigator.userAgent);
 localStorage.setItem('isMobile', JSON.stringify({
@@ -411,7 +414,7 @@ const calculateSixLifeHealth = () => {
 // 生成健康总结
 const healthSummary = computed(() => {
     if (!healthRecords.value || healthRecords.value.length === 0) {
-        return '暂无健康数据，请先添加健康记录。'
+        return t('暂无健康数据，请先添加健康记录。')
     }
     
     const trends = computedTrends.value
@@ -420,13 +423,13 @@ const healthSummary = computed(() => {
     const poorCount = trends.filter(t => t.percentage < 40).length
     
     if (goodCount >= 5) {
-        return '本时间段用户整体健康状况良好，各项指标表现优异。'
+        return t('本时间段用户整体健康状况良好，各项指标表现优异。')
     } else if (goodCount >= 3 && moderateCount >= 2) {
-        return '本时间段用户健康状况良好，大部分指标表现正常，少数指标需要关注。'
+        return t('本时间段用户健康状况良好，大部分指标表现正常，少数指标需要关注。')
     } else if (moderateCount >= 4) {
-        return '本时间段用户健康状况一般，建议加强健康管理，改善生活习惯。'
+        return t('本时间段用户健康状况一般，建议加强健康管理，改善生活习惯。')
     } else {
-        return '本时间段用户健康状况需要关注，建议及时就医咨询，制定健康改善计划。'
+        return t('本时间段用户健康状况需要关注，建议及时就医咨询，制定健康改善计划。')
     }
 })
 
@@ -523,7 +526,7 @@ const chartOption = computed(() => {
             },
             xAxis: {
                 type: 'category',
-                data: ['暂无数据']
+                data: [t('暂无数据')]
             },
             yAxis: {
                 type: 'value',
@@ -585,7 +588,7 @@ const chartOption = computed(() => {
     // 生成时间标签
     const timeLabels = recentRecords.map(record => {
         const time = record.createTime || record.recordTime || ''
-        if (!time) return '未知时间'
+        if (!time) return t('未知时间')
         const date = new Date(time)
         const month = String(date.getMonth() + 1).padStart(2, '0')
         const day = String(date.getDate()).padStart(2, '0')

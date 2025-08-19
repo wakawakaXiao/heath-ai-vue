@@ -126,8 +126,19 @@
 
 import {getCMSContents, getCMSSections} from "@/api/cms";
 import img01 from '@/assets/images/tcm/img01.png'
+import {useI18nStore} from "@/store/i18n";
+import {watch} from "vue";
 const  abouts = ref<any>([])
 const  archives = ref<any>([])
+
+const i18nStore = useI18nStore()
+// 监听语言切换
+watch(() => i18nStore.locale, (newValue) => {
+    //刷新组件
+    nextTick(() => {
+        loadData()
+    })
+})
 
 const isMobile = computed(() => {
     const storeage = localStorage.getItem('isMobile') as string

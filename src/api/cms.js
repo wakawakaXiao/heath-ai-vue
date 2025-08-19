@@ -1,7 +1,9 @@
 import {post} from "@/utils/request.js";
+import {useI18nStore} from "@/store/i18n.js";
 
 // 后端CMS服务根路径
 const CMS_BASE_URL = '/cms';
+
 
 
 /**
@@ -10,7 +12,12 @@ const CMS_BASE_URL = '/cms';
  * @returns {Promise}
  */
 export function getCMSSections(query){
-    return post(`${CMS_BASE_URL}/sections`,query)
+    const locale = useI18nStore();
+    const req = {
+        ...query,
+        lang: locale.locale
+    }
+    return post(`${CMS_BASE_URL}/sections`,req)
 }
 
 /**
@@ -19,7 +26,12 @@ export function getCMSSections(query){
  * @returns {Promise}
  */
 export function getCMSPages(query){
-    return post(`${CMS_BASE_URL}/pages`,query)
+    const locale = useI18nStore();
+    const req = {
+        ...query,
+        lang: locale.locale
+    }
+    return post(`${CMS_BASE_URL}/pages`,req)
 }
 
 
@@ -29,6 +41,11 @@ export function getCMSPages(query){
  * @returns {Promise}
  */
 export function getCMSContents(query){
-    return post(`${CMS_BASE_URL}/contents`,query)
+    const locale = useI18nStore();
+    const req = {
+        ...query,
+        lang: locale.locale
+    }
+    return post(`${CMS_BASE_URL}/contents`,req)
 }
 

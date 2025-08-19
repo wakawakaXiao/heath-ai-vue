@@ -8,9 +8,21 @@
  *
 -->
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import {computed, ref, watch, nextTick} from 'vue';
 import {getCMSContents, getCMSSections} from "@/api/cms";
+import {useI18nStore} from "@/store/i18n";
+import { useI18n } from 'vue-i18n';
 
+const i18nStore = useI18nStore()
+const { t } = useI18n()
+
+// 监听语言切换
+watch(() => i18nStore.locale, (newValue) => {
+    //刷新组件
+    nextTick(() => {
+        loadData()
+    })
+})
 
 const isMobile = computed(() => {
     const storeage = localStorage.getItem('isMobile') as string
@@ -241,8 +253,8 @@ onMounted(()=>{
 
         <div class="flex flex-direction align-center" style="font-size: 46px; font-weight: bold;">
             <div class="flex align-center">
-                <div>项目</div>
-                <div style="color: rgba(40, 86, 250, 1);">路线图</div>
+                <div>{{ t('项目') }}</div>
+                <div style="color: rgba(40, 86, 250, 1);">{{ t('路线图') }}</div>
             </div>
 
             <div
@@ -258,7 +270,7 @@ onMounted(()=>{
                     :timestamp="year.year">
 
                     <div style="color: #FFF; background-color: #111120; border-radius: 15px;" v-for="(quarter,qIndex) in year.children">
-                        <div style="font-size: 18px; padding: 20px;">{{ quarter.quarter }}季度</div>
+                        <div style="font-size: 18px; padding: 20px;">{{ quarter.quarter }}{{ t('季度') }}</div>
 
                         <div>
                             <div style="display: flex; flex-direction: column; padding: 10px;">
@@ -338,8 +350,8 @@ onMounted(()=>{
 
         <div class="flex flex-direction align-center" style="font-size: 46px; font-weight: bold;">
             <div class="flex align-center">
-                <div>项目</div>
-                <div style="color: rgba(40, 86, 250, 1);">路线图</div>
+                <div>{{ t('项目') }}</div>
+                <div style="color: rgba(40, 86, 250, 1);">{{ t('路线图') }}</div>
             </div>
 
             <div
@@ -376,7 +388,7 @@ onMounted(()=>{
                                         <div style="flex: 1; display: flex; flex-direction: column; padding: 20px; box-sizing: border-box;">
                                             <div
                                                 style="font-size: 24px; border-bottom: 1px solid #FFf; height: 60px; line-height: 60px;">
-                                                {{ quarter.quarter }} 季度
+                                                {{ quarter.quarter }} {{ t('季度') }}
                                             </div>
 
                                             <div style="flex: 1; display: flex; flex-direction: column; margin-top: 10px;">

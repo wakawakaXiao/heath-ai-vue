@@ -1,11 +1,11 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-27 08:54:30
- * @LastEditTime: 2025-08-19 20:21:56
+ * @LastEditTime: 2025-08-19 20:32:34
  * @LastEditors: JiangYK
- * @Description: 
+ * @Description:
  * @FilePath: \ai-healthn-vue\src\components\home\Body.vue
- * 
+ *
 -->
 <script setup lang="ts">
 import body01 from '@/assets/images/body01.png'
@@ -22,10 +22,10 @@ import body10 from '@/assets/images/body10.png'
 import body12 from '@/assets/images/body12.png'
 import router from '@/router'
 
-
 import { computed, onMounted, ref, watch } from 'vue';
+import {useI18n} from "vue-i18n";
 
-
+const { t } = useI18n()
 
 const isMobile = computed(() => {
     const storeage = localStorage.getItem('isMobile') as string
@@ -36,83 +36,83 @@ const isMobile = computed(() => {
 // 病例数据集合
 const caseData = [
     {
-        title: '肺常见病例',
+        title: t('肺常见病例'),
         image: body03,
         cases: [
-            '慢性阻塞性肺疾病 (COPD)',
-            '支气管哮喘',
-            '肺炎',
-            '肺结核',
-            '肺栓塞'
+            t('慢性阻塞性肺疾病 (COPD)'),
+            t('支气管哮喘'),
+            t('肺炎'),
+            t('肺结核'),
+            t('肺栓塞')
         ]
     },
     {
-        title: '心脏常见病例',
+        title: t('心脏常见病例'),
         image: body04,
         cases: [
-            '冠状动脉疾病 (冠心病)',
-            '心脏电活动异常导致的心跳节律或速率不规则',
-            '心脏泵血功能下降，无法满足身体代谢需要',
-            '心脏瓣膜病',
-            '心肌病'
+            t('冠状动脉疾病 (冠心病)'),
+            t('心脏电活动异常导致的心跳节律或速率不规则'),
+            t('心脏泵血功能下降，无法满足身体代谢需要'),
+            t('心脏瓣膜病'),
+            t('心肌病')
         ]
     },
     {
-        title: '肝脏常见病例',
+        title: t('肝脏常见病例'),
         image: body05,
         cases: [
-            '病毒性肝炎',
-            '脂肪肝',
-            '肝硬化',
-            '肝细胞癌',
-            '自身免疫性肝病'
+            t('病毒性肝炎'),
+            t('脂肪肝'),
+            t('肝硬化'),
+            t('肝细胞癌'),
+            t('自身免疫性肝病')
         ]
     },
     {
-        title: '胃常见病例',
+        title: t('胃常见病例'),
         image: body06,
         cases: [
-            '慢性胃炎',
-            '胃溃疡',
-            '胃食管反流病',
-            '胃癌',
-            '功能性消化不良'
+            t('慢性胃炎'),
+            t('胃溃疡'),
+            t('胃食管反流病'),
+            t('胃癌'),
+            t('功能性消化不良')
         ]
     },
     {
-        title: '肠道常见病例',
+        title: t('肠道常见病例'),
         image: body07,
         cases: [
-            '炎症性肠病',
-            '肠易激综合征',
-            '结肠息肉',
-            '结肠癌',
-            '克罗恩病'
+            t('炎症性肠病'),
+            t('肠易激综合征'),
+            t('结肠息肉'),
+            t('结肠癌'),
+            t('克罗恩病')
         ]
     },
     {
-        title: '泌尿常见病例',
+        title: t('泌尿常见病例'),
         image: body08,
         cases: [
-            '尿路感染',
-            '肾结石',
-            '慢性肾病',
-            '前列腺增生',
-            '膀胱炎'
+            t('尿路感染'),
+            t('肾结石'),
+            t('慢性肾病'),
+            t('前列腺增生'),
+                         t('膀胱炎')
         ]
     },
 ]
 
 
 const girl = {
-    title: '乳房常见病例',
+    title: t('乳房常见病例'),
     image: body12,
     cases: [
-        '乳腺增生症',
-        '急性乳腺炎',
-        '乳腺纤维腺瘤',
-        '乳腺囊肿',
-        '乳腺癌'
+        t('乳腺增生症'),
+        t('急性乳腺炎'),
+        t('乳腺纤维腺瘤'),
+        t('乳腺囊肿'),
+        t('乳腺癌')
     ]
 }
 
@@ -159,7 +159,7 @@ const onCase = (e?: any, index?: number) => {
 
 const drawLine = (div1: any) => {
     const div2 = document.getElementById('modal') as Element;
-    
+
     // 检查必要的元素是否存在
     if (!div1 || !div2) {
         console.warn('必要的DOM元素不存在，无法绘制连线');
@@ -207,7 +207,7 @@ const drawLine = (div1: any) => {
         if (!div1 || !div2) {
             return;
         }
-        
+
         const rect1 = div1.getBoundingClientRect();
         const rect2 = div2.getBoundingClientRect();
 
@@ -294,23 +294,23 @@ const onInviteModal = ()=> {
 
         <div class="flex flex-direction align-center" style="font-size: 30px; font-weight: bold;">
             <div class="flex">
-                <div>哪里不舒服？点击身体部位，常见问题解答！</div>
+                <div>{{ t('home.body.title') }}</div>
             </div>
 
             <div style="color: rgba(152, 154, 169, 1); font-weight: normal; line-height: 32px; margin-top: 20px;">
                 <div class="btn-wrapper">
-                    <div :class="['btn-item', genderIndex == 1 ? 'btn-active' : '']" @click="onSwitchGender(1)">我是男生
+                    <div :class="['btn-item', genderIndex == 1 ? 'btn-active' : '']" @click="onSwitchGender(1)">{{ t('home.body.man') }}
                     </div>
-                    <div :class="['btn-item', genderIndex == 0 ? 'btn-active' : '']" @click="onSwitchGender(0)">我是女生
+                    <div :class="['btn-item', genderIndex == 0 ? 'btn-active' : '']" @click="onSwitchGender(0)">{{ t('home.body.woman') }}
                     </div>
-                    <div :class="['btn-item', genderIndex == 2 ? 'btn-active' : '']" @click="onSwitchGender(2)">经络视频
+                    <div :class="['btn-item', genderIndex == 2 ? 'btn-active' : '']" @click="onSwitchGender(2)">{{ t('home.body.meridians') }}
                     </div>
                 </div>
             </div>
         </div>
 
         <div
-            style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding-top: 10px; box-sizing: border-box; position: relative;">
+            style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding-top: 60px; box-sizing: border-box; position: relative;">
 
             <div v-if="genderIndex < 2"
                 style="width: 178px; height: 98px; position: absolute; bottom: -15px; left: 40%; background-size: contain; background-repeat: no-repeat;box-sizing: border-box;"
@@ -329,9 +329,13 @@ const onInviteModal = ()=> {
                     style="position: absolute;" @mouseenter="onCase($event, i)">
             </div>
 
-            <div v-else="genderIndex == 2" class="body2">
-                <video src="@/assets/v001.mp4" autoplay loop style="width: 100%; height: 100%;"></video>
+            <div v-else="genderIndex == 2" :class="['body2', genderText == '男生' ? 'body-a1' : 'body-a0']">
+                <!-- <video src="@/assets/v001.mp4" autoplay loop style="width: 100%; height: 100%;"></video> -->
             </div>
+
+            <!-- <div v-else="genderIndex == 2" class="body2">
+                <video src="@/assets/v001.mp4" autoplay loop style="width: 100%; height: 100%;"></video>
+            </div> -->
 
             <div id="modal" @mouseleave="onCase(null)">
                 <div v-for="(item, i) in (genderIndex == 0 ? [...caseData, girl] : caseData)" :key="i">
@@ -361,7 +365,7 @@ const onInviteModal = ()=> {
 
         <div class="flex flex-direction align-center" style="font-size: 30px; font-weight: bold;">
             <div class="flex">
-                <div>哪里不舒服？点击身体部位，常见问题解答！</div>
+                <div>{{ t('home.body.title') }}</div>
             </div>
 
             <div style="color: rgba(152, 154, 169, 1); font-weight: normal; line-height: 32px; margin-top: 20px;">
@@ -370,14 +374,15 @@ const onInviteModal = ()=> {
                     </div>
                     <div :class="['btn-item', genderIndex == 0 ? 'btn-active' : '']" @click="onSwitchGender(0, '女生')">我是女生
                     </div>
-                    <div :class="['btn-item', genderIndex == 2 ? 'btn-active' : '']" @click="onSwitchGender(2)">经络视频
+                    <div :class="['btn-item', genderIndex == 2 ? 'btn-active' : '']" @click="onSwitchGender(2)">
+                        {{ t('home.body.meridians')}}
                     </div>
                 </div>
             </div>
         </div>
 
         <div
-            style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding-top: 10px; box-sizing: border-box; position: relative;">
+            style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding-top: 120px; box-sizing: border-box; position: relative;">
 
             <div v-if="genderIndex < 2"
                 style="width: 178px; height: 98px; position: absolute; bottom: 0; left: 884px; background-size: contain; background-repeat: no-repeat;box-sizing: border-box;"
@@ -426,10 +431,10 @@ const onInviteModal = ()=> {
             <div class="flex align-center">
                 <img src="@/assets/images/body14.png" :width="165" alt="" style="margin-right: 30px;">
 
-                <div style="font-size: 26px;">邀请好友获得免费
-                    <span style="color: rgba(40, 86, 250, 1);">铸造NFT</span>
+                <div style="font-size: 26px;">{{ t('邀请好友获得免费') }}
+                    <span style="color: rgba(40, 86, 250, 1);">{{ t('铸造NFT') }}</span>
                 </div>
-                <div style="font-size: 16px; color: #989AA9;">一行说明文字，一行说明文字</div>
+                <div style="font-size: 16px; color: #989AA9;">{{ t('一行说明文字，一行说明文字') }}</div>
             </div>
 
             <!-- @click="onNftModal" -->
@@ -438,7 +443,7 @@ const onInviteModal = ()=> {
 
             <!-- border-radius: 50px; opacity: 0; -->
             <el-button class="ex-button"
-                style="width: 230px; height: 62px; font-size: 22px; border-radius: 50px;" @click="onInviteModal">去邀请好友</el-button>
+                style="width: 230px; height: 62px; font-size: 22px; border-radius: 50px;" @click="onInviteModal">{{ t('去邀请好友') }}</el-button>
         </div>
     </div>
 
