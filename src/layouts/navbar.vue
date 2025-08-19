@@ -129,23 +129,51 @@
 	// 中文可选项
 	const zhLocales = [
 		{ value: 'zh-CN', text: '中文' },
+		{ value: 'zh-TW', text: '中文繁体' },
+		{ value: 'en', text: '英文' },
+	]
+	
+	// 中文繁体可选项
+	const zhTWLocales = [
+		{ value: 'zh-CN', text: '中文簡體' },
+		{ value: 'zh-TW', text: '中文繁體' },
 		{ value: 'en', text: '英文' },
 	]
 
 	// 英文可选项
 	const enLocales = [
 		{ value: 'zh-CN', text: 'Chinese' },
+		{ value: 'zh-TW', text: 'Traditional Chinese' },
 		{ value: 'en', text: 'English' },
 	]
 
 	// 当前语言
 	const lang = computed(()=> {
-		return global.$i18n.locale == 'zh-CN' ? '中文' : 'English'
+		switch(global.$i18n.locale){
+			case 'zh-CN':
+				return '中文'
+			case 'zh-TW':
+				return '中文繁體'
+			case 'en':
+				return 'English'
+			default:
+				return 'English'
+		}
 	})
+
 
 	// 根据当前语言 判断可选项
 	const locales = computed(()=> {
-		return global.$i18n.locale == 'zh-CN' ? zhLocales : enLocales
+		switch(global.$i18n.locale){
+			case 'zh-CN':
+				return zhLocales
+			case 'zh-TW':
+				return zhTWLocales
+			case 'en':
+				return enLocales
+			default:
+				return enLocales
+		}
 	})
 
 
