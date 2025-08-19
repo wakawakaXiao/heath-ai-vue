@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-26 13:54:38
- * @LastEditTime: 2025-08-10 10:39:21
+ * @LastEditTime: 2025-08-19 20:31:59
  * @LastEditors: JiangYK
  * @Description:
  * @FilePath: \ai-healthn-vue\src\pages\home.vue
@@ -24,7 +24,7 @@
 			</div>
 
 			<!-- Body -->
-			<div class="Body-wrapper anchor" :style="{ height: isMobile ? '1000px' : '1300px' }">
+			<div class="Body-wrapper anchor" :style="{ height: isMobile ? '1000px' : '1400px' }">
 				<Body />
 			</div>
 			<!-- More -->
