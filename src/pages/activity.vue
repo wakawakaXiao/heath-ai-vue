@@ -5,7 +5,7 @@
  * @LastEditors: JiangYK
  * @Description: 中医板块
  * @FilePath: \ai-healthn-vue\src\pages\activity.vue
- * 
+ *
 -->
 <template>
     <section>
@@ -114,7 +114,7 @@
                                 </div>
 
                                 <div v-if="rewardIndex == '7'" style="margin-top: 10px;">
-                                    <el-button round class="ex-btn btn--primary">确认购买</el-button>  
+                                    <el-button round class="ex-btn btn--primary">确认购买</el-button>
                                 </div>
                             </div>
                         </div>
@@ -138,7 +138,7 @@
                                 </div>
 
                                 <div v-if="rewardIndex == '21'" style="margin-top: 10px;">
-                                    <el-button round class="ex-btn btn--primary">{{ t('确认购买') }}</el-button>  
+                                    <el-button round class="ex-btn btn--primary">{{ t('确认购买') }}</el-button>
                                 </div>
                             </div>
                         </div>
@@ -163,7 +163,7 @@
                                 </div>
 
                                 <div v-if="rewardIndex == '180'" style="margin-top: 10px;">
-                                    <el-button round class="ex-btn btn--primary">{{ t('确认购买') }}</el-button>  
+                                    <el-button round class="ex-btn btn--primary">{{ t('确认购买') }}</el-button>
                                 </div>
                             </div>
                         </div>
@@ -313,8 +313,12 @@
 <script setup lang="ts">
 
 import { useI18n } from 'vue-i18n'
+import {useUserStore} from "@/store/user";
+import {getUserPendingReward} from "@/api/activity";
 
 const { t } = useI18n()
+
+const userStore = useUserStore()
 
 const isMobile = computed(() => {
     const storeage = localStorage.getItem('isMobile') as string
@@ -344,7 +348,7 @@ const attrs = ref([
             new Date()
         ],
     },
-    // { 
+    // {
     //     dot: {
     //         color: 'red',
     //     },
@@ -390,8 +394,6 @@ const onReceive = (index: number) => {
     }
 }
 
-
-
 const tableData = ref([
     {
         addr: 'sajhfdshfudsh09548709234840238',
@@ -405,8 +407,16 @@ const tableData = ref([
     },
 ])
 
+onMounted(() => {
+    loadData()
+})
 
+const loadData = () => {
+    // 获取奖励索引
+    getUserPendingReward(userStore.userId).then(res => {
 
+    })
+}
 
 </script>
 
