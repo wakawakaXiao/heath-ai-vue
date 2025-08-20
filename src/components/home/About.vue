@@ -97,21 +97,6 @@ const isMobile = computed(()=> {
 })
 const sectionInfo = ref<any>({});
 const cards = ref<any>([]);
-// const cards = ref([
-//     {
-//         src: about01,
-//         title: '关于企业',
-//         content: '在医疗智能化浪潮中，本项目应运而生。我们融合前沿 AI 技术与深厚医学知识，打造精准高效的 AI 问诊系统，旨在重塑开启健康新纪元。在医疗智能化浪潮中，我们融合前沿 AI 技术与深厚医学。'
-//     }, {
-//         src: about02,
-//         title: '关于项目',
-//         content: '在医疗智能化浪潮中，本项目应运而生。我们融合前沿 AI 技术与深厚医学知识，打造精准高效的 AI 问诊系统，旨在重塑开启健康新纪元。在医疗智能化浪潮中，我们融合前沿 AI 技术与深厚医学。'
-//     }, {
-//         src: about03,
-//         title: '关于企业',
-//         content: '在医疗智能化浪潮中，本项目应运而生。我们融合前沿 AI 技术与深厚医学知识，打造精准高效的 AI 问诊系统，旨在重塑开启健康新纪元。在医疗智能化浪潮中，我们融合前沿 AI 技术与深厚医学。'
-//     },
-// ])
 
 const loadData = ()=>{
     getCMSSections({
