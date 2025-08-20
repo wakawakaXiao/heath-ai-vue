@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-27 16:41:21
- * @LastEditTime: 2025-08-19 00:39:55
+ * @LastEditTime: 2025-08-21 00:51:55
  * @LastEditors: JiangYK
  * @Description: 
  * @FilePath: \ai-healthn-vue\src\layouts\footer.vue
@@ -110,8 +110,8 @@ const isMobile = computed(() => {
                 <div style="flex: 1; color: #FFF;">
 
                     <div style="display: flex; align-items: center; margin-bottom: 40px;">
-                        <img :src="logo" :width="80" :height="34" alt="">
-                        <div style="margin-left: 4px;">HEALTH N</div>
+                        <img :src="logo" alt="">
+                        <!-- <div style="margin-left: 4px;">HEALTH N</div> -->
                     </div>
 
                     <div style="display: flex; font-size: 18px;">

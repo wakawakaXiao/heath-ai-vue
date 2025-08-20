@@ -1,10 +1,10 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-26 14:21:42
- * @LastEditTime: 2025-07-28 00:49:25
+ * @LastEditTime: 2025-08-21 00:57:26
  * @LastEditors: JiangYK
  * @Description:
- * @FilePath: \health\src\components\home\Say.vue
+ * @FilePath: \ai-healthn-vue\src\components\home\Say.vue
  *
 -->
 <script setup lang="ts">
@@ -14,7 +14,7 @@ import say03 from '@/assets/images/say03.png'
 import say04 from '@/assets/images/say04.png'
 import say05 from '@/assets/images/say05.png'
 import say06 from '@/assets/images/say06.png'
-import logo from '@/assets/images/logo.png'
+import logo from '@/assets/images/logo002.png'
 
 import { computed, ref, watch, nextTick, onMounted } from 'vue';
 import {getCMSContents, getCMSSections} from "@/api/cms";
@@ -228,11 +228,11 @@ onMounted(()=>{
             style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding-top: 60px; box-sizing: border-box;">
 
 
-            <el-carousel :interval="5000"  indicator-position="none" type="card" height="530px"
+            <el-carousel :interval="5000" :loop="false" indicator-position="none" type="card" height="530px"
                 style="width: 1320px;" @change="handleCarouselChanged">
+                
                 <el-carousel-item v-for="(card, i) in cards" :key="i">
                     <div style="height: 530px; display: flex; justify-content: center;">
-
                         <div class="card-content"
                             style="width: 300px; height: 100%; position: relative; overflow: hidden; border-radius: 25px;">
                             <img :src="card.imageUrl || say01" alt="" style="width: 100%; height: 100%;">
