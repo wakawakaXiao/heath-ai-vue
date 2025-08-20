@@ -160,7 +160,7 @@
 			case 'en_US':
 				return 'English'
 			default:
-				return t('English')
+				return 'English'
 		}
 	})
 

@@ -12,7 +12,7 @@
         <div v-if="isMobile" class="text-white" style="width: 90%; margin: 0 auto;">
             <!-- 关于中医 -->
             <div style="width: 100%; height: auto; display: flex; flex-direction: column; margin-bottom: 60px;">
-                <div style="font-size: 28px; font-weight: bold; line-height: 72px;">关于中医</div>
+                <div style="font-size: 28px; font-weight: bold; line-height: 72px;">{{ t('关于中医') }}</div>
                 <div class="flex flex-direction"
                       v-for="(aboutCM,index) in aboutCMs"
                     style="flex: 1; background-color: #111120; border-radius: 15px; padding: 20px; box-sizing: border-box;">
@@ -30,7 +30,7 @@
             <!-- 场景痛点 -->
             <div style="width: 100%; display: flex; flex-direction: column;">
 
-                <div style="font-size: 28px; font-weight: bold; line-height: 72px;">场景痛点</div>
+                <div style="font-size: 28px; font-weight: bold; line-height: 72px;">{{ t('场景痛点') }}</div>
 
                 <el-row :gutter="20">
                     <el-col v-for="(item,index) in painSpots" :span="24" style="margin-bottom: 20px;">
@@ -63,7 +63,7 @@
             <!-- 关于中医 -->
             <div style="width: 100%; height: 430px; display: flex; flex-direction: column; margin-bottom: 60px;">
 
-                <div style="font-size: 28px; font-weight: bold; line-height: 72px;">关于中医</div>
+                <div style="font-size: 28px; font-weight: bold; line-height: 72px;">{{ t('关于中医') }}</div>
 
                 <div class="flex"
                      v-for="(aboutCM,index) in aboutCMs" :key="index"
@@ -83,7 +83,7 @@
             <!-- 场景痛点 -->
             <div style="width: 100%; display: flex; flex-direction: column;">
 
-                <div style="font-size: 28px; font-weight: bold; line-height: 72px;">场景痛点</div>
+                <div style="font-size: 28px; font-weight: bold; line-height: 72px;">{{ t('场景痛点') }}</div>
 
                 <el-row :gutter="20">
                     <el-col v-for="(item,index) in painSpots" :span="8" style="height: 530px;">
@@ -108,11 +108,14 @@
 import {getCMSContents, getCMSSections} from "@/api/cms";
 import defImage from '@/assets/images/tcm/img01.png'
 import {useI18nStore} from "@/store/i18n";
+import { useI18n } from 'vue-i18n';
 import {watch} from "vue";
 const  painSpots = ref<any>([])
 const  aboutCMs = ref<any>([])
 
 const i18nStore = useI18nStore()
+const { t } = useI18n()
+
 // 监听语言切换
 watch(() => i18nStore.locale, (newValue) => {
     //刷新组件
