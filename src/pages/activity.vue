@@ -42,11 +42,11 @@
                             style="flex: 1.5; font-size: 20px; ">
                             <div style="color: #FFF; line-height: 60px;">
                                 <span style="font-size: 60px; font-family: JCHEadA;">12</span>
-                                <span>(天)</span>
+                                <span>({{ t('天') }})</span>
                             </div>
 
                             <div style="color: #B3A2FF;">
-                                已坚持守护您的健康
+                                {{ t('已坚持守护您的健康') }}
                             </div>
                         </div>
 
@@ -177,16 +177,16 @@
                         <img src="@/assets/images/activity/img05.png" alt="" style="margin-bottom: 20px;">
 
                         <div style="font-size: 26px;">
-                            今日未打卡
+                            {{ t('今日未打卡') }}
                         </div>
 
                         <div style="font-size: 20px; color: #999; margin-bottom: 30px;">
-                            填写今日身体数据完成打卡
+                            {{ t('填写今日身体数据完成打卡') }}
                         </div>
 
                         <div>
                             <el-button class="ex-btn"
-                                style="width: 142px; height: 42px; border-radius: 25px; font-size: 20px;">去补卡</el-button>
+                                style="width: 142px; height: 42px; border-radius: 25px; font-size: 20px;">{{t('去补卡')}}</el-button>
                         </div>
                     </div>
 
@@ -242,21 +242,21 @@
                                     style="width: 268px; height: 42px; border-radius: 25px;">
                                     <img src="@/assets/images/activity/img11.png" :height="20" alt="" srcset=""
                                         style="margin-right: 10px;">
-                                    复制链接邀请好友
+                                    {{ t('复制链接邀请好友') }}
                                 </el-button>
 
                                 <el-button type="primary" class="ex-btn--dark"
                                     style="width: 148px; height: 42px; border-radius: 25px;">
                                     <img src="@/assets/images/activity/img12.png" :height="18" alt="" srcset=""
                                         style="margin-right: 10px;">
-                                    生成海报
+                                    {{t('生成海报')}}
                                 </el-button>
                             </div>
                         </div>
                     </div>
 
                     <div class="invite-right">
-                        <div style="color: #6DBAFF; font-size: 16px; line-height: 45px;">已邀请好友</div>
+                        <div style="color: #6DBAFF; font-size: 16px; line-height: 45px;">{{t('已邀请好友')}}</div>
 
                         <el-table :data="tableData" :border="false" :max-height="240" size="large" style="width: 100%">
                             <el-table-column type="index" label="序号" width="100px" align="center" />
