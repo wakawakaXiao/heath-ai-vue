@@ -12,9 +12,9 @@
 
         <div v-if="isMobile" style="width: 90%; margin: 0 auto; display: flex; flex-direction: column; ">
             <div class="flex justify-between align-center" style="font-size: 28px; font-weight: bold; line-height: 56px;">
-                <div>健康档案管理</div>
+                <div>{{ t('健康档案管理') }}</div>
                 <div>
-                    <el-button round class="ex-button" style="width: 108px; height: 40px; font-size: 20px;" @click="openHistoryModal">新增</el-button>         
+                    <el-button round class="ex-button" style="width: 108px; height: 40px; font-size: 20px;" @click="openHistoryModal">{{ t('新增') }}</el-button>         
                 </div>
             </div>
 
@@ -22,58 +22,58 @@
                 style="height: 340px; background-color: #111120; border-radius: 15px; padding: 20px; box-sizing: border-box; border: 1px solid #555;">
 
                 <el-table :data="healthRecords" :border="false" :height="300" style="width: 100%" v-loading="loading">
-                    <el-table-column label="记录时间" prop="recordTime" width="180">
+                    <el-table-column :label="t('记录时间')" prop="recordTime" width="180">
                         <template #default="scope">
                             {{ formatDateTime(scope.row.recordTime) }}
                         </template>
                     </el-table-column>
-                    <el-table-column label="身高" prop="heightCm">
+                    <el-table-column :label="t('身高')" prop="heightCm">
                         <template #default="scope">
                             {{ scope.row.heightCm ? `${scope.row.heightCm} cm` : '-' }}
                         </template>
                     </el-table-column>
-                    <el-table-column label="体重" prop="weightKg">
+                    <el-table-column :label="t('体重')" prop="weightKg">
                         <template #default="scope">
                             {{ scope.row.weightKg ? `${scope.row.weightKg} kg` : '-' }}
                         </template>
                     </el-table-column>
                     
-                    <!-- <el-table-column label="体温" prop="bodyTempC">
+                    <!-- <el-table-column :label="t('体温')" prop="bodyTempC">
                         <template #default="scope">
                             {{ scope.row.bodyTempC ? `${scope.row.bodyTempC}°C` : '-' }}
                         </template>
                     </el-table-column>
-                    <el-table-column label="血糖" prop="bloodGlucoseMmol">
+                    <el-table-column :label="t('血糖')" prop="bloodGlucoseMmol">
                         <template #default="scope">
                             {{ scope.row.bloodGlucoseMmol ? `${scope.row.bloodGlucoseMmol} mmol/L` : '-' }}
                         </template>
                     </el-table-column>
-                    <el-table-column label="收缩压" prop="bpSystolic">
+                    <el-table-column :label="t('收缩压')" prop="bpSystolic">
                         <template #default="scope">
                             {{ scope.row.bpSystolic ? `${scope.row.bpSystolic} mmHg` : '-' }}
                         </template>
                     </el-table-column>
-                    <el-table-column label="舒张压" prop="bpDiastolic">
+                    <el-table-column :label="t('舒张压')" prop="bpDiastolic">
                         <template #default="scope">
                             {{ scope.row.bpDiastolic ? `${scope.row.bpDiastolic} mmHg` : '-' }}
                         </template>
                     </el-table-column>
-                    <el-table-column label="心率" prop="heartRateBpm">
+                    <el-table-column :label="t('心率')" prop="heartRateBpm">
                         <template #default="scope">
                             {{ scope.row.heartRateBpm ? `${scope.row.heartRateBpm} bpm` : '-' }}
                         </template>
                     </el-table-column>
-                    <el-table-column label="睡眠时间" prop="sleepMinutes">
+                    <el-table-column :label="t('睡眠时间')" prop="sleepMinutes">
                         <template #default="scope">
                             {{ formatSleepTime(scope.row.sleepMinutes) }}
                         </template>
                     </el-table-column>
-                    <el-table-column label="肠胃情况" prop="giStatus" />
-                    <el-table-column label="皮肤情况" prop="skinStatus" />
-                    <el-table-column label="心理健康" prop="mentalHealth" />
-                    <el-table-column label="呼吸情况" prop="respirationStatus" />
-                    <el-table-column label="性生活情况" prop="sexActivityDesc" width="180px" /> -->
-                    <el-table-column label="操作" width="70px">
+                    <el-table-column :label="t('肠胃情况')" prop="giStatus" />
+                    <el-table-column :label="t('皮肤情况')" prop="skinStatus" />
+                    <el-table-column :label="t('心理健康')" prop="mentalHealth" />
+                    <el-table-column :label="t('呼吸情况')" prop="respirationStatus" />
+                    <el-table-column :label="t('性生活情况')" prop="sexActivityDesc" width="180px" /> -->
+                    <el-table-column :label="t('操作')" width="70px">
                         <template #default="scope">
                             <span style="margin-right: 8px; cursor: pointer;">
                                 <el-icon><EditPen /></el-icon>
@@ -91,9 +91,9 @@
 
         <div v-else style="width: 100%; display: flex; flex-direction: column; ">
             <div class="flex justify-between align-center" style="font-size: 20px; font-weight: bold; line-height: 56px;">
-                <div>健康档案管理</div>
+                <div>{{ t('健康档案管理') }}</div>
                 <div>
-                    <el-button round class="ex-button" style="width: 86px;" @click="openHistoryModal">新增</el-button>         
+                    <el-button round class="ex-button" style="width: 86px;" @click="openHistoryModal">{{ t('新增') }}</el-button>         
                 </div>
             </div>
 
@@ -101,57 +101,57 @@
                 style="height: 340px; background-color: #111120; border-radius: 15px; padding: 20px; box-sizing: border-box; border: 1px solid #555;">
 
                 <el-table :data="healthRecords" :border="false" :height="300" style="width: 100%" v-loading="loading">
-                    <el-table-column label="记录时间" prop="createTime" width="180">
+                    <el-table-column :label="t('记录时间')" prop="createTime" width="180">
                         <template #default="scope">
                             {{ formatDateTime(scope.row.createTime) }}
                         </template>
                     </el-table-column>
-                    <el-table-column label="身高" prop="heightCm">
+                    <el-table-column :label="t('身高')" prop="heightCm">
                         <template #default="scope">
                             {{ scope.row.heightCm ? `${scope.row.heightCm} cm` : '-' }}
                         </template>
                     </el-table-column>
-                    <el-table-column label="体重" prop="weightKg">
+                    <el-table-column :label="t('体重')" prop="weightKg">
                         <template #default="scope">
                             {{ scope.row.weightKg ? `${scope.row.weightKg} kg` : '-' }}
                         </template>
                     </el-table-column>
-                    <el-table-column label="体温" prop="bodyTempC">
+                    <el-table-column :label="t('体温')" prop="bodyTempC">
                         <template #default="scope">
                             {{ scope.row.bodyTempC ? `${scope.row.bodyTempC}°C` : '-' }}
                         </template>
                     </el-table-column>
-                    <el-table-column label="血糖" prop="bloodGlucoseMmol">
+                    <el-table-column :label="t('血糖')" prop="bloodGlucoseMmol">
                         <template #default="scope">
                             {{ scope.row.bloodGlucoseMmol ? `${scope.row.bloodGlucoseMmol} mmol/L` : '-' }}
                         </template>
                     </el-table-column>
-                    <el-table-column label="收缩压" prop="bpSystolic">
+                    <el-table-column :label="t('收缩压')" prop="bpSystolic">
                         <template #default="scope">
                             {{ scope.row.bpSystolic ? `${scope.row.bpSystolic} mmHg` : '-' }}
                         </template>
                     </el-table-column>
-                    <el-table-column label="舒张压" prop="bpDiastolic">
+                    <el-table-column :label="t('舒张压')" prop="bpDiastolic">
                         <template #default="scope">
                             {{ scope.row.bpDiastolic ? `${scope.row.bpDiastolic} mmHg` : '-' }}
                         </template>
                     </el-table-column>
-                    <el-table-column label="心率" prop="heartRateBpm">
+                    <el-table-column :label="t('心率')" prop="heartRateBpm">
                         <template #default="scope">
                             {{ scope.row.heartRateBpm ? `${scope.row.heartRateBpm} bpm` : '-' }}
                         </template>
                     </el-table-column>
-                    <el-table-column label="睡眠时间" prop="sleepMinutes">
+                    <el-table-column :label="t('睡眠时间')" prop="sleepMinutes">
                         <template #default="scope">
                             {{ formatSleepTime(scope.row.sleepMinutes) }}
                         </template>
                     </el-table-column>
-                    <el-table-column label="肠胃情况" prop="giStatus" />
-                    <el-table-column label="皮肤情况" prop="skinStatus" />
-                    <el-table-column label="心理健康" prop="mentalHealth" />
-                    <el-table-column label="呼吸情况" prop="respirationStatus" />
-                    <el-table-column label="性生活情况" prop="sexActivityDesc" width="180px" />
-                    <el-table-column label="操作" width="70px">
+                    <el-table-column :label="t('肠胃情况')" prop="giStatus" />
+                    <el-table-column :label="t('皮肤情况')" prop="skinStatus" />
+                    <el-table-column :label="t('心理健康')" prop="mentalHealth" />
+                    <el-table-column :label="t('呼吸情况')" prop="respirationStatus" />
+                    <el-table-column :label="t('性生活情况')" prop="sexActivityDesc" width="180px" />
+                    <el-table-column :label="t('操作')" width="70px">
                         <template #default="scope">
                             <!-- :size="size" :color="color" -->
                             <span style="margin-right: 8px; cursor: pointer;">
@@ -185,6 +185,9 @@
 import { ref, onMounted, watch } from 'vue'
 import { getHealthRecords } from '../../api/medical.js'
 import { useUserStore } from '../../store/user.js'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 const isMobile = /iPhone|iPad|iPod|Android/i.test(window.navigator.userAgent);
 localStorage.setItem('isMobile', JSON.stringify({

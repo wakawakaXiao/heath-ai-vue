@@ -16,12 +16,15 @@ import say05 from '@/assets/images/say05.png'
 import say06 from '@/assets/images/say06.png'
 import logo from '@/assets/images/logo.png'
 
-import { computed, ref, watch } from 'vue';
+import { computed, ref, watch, nextTick, onMounted } from 'vue';
 import {getCMSContents, getCMSSections} from "@/api/cms";
 import features02 from "@/assets/images/features02.png";
 import {useI18nStore} from "@/store/i18n";
+import { useI18n } from 'vue-i18n';
 
 const i18nStore = useI18nStore()
+const { t } = useI18n()
+
 // 监听语言切换
 watch(() => i18nStore.locale, (newValue) => {
     //刷新组件
@@ -157,8 +160,8 @@ onMounted(()=>{
 
         <div class="flex flex-direction align-center" style="font-size: 46px; font-weight: bold;">
             <div class="flex">
-                <div>我们的</div>
-                <div style="color: rgba(40, 86, 250, 1);">用户怎么说</div>
+                <div>{{ t('我们的') }}</div>
+                <div style="color: rgba(40, 86, 250, 1);">{{ t('用户怎么说') }}</div>
             </div>
 
             <div style="color: rgba(152, 154, 169, 1); font-size: 16px; font-weight: normal; line-height: 32px;">
@@ -191,7 +194,7 @@ onMounted(()=>{
                                         <div style="font-size: 16px; margin-left: 4px;">
                                             {{ card.title }}
                                         </div>
-                                        <el-button size="small" style="margin-left: 15px;">订阅</el-button>
+                                        <el-button size="small" style="margin-left: 15px;">{{ t('订阅') }}</el-button>
                                     </div>
                                 </div>
 
@@ -212,8 +215,8 @@ onMounted(()=>{
 
         <div class="flex flex-direction align-center" style="font-size: 46px; font-weight: bold;">
             <div class="flex">
-                <div>我们的</div>
-                <div style="color: rgba(40, 86, 250, 1);">用户怎么说</div>
+                <div>{{ t('我们的') }}</div>
+                <div style="color: rgba(40, 86, 250, 1);">{{ t('用户怎么说') }}</div>
             </div>
 
             <div style="color: rgba(152, 154, 169, 1); font-size: 16px; font-weight: normal; line-height: 32px;">
@@ -246,7 +249,7 @@ onMounted(()=>{
                                         <div style="font-size: 16px; margin-left: 4px;">
                                             {{ card.title }}
                                         </div>
-                                        <el-button size="small" style="margin-left: 15px;">订阅</el-button>
+                                        <el-button size="small" style="margin-left: 15px;">{{ t('订阅') }}</el-button>
                                     </div>
                                 </div>
 

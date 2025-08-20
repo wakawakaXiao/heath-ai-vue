@@ -12,12 +12,12 @@
         <div v-if="isMobile" class="bg1-mb" style="width: 100%; height: auto;">
             <div class="content flex flex-direction align-center text-white" style="width: 100%; height: 100%; padding: 30px 0; box-sizing: border-box;">
                 <div style="font-size: 48px; font-weight: bold; padding-top: 140px; text-align: center;">
-                    <div>独特强大的Ai技术</div>
-                    <div>解锁个性化<span style="color: rgba(40, 86, 250, 1);">中医</span>技术新高度</div>
+                    <div>{{ t('独特强大的Ai技术') }}</div>
+                    <div>{{ t('解锁个性化中医技术新高度') }}</div>
                 </div>
 
                 <div class="" style="color: rgba(152, 154, 169, 1); font-size: 18px; font-weight: normal; margin: 30px 0; width: 56%; text-align: center;">
-                    依托全球前沿人工智能与深度医学知识图谱，为您提供超越时空界限的精准健康初筛与专业级风险评估，开启智慧医疗新范式。
+                    {{ t('依托全球前沿人工智能与深度医学知识图谱，为您提供超越时空界限的精准健康初筛与专业级风险评估，开启智慧医疗新范式') }}
                 </div>
 
                 <el-row style="width: 90%; margin: 30px auto;">
@@ -54,13 +54,13 @@
 
                 <!-- style="opacity: 0" -->
                 <div style="font-size: 62px; font-weight: bold; padding-top: 140px;">
-                    <div>独特强大的Ai技术</div>
-                    <div>解锁个性化<span style="color: rgba(40, 86, 250, 1);">中医</span>技术新高度</div>
+                    <div>{{ t('独特强大的Ai技术') }}</div>
+                    <div>{{ t('解锁个性化中医技术新高度') }}</div>
                 </div>
 
                 <div class=""
                     style="color: rgba(152, 154, 169, 1); font-size: 18px; font-weight: normal; margin-bottom: 80px; width: 740px; text-align: justify;">
-                    依托全球前沿人工智能与深度医学知识图谱，为您提供超越时空界限的精准健康初筛与专业级风险评估，开启智慧医疗新范式。
+                    {{ t('依托全球前沿人工智能与深度医学知识图谱，为您提供超越时空界限的精准健康初筛与专业级风险评估，开启智慧医疗新范式') }}
                 </div>
 
                 <div class="">
@@ -95,6 +95,10 @@
 
 <script setup lang="ts">
 
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
+
 const isMobile = computed(() => {
     const storeage = localStorage.getItem('isMobile') as string
     return JSON.parse(storeage)?.value
@@ -104,13 +108,13 @@ const isMobile = computed(() => {
 const active = ref(0)
 const sectors = ref([
     {
-        title: '3D健康档案',
+        title: t('3D健康档案'),
         conponent: '',
     }, {
-        title: '3D人体百科',
+        title: t('3D人体百科'),
         conponent: '',
     }, {
-        title: '体态评估',
+        title: t('体态评估'),
         conponent: '',
     },
 ])

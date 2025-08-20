@@ -35,6 +35,7 @@ declare module 'vue' {
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
     Say: typeof import('./components/home/Say.vue')['default']
+    SplashModal: typeof import('./components/modal/splash-modal.vue')['default']
     Timeline: typeof import('./components/home/Timeline.vue')['default']
     TokenModal: typeof import('./components/modal/token-modal.vue')['default']
     Trends: typeof import('./components/dashboard/trends.vue')['default']

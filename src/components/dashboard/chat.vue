@@ -12,9 +12,9 @@
 
         <div v-if="isMobile" style="width: 90%; margin: 0 auto; display: flex; flex-direction: column; ">
             <div class="flex justify-between align-center" style="font-size: 28px; font-weight: bold; line-height: 56px;">
-                <div>历史AI对话记录</div>
+                <div>{{ t('历史AI对话记录') }}</div>
                 <div>
-                    <el-button round class="ex-button" style="width: 108px; height: 40px; font-size: 20px;">查看更多</el-button>
+                    <el-button round class="ex-button" style="width: 108px; height: 40px; font-size: 20px;">{{ t('查看更多') }}</el-button>
                 </div>
             </div>
 
@@ -22,12 +22,12 @@
                 style="height: 340px; background-color: #111120; border-radius: 15px; padding: 20px; box-sizing: border-box; border: 1px solid #555;">
 
                 <el-table :data="tableData" :border="false" :height="300" style="width: 100%">
-                    <el-table-column label="记录时间" prop="date" width="140px" />
-                    <el-table-column label="身体描述" prop="content" />
+                    <el-table-column :label="t('记录时间')" prop="date" width="140px" />
+                    <el-table-column :label="t('身体描述')" prop="content" />
                     <el-table-column label="操作" width="120px">
                         <template #default="scope">
                             <el-button link @click="handleContinueChat(scope.row)">
-                                继续提问
+                                {{ t('继续提问') }}
                             </el-button>
                         </template>
                     </el-table-column>
@@ -38,9 +38,9 @@
 
         <div v-else style="width: 100%; display: flex; flex-direction: column; ">
             <div class="flex justify-between align-center" style="font-size: 20px; font-weight: bold; line-height: 56px;">
-                <div>历史AI对话记录</div>
+                <div>{{ t('历史AI对话记录') }}</div>
                 <div>
-                    <el-button round class="ex-button">查看更多</el-button>
+                    <el-button round class="ex-button">{{ t('查看更多') }}</el-button>
                 </div>
             </div>
 
@@ -48,12 +48,12 @@
                 style="height: 340px; background-color: #111120; border-radius: 15px; padding: 20px; box-sizing: border-box; border: 1px solid #555;">
 
                 <el-table :data="tableData" :border="false" :height="300" style="width: 100%">
-                    <el-table-column label="记录时间" prop="date" width="140px" />
-                    <el-table-column label="身体描述" prop="content" />
+                    <el-table-column :label="t('记录时间')" prop="date" width="140px" />
+                    <el-table-column :label="t('身体描述')" prop="content" />
                     <el-table-column label="操作" width="120px">
                         <template #default="scope">
                             <el-button link @click="handleContinueChat(scope.row)">
-                                继续提问
+                                {{ t('继续提问') }}
                             </el-button>
                         </template>
                     </el-table-column>
@@ -69,6 +69,9 @@ import { useRouter } from 'vue-router'
 import { useUserStore } from '@/store/user.js'
 import { queryUserChatSessions, queryUserChatMessageList } from '@/api/llm.js'
 import { ElMessage } from 'element-plus'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 const isMobile = /iPhone|iPad|iPod|Android/i.test(window.navigator.userAgent);
 localStorage.setItem('isMobile', JSON.stringify({

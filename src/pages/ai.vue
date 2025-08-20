@@ -16,13 +16,13 @@
                     style="font-size: 64px; font-weight: bold; padding-top: 100px; ">
 
                     <div style="text-align: center; margin-bottom: 30px;">
-                        <div>独特强大的Ai技术</div>
-                        <div>解锁个性化中医技术</div>
+                        <div>{{ t('独特强大的Ai技术') }}</div>
+                        <div>{{ t('解锁个性化中医技术') }}</div>
                     </div>
 
                     <div class="animation-c text-center"
                         style="opacity: 0; color: rgba(152, 154, 169, 1); font-size: 24px; font-weight: normal; margin-bottom: 80px; width: 78%;">
-                        依托全球前沿人工智能与深度医学知识图谱，为您提供超越时空界限的精准健康初筛与专业级风险评估，开启智慧医疗新范式。
+                        {{ t('依托全球前沿人工智能与深度医学知识图谱，为您提供超越时空界限的精准健康初筛与专业级风险评估，开启智慧医疗新范式') }}
                     </div>
                 </div>
             </div>
@@ -78,7 +78,7 @@
 
                     <div class="chat-input-mb" style="width: 100%;">
                         <div class="chat-input-inner">
-                            <el-input v-model="words" type="textarea" placeholder="输入您的问题，帮您深度解答"
+                            <el-input v-model="words" type="textarea" :placeholder="t('输入您的问题，帮您深度解答')"
                                 resize="none" @keydown.enter.prevent="onSend"></el-input>
 
                             <div class="flex justify-between" style="padding: 15px;">
@@ -105,11 +105,11 @@
 
                     <div style="padding: 20px 30px;">
                         <el-button v-for="i in 3" round style="background-color: rgba(255, 255, 255, 0.1); font-size: 24px; height: 48px;"
-                            @click="onSend('如何缓解头疼？')" :disabled="isLoading || isSending">如何缓解头疼？</el-button>
+                            @click="onSend(t('如何缓解头疼？'))" :disabled="isLoading || isSending">{{ t('如何缓解头疼？') }}</el-button>
 
                     </div>
 
-                    <div v-if="!HistoryChatVisbile" class="history-chat-flag" style="top: 68%;" @click="openHistoryChatModal">历史对话</div>
+                    <div v-if="!HistoryChatVisbile" class="history-chat-flag" style="top: 68%;" @click="openHistoryChatModal">{{ t('历史对话') }}</div>
 
                     <!-- <div v-else class="history-chat-window" style="top: 68%;">
                         <div class="flex align-center justify-between"
@@ -135,9 +135,9 @@
 
                     <div class="flex align-center justify-center" style="width: 100%; height: 100px; font-size: 20px; ">
                         <div style="line-height: 30px; margin-right: 8px; color: rgba(255, 255, 255, 0.5);">
-                            您可以完善您的健康档案，让AI为你创建独立健康数据库！</div>
+                            {{ t('您可以完善您的健康档案，让AI为你创建独立健康数据库！') }}</div>
                         <el-button link>
-                            <span style="font-size: 20px;">去完善</span>
+                            <span style="font-size: 20px;">{{ t('去完善') }}</span>
                             <el-icon>
                                 <ArrowRightBold />
                             </el-icon>
@@ -217,7 +217,7 @@
                                     </div>
 
                                     <div class="chat-input">
-                                        <el-input v-model="words" type="textarea" placeholder="输入您的问题，帮您深度解答"
+                                        <el-input v-model="words" type="textarea" :placeholder="t('输入您的问题，帮您深度解答')"
                                             resize="none" @keydown.enter.prevent="onSend"></el-input>
 
                                         <div class="flex justify-between" style="padding: 15px;">
@@ -244,19 +244,19 @@
                                     <div>
                                         <el-button v-for="i in 4" round
                                             style="background-color: rgba(255, 255, 255, 0.1);"
-                                            @click="onSend('如何缓解头疼？')" :disabled="isLoading || isSending">如何缓解头疼？</el-button>
+                                            @click="onSend(t('如何缓解头疼？'))" :disabled="isLoading || isSending">{{ t('如何缓解头疼？') }}</el-button>
                                     </div>
                                 </div>
                             </div>
 
 
                             <!-- 历史 -->
-                            <div v-if="!HistoryChatVisbile" class="history-chat-flag" @click="HistoryChatVisbile = true">历史对话</div>
+                            <div v-if="!HistoryChatVisbile" class="history-chat-flag" @click="HistoryChatVisbile = true">{{ t('历史对话') }}</div>
 
                             <div v-else class="history-chat-window">
                                 <div class="flex align-center justify-between"
                                     style="border-bottom: 1px solid #666; padding: 10px;">
-                                    <div style="font-size: 16px;">历史对话</div>
+                                    <div style="font-size: 16px;">{{ t('历史对话') }}</div>
                                     <el-icon :size="16" style="color: #666; cursor: pointer;"
                                         @click="HistoryChatVisbile = false">
                                         <ArrowRightBold />
@@ -266,14 +266,14 @@
                                 <div class="flex-sub" style="overflow: auto;">
                                     <div style="padding: 20px; font-size: 14px;">
                                         <div v-if="historyList.length === 0" style="text-align: center; color: #A6AFD4; padding: 40px 0;">
-                                            暂无历史对话记录
+                                            {{ t('暂无历史对话记录') }}
                                         </div>
                                         <div v-else v-for="(item, i) in historyList" :key="i" class="flex flex-direction align-start"
                                             style="margin-bottom: 20px; cursor: pointer;" @click="restoreSession(item)">
                                             <div style="color: #A6AFD4; margin-bottom: 4px;">
                                                 {{ item.date }}
                                                 <span v-if="item.messageCount" style="font-size: 12px; margin-left: 8px;">
-                                                    ({{ item.messageCount }}条消息)
+                                                    ({{ item.messageCount }}{{ t('条消息') }})
                                                 </span>
                                             </div>
                                             <div style="background-color: #2B3145; padding: 10px; border-radius: 12px; width: 100%;">
@@ -291,9 +291,9 @@
                         <div class="flex align-center justify-center"
                             style="width: 100%; height: 80px; font-size: 12px; ">
                             <div style="line-height: 30px; margin-right: 8px; color: rgba(255, 255, 255, 0.5);">
-                                您可以完善您的健康档案，让AI为你创建独立健康数据库！</div>
+                                {{ t('您可以完善您的健康档案，让AI为你创建独立健康数据库！') }}</div>
                             <el-button link @click="toDashboard">
-                                <span>去完善</span>
+                                <span>{{ t('去完善') }}</span>
                                 <el-icon>
                                     <ArrowRightBold />
                                 </el-icon>
@@ -316,7 +316,7 @@
 
 <script setup lang="ts">
 import ai001 from '@/assets/images/ai/ai001.png'
-import { ElMessage } from 'element-plus'
+	import { ElMessage } from 'element-plus'
 // @ts-ignore
 import { chatStream, queryUserChatSessions, queryUserChatMessageList } from '@/api/llm.js'
 import router from '@/router'

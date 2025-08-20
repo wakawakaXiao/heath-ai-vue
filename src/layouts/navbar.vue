@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-26 14:07:16
- * @LastEditTime: 2025-08-17 22:38:37
+ * @LastEditTime: 2025-08-19 19:46:22
  * @LastEditors: JiangYK
  * @Description:
  * @FilePath: \ai-healthn-vue\src\layouts\navbar.vue
@@ -11,8 +11,8 @@
 	<div v-if="isMobile" class="mobile-bar">
 
 		<div class="flex align-center">
-			<img :src="Logo" alt="" :width="72" :height="28" class="margin-right-xs">
-			<span class="text-bold" style="font-size: 24px;">HEALTH N</span>
+			<img :src="Logo" alt="" :height="32" class="margin-right-xs">
+			<!-- <span class="text-bold" style="font-size: 24px;">HEALTH N</span> -->
 		</div>
 
 		<div>
@@ -24,7 +24,7 @@
 				<template #dropdown>
 					<el-dropdown-menu>
 						<el-dropdown-item v-for="(nav, i) in navList" :key="i" @click="onNav(nav, i)">
-							{{ nav.title }}
+							{{ $t(nav.title) }}
 						</el-dropdown-item>
 					</el-dropdown-menu>
 				</template>
@@ -36,8 +36,8 @@
 	<div v-else class="flex align-center justify-between text-white"
 		style="height: 100%; width: 1520px; margin: 0 auto;">
 		<div class="flex align-center">
-			<img :src="Logo" alt="" :width="75" :height="32" class="margin-right-xs">
-			<span class="text-bold">HEALTH N</span>
+			<img :src="Logo" alt="" :height="32" class="margin-right-xs">
+			<!-- <span class="text-bold">HEALTH N</span> -->
 		</div>
 
 		<div class="flex-sub flex justify-center">
@@ -68,12 +68,12 @@
 				<img :src="Icon02" :width="24" alt="" @click="showNotificationDialog" style="cursor: pointer;">
 			</div>
 
-			<el-button round style="margin-right: 10px;">代币购买</el-button>
+			<el-button round style="margin-right: 10px;">{{ t('代币购买') }}</el-button>
 			<el-button v-if="!userStore.isLoggedIn" round class="ex-button" @click="handleWalletLogin">
-				钱包登录
+				{{ t('钱包登录') }}
 			</el-button>
 			<el-button v-else round class="wallet-info-button" @click="handleShowWallet">
-				钱包信息
+				{{ t('钱包信息') }}
 			</el-button>
 		</div>
 
@@ -82,26 +82,26 @@
 		<!-- 通知消息对话框 -->
 		<el-dialog
 			v-model="notificationDialogVisible"
-			title="通知消息"
+			:title="t('通知消息')"
 			width="600px"
 			:before-close="handleNotificationDialogClose">
 			<div v-if="notificationLoading" class="text-center">
 				<el-icon class="is-loading" :size="24">
 					<Loading />
 				</el-icon>
-				<p>加载中...</p>
+				<p>{{ t('加载中...') }}</p>
 			</div>
 			<div v-else-if="notifications.length === 0" class="text-center">
-				<p>暂无通知消息</p>
+				<p>{{ t('暂无通知消息') }}</p>
 			</div>
 			<div v-else class="notification-list">
 				<div v-for="(notification, index) in notifications" :key="index" class="notification-item">
 					<div class="notification-header">
-						<span class="notification-title">{{ notification.title || '系统通知' }}</span>
+						<span class="notification-title">{{ notification.title || t('系统通知') }}</span>
 						<span class="notification-time">{{ formatNotificationTime(notification.createTime) }}</span>
 					</div>
 					<div class="notification-content">
-						{{ notification.content || '暂无内容' }}
+						{{ notification.content || t('暂无内容') }}
 					</div>
 				</div>
 			</div>
@@ -122,10 +122,12 @@
 	import { queryUserNotificationList } from '../api/notification.js';
 	import LoginModal from '../components/modal/login-modal.vue';
     import {useI18nStore} from "@/store/i18n";
+	import { useI18n } from 'vue-i18n';
 
 
 	const global = inject('global') as any
     const i18nStore = useI18nStore()
+	const { t, locale } = useI18n()
 
 	// 中文可选项
 	const zhLocales = [
@@ -158,7 +160,7 @@
 			case 'en_US':
 				return 'English'
 			default:
-				return 'English'
+				return t('English')
 		}
 	})
 
@@ -180,7 +182,9 @@
 
 	// 国际化切换
 	const switchLanguage = (lang: string)=> {
-		global.$i18n.locale = lang
+		console.log("语言切换：" + lang);
+		// 使用正确的i18n实例
+		locale.value = lang
         i18nStore.setLocale(lang)
 	}
 
@@ -235,7 +239,7 @@
 	const onNav = (nav : any, index : number) => {
 		// 如果点击的是"我的"（个人中心），需要验证登录状态
 		if (nav.path === '/dashboard' && !userStore.isLoggedIn) {
-			ElMessage.warning('请先登录后再访问个人中心');
+			ElMessage.warning(t('请先登录后再访问个人中心'));
 			return;
 		}
 
@@ -301,7 +305,7 @@
 			walletAddress = await loginWallet();
 
 			if (!walletAddress) {
-				throw new Error('钱包连接失败');
+				throw new Error(t('钱包连接失败'));
 			}
 
 			// 获取后台challenge
@@ -330,9 +334,9 @@
 					loginResponse.inviteLink     // 用户B自己的邀请链接
 				);
 				// 显示登录成功提示
-				ElMessage.success('钱包登录成功！');
+				ElMessage.success(t('钱包登录成功！'));
 			} else {
-				throw new Error(loginResponse.message || '后台认证失败');
+				throw new Error(loginResponse.message || t('后台认证失败'));
 			}
 		} catch (error) {
 			console.error('❌ 钱包登录失败:', error);
@@ -341,26 +345,26 @@
 			const errorStatus = (error as any)?.status || 0;
 
 			// 显示用户友好的错误提示
-			let userMessage = '登录失败，请重试';
+			let userMessage = t('登录失败，请重试');
 
 			if (errorMessage.includes('连接超时') || errorMessage.includes('超时')) {
-				userMessage = '钱包连接超时，请重试';
+				userMessage = t('钱包连接超时，请重试');
 			} else if (errorMessage.includes('challenge') || errorMessage.includes('挑战')) {
-				userMessage = '获取登录凭证失败，请稍后重试';
+				userMessage = t('获取登录凭证失败，请稍后重试');
 			} else if (errorMessage.includes('签名') || errorMessage.includes('signature')) {
-				userMessage = '签名验证失败，请重试';
+				userMessage = t('签名验证失败，请重试');
 			} else if (errorMessage.includes('认证') || errorMessage.includes('后台')) {
-				userMessage = '服务器认证失败，请稍后重试';
+				userMessage = t('服务器认证失败，请稍后重试');
 			} else if (errorMessage.includes('网络') || errorStatus >= 500) {
-				userMessage = '网络连接异常，请检查网络后重试';
+				userMessage = t('网络连接异常，请检查网络后重试');
 			} else if (errorStatus === 401) {
-				userMessage = '身份验证失败，请重试';
+				userMessage = t('身份验证失败，请重试');
 			} else if (errorStatus === 403) {
-				userMessage = '权限不足，请联系管理员';
+				userMessage = t('权限不足，请联系管理员');
 			} else if (errorStatus >= 400 && errorStatus < 500) {
-				userMessage = '请求参数错误，请重试';
+				userMessage = t('请求参数错误，请重试');
 			} else if (errorMessage.includes('用户取消') || errorMessage.includes('cancelled')) {
-				userMessage = '用户取消登录';
+				userMessage = t('用户取消登录');
 			}
 
 			// 显示错误提示
@@ -398,7 +402,7 @@
 			await openWallet();
 		} catch (error) {
 			console.error('❌ 打开钱包失败:', error);
-			ElMessage.error('打开钱包界面失败，请重试');
+			ElMessage.error(t('打开钱包界面失败，请重试'));
 		}
 	}
 
@@ -415,7 +419,7 @@
 	// 显示通知对话框
 	const showNotificationDialog = async () => {
 		if (!userStore.isLoggedIn) {
-			ElMessage.warning('请先登录后再查看通知消息');
+			ElMessage.warning(t('请先登录后再查看通知消息'));
 			return;
 		}
 
@@ -448,7 +452,7 @@
 			}
 		} catch (error) {
 			console.error('获取通知消息失败:', error);
-			ElMessage.error('获取通知消息失败，请稍后重试');
+			ElMessage.error(t('获取通知消息失败，请稍后重试'));
 			notifications.value = [];
 		} finally {
 			notificationLoading.value = false;

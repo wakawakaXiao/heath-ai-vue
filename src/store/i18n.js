@@ -3,7 +3,7 @@ import { defineStore } from 'pinia'
 
 export const useI18nStore = defineStore('i18n', {
     state: () => ({
-        locale: 'zh' // 默认语言
+        locale: 'zh-CN' // 默认语言
     }),
     actions: {
         setLocale(lang) {
