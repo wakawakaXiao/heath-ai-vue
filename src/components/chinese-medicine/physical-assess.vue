@@ -37,7 +37,7 @@
             <!-- 关于中医 -->
             <div style="width: 100%; display: flex; flex-direction: column;">
 
-                <div style="font-size: 28px; font-weight: bold; line-height: 72px;">关于中医</div>
+                <div style="font-size: 28px; font-weight: bold; line-height: 72px;">{{ t('关于中医') }}</div>
 
                 <el-row :gutter="20">
                     <el-col v-for="(item,index) in abouts" :key="index" :span="24" style="margin-bottom: 20px;">
@@ -68,7 +68,7 @@
             <!-- 关于中医 -->
             <div style="width: 100%; height: 430px; display: flex; flex-direction: column; margin-bottom: 60px;">
 
-                <div style="font-size: 28px; font-weight: bold; line-height: 72px;">关于中医</div>
+                <div style="font-size: 28px; font-weight: bold; line-height: 72px;">{{ t('关于中医') }}</div>
 
                 <div class="flex"
                      v-for="(item,index) in archives" :key="index"
@@ -79,13 +79,11 @@
                     <div style="margin-right: 30px;"></div>
 
                     <div style="display: flex; flex-direction: column; justify-content: space-around;">
-                        <div style="font-size: 28px;">中医介绍</div>
+                        <div style="font-size: 28px;">{{ t("中医介绍") }}</div>
 
                         <div
                             style="color: rgba(152, 154, 169, 1); font-size: 18px; line-height: 36px; text-align: justify;">
-                            在医疗智能化浪潮中，本项目应运而生。我们融合前沿 AI 技术与深厚医学知识，打造精准高效的 AI
-                            问诊系统，旨在重塑就医模式，为用户提供便捷、个性化的诊疗建议，引领医疗科技新风向，开启健康新纪元。在医疗智能化浪潮中，本项目应运而生。我们融合前沿 AI
-                            技术与深厚医学知识，打造精准高效的 AI 问诊系统，旨在重塑就医模式，为用户提供便捷、个性化的诊疗建议，引领医疗科技新风向，开启健康新纪元。
+                            {{ t('physical-assess.description' )}}
                         </div>
                     </div>
                 </div>
@@ -94,7 +92,7 @@
             <!-- 场景痛点 -->
             <div style="width: 100%; display: flex; flex-direction: column;">
 
-                <div style="font-size: 28px; font-weight: bold; line-height: 72px;">场景痛点</div>
+                <div style="font-size: 28px; font-weight: bold; line-height: 72px;">{{ t('场景痛点') }}</div>
 
                 <el-row :gutter="20">
                     <el-col v-for="(item,index) in abouts" :span="8" style="height: 530px;">
@@ -127,11 +125,13 @@
 import {getCMSContents, getCMSSections} from "@/api/cms";
 import img01 from '@/assets/images/tcm/img01.png'
 import {useI18nStore} from "@/store/i18n";
+import { useI18n } from 'vue-i18n';
 import {watch} from "vue";
 const  abouts = ref<any>([])
 const  archives = ref<any>([])
 
 const i18nStore = useI18nStore()
+const { t } = useI18n()
 // 监听语言切换
 watch(() => i18nStore.locale, (newValue) => {
     //刷新组件
