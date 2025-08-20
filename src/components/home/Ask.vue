@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-26 14:21:42
- * @LastEditTime: 2025-08-08 23:40:40
+ * @LastEditTime: 2025-08-20 22:17:43
  * @LastEditors: JiangYK
  * @Description:
  * @FilePath: \ai-healthn-vue\src\components\home\Ask.vue
@@ -116,7 +116,7 @@ onMounted(()=>{
 
         <div style="flex: 1; display: flex; flex-direction: column; justify-content: space-around; margin-top: 100px;" @mouseenter="onPauseMarquee" @mouseleave="onPlayMarquee">
 
-            <Vue3Marquee direction="reverse" :duration="60" :pause="pause">
+            <Vue3Marquee direction="reverse" :duration="300" :pause="pause">
                 <div style="display: flex;">
                     <div v-for="(item, i) in cards" :key="i" style="display: flex;" @click="toOnlineConsultation(item.text)">
                         <div style="padding: 20px;">
@@ -133,7 +133,7 @@ onMounted(()=>{
             </Vue3Marquee>
 
 
-            <Vue3Marquee :duration="60" :pause="pause">
+            <Vue3Marquee :duration="300" :pause="pause">
                 <div style="display: flex;">
                     <div v-for="(item, i) in cards" :key="i" style="display: flex;" @click="toOnlineConsultation(item.text)">
                         <div style="padding: 20px;">
@@ -168,7 +168,7 @@ onMounted(()=>{
 
         <div style="flex: 1; display: flex; flex-direction: column; justify-content: space-around; margin-top: 100px;" @mouseenter="onPauseMarquee" @mouseleave="onPlayMarquee">
 
-            <Vue3Marquee direction="reverse" :duration="60" :pause="pause">
+            <Vue3Marquee direction="reverse" :duration="300" :pause="pause">
                 <div style="display: flex;">
                     <div v-for="(item, i) in cards" :key="i" style="display: flex;" @click="toOnlineConsultation(item.text)">
                         <div style="padding: 20px;">
@@ -185,7 +185,7 @@ onMounted(()=>{
             </Vue3Marquee>
 
 
-            <Vue3Marquee :duration="60" :pause="pause">
+            <Vue3Marquee :duration="300" :pause="pause">
                 <div style="display: flex;">
                     <div v-for="(item, i) in cards" :key="i" style="display: flex;" @click="toOnlineConsultation(item.text)">
                         <div style="padding: 20px;">

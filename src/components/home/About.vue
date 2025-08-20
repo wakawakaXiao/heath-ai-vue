@@ -1,10 +1,10 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-27 10:44:37
- * @LastEditTime: 2025-08-03 20:15:04
+ * @LastEditTime: 2025-08-20 22:21:53
  * @LastEditors: JiangYK
  * @Description:
- * @FilePath: \health\src\components\home\About.vue
+ * @FilePath: \ai-healthn-vue\src\components\home\About.vue
  *
 -->
 <template>
@@ -148,6 +148,8 @@ onMounted(()=> {
 
 .card:hover {
     background-color: #2856FA;
+    margin-top: -40px;
+    transition: .6s;
 }
 
 </style>

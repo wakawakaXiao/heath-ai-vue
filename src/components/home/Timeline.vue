@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-27 10:44:37
- * @LastEditTime: 2025-08-19 19:44:11
+ * @LastEditTime: 2025-08-20 22:20:48
  * @LastEditors: JiangYK
  * @Description:
  * @FilePath: \ai-healthn-vue\src\components\home\Timeline.vue
@@ -461,11 +461,13 @@ onMounted(()=>{
     background-image: url('@/assets/images/timeline01.png');
     margin-top: 40px;
     color: #bbb !important;
+    transition: .6S;
 }
 
 .inner-card:hover {
     background-image: url('@/assets/images/timeline02.png');
 }
+
 
 /* .card-active {
     background-image: url('@/assets/images/timeline01.png');

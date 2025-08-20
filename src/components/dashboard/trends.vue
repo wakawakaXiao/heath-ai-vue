@@ -1,10 +1,10 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-08-02 10:15:27
- * @LastEditTime: 2025-08-03 17:21:02
+ * @LastEditTime: 2025-08-20 22:25:38
  * @LastEditors: JiangYK
  * @Description: 
- * @FilePath: \health\src\components\dashboard\trends.vue
+ * @FilePath: \ai-healthn-vue\src\components\dashboard\trends.vue
  * 
 -->
 <template>
@@ -45,7 +45,7 @@
                         <el-icon :size="18"><Warning /></el-icon>
                         <span style="margin: 0 6px;">{{ healthSummary }}</span>
                         <el-button class="ex-button"
-                            style="height: 28; font-size: 12px; border-radius: 50px;">AI问诊</el-button>
+                            style="height: 28; font-size: 12px; border-radius: 50px;" @click="router.push('/ai')">AI问诊</el-button>
                     </div>
                 </div>
             </div>
@@ -107,6 +107,7 @@ import * as echarts from 'echarts'
 import { getHealthRecords } from '../../api/medical.js'
 import { useUserStore } from '../../store/user.js'
 import { useI18n } from 'vue-i18n'
+import router from '@/router/index.js'
 
 const { t } = useI18n()
 

@@ -1,10 +1,10 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-26 14:21:42
- * @LastEditTime: 2025-08-03 19:37:22
+ * @LastEditTime: 2025-08-21 00:26:08
  * @LastEditors: JiangYK
  * @Description:
- * @FilePath: \health\src\components\home\Features.vue
+ * @FilePath: \ai-healthn-vue\src\components\home\Features.vue
  *
 -->
 <script setup lang="ts">
@@ -19,6 +19,12 @@ import {useI18nStore} from "@/store/i18n";
 import { useI18n } from 'vue-i18n';
 const i18nStore = useI18nStore()
 const { t } = useI18n()
+
+
+import { userNumberAnimation } from '@/hook/userNumberAnimation'
+
+
+
 
 // 监听语言切换
 watch(() => i18nStore.locale, (newValue) => {
@@ -80,8 +86,48 @@ const loadContent = () => {
       }
   })
 }
+
+
+
+// 数字滚动
+const acc = ref(0) // 累计
+const cur = ref(0) // 当前
+const isRun = ref(false) // 是否运行
+
+const run = () => {
+    if(!isRun.value) {
+        isRun.value = true
+        userNumberAnimation({
+            from: 0, // 起始数
+            to: 154312, // 结束数
+            duration: 5000, // 动画时长
+            onProgress(v) {
+                acc.value = Math.floor(v)
+            },
+        })
+
+        userNumberAnimation({
+            from: 0,
+            to: 3234,
+            duration: 5000,
+            onProgress(v) {
+                cur.value = Math.floor(v)
+            },
+        })
+    } 
+}
+
 onMounted(()=>{
     loadData()
+
+    const app = document.getElementById('app') as any
+    const container = document.getElementById('main')
+    const anchor01 = document.getElementById('anchor01') as any
+    container?.addEventListener('scroll', (e: any)=> {
+        if(e.target?.scrollTop > anchor01?.offsetTop - app?.clientHeight * 2) {
+            run()
+        }
+    })
 })
 </script>
 
@@ -180,17 +226,17 @@ onMounted(()=>{
             </el-row>
 
 
-            <div class="bar" style="width: 100%; height: 400px; margin-top: 60px;">
+            <div id="anchor01" class="bar" style="width: 100%; height: 400px; margin-top: 60px;">
                 <div class="bar-img-mb">
                     <div class="bar-inner-mb">
                         <div class="bar-content-mb ">
                             <div style="align-self: flex-start;">
                                 <div style="font-size: 24px; margin-bottom: 15px;">{{ t('累积注册量') }}</div>
-                                <div style="font-size: 68px;">154312</div>
+                                <div style="font-size: 68px;">{{ acc }}</div>
                             </div>
                             <div style="align-self: flex-end;">
                                 <div style="font-size: 24px; margin-bottom: 15px;">{{ t('当月注册量') }}</div>
-                                <div style="font-size: 68px;">3423</div>
+                                <div style="font-size: 68px;">{{ cur }}</div>
                             </div>
                         </div>
                     </div>
@@ -237,17 +283,17 @@ onMounted(()=>{
             </el-row>
 
 
-            <div class="bar" style="width: 1200px; height: 240px;">
+            <div id="anchor01" class="bar" style="width: 1200px; height: 240px;">
                 <div class="bar-img">
                     <div class="bar-inner">
                         <div class="bar-content">
                             <div>
                                 <div style="font-size: 24px; margin-bottom: 15px;">{{ t('累积注册量') }}</div>
-                                <div style="font-size: 68px;">154312</div>
+                                <div style="font-size: 68px;">{{ acc }}</div>
                             </div>
                             <div>
                                 <div style="font-size: 24px; margin-bottom: 15px;">{{ t('当月注册量') }}</div>
-                                <div style="font-size: 68px;">3423</div>
+                                <div style="font-size: 68px;">{{ cur }}</div>
                             </div>
                         </div>
                     </div>
