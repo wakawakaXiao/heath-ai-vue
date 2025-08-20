@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-26 13:31:34
- * @LastEditTime: 2025-08-19 19:39:38
+ * @LastEditTime: 2025-08-19 23:22:34
  * @LastEditors: JiangYK
  * @Description: 
  * @FilePath: \ai-healthn-vue\src\App.vue
@@ -70,6 +70,10 @@ localStorage.setItem(
 const shortcuts = ref(false)
 
 
+// 引导页
+const SplashModalRef = ref()
+
+
 onMounted(() => {
     const screenAdapter = new ScreenAdapter("#container");
 
@@ -95,6 +99,9 @@ onMounted(() => {
             window.location.reload();
         }
     });
+
+
+    SplashModalRef.value.show()
 });
 </script>
 
@@ -168,6 +175,9 @@ onMounted(() => {
                 </div>
             </div>
         </div>
+
+        <!-- 引导弹窗 -->
+        <SplashModal ref="SplashModalRef" />
     </div>
 </template>
 

@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-31 23:07:45
- * @LastEditTime: 2025-08-19 20:27:55
+ * @LastEditTime: 2025-08-20 01:25:05
  * @LastEditors: JiangYK
  * @Description: 中医板块
  * @FilePath: \ai-healthn-vue\src\pages\activity.vue
@@ -15,13 +15,13 @@
 
                 <div style="flex: 1; ">
                     <div style="font-size: 62px; font-weight: bold; padding-top: 140px;">
-                        <div>您的健康</div>
-                        <div><span style="color: rgba(40, 86, 250, 1);">我买单</span></div>
+                        <div>{{ t('您的健康') }}</div>
+                        <div><span style="color: rgba(40, 86, 250, 1);">{{ t('我买单') }}</span></div>
                     </div>
 
                     <div class=""
                         style="font-size: 18px; font-weight: normal; margin-top: 50px; width: 500px; text-align: justify;">
-                        HEALTH N致力于健康管理领域，我们用我们的方式一直守护您的健康，那么下面我们会用我们的方式来改变您的身体状态及您对您的身体状态的监控及管理
+                        {{ t('HEALTH N致力于健康管理领域，我们用我们的方式一直守护您的健康，那么下面我们会用我们的方式来改变您的身体状态及您对您的身体状态的监控及管理') }}
                     </div>
 
                 </div>
@@ -83,7 +83,7 @@
 
                         <div style="flex: 1; display: flex; justify-content: flex-end;">
                             <el-button class="ex-btn btn--primary"
-                                style="width: 200px; height: 50px; font-size: 22px; border-radius: 25px;">邀请1人激活</el-button>
+                                style="width: 200px; height: 50px; font-size: 22px; border-radius: 25px;">{{ t('邀请1人激活') }}</el-button>
                         </div>
                     </div>
                 </div>
@@ -138,7 +138,7 @@
                                 </div>
 
                                 <div v-if="rewardIndex == '21'" style="margin-top: 10px;">
-                                    <el-button round class="ex-btn btn--primary">确认购买</el-button>  
+                                    <el-button round class="ex-btn btn--primary">{{ t('确认购买') }}</el-button>  
                                 </div>
                             </div>
                         </div>
@@ -151,19 +151,19 @@
                             </div>
 
                             <div
-                                style="width: 200px; display: flex; flex-direction: column; justify-content: space-between;">
+                                style="width: 200px; display: flex; flex-direction: column;">
                                 <div>
                                     <img src="@/assets/images/activity/img01.png" alt="">
                                 </div>
 
                                 <div style="font-size: 15px; color: #999; margin-top: 10px; width: 90%;">
-                                    包含价值
-                                    <span style="color: #40A3FF;">100美元</span>
-                                    的奖励仅需保证金10USDT
+                                    {{ t('包含价值') }}
+                                    <span style="color: #40A3FF;">{{ t('100美元') }}</span>
+                                    {{ t('的奖励仅需保证金10USDT') }}
                                 </div>
 
                                 <div v-if="rewardIndex == '180'" style="margin-top: 10px;">
-                                    <el-button round class="ex-btn btn--primary">确认购买</el-button>  
+                                    <el-button round class="ex-btn btn--primary">{{ t('确认购买') }}</el-button>  
                                 </div>
                             </div>
                         </div>
@@ -191,7 +191,7 @@
                     </div>
 
                     <div style="flex: 1; display: flex; flex-direction: column;">
-                        <div style="color: #6DBAFF; font-size: 16px; line-height: 45px;">签到日历</div>
+                        <div style="color: #6DBAFF; font-size: 16px; line-height: 45px;">{{ t('签到日历') }}</div>
                         <div class="clock-in-calendar">
 
                             <!-- border: 1px solid #2542A4; -->
@@ -597,7 +597,7 @@ const tableData = ref([
 
 
 .attention {
-    width: 100%;
+    width: 1300px;
     height: 85px;
     background-color: #0A0F27;
     background-image: linear-gradient(#182357, #011749);
@@ -608,6 +608,7 @@ const tableData = ref([
     padding: 0 30px;
     font-size: 14px;
     color: #FFF;
+    box-sizing: border-box;
 }
 
 
