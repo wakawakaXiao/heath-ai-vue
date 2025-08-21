@@ -413,7 +413,7 @@ onMounted(() => {
 
 const loadData = () => {
     // 获取奖励索引
-    getUserPendingReward(userStore.userId).then(res => {
+    getUserPendingReward(userStore.userId as any).then(res => {
 
     })
 }
