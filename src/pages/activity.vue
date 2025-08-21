@@ -96,9 +96,7 @@
                 <!-- 更多奖励 -->
                 <div style="color: #FFF; margin-top: 90px;">
                     <div style="font-size: 26px; margin-bottom: 30px; text-align: center;">{{ t('升级更多奖励') }}</div>
-
                     <div class="reward">
-
                         <!-- 7天 -->
                         <div class="reward-item reward-item--bg1" @mouseenter="rewardIndex = '7'"
                              @mouseleave="rewardIndex = ''">

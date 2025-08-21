@@ -52,7 +52,6 @@ const loadData = () => {
 
 }
 const loadContents = (id:any) => {
-
     getCMSContents({sectionId:id}).then(res=>{
         if (res.rows){
             let vs:any = []
@@ -65,7 +64,6 @@ const loadContents = (id:any) => {
             contents.value = vs
         }
     })
-
 }
 
 
@@ -87,9 +85,9 @@ const loadContents = (id:any) => {
                     </div>
 
                     <div style="display: flex; font-size: 16px;">
-                        <div>智能</div>
-                        <div style="color: rgba(40, 86, 250, 1);">AI问诊</div>
-                        <div>，健康咨询触手可及。</div>
+                        <div>{{ t('智能') }}</div>
+                        <div style="color: rgba(40, 86, 250, 1);">{{t('AI问诊')}}}</div>
+                        <div>，{{t('健康咨询触手可及')}}。</div>
                     </div>
                 </div>
 
@@ -97,8 +95,8 @@ const loadContents = (id:any) => {
                 <div style="flex: 1; display: flex; flex-wrap: wrap; text-align: justify;">
 
                     <div style="width: 33.33%;">
-                        <div class="label" style="font-size: 20px;">Health N 计划</div>
-                        <div class="link" style="font-size: 18px; line-height: 36px;">怎么锻造NFT健康档案</div>
+                        <div class="label" style="font-size: 20px;">{{t('Health N 计划')}}</div>
+                        <div class="link" style="font-size: 18px; line-height: 36px;">{{t('怎么锻造NFT健康档案')}}</div>
                     </div>
 
                     <div style="width: 33.33%;" v-for="(item, index) in contents" :key="index">
@@ -140,9 +138,9 @@ const loadContents = (id:any) => {
                     </div>
 
                     <div style="display: flex; font-size: 18px;">
-                        <div>智能</div>
-                        <div style="color: rgba(40, 86, 250, 1);">AI问诊</div>
-                        <div>，健康咨询触手可及。</div>
+                        <div>{{t('智能')}}</div>
+                        <div style="color: rgba(40, 86, 250, 1);">{{t('AI问诊')}}</div>
+                        <div>，{{t('健康咨询触手可及')}}。</div>
                     </div>
                 </div>
 
@@ -150,8 +148,8 @@ const loadContents = (id:any) => {
                 <div style="flex: 2; display: flex; justify-content: space-around; text-align: justify;">
 
                     <div>
-                        <div class="label">Health N 计划</div>
-                        <div class="link">怎么锻造NFT健康档案</div>
+                        <div class="label">{{t('Health N 计划')}}</div>
+                        <div class="link">{{t('怎么锻造NFT健康档案')}}</div>
                     </div>
 
                     <div v-for="(item, index) in contents" :key="index">
