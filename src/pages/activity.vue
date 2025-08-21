@@ -83,6 +83,7 @@
 
                         <div style="flex: 1; display: flex; justify-content: flex-end;">
                             <el-button class="ex-btn btn--primary"
+                                       @click="doRegister(2)"
                                 style="width: 200px; height: 50px; font-size: 22px; border-radius: 25px;">{{ t('邀请1人激活') }}</el-button>
                         </div>
                     </div>
@@ -114,7 +115,8 @@
                                 </div>
 
                                 <div v-if="rewardIndex == '7'" style="margin-top: 10px;">
-                                    <el-button round class="ex-btn btn--primary">确认购买</el-button>
+                                    <el-button round class="ex-btn btn--primary"
+                                               @click="doRegister(3)">确认购买</el-button>
                                 </div>
                             </div>
                         </div>
@@ -138,7 +140,8 @@
                                 </div>
 
                                 <div v-if="rewardIndex == '21'" style="margin-top: 10px;">
-                                    <el-button round class="ex-btn btn--primary">{{ t('确认购买') }}</el-button>
+                                    <el-button round class="ex-btn btn--primary"
+                                               @click="doRegister(4)">{{ t('确认购买') }}</el-button>
                                 </div>
                             </div>
                         </div>
@@ -163,7 +166,8 @@
                                 </div>
 
                                 <div v-if="rewardIndex == '180'" style="margin-top: 10px;">
-                                    <el-button round class="ex-btn btn--primary">{{ t('确认购买') }}</el-button>
+                                    <el-button round class="ex-btn btn--primary"
+                                               @click="doRegister(5)">{{ t('确认购买') }}</el-button>
                                 </div>
                             </div>
                         </div>
@@ -314,7 +318,8 @@
 
 import { useI18n } from 'vue-i18n'
 import {useUserStore} from "@/store/user";
-import {getUserPendingReward} from "@/api/activity";
+import {getUserPendingReward, registerActivity} from "@/api/activity";
+import {ElMessage} from "element-plus";
 
 const { t } = useI18n()
 
@@ -407,6 +412,12 @@ const tableData = ref([
     },
 ])
 
+const userPendingReward = ref({
+    mintableNftCount:0,//待领取的NFT数量
+    claimableTokens:[],//可以领取的Token数量列表
+    availableActivities:[]//可以参与的活动列表
+})
+
 onMounted(() => {
     loadData()
 })
@@ -414,9 +425,42 @@ onMounted(() => {
 const loadData = () => {
     // 获取奖励索引
     getUserPendingReward(userStore.userId as any).then(res => {
-
+        if (res) {
+            userPendingReward.value = res
+        }
     })
 }
+
+const canRegister = (id:any) => {
+    if (userPendingReward.value && userPendingReward.value.availableActivities && userPendingReward.value.availableActivities.length > 0){
+        userPendingReward.value.availableActivities.forEach((item:any)=>{
+            const activityId = item.activityId;
+            if (activityId === id){
+                return true
+            }
+        })
+    }
+    return false;
+}
+
+const doRegister = (id:any) => {
+    if (!canRegister(id)){
+        ElMessage.error(t('暂无法参加该活动'))
+    }
+    registerActivity({
+        strategyId: id,
+        userId: Number(userStore.userId),
+        registrationSource: 'web',
+        registrationChannel:'direct',
+        inviterId: Number(0)
+    }).then(res => {
+        if (res){
+            ElMessage.success(t('注册成功'))
+            loadData()
+        }
+    })
+}
+
 
 </script>
 

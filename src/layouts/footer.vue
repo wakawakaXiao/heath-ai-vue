@@ -3,9 +3,9 @@
  * @Date: 2025-07-27 16:41:21
  * @LastEditTime: 2025-08-21 00:51:55
  * @LastEditors: JiangYK
- * @Description: 
+ * @Description:
  * @FilePath: \ai-healthn-vue\src\layouts\footer.vue
- * 
+ *
 -->
 
 <script setup lang="ts">
@@ -16,12 +16,57 @@ import footer03 from '@/assets/images/footer03.png'
 import footer04 from '@/assets/images/footer04.png'
 import footer05 from '@/assets/images/footer05.png'
 import { computed } from 'vue'
+import {useI18nStore} from "@/store/i18n";
+import {useI18n} from "vue-i18n";
+import {getCMSContents, getCMSSections} from "@/api/cms";
 
+
+const i18nStore = useI18nStore()
+const contents = ref<any>([])
+const { t } = useI18n()
+
+// 监听语言切换
+watch(() => i18nStore.locale, (newValue) => {
+    //刷新组件
+    nextTick(() => {
+        loadData()
+    })
+})
 
 const isMobile = computed(() => {
     const storeage = localStorage.getItem('isMobile') as string
     return JSON.parse(storeage)?.value
 })
+
+onMounted(() => {
+    loadData()
+})
+
+const loadData = () => {
+
+    getCMSSections({code:'footer',pageId:1}).then(res=>{
+        if (res.rows){
+            loadContents(res.rows[0].id);
+        }
+    })
+
+}
+const loadContents = (id:any) => {
+
+    getCMSContents({sectionId:id}).then(res=>{
+        if (res.rows){
+            let vs:any = []
+            res.rows.forEach((item:any) => {
+                vs.push({
+                    title: item.title,
+                    contents: JSON.parse(item.content)
+                })
+            });
+            contents.value = vs
+        }
+    })
+
+}
 
 
 </script>
@@ -56,29 +101,9 @@ const isMobile = computed(() => {
                         <div class="link" style="font-size: 18px; line-height: 36px;">怎么锻造NFT健康档案</div>
                     </div>
 
-                    <div style="width: 33.33%;">
-                        <div class="label" style="font-size: 20px;">您可能会问</div>
-                        <div class="link" style="font-size: 18px; line-height: 36px;">失眠怎么调理?</div>
-                        <div class="link" style="font-size: 18px; line-height: 36px;">头痛怎么调理?</div>
-                        <div class="link" style="font-size: 18px; line-height: 36px;">增强免疫力的方法</div>
-                    </div>
-
-                    <div style="width: 33.33%;">
-                        <div class="label" style="font-size: 20px;">公司</div>
-                        <div class="link" style="font-size: 18px; line-height: 36px;">关于媒体</div>
-                        <div class="link" style="font-size: 18px; line-height: 36px;">联系我们</div>
-                    </div>
-
-                    <div style="width: 33.33%;">
-                        <div class="label" style="font-size: 20px;">内容</div>
-                        <div class="link" style="font-size: 18px; line-height: 36px;">用户怎么说</div>
-                        <div class="link" style="font-size: 18px; line-height: 36px;">新闻资讯</div>
-                    </div>
-
-                    <div style="width: 33.33%;">
-                        <div class="label" style="font-size: 20px;">其他</div>
-                        <div class="link" style="font-size: 18px; line-height: 36px;">隐私政策</div>
-                        <div class="link" style="font-size: 18px; line-height: 36px;">使用条款</div>
+                    <div style="width: 33.33%;" v-for="(item, index) in contents" :key="index">
+                        <div class="label" style="font-size: 20px;">{{ item.title }}</div>
+                        <div class="link" style="font-size: 18px; line-height: 36px;" v-for="(sub, subIndex) in item.contents" :key="subIndex">{{sub.title}}</div>
                     </div>
                 </div>
 
@@ -129,29 +154,11 @@ const isMobile = computed(() => {
                         <div class="link">怎么锻造NFT健康档案</div>
                     </div>
 
-                    <div>
-                        <div class="label">您可能会问</div>
-                        <div class="link">失眠怎么调理?</div>
-                        <div class="link">头痛怎么调理?</div>
-                        <div class="link">增强免疫力的方法</div>
-                    </div>
-
-                    <div>
-                        <div class="label">公司</div>
-                        <div class="link">关于媒体</div>
-                        <div class="link">联系我们</div>
-                    </div>
-
-                    <div>
-                        <div class="label">内容</div>
-                        <div class="link">用户怎么说</div>
-                        <div class="link">新闻资讯</div>
-                    </div>
-
-                    <div>
-                        <div class="label">其他</div>
-                        <div class="link">隐私政策</div>
-                        <div class="link">使用条款</div>
+                    <div v-for="(item, index) in contents" :key="index">
+                        <div class="label">{{ item.title }}</div>
+                        <div class="link" v-for="(sub, subIndex) in item.contents">
+                            {{sub.title}}
+                        </div>
                     </div>
                 </div>
 
