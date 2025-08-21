@@ -70,6 +70,7 @@ export const useUserStore = defineStore('user', {
 
 			// 保存token到localStorage，供request.js使用
 			localStorage.setItem('auth_token', token)
+            localStorage.setItem('auth_user_id', userId)
 
 			// 为新用户生成AI会话ID
 			this.generateAiSessionId()
@@ -118,6 +119,7 @@ export const useUserStore = defineStore('user', {
 
 			// 清理localStorage中的token
 			localStorage.removeItem('auth_token')
+            localStorage.removeItem('auth_user_id')
 
 			// 清理AI会话ID
 			this.aiSessionId = ''
@@ -141,6 +143,7 @@ export const useUserStore = defineStore('user', {
 			// 页面刷新后，所有状态都会重置
 			// 用户需要重新登录才能获取状态
 			console.log('用户状态已初始化，需要重新登录')
+            this.userId = localStorage.getItem('auth_user_id')
 		},
 
 
@@ -290,20 +293,20 @@ export const useUserStore = defineStore('user', {
 			// 在页面顶部显示提示条
 			const toast = document.createElement('div')
 			toast.style.cssText = `
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        background: #007bff;
-        color: white;
-        padding: 12px 20px;
-        text-align: center;
-        font-size: 14px;
-        z-index: 9999;
-        transform: translateY(-100%);
-        transition: transform 0.3s ease;
-        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-      `
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                background: #007bff;
+                color: white;
+                padding: 12px 20px;
+                text-align: center;
+                font-size: 14px;
+                z-index: 9999;
+                transform: translateY(-100%);
+                transition: transform 0.3s ease;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+              `
 			toast.textContent = message
 
 			// 添加到页面

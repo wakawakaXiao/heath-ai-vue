@@ -11,7 +11,7 @@
     <section>
         <div style="width: 100%; height: 748px;">
             <div class=" flex text-white"
-                style="width: 1300px; height: 100%; padding-top: 100px; box-sizing: border-box; margin: 0 auto;">
+                 style="width: 1300px; height: 100%; padding-top: 100px; box-sizing: border-box; margin: 0 auto;">
 
                 <div style="flex: 1; ">
                     <div style="font-size: 62px; font-weight: bold; padding-top: 140px;">
@@ -20,8 +20,10 @@
                     </div>
 
                     <div class=""
-                        style="font-size: 18px; font-weight: normal; margin-top: 50px; width: 500px; text-align: justify;">
-                        {{ t('HEALTH N致力于健康管理领域，我们用我们的方式一直守护您的健康，那么下面我们会用我们的方式来改变您的身体状态及您对您的身体状态的监控及管理') }}
+                         style="font-size: 18px; font-weight: normal; margin-top: 50px; width: 500px; text-align: justify;">
+                        {{
+                            t('HEALTH N致力于健康管理领域，我们用我们的方式一直守护您的健康，那么下面我们会用我们的方式来改变您的身体状态及您对您的身体状态的监控及管理')
+                        }}
                     </div>
 
                 </div>
@@ -39,7 +41,7 @@
                     <div class="safe-health-left">
 
                         <div class="flex flex-direction align-center justify-center"
-                            style="flex: 1.5; font-size: 20px; ">
+                             style="flex: 1.5; font-size: 20px; ">
                             <div style="color: #FFF; line-height: 60px;">
                                 <span style="font-size: 60px; font-family: JCHEadA;">12</span>
                                 <span>({{ t('天') }})</span>
@@ -84,11 +86,12 @@
                         <div style="flex: 1; display: flex; justify-content: flex-end;">
                             <el-button class="ex-btn btn--primary"
                                        @click="doRegister(2)"
-                                style="width: 200px; height: 50px; font-size: 22px; border-radius: 25px;">{{ t('邀请1人激活') }}</el-button>
+                                       style="width: 200px; height: 50px; font-size: 22px; border-radius: 25px;">
+                                {{ t('邀请1人激活') }}
+                            </el-button>
                         </div>
                     </div>
                 </div>
-
 
                 <!-- 更多奖励 -->
                 <div style="color: #FFF; margin-top: 90px;">
@@ -97,10 +100,13 @@
                     <div class="reward">
 
                         <!-- 7天 -->
-                        <div class="reward-item reward-item--bg1" @mouseenter="rewardIndex = '7'" @mouseleave="rewardIndex = ''">
+                        <div class="reward-item reward-item--bg1" @mouseenter="rewardIndex = '7'"
+                             @mouseleave="rewardIndex = ''">
                             <div class="flex-sub flex">
                                 <img src="@/assets/images/activity/img02.png" :height="88" alt="">
-                                <span style="font-size: 20px; align-self: center; padding-top: 30px;">({{ t('天') }})</span>
+                                <span style="font-size: 20px; align-self: center; padding-top: 30px;">({{
+                                        t('天')
+                                    }})</span>
                             </div>
 
                             <div style="width: 200px;">
@@ -116,16 +122,20 @@
 
                                 <div v-if="rewardIndex == '7'" style="margin-top: 10px;">
                                     <el-button round class="ex-btn btn--primary"
-                                               @click="doRegister(3)">确认购买</el-button>
+                                               @click="doRegister(3)">确认购买
+                                    </el-button>
                                 </div>
                             </div>
                         </div>
 
                         <!-- 21天 -->
-                        <div class="reward-item reward-item--bg2" @mouseenter="rewardIndex = '21'" @mouseleave="rewardIndex = ''">
+                        <div class="reward-item reward-item--bg2" @mouseenter="rewardIndex = '21'"
+                             @mouseleave="rewardIndex = ''">
                             <div class="flex-sub flex">
                                 <img src="@/assets/images/activity/img03.png" :height="98" alt="">
-                                <span style="font-size: 20px; align-self: center; padding-top: 30px;">({{ t('天') }})</span>
+                                <span style="font-size: 20px; align-self: center; padding-top: 30px;">({{
+                                        t('天')
+                                    }})</span>
                             </div>
 
                             <div style="width: 200px;">
@@ -141,16 +151,20 @@
 
                                 <div v-if="rewardIndex == '21'" style="margin-top: 10px;">
                                     <el-button round class="ex-btn btn--primary"
-                                               @click="doRegister(4)">{{ t('确认购买') }}</el-button>
+                                               @click="doRegister(4)">{{ t('确认购买') }}
+                                    </el-button>
                                 </div>
                             </div>
                         </div>
 
                         <!-- 180天 -->
-                        <div class="reward-item reward-item--bg3" @mouseenter="rewardIndex = '180'" @mouseleave="rewardIndex = ''">
+                        <div class="reward-item reward-item--bg3" @mouseenter="rewardIndex = '180'"
+                             @mouseleave="rewardIndex = ''">
                             <div class="flex-sub">
                                 <img src="@/assets/images/activity/img04.png" :height="68" alt="">
-                                <span style="font-size: 20px; align-self: center; padding-top: 30px;">({{ t('天') }})</span>
+                                <span style="font-size: 20px; align-self: center; padding-top: 30px;">({{
+                                        t('天')
+                                    }})</span>
                             </div>
 
                             <div
@@ -167,7 +181,8 @@
 
                                 <div v-if="rewardIndex == '180'" style="margin-top: 10px;">
                                     <el-button round class="ex-btn btn--primary"
-                                               @click="doRegister(5)">{{ t('确认购买') }}</el-button>
+                                               @click="doRegister(5 )">{{ t('确认购买') }}
+                                    </el-button>
                                 </div>
                             </div>
                         </div>
@@ -190,7 +205,9 @@
 
                         <div>
                             <el-button class="ex-btn"
-                                style="width: 142px; height: 42px; border-radius: 25px; font-size: 20px;">{{t('去补卡')}}</el-button>
+                                       style="width: 142px; height: 42px; border-radius: 25px; font-size: 20px;">
+                                {{ t('去补卡') }}
+                            </el-button>
                         </div>
                     </div>
 
@@ -201,7 +218,7 @@
                             <!-- border: 1px solid #2542A4; -->
                             <!-- borderless -->
                             <VCalendar isDark transparent expanded borderless title-position="left" :attributes="attrs"
-                                :select-attribute="onCalendarSelect" />
+                                       :select-attribute="onCalendarSelect"/>
                         </div>
                     </div>
                 </div>
@@ -226,16 +243,17 @@
 
                             <div class="invite-progress">
                                 <div v-for="(item, i) in steps" :key="i" class="invite-progress-item"
-                                    >
+                                >
                                     <div
-                                        :class="['invite-progress-item-badge', current >= i ? 'invite-progress-item-badge--active' : '', current == i ? 'invite-progress-item-badge--current' : '']" @click="onReceive(i)">
+                                        :class="['invite-progress-item-badge', current >= i ? 'invite-progress-item-badge--active' : '', current == i ? 'invite-progress-item-badge--current' : '']"
+                                        @click="onReceive(i)">
                                         <span>{{ stepText(item, i) }}</span>
                                     </div>
 
                                     <div>
                                         <img v-if="current >= i" src="@/assets/images/activity/img17.png" :width="28"
-                                            alt="" />
-                                        <img v-else src="@/assets/images/activity/img09.png" :width="28" alt="" />
+                                             alt=""/>
+                                        <img v-else src="@/assets/images/activity/img09.png" :width="28" alt=""/>
                                     </div>
                                 </div>
                             </div>
@@ -243,29 +261,29 @@
                             <div class="invite-btn">
 
                                 <el-button type="primary" class="ex-btn"
-                                    style="width: 268px; height: 42px; border-radius: 25px;">
+                                           style="width: 268px; height: 42px; border-radius: 25px;">
                                     <img src="@/assets/images/activity/img11.png" :height="20" alt="" srcset=""
-                                        style="margin-right: 10px;">
+                                         style="margin-right: 10px;">
                                     {{ t('复制链接邀请好友') }}
                                 </el-button>
 
                                 <el-button type="primary" class="ex-btn--dark"
-                                    style="width: 148px; height: 42px; border-radius: 25px;">
+                                           style="width: 148px; height: 42px; border-radius: 25px;">
                                     <img src="@/assets/images/activity/img12.png" :height="18" alt="" srcset=""
-                                        style="margin-right: 10px;">
-                                    {{t('生成海报')}}
+                                         style="margin-right: 10px;">
+                                    {{ t('生成海报') }}
                                 </el-button>
                             </div>
                         </div>
                     </div>
 
                     <div class="invite-right">
-                        <div style="color: #6DBAFF; font-size: 16px; line-height: 45px;">{{t('已邀请好友')}}</div>
+                        <div style="color: #6DBAFF; font-size: 16px; line-height: 45px;">{{ t('已邀请好友') }}</div>
 
                         <el-table :data="tableData" :border="false" :max-height="240" size="large" style="width: 100%">
-                            <el-table-column type="index" label="序号" width="100px" align="center" />
-                            <el-table-column label="地址" prop="addr" align="center" />
-                            <el-table-column label="状态" prop="status" width="140px" />
+                            <el-table-column type="index" label="序号" width="100px" align="center"/>
+                            <el-table-column label="地址" prop="addr" align="center"/>
+                            <el-table-column label="状态" prop="status" width="140px"/>
                         </el-table>
                     </div>
                 </div>
@@ -283,7 +301,7 @@
 
                     <div class="flex align-center">
                         <img src="@/assets/images/activity/img15.png" :width="34" :height="28" alt=""
-                            style="margin-right: 20px;">
+                             style="margin-right: 20px;">
                         <div class="flex flex-direction">
                             <div>09548709234840238.com</div>
 
@@ -307,7 +325,7 @@
             </div>
 
             <div :style="{ height: isMobile ? '560px' : '360px' }">
-                <Footer />
+                <Footer/>
             </div>
         </div>
     </section>
@@ -315,22 +333,18 @@
 
 
 <script setup lang="ts">
-
-import { useI18n } from 'vue-i18n'
+import {useI18n} from 'vue-i18n'
 import {useUserStore} from "@/store/user";
-import {getUserPendingReward, registerActivity} from "@/api/activity";
+import {getUserActivityProgress, getUserPendingReward, registerActivity} from "@/api/activity";
 import {ElMessage} from "element-plus";
 
-const { t } = useI18n()
-
+const {t} = useI18n()
 const userStore = useUserStore()
 
 const isMobile = computed(() => {
     const storeage = localStorage.getItem('isMobile') as string
     return JSON.parse(storeage)?.value
 })
-
-
 
 const rewardIndex = ref()
 
@@ -384,17 +398,15 @@ const steps = ref([
 const stepText = (item, i) => {
     if (current.value == i) {
         return '领取奖励'
-    }
-    else if (current.value > i) {
+    } else if (current.value > i) {
         return '已领取'
-    }
-    else {
+    } else {
         return item.value + 'HAN'
     }
 }
 
 const onReceive = (index: number) => {
-    if(current.value == index) {
+    if (current.value == index) {
         current.value++
     }
 }
@@ -413,9 +425,9 @@ const tableData = ref([
 ])
 
 const userPendingReward = ref({
-    mintableNftCount:0,//待领取的NFT数量
-    claimableTokens:[],//可以领取的Token数量列表
-    availableActivities:[]//可以参与的活动列表
+    mintableNftCount: 0,//待领取的NFT数量
+    claimableTokens: [],//可以领取的Token数量列表
+    availableActivities: []//可以参与的活动列表
 })
 
 onMounted(() => {
@@ -423,19 +435,23 @@ onMounted(() => {
 })
 
 const loadData = () => {
-    // 获取奖励索引
-    getUserPendingReward(userStore.userId as any).then(res => {
+    // 查询用户待领取的奖励
+    getUserPendingReward(userStore.userId as any).then((res: any) => {
         if (res) {
             userPendingReward.value = res
         }
     })
+    // 查询用户参与的活动进度
+    getUserActivityProgress(userStore.userId as any).then((res: any) => {
+
+    })
 }
 
-const canRegister = (id:any) => {
-    if (userPendingReward.value && userPendingReward.value.availableActivities && userPendingReward.value.availableActivities.length > 0){
-        userPendingReward.value.availableActivities.forEach((item:any)=>{
+const canRegister = (id: any) => {
+    if (userPendingReward.value && userPendingReward.value.availableActivities && userPendingReward.value.availableActivities.length > 0) {
+        userPendingReward.value.availableActivities.forEach((item: any) => {
             const activityId = item.activityId;
-            if (activityId === id){
+            if (activityId === id) {
                 return true
             }
         })
@@ -443,18 +459,18 @@ const canRegister = (id:any) => {
     return false;
 }
 
-const doRegister = (id:any) => {
-    if (!canRegister(id)){
+const doRegister = (id: any) => {
+    if (!canRegister(id)) {
         ElMessage.error(t('暂无法参加该活动'))
     }
     registerActivity({
         strategyId: id,
         userId: Number(userStore.userId),
         registrationSource: 'web',
-        registrationChannel:'direct',
+        registrationChannel: 'direct',
         inviterId: Number(0)
     }).then(res => {
-        if (res){
+        if (res) {
             ElMessage.success(t('注册成功'))
             loadData()
         }
@@ -664,8 +680,6 @@ const doRegister = (id:any) => {
     color: #FFF;
     box-sizing: border-box;
 }
-
-
 
 
 /*  */
