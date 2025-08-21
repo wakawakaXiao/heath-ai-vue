@@ -294,16 +294,16 @@ const onInviteModal = ()=> {
 
         <div class="flex flex-direction align-center" style="font-size: 30px; font-weight: bold;">
             <div class="flex">
-                <div>{{ t('home.body.title') }}</div>
+                <div>{{ t('哪里不舒服？点击身体部位，常见问题解答！') }}</div>
             </div>
 
             <div style="color: rgba(152, 154, 169, 1); font-weight: normal; line-height: 32px; margin-top: 20px;">
                 <div class="btn-wrapper">
-                    <div :class="['btn-item', genderIndex == 1 ? 'btn-active' : '']" @click="onSwitchGender(1)">{{ t('home.body.man') }}
+                    <div :class="['btn-item', genderIndex == 1 ? 'btn-active' : '']" @click="onSwitchGender(1)">{{ t('我是男生') }}
                     </div>
-                    <div :class="['btn-item', genderIndex == 0 ? 'btn-active' : '']" @click="onSwitchGender(0)">{{ t('home.body.woman') }}
+                    <div :class="['btn-item', genderIndex == 0 ? 'btn-active' : '']" @click="onSwitchGender(0)">{{ t('我是女生') }}
                     </div>
-                    <div :class="['btn-item', genderIndex == 2 ? 'btn-active' : '']" @click="onSwitchGender(2)">{{ t('home.body.meridians') }}
+                    <div :class="['btn-item', genderIndex == 2 ? 'btn-active' : '']" @click="onSwitchGender(2)">{{ t('经络视频') }}
                     </div>
                 </div>
             </div>
@@ -365,17 +365,17 @@ const onInviteModal = ()=> {
 
         <div class="flex flex-direction align-center" style="font-size: 30px; font-weight: bold;">
             <div class="flex">
-                <div>{{ t('home.body.title') }}</div>
+                <div>{{ t('哪里不舒服？点击身体部位，常见问题解答！') }}</div>
             </div>
 
             <div style="color: rgba(152, 154, 169, 1); font-weight: normal; line-height: 32px; margin-top: 20px;">
                 <div class="btn-wrapper">
-                    <div :class="['btn-item', genderIndex == 1 ? 'btn-active' : '']" @click="onSwitchGender(1, '男生')">我是男生
+                    <div :class="['btn-item', genderIndex == 1 ? 'btn-active' : '']" @click="onSwitchGender(1, '男生')">{{ t('我是男生') }}
                     </div>
-                    <div :class="['btn-item', genderIndex == 0 ? 'btn-active' : '']" @click="onSwitchGender(0, '女生')">我是女生
+                    <div :class="['btn-item', genderIndex == 0 ? 'btn-active' : '']" @click="onSwitchGender(0, '女生')">{{ t('我是女生') }}
                     </div>
                     <div :class="['btn-item', genderIndex == 2 ? 'btn-active' : '']" @click="onSwitchGender(2)">
-                        {{ t('home.body.meridians')}}
+                        {{ t('经络视频')}}
                     </div>
                 </div>
             </div>
@@ -434,7 +434,7 @@ const onInviteModal = ()=> {
                 <div style="font-size: 26px;">{{ t('邀请好友获得免费') }}
                     <span style="color: rgba(40, 86, 250, 1);">{{ t('铸造NFT') }}</span>
                 </div>
-                <div style="font-size: 16px; color: #989AA9;">{{ t('一行说明文字，一行说明文字') }}</div>
+                <div style="font-size: 16px; color: #989AA9;"></div>
             </div>
 
             <!-- @click="onNftModal" -->

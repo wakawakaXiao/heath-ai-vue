@@ -1,9 +1,38 @@
+<!--
+ * @Author: JiangYK
+ * @Date: 2025-07-27 16:41:21
+ * @LastEditTime: 2025-08-21 00:51:55
+ * @LastEditors: JiangYK
+ * @Description: 
+ * @FilePath: \ai-healthn-vue\src\layouts\footer.vue
+ * 
+-->
+
+<script setup lang="ts">
+import logo from '@/assets/images/logo.png'
+import footer01 from '@/assets/images/footer01.png'
+import footer02 from '@/assets/images/footer02.png'
+import footer03 from '@/assets/images/footer03.png'
+import footer04 from '@/assets/images/footer04.png'
+import footer05 from '@/assets/images/footer05.png'
+import { computed } from 'vue'
+
+
+const isMobile = computed(() => {
+    const storeage = localStorage.getItem('isMobile') as string
+    return JSON.parse(storeage)?.value
+})
+
+
+</script>
+
+
 <template>
 
     <section style="border-top: 1px solid #999; padding-top: 50px; margin-top: 50px;">
 
         <div v-if="isMobile" class=""
-             style="width: 90%; margin: 0 auto; padding: 20px 0; box-sizing: border-box; display: flex; flex-direction: column; height: 100%;">
+            style="width: 90%; margin: 0 auto; padding: 20px 0; box-sizing: border-box; display: flex; flex-direction: column; height: 100%;">
             <div style="display: flex; flex-direction: column; flex: 1;">
 
                 <div style=" display: flex; color: #FFF; margin-bottom: 60px;">
@@ -27,11 +56,30 @@
                         <div class="link" style="font-size: 18px; line-height: 36px;">怎么锻造NFT健康档案</div>
                     </div>
 
-                    <div style="width: 33.33%;" v-for="(item, index) in contents" :key="index">
-                        <div class="label" style="font-size: 20px;">{{ item.title }}</div>
-                        <div class="link" style="font-size: 18px; line-height: 36px;" v-for="(sub, subIndex) in item.contents" :key="subIndex">{{sub.title}}</div>
+                    <div style="width: 33.33%;">
+                        <div class="label" style="font-size: 20px;">您可能会问</div>
+                        <div class="link" style="font-size: 18px; line-height: 36px;">失眠怎么调理?</div>
+                        <div class="link" style="font-size: 18px; line-height: 36px;">头痛怎么调理?</div>
+                        <div class="link" style="font-size: 18px; line-height: 36px;">增强免疫力的方法</div>
                     </div>
 
+                    <div style="width: 33.33%;">
+                        <div class="label" style="font-size: 20px;">公司</div>
+                        <div class="link" style="font-size: 18px; line-height: 36px;">关于媒体</div>
+                        <div class="link" style="font-size: 18px; line-height: 36px;">联系我们</div>
+                    </div>
+
+                    <div style="width: 33.33%;">
+                        <div class="label" style="font-size: 20px;">内容</div>
+                        <div class="link" style="font-size: 18px; line-height: 36px;">用户怎么说</div>
+                        <div class="link" style="font-size: 18px; line-height: 36px;">新闻资讯</div>
+                    </div>
+
+                    <div style="width: 33.33%;">
+                        <div class="label" style="font-size: 20px;">其他</div>
+                        <div class="link" style="font-size: 18px; line-height: 36px;">隐私政策</div>
+                        <div class="link" style="font-size: 18px; line-height: 36px;">使用条款</div>
+                    </div>
                 </div>
 
             </div>
@@ -42,13 +90,13 @@
                 <div>
                     ©2025 HEALTH N. All rights reserved.
                 </div>
-           <!-- <div>
-                    <img :src="footer01" :width="24" alt="" style="margin-right: 10px;">
-                    <img :src="footer02" :width="24" alt="" style="margin-right: 10px;">
-                    <img :src="footer03" :width="24" alt="" style="margin-right: 10px;">
-                    <img :src="footer04" :width="24" alt="" style="margin-right: 10px;">
-                    <img :src="footer05" :width="24" alt="" style="margin-right: 10px;">
-                </div> -->
+                <!-- <div>
+                <img :src="footer01" :width="24" alt="" style="margin-right: 10px;">
+                <img :src="footer02" :width="24" alt="" style="margin-right: 10px;">
+                <img :src="footer03" :width="24" alt="" style="margin-right: 10px;">
+                <img :src="footer04" :width="24" alt="" style="margin-right: 10px;">
+                <img :src="footer05" :width="24" alt="" style="margin-right: 10px;">
+            </div> -->
             </div>
 
         </div>
@@ -56,14 +104,14 @@
 
 
         <div v-else class="content"
-             style="padding: 20px 0; box-sizing: border-box; display: flex; flex-direction: column; height: 100%; ">
+            style="padding: 20px 0; box-sizing: border-box; display: flex; flex-direction: column; height: 100%; ">
 
             <div style="display: flex; flex: 1;">
                 <div style="flex: 1; color: #FFF;">
 
                     <div style="display: flex; align-items: center; margin-bottom: 40px;">
-                        <img :src="logo" :width="80" :height="34" alt="">
-                        <div style="margin-left: 4px;">HEALTH N</div>
+                        <img :src="logo" alt="">
+                        <!-- <div style="margin-left: 4px;">HEALTH N</div> -->
                     </div>
 
                     <div style="display: flex; font-size: 18px;">
@@ -81,13 +129,30 @@
                         <div class="link">怎么锻造NFT健康档案</div>
                     </div>
 
-                    <div v-for="(item, index) in contents" :key="index">
-                        <div class="label">{{ item.title }}</div>
-                        <div class="link" v-for="(sub, subIndex) in item.contents">
-                            {{sub.title}}
-                        </div>
+                    <div>
+                        <div class="label">您可能会问</div>
+                        <div class="link">失眠怎么调理?</div>
+                        <div class="link">头痛怎么调理?</div>
+                        <div class="link">增强免疫力的方法</div>
                     </div>
 
+                    <div>
+                        <div class="label">公司</div>
+                        <div class="link">关于媒体</div>
+                        <div class="link">联系我们</div>
+                    </div>
+
+                    <div>
+                        <div class="label">内容</div>
+                        <div class="link">用户怎么说</div>
+                        <div class="link">新闻资讯</div>
+                    </div>
+
+                    <div>
+                        <div class="label">其他</div>
+                        <div class="link">隐私政策</div>
+                        <div class="link">使用条款</div>
+                    </div>
                 </div>
 
             </div>
@@ -109,69 +174,6 @@
         </div>
     </section>
 </template>
-
-<script setup lang="ts">
-import { computed } from 'vue'
-import logo from '@/assets/images/logo.png'
-import footer01 from '@/assets/images/footer01.png'
-import footer02 from '@/assets/images/footer02.png'
-import footer03 from '@/assets/images/footer03.png'
-import footer04 from '@/assets/images/footer04.png'
-import footer05 from '@/assets/images/footer05.png'
-import {getCMSContents, getCMSSections} from "@/api/cms";
-import features02 from "@/assets/images/features02.png";
-import {useI18nStore} from "@/store/i18n";
-import { useI18n } from 'vue-i18n';
-
-const i18nStore = useI18nStore()
-const contents = ref<any>([])
-const { t } = useI18n()
-
-// 监听语言切换
-watch(() => i18nStore.locale, (newValue) => {
-    //刷新组件
-    nextTick(() => {
-        loadData()
-    })
-})
-
-const isMobile = computed(() => {
-    const storeage = localStorage.getItem('isMobile') as string
-    return JSON.parse(storeage)?.value
-})
-
-onMounted(() => {
-    loadData()
-})
-
-const loadData = () => {
-
-    getCMSSections({code:'footer',pageId:1}).then(res=>{
-        if (res.rows){
-            loadContents(res.rows[0].id);
-        }
-    })
-
-}
-const loadContents = (id:any) => {
-
-    getCMSContents({sectionId:id}).then(res=>{
-        debugger
-        if (res.rows){
-            let vs:any = []
-            res.rows.forEach((item:any) => {
-                vs.push({
-                    title: item.title,
-                    contents: JSON.parse(item.content)
-                })
-            });
-            contents.value = vs
-        }
-    })
-
-}
-
-</script>
 
 
 <style scoped>

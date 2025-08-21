@@ -84,6 +84,7 @@ export default defineConfig({
   },
   server: {
     host: '0.0.0.0',
+	port: 3001,
     allowedHosts: [
       'localhost',
       '127.0.0.1',
@@ -99,7 +100,8 @@ export default defineConfig({
     },
     proxy: {
       '/api/v1': {
-        target: 'http://56.155.135.199:8080',
+        // target: 'http://localhost:8080',
+		target: 'http://56.155.135.199:8080',
         changeOrigin: true,
         secure: false,
         configure: (proxy: any, _options: any) => {

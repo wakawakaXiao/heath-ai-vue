@@ -1,10 +1,10 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-27 10:44:37
- * @LastEditTime: 2025-08-03 20:15:04
+ * @LastEditTime: 2025-08-20 22:21:53
  * @LastEditors: JiangYK
  * @Description:
- * @FilePath: \health\src\components\home\About.vue
+ * @FilePath: \ai-healthn-vue\src\components\home\About.vue
  *
 -->
 <template>
@@ -13,12 +13,12 @@
 
         <div class="flex flex-direction align-center" style="font-size: 46px; font-weight: bold;">
             <div class="flex align-center">
-                <div>{{ t('home.about.title') }}</div>
-                <div style="color: rgba(40, 86, 250, 1);">{{ t('home.about.title') }}</div>
+                <div>{{ t('关于我们') }}</div>
+                <div style="color: rgba(40, 86, 250, 1);">{{ t('关于我们') }}</div>
             </div>
 
             <div style="color: rgba(152, 154, 169, 1); font-size: 16px; font-weight: normal; width: 56%; text-align: center; line-height: 32px;">
-                {{t('home.about.content')}}
+                {{t('我我们是一家致力于人工智能技术研发与应用的公司。作为业内领先的AI企业，我们致力于开发和提供最先进、最优秀的AI产品和服务，将人工智能技术应用于各个行业。')}}
             </div>
         </div>
 
@@ -46,12 +46,12 @@
 
         <div class="flex flex-direction align-center" style="font-size: 46px; font-weight: bold;">
             <div class="flex align-center">
-                <div>{{t('home.about.title')}}</div>
-                <div style="color: rgba(40, 86, 250, 1);">{{t('home.about.subTitle')}}</div>
+                <div>{{t('关于我们')}}</div>
+                <div style="color: rgba(40, 86, 250, 1);">{{t('HEALTH N')}}</div>
             </div>
 
             <div style="color: rgba(152, 154, 169, 1); font-size: 16px; font-weight: normal; width: 750px; text-align: center; line-height: 32px;">
-                {{t('home.about.content')}}
+                {{t('我我们是一家致力于人工智能技术研发与应用的公司。作为业内领先的AI企业，我们致力于开发和提供最先进、最优秀的AI产品和服务，将人工智能技术应用于各个行业。')}}
             </div>
         </div>
 
@@ -97,21 +97,6 @@ const isMobile = computed(()=> {
 })
 const sectionInfo = ref<any>({});
 const cards = ref<any>([]);
-// const cards = ref([
-//     {
-//         src: about01,
-//         title: '关于企业',
-//         content: '在医疗智能化浪潮中，本项目应运而生。我们融合前沿 AI 技术与深厚医学知识，打造精准高效的 AI 问诊系统，旨在重塑开启健康新纪元。在医疗智能化浪潮中，我们融合前沿 AI 技术与深厚医学。'
-//     }, {
-//         src: about02,
-//         title: '关于项目',
-//         content: '在医疗智能化浪潮中，本项目应运而生。我们融合前沿 AI 技术与深厚医学知识，打造精准高效的 AI 问诊系统，旨在重塑开启健康新纪元。在医疗智能化浪潮中，我们融合前沿 AI 技术与深厚医学。'
-//     }, {
-//         src: about03,
-//         title: '关于企业',
-//         content: '在医疗智能化浪潮中，本项目应运而生。我们融合前沿 AI 技术与深厚医学知识，打造精准高效的 AI 问诊系统，旨在重塑开启健康新纪元。在医疗智能化浪潮中，我们融合前沿 AI 技术与深厚医学。'
-//     },
-// ])
 
 const loadData = ()=>{
     getCMSSections({
@@ -163,6 +148,8 @@ onMounted(()=> {
 
 .card:hover {
     background-color: #2856FA;
+    margin-top: -40px;
+    transition: .6s;
 }
 
 </style>

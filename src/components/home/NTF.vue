@@ -1,17 +1,7 @@
-<!--
- * @Author: JiangYK
- * @Date: 2025-07-27 01:38:22
- * @LastEditTime: 2025-08-06 05:21:53
- * @LastEditors: JiangYK
- * @Description: 
- * @FilePath: \ai-healthn-vue\src\components\home\NTF.vue
- * 
--->
 <script setup lang="ts">
 import NftModal from '@/components/modal/nft-modal.vue'
 import TokenModal from '@/components/modal/token-modal.vue'
 import { useI18n } from 'vue-i18n'
-
 const { t } = useI18n()
 
 
@@ -19,8 +9,9 @@ const isMobile = computed(() => {
     const storeage = localStorage.getItem('isMobile') as string
     return JSON.parse(storeage)?.value
 })
-
+// 是否显示
 const show = ref(true)
+// 轮播
 setInterval(() => {
     show.value = false
     nextTick(() => {
