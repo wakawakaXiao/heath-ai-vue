@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-26 13:54:38
- * @LastEditTime: 2025-08-19 20:31:59
+ * @LastEditTime: 2025-08-22 00:10:53
  * @LastEditors: JiangYK
  * @Description:
  * @FilePath: \ai-healthn-vue\src\pages\home.vue
@@ -66,10 +66,6 @@
 		<div :style="{ height: isMobile ? '560px' : '360px' }">
 			<Footer />
 		</div>
-
-
-
-
 	</section>
 </template>
 
@@ -122,20 +118,19 @@
 		}
 	}
 
-	const show = ref(true)
-	setInterval(() => {
-		show.value = false
+	const show = ref(false)
+	// setInterval(() => {
+	// 	show.value = false
+	// 	nextTick(() => {
+	// 		show.value = true
+	// 	})
+	// }, 100000)
+
+
+    onMounted(() => {
 		nextTick(() => {
 			show.value = true
 		})
-	}, 100000)
-
-
-
-
-	// const openShortcuts
-    onMounted(() => {
-
 	})
 </script>
 

@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-27 08:54:30
- * @LastEditTime: 2025-08-19 20:32:34
+ * @LastEditTime: 2025-08-22 00:21:19
  * @LastEditors: JiangYK
  * @Description:
  * @FilePath: \ai-healthn-vue\src\components\home\Body.vue
@@ -130,6 +130,98 @@ const onSwitchGender = (index: number, text?: string) => {
 
     genderIndex.value = index
 }
+
+
+// 穴位
+const acupoint = [
+    { // 头
+        title: '',
+        image: '',
+        cases: [
+            t('百会穴'),
+            t('头维穴'),
+            t('四百穴'),
+            t('攒竹穴'),
+            t('太阳穴'),
+            t('水沟穴'),
+            t('迎春穴'),
+        ] 
+    }, {  // 身
+        title: '',
+        image: '',
+        cases: [
+            t('扶突穴'),
+            t('天突穴'),
+            t('膻种穴'),
+            t('鸠尾穴'),
+            t('期门穴'),
+            t('不容穴'),
+            t('章门穴'),
+            t('中院穴'),
+        ]
+    }, {  // 左手
+        title: '',
+        image: '',
+        cases: [
+            t('中府穴'),
+            t('曲池穴'),
+            t('中极穴'),
+            t('神门穴'),
+            t('劳宫穴'),
+        ]
+    }, { // 右手
+        title: '',
+        image: '',
+        cases: [
+            t('中府穴'),
+            t('曲池穴'),
+            t('中极穴'),
+            t('神门穴'),
+            t('劳宫穴'),
+        ]
+    }, { // 左腿
+        title: '',
+        image: '',
+        cases: [
+            t('血海穴'),
+            t('阴陵泉穴'),
+            t('足三里穴'),
+            t('丰隆穴'),
+            t('三阴交血'),
+            t('足临泣穴'),
+            t('太冲穴'),
+        ]
+    },  { // 右腿
+        title: '',
+        image: '',
+        cases: [
+            t('血海穴'),
+            t('阴陵泉穴'),
+            t('足三里穴'),
+            t('丰隆穴'),
+            t('三阴交血'),
+            t('足临泣穴'),
+            t('太冲穴'),
+        ]
+    },
+]
+
+
+
+// (genderIndex == 0 ? [...caseData, girl] : caseData)"
+
+const currentCaseData = computed(()=> {
+    switch(genderIndex.value) {
+        case 0:
+            return [...caseData, girl]
+        case 1:
+            return caseData
+        case 2:
+            return acupoint
+        default: 
+            return []  
+    }
+})
 
 
 const active = ref()
@@ -402,22 +494,28 @@ const onInviteModal = ()=> {
             </div>
 
             <div v-else="genderIndex == 2" :class="['body2', genderText == '男生' ? 'body-a1' : 'body-a0']">
+
+                <div v-for="i in acupoint.length" :key="i"
+                    :class="[`point${i}`]" style="position: absolute;"  @mouseenter="onCase($event, i)"></div>
+
                 <!-- <video src="@/assets/v001.mp4" autoplay loop style="width: 100%; height: 100%;"></video> -->
             </div>
 
             <div id="modal" @mouseleave="onCase(null)">
-                <div v-for="(item, i) in (genderIndex == 0 ? [...caseData, girl] : caseData)" :key="i">
+                <div v-for="(item, i) in currentCaseData" :key="i">
                     <div v-show="active == i" class="case-modal">
-                        <div class="img-wrapper">
-                            <div class="img-content" :style="{ backgroundImage: `url(${item.image})` }"></div>
+                        <div v-if="item.title">
+                            <div class="img-wrapper">
+                                <div class="img-content" :style="{ backgroundImage: `url(${item.image})` }"></div>
+                            </div>
+
+                            <div style="font-size: 20px; font-weight: bold; margin: 10px 0 20px 0; text-align: center;">{{ item.title }}</div>
                         </div>
-
-                        <div style="font-size: 20px; font-weight: bold; margin: 10px 0 20px 0;">{{ item.title }}</div>
-
                         <div
-                            style="font-size: 14px; width: 100%; flex: 1; display: flex; flex-direction: column; justify-content: space-between; ">
+                            style="font-size: 14px; width: 100%; flex: 1; display: flex; flex-direction: column; ">
                             <div v-for="(text, index) in item.cases"
                                 :class="['list-item', itemIndex == index ? 'list-item-active' : '']"
+                                style="margin-bottom: 12px;"
                                 @click="toOnlineConsultation(text)">
                                 <div>· {{ text }}</div>
                             </div>
@@ -431,8 +529,8 @@ const onInviteModal = ()=> {
             <div class="flex align-center">
                 <img src="@/assets/images/body14.png" :width="165" alt="" style="margin-right: 30px;">
 
-                <div style="font-size: 26px;">{{ t('邀请好友获得免费') }}
-                    <span style="color: rgba(40, 86, 250, 1);">{{ t('铸造NFT') }}</span>
+                <div style="font-size: 26px;">{{ t('邀请好友获得$HAN代币和分润') }}
+                    <!-- <span style="color: rgba(40, 86, 250, 1);">{{ t('铸造NFT') }}</span> -->
                 </div>
                 <div style="font-size: 16px; color: #989AA9;"></div>
             </div>
@@ -541,9 +639,9 @@ const onInviteModal = ()=> {
     position: relative;
 }
 
-.body-a1:hover {
+/* .body-a1:hover {
     background-image: url('@/assets/images/body001a.png');
-}
+} */
 
 .body-a0 {
     background-image: url('@/assets/images/body002.png');
@@ -552,9 +650,9 @@ const onInviteModal = ()=> {
     position: relative;
 }
 
-.body-a0:hover {
+/* .body-a0:hover {
     background-image: url('@/assets/images/body002a.png');
-}
+} */
 
 #modal {
     width: 380px;
@@ -694,5 +792,54 @@ const onInviteModal = ()=> {
     top: 235px;
     left: 235px;
     cursor: pointer;
+}
+
+
+.point1 {
+    top: 5px;
+    left: 187px;
+    cursor: pointer;
+    width: 90px; 
+    height: 110px; 
+}
+
+.point2 {
+    top: 125px;
+    left: 165px;
+    cursor: pointer;
+    width: 130px; 
+    height: 300px; 
+}
+
+.point3 {
+    top: 140px;
+    left: 122px;
+    cursor: pointer;
+    width: 40px; 
+    height: 330px; 
+}
+
+.point4 {
+    top: 140px;
+    left: 300px;
+    cursor: pointer;
+    width: 40px; 
+    height: 330px; 
+}
+
+.point5 {
+    top: 430px;
+    left: 165px;
+    cursor: pointer;
+    width: 60px; 
+    height: 340px; 
+}
+
+.point6 {
+    top: 430px;
+    left: 235px;
+    cursor: pointer;
+    width: 60px; 
+    height: 340px; 
 }
 </style>

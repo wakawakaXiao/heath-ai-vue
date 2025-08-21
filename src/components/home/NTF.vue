@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import NftModal from '@/components/modal/nft-modal.vue'
 import TokenModal from '@/components/modal/token-modal.vue'
+import router from '@/router'
 import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
 
@@ -31,8 +32,14 @@ const isModalOpen = ref(false)
 const showTokenButton = ref(false) // 设置为false隐藏TOKEN按钮
 
 const onNftModal = () => {
-    isModalOpen.value = true
-    NftModalRef.value.show()
+
+    router.push({
+        path: '/forge-nft'
+    })
+
+
+    // isModalOpen.value = true
+    // NftModalRef.value.show()
 }
 
 const onTokenModal = () => {

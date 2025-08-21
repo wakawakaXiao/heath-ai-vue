@@ -2418,8 +2418,8 @@ button.cuIcon.lg {
 	opacity: 0;
 	outline: 0;
 	text-align: center;
-	-ms-transform: scale(1.185);
-	transform: scale(1.185);
+	/* -ms-transform: scale(1.185); */
+	/* transform: scale(1.185); */
 	backface-visibility: hidden;
 	perspective: 2000px;
 	background: rgba(0, 0, 0, 0.6);
