@@ -134,3 +134,27 @@ export function queryUserChatMessageList(userId, sessionId = null, limit = 20) {
 		return Promise.reject(error);
 	}
 }
+
+/**
+ * 多模态对话接口（支持图片）
+ * @param {Object} request - 请求参数，包含以下字段：
+ *   - sessionId: 会话ID
+ *   - modelName: 模型名称
+ *   - promptText: 用户输入内容
+ *   - imageUrl: 图片URL（可选）
+ *   - history: 历史对话记录
+ *   - extraParams: 额外参数
+ * @param {Function} onMessage - 消息回调函数
+ * @param {Function} onError - 错误回调函数
+ * @param {Function} onComplete - 完成回调函数
+ * @returns {Promise} 返回流式请求Promise
+ */
+export function multimodalChatStream(request, onMessage, onError, onComplete) {
+	try {
+		const requestData = buildUserRequest(request);
+		return stream(`${LLM_BASE_URL}/chat/multimodal/stream`, requestData, onMessage, onError, onComplete);
+	} catch (error) {
+		onError && onError(error);
+		return Promise.reject(error);
+	}
+}

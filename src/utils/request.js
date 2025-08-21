@@ -34,10 +34,16 @@ request.interceptors.response.use(
 	(response) => {
 		// 对响应数据做点什么
 		console.log('收到响应:', response.status, response.config.url);
+		console.log('响应数据:', response.data);
 
 		// 如果后端返回的是R对象格式，直接返回data
 		if (response.data && response.data.code !== undefined) {
 			if (response.data.code === 200) {
+				// 特殊处理：图片上传接口可能把URL放在msg字段而不是data字段
+				if (response.config.url && response.config.url.includes('/upload-image') && response.data.data === null && response.data.msg) {
+					console.log('检测到图片上传接口，URL在msg字段中:', response.data.msg);
+					return response.data.msg;
+				}
 				return response.data.data;
 			} else {
 				// 业务错误

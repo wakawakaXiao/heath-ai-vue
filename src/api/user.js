@@ -55,3 +55,21 @@ export function login(address, chain, nonce, signature, inviteCode = null) {
 export function getInvitedUsers(userId) {
 	return get(`${USER_BASE_URL}/invited-users/${userId}`);
 }
+
+/**
+ * 图片上传接口
+ * @param {File} file - 要上传的图片文件
+ * @returns {Promise<object>} 上传结果，包含图片URL
+ */
+export function uploadImage(file) {
+	// 创建FormData对象
+	const formData = new FormData();
+	formData.append('file', file);
+	
+	// 使用post方法上传文件，不设置Content-Type让浏览器自动设置
+	return post(`${USER_BASE_URL}/upload-image`, formData, {
+		headers: {
+			'Content-Type': undefined // 让浏览器自动设置multipart/form-data
+		}
+	});
+}
