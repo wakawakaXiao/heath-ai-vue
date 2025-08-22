@@ -278,10 +278,18 @@
                     <div class="invite-right">
                         <div style="color: #6DBAFF; font-size: 16px; line-height: 45px;">{{ t('已邀请好友') }}</div>
 
-                        <el-table :data="tableData" :border="false" :max-height="240" size="large" style="width: 100%">
+                        <el-table :data="invitedUsers" :border="false" :max-height="240" size="large" style="width: 100%" show-overflow-tooltip>
                             <el-table-column type="index" label="序号" width="100px" align="center"/>
-                            <el-table-column label="地址" prop="addr" align="center"/>
-                            <el-table-column label="状态" prop="status" width="140px"/>
+                            <el-table-column label="地址" prop="walletAddress" align="center">
+                                <template #default="scope">
+                                    <div>{{ scope.row.walletAddress || '--' }}</div>
+                                </template>
+                            </el-table-column>
+                            <el-table-column label="状态" prop="isMember" width="140px">
+                                <template #default="scope">
+                                    <div>{{ scope.row.isMember ? t('已加入') : t('未加入') }}</div>
+                                </template>
+                            </el-table-column>
                         </el-table>
                     </div>
                 </div>
@@ -335,6 +343,7 @@ import {useI18n} from 'vue-i18n'
 import {useUserStore} from "@/store/user";
 import {getUserActivityProgress, getUserPendingReward, registerActivity} from "@/api/activity";
 import {ElMessage} from "element-plus";
+import {getInvitedUsers} from "@/api/user";
 
 const {t} = useI18n()
 const userStore = useUserStore()
@@ -409,18 +418,7 @@ const onReceive = (index: number) => {
     }
 }
 
-const tableData = ref([
-    {
-        addr: 'sajhfdshfudsh09548709234840238',
-        status: '已激活'
-    }, {
-        addr: 'sajhfdshfudsh09548709234840238',
-        status: '已激活'
-    }, {
-        addr: 'sajhfdshfudsh09548709234840238',
-        status: '已激活'
-    },
-])
+const invitedUsers = ref<any>([])
 
 const userPendingReward = ref({
     mintableNftCount: 0,//待领取的NFT数量
@@ -443,8 +441,15 @@ const loadData = () => {
     getUserActivityProgress(userStore.userId as any).then((res: any) => {
 
     })
+    loadInvitedUsers()
 }
-
+const loadInvitedUsers = () => {
+    getInvitedUsers(userStore.userId as any).then((res: any) => {
+        if (res) {
+            invitedUsers.value = res
+        }
+    })
+}
 const canRegister = (id: any) => {
     if (userPendingReward.value && userPendingReward.value.availableActivities && userPendingReward.value.availableActivities.length > 0) {
         userPendingReward.value.availableActivities.forEach((item: any) => {
@@ -458,9 +463,6 @@ const canRegister = (id: any) => {
 }
 
 const doRegister = (id: any) => {
-    if (!canRegister(id)) {
-        ElMessage.error(t('暂无法参加该活动'))
-    }
     registerActivity({
         strategyId: id,
         userId: Number(userStore.userId),
@@ -468,10 +470,14 @@ const doRegister = (id: any) => {
         registrationChannel: 'direct',
         inviterId: Number(0)
     }).then(res => {
+        debugger
         if (res) {
             ElMessage.success(t('注册成功'))
             loadData()
         }
+    }).catch(err => {
+        debugger
+        ElMessage.error(err.message)
     })
 }
 
