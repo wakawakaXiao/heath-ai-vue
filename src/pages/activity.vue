@@ -431,6 +431,11 @@ onMounted(() => {
 })
 
 const loadData = () => {
+    // 检查用户是否已登录
+    if (!userStore.userId) {
+        return
+    }
+    
     // 查询用户待领取的奖励
     getUserPendingReward(userStore.userId as any).then((res: any) => {
         if (res) {
@@ -444,6 +449,11 @@ const loadData = () => {
     loadInvitedUsers()
 }
 const loadInvitedUsers = () => {
+    // 检查用户是否已登录
+    if (!userStore.userId) {
+        return
+    }
+    
     getInvitedUsers(userStore.userId as any).then((res: any) => {
         if (res) {
             invitedUsers.value = res
@@ -463,6 +473,12 @@ const canRegister = (id: any) => {
 }
 
 const doRegister = (id: any) => {
+    // 检查用户是否已登录
+    if (!userStore.userId) {
+        ElMessage.error(t('请先登录'))
+        return
+    }
+    
     registerActivity({
         strategyId: id,
         userId: userStore.userId,
