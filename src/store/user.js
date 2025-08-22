@@ -146,8 +146,6 @@ export const useUserStore = defineStore('user', {
             this.userId = localStorage.getItem('auth_user_id')
 		},
 
-
-
 		/**
 		 * 生成唯一的AI会话ID
 		 */
@@ -159,8 +157,6 @@ export const useUserStore = defineStore('user', {
 			console.log('生成新的AI会话ID:', sessionId)
 			return sessionId
 		},
-
-
 
 		/**
 		 * 建立通知连接
