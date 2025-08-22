@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-31 23:07:45
- * @LastEditTime: 2025-08-20 01:25:05
+ * @LastEditTime: 2025-08-21 23:09:40
  * @LastEditors: JiangYK
  * @Description: 中医板块
  * @FilePath: \ai-healthn-vue\src\pages\activity.vue
@@ -16,7 +16,7 @@
                 <div style="flex: 1; ">
                     <div style="font-size: 62px; font-weight: bold; padding-top: 140px;">
                         <div>{{ t('您的健康') }}</div>
-                        <div><span style="color: rgba(40, 86, 250, 1);">{{ t('我买单') }}</span></div>
+                        <div><span style="color: rgba(40, 86, 250, 1);">{{ t('HealthN买单') }}</span></div>
                     </div>
 
                     <div class=""

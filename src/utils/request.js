@@ -32,15 +32,11 @@ request.interceptors.request.use(
 // 响应拦截器
 request.interceptors.response.use(
 	(response) => {
-		// 对响应数据做点什么
-		console.log('收到响应:', response.status, response.config.url);
-
 		// 如果后端返回的是R对象格式，直接返回data
 		if (response.data && response.data.code !== undefined) {
 			if (response.data.code === 200) {
 				return response.data.data;
 			} else {
-				// 业务错误
 				const error = new Error(response.data.msg || '请求失败');
 				error.code = response.data.code;
 				error.data = response.data;

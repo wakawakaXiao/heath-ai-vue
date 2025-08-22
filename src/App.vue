@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-26 13:31:34
- * @LastEditTime: 2025-08-19 23:22:34
+ * @LastEditTime: 2025-08-22 00:24:54
  * @LastEditors: JiangYK
  * @Description: 
  * @FilePath: \ai-healthn-vue\src\App.vue
@@ -101,7 +101,8 @@ onMounted(() => {
     });
 
 
-    SplashModalRef.value.show()
+    // 打开引导页
+    // SplashModalRef.value.show()
 });
 </script>
 
@@ -207,8 +208,8 @@ onMounted(() => {
 
 .shortcuts {
     position: fixed;
-    right: 20px;
-    top: 40%;
+    left: 20px;
+    top: 70%;
     z-index: 999;
 }
 

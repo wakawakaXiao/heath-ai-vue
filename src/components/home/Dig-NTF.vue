@@ -1,10 +1,10 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-26 14:21:42
- * @LastEditTime: 2025-08-03 18:33:29
+ * @LastEditTime: 2025-08-21 23:45:43
  * @LastEditors: JiangYK
  * @Description: 
- * @FilePath: \health\src\components\home\Dig-NTF.vue
+ * @FilePath: \ai-healthn-vue\src\components\home\Dig-NTF.vue
  * 
 -->
 <script setup lang="ts">
@@ -70,7 +70,7 @@ const showNftModal = () => {
         </div>
 
     <!-- NFT模态框 -->
-    <NftModal ref="nftModalRef" />
+    <!-- <NftModal ref="nftModalRef" /> -->
 </template>
 
 

@@ -64,6 +64,14 @@
                                         <div v-if="chat.file.type == 'image/png'" >
                                             <img :src="chat.file.url" :height="60" alt="">
                                         </div>
+                                        
+                                        <div v-else-if="chat.file.type == 'multiple_images'" >
+                                            <div class="flex flex-wrap gap-5">
+                                                <img v-for="(img, index) in chat.images" :key="index" 
+                                                     :src="img.url" :height="60" :alt="`图片${index + 1}`" 
+                                                     style="border-radius: 4px;">
+                                            </div>
+                                        </div>
 
                                         <div v-else class="text" style="color: #FFF; font-size: 20px;">
                                             {{ chat.content }}
@@ -208,6 +216,15 @@
                                                     <!-- {{ chat.content }} -->
                                                     <img :src="chat.file.url" :height="48" alt="">
                                                 </div>
+                                                
+                                                <div v-else-if="chat.file.type == 'multiple_images'" class="text"
+                                                    style="color: #FFF; font-size: 14px;">
+                                                    <div class="flex flex-wrap gap-5">
+                                                        <img v-for="(img, index) in chat.images" :key="index" 
+                                                             :src="img.url" :height="48" :alt="`图片${index + 1}`" 
+                                                             style="border-radius: 4px;">
+                                                    </div>
+                                                </div>
 
                                                 <div v-else class="text" style="color: #FFF; font-size: 14px;">
                                                     {{ chat.content }}
@@ -217,6 +234,20 @@
                                     </div>
 
                                     <div class="chat-input">
+                                        <!-- 图片预览区域 -->
+                                        <div v-if="currentImages.length > 0" class="image-preview" style="padding: 10px 15px; border-bottom: 1px solid #333;">
+                                            <div class="flex align-center" style="margin-bottom: 10px;">
+                                                <span style="color: #A6AFD4; font-size: 12px; margin-right: 10px;">已选择 {{ currentImages.length }} 张图片：</span>
+                                                <el-button size="small" type="danger" @click="clearImages">清空图片</el-button>
+                                            </div>
+                                            <div class="flex flex-wrap gap-10">
+                                                <div v-for="(img, index) in currentImages" :key="index" class="image-item" style="position: relative;">
+                                                    <img :src="img.url" :alt="`图片${index + 1}`" style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px;">
+                                                    <el-button size="small" type="danger" circle style="position: absolute; top: -5px; right: -5px; width: 20px; height: 20px; font-size: 10px;" @click="removeImage(index)">×</el-button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
                                         <el-input v-model="words" type="textarea" :placeholder="t('输入您的问题，帮您深度解答')"
                                             resize="none" @keydown.enter.prevent="onSend"></el-input>
 
@@ -318,10 +349,15 @@
 import ai001 from '@/assets/images/ai/ai001.png'
 	import { ElMessage } from 'element-plus'
 // @ts-ignore
-import { chatStream, queryUserChatSessions, queryUserChatMessageList } from '@/api/llm.js'
+import { chatStream, multimodalChatStream, queryUserChatSessions, queryUserChatMessageList } from '@/api/llm.js'
+import { uploadImage } from '@/api/user.js'
 import router from '@/router'
 import { useUserStore } from '@/store/user.js'
 import {useI18n} from "vue-i18n";
+import { useRoute } from 'vue-router'
+import { computed, ref, watch, onMounted, nextTick } from 'vue'
+import HistoryChatModal from '@/components/modal/history-chat-modal.vue'
+import { Top, ArrowRightBold } from '@element-plus/icons-vue'
 
 const {t} = useI18n()
 const route = useRoute()
@@ -450,7 +486,8 @@ const restoreSession = async (session: any) => {
                         file: {
                             type: '',
                             url: '',
-                        }
+                        },
+                        images: []
                     })
                 }
 
@@ -464,7 +501,8 @@ const restoreSession = async (session: any) => {
                         file: {
                             type: '',
                             url: '',
-                        }
+                        },
+                        images: []
                     })
                 }
             })
@@ -484,18 +522,19 @@ const restoreSession = async (session: any) => {
         } else {
             // 如果没有历史记录，设置会话ID并显示默认消息
             userStore.aiSessionId = session.sessionId
-            chatList.value = [
-                {
-                    date: new Date().toLocaleDateString('zh-CN', { month: '2-digit', day: '2-digit' }),
-                    content: '你好，请问哪些症状呢？',
-                    status: 0,
-                    type: 0,
-                    file: {
-                        type: '',
-                        url: '',
-                    }
-                }
-            ]
+                                chatList.value = [
+                        {
+                            date: new Date().toLocaleDateString('zh-CN', { month: '2-digit', day: '2-digit' }),
+                            content: '你好，请问哪些症状呢？',
+                            status: 0,
+                            type: 0,
+                            file: {
+                                type: '',
+                                url: '',
+                            },
+                            images: []
+                        }
+                    ]
             ElMessage.success(`已切换到会话: ${session.content.substring(0, 20)}...`)
             HistoryChatVisbile.value = false
         }
@@ -582,7 +621,8 @@ const checkAndRestoreSession = () => {
                             file: {
                                 type: '',
                                 url: '',
-                            }
+                            },
+                            images: []
                         }
                     ]
                     ElMessage.success(`已切换到会话: ${data.sessionContent?.substring(0, 20) || '未知会话'}...`)
@@ -605,18 +645,19 @@ const checkAndRestoreSession = () => {
 // 清理会话ID和聊天记录
 const clearSessionAndChat = () => {
     userStore.aiSessionId = ''
-    chatList.value = [
-        {
-            date: '05-04',
-            content: '你好，请问哪些症状呢？',
-            status: 0,
-            type: 0,
-            file: {
-                type: '',
-                url: '',
-            }
-        }
-    ]
+                chatList.value = [
+                {
+                    date: '05-04',
+                    content: '你好，请问哪些症状呢？',
+                    status: 0,
+                    type: 0,
+                    file: {
+                        type: '',
+                        url: '',
+                    },
+                    images: []
+                }
+            ]
     console.log('清理会话和聊天记录')
 }
 
@@ -631,8 +672,21 @@ const toDashboard = ()=> {
 
 
 
+// 定义聊天消息的类型
+interface ChatMessage {
+    date: string;
+    content: string;
+    status: number;
+    type: number;
+    file: {
+        type: string;
+        url: string;
+    };
+    images: Array<{type: string, url: string}>;
+}
+
 const words = ref(route.query.keywords)
-const chatList = ref([
+const chatList = ref<ChatMessage[]>([
     {
         date: new Date().toLocaleDateString('zh-CN', { month: '2-digit', day: '2-digit' }),
         // content: '你好，请问哪些症状呢？',
@@ -642,7 +696,8 @@ const chatList = ref([
         file: {
             type: '',
             url: '',
-        }
+        },
+        images: [] // 添加图片数组字段
     }
 ])
 
@@ -663,16 +718,20 @@ const onSend = async (keywords?: string) => {
 
     isSending.value = true
 
-    // 添加用户消息
+    // 检查是否有图片
+    const hasImage = currentImages.value.length > 0
+
+    // 添加用户消息（包含图片）
     chatList.value.push({
         date: new Date().toLocaleDateString('zh-CN', { month: '2-digit', day: '2-digit' }),
         content: userMessage,
         status: 1,
         type: 1,
         file: {
-            type: '',
+            type: hasImage ? 'multiple_images' : '',
             url: '',
-        }
+        },
+        images: hasImage ? [...currentImages.value] : [] // 复制图片数组
     })
 
     // 清空输入框
@@ -691,7 +750,8 @@ const onSend = async (keywords?: string) => {
         file: {
             type: '',
             url: '',
-        }
+        },
+        images: []
     })
 
     // 立即滚动到底部显示AI回复占位
@@ -709,6 +769,11 @@ const onSend = async (keywords?: string) => {
             }
         };
 
+        // 如果有图片，添加图片URL数组
+        if (hasImage) {
+            request.imageUrls = currentImages.value.map(img => img.url) // 获取所有图片的URL
+        }
+
         // 只有登录用户才添加会话ID
         if (userStore.isLoggedIn && userStore.aiSessionId) {
             request.sessionId = userStore.aiSessionId
@@ -719,8 +784,11 @@ const onSend = async (keywords?: string) => {
         }
         // 未登录用户不发送sessionId
 
-        // 调用流式聊天接口
-        await chatStream(
+        // 根据是否有图片选择调用不同的接口
+        const chatFunction = hasImage ? multimodalChatStream : chatStream
+        
+        // 调用聊天接口
+        await chatFunction(
             request,
             (data: any) => {
                 // 处理流式消息 - 后端直接发送文本内容
@@ -752,6 +820,9 @@ const onSend = async (keywords?: string) => {
                 isSending.value = false
                 scrollTo()
 
+                // 清空图片列表
+                currentImages.value = []
+
                 // 如果是登录用户，更新历史会话列表
                 if (userStore.isLoggedIn) {
                     fetchUserChatSessions()
@@ -769,22 +840,74 @@ const onSend = async (keywords?: string) => {
 }
 
 
-const onFileChange = (file: any) => {
-    const type = file.raw.type
-    const url = URL.createObjectURL(file.raw!)
+// 存储当前会话的图片列表
+const currentImages = ref<Array<{type: string, url: string}>>([])
 
-    chatList.value.push({
-        date: '05-04',
-        content: words.value as string,
-        status: 1,
-        type: 1,
-        file: {
-            type: type,
-            url: url,
+// 清空所有图片
+const clearImages = () => {
+    currentImages.value = []
+}
+
+// 移除指定索引的图片
+const removeImage = (index: number) => {
+    currentImages.value.splice(index, 1)
+}
+
+const onFileChange = async (file: any) => {
+    try {
+        // 检查文件类型
+        if (!file.raw.type.startsWith('image/')) {
+            ElMessage.warning('请选择图片文件')
+            return
         }
-    })
 
-    scrollTo()
+        // 检查文件大小（限制为10MB）
+        if (file.raw.size > 10 * 1024 * 1024) {
+            ElMessage.warning('图片文件大小不能超过10MB')
+            return
+        }
+
+        // 检查图片数量限制（最多5张）
+        if (currentImages.value.length >= 5) {
+            ElMessage.warning('最多只能上传5张图片')
+            return
+        }
+
+        // 显示上传中状态
+        ElMessage.info('正在上传图片...')
+
+        // 调用图片上传接口
+        const response = await uploadImage(file.raw)
+        
+        console.log('图片上传响应:', response)
+        
+        // 处理响应数据 - request.js的响应拦截器已经处理了R对象，直接获取数据
+        if (response) {
+            // response 直接就是后端返回的数据（字符串URL）
+            const imageUrl = typeof response === 'string' ? response : (response.url || response.data || response)
+            
+            if (imageUrl && typeof imageUrl === 'string') {
+                // 添加到当前图片列表
+                currentImages.value.push({
+                    type: file.raw.type,
+                    url: imageUrl,
+                })
+                
+                // 显示图片预览（不立即添加到聊天列表）
+                ElMessage.success(`图片上传成功 (${currentImages.value.length}/5)`)
+                
+                // 滚动到底部
+                scrollTo()
+            } else {
+                throw new Error('获取图片URL失败')
+            }
+        } else {
+            throw new Error('上传响应为空')
+        }
+    } catch (error) {
+        console.error('图片上传失败:', error)
+        ElMessage.error('图片上传失败，请重试')
+    }
 }
 
 

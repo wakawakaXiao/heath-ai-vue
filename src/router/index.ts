@@ -1,7 +1,7 @@
 /*
  * @Author: JiangYK
  * @Date: 2025-07-30 21:27:41
- * @LastEditTime: 2025-08-17 22:38:07
+ * @LastEditTime: 2025-08-21 23:18:47
  * @LastEditors: JiangYK
  * @Description: 
  * @FilePath: \ai-healthn-vue\src\router\index.ts
@@ -30,6 +30,10 @@ const routes = [
         path: '/dashboard',
         name: '我的',
         component: ()=> import('@/pages/dashboard.vue')
+    }, {
+        path: '/forge-nft',
+        name: '锻造NFT',
+        component: ()=> import('@/pages/forge-nft.vue')
     }, 
 ]
 
