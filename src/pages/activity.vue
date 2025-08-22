@@ -465,7 +465,7 @@ const canRegister = (id: any) => {
 const doRegister = (id: any) => {
     registerActivity({
         strategyId: id,
-        userId: Number(userStore.userId),
+        userId: userStore.userId,
         registrationSource: 'web',
         registrationChannel: 'direct',
         inviterId: Number(0)
