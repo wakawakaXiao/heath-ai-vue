@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-31 23:07:45
- * @LastEditTime: 2025-08-20 01:25:05
+ * @LastEditTime: 2025-08-21 23:09:40
  * @LastEditors: JiangYK
  * @Description: 中医板块
  * @FilePath: \ai-healthn-vue\src\pages\activity.vue
@@ -16,7 +16,7 @@
                 <div style="flex: 1; ">
                     <div style="font-size: 62px; font-weight: bold; padding-top: 140px;">
                         <div>{{ t('您的健康') }}</div>
-                        <div><span style="color: rgba(40, 86, 250, 1);">{{ t('我买单') }}</span></div>
+                        <div><span style="color: rgba(40, 86, 250, 1);">{{ t('HealthN买单') }}</span></div>
                     </div>
 
                     <div class=""
@@ -278,10 +278,18 @@
                     <div class="invite-right">
                         <div style="color: #6DBAFF; font-size: 16px; line-height: 45px;">{{ t('已邀请好友') }}</div>
 
-                        <el-table :data="tableData" :border="false" :max-height="240" size="large" style="width: 100%">
+                        <el-table :data="invitedUsers" :border="false" :max-height="240" size="large" style="width: 100%" show-overflow-tooltip>
                             <el-table-column type="index" label="序号" width="100px" align="center"/>
-                            <el-table-column label="地址" prop="addr" align="center"/>
-                            <el-table-column label="状态" prop="status" width="140px"/>
+                            <el-table-column label="地址" prop="walletAddress" align="center">
+                                <template #default="scope">
+                                    <div>{{ scope.row.walletAddress || '--' }}</div>
+                                </template>
+                            </el-table-column>
+                            <el-table-column label="状态" prop="isMember" width="140px">
+                                <template #default="scope">
+                                    <div>{{ scope.row.isMember ? t('已加入') : t('未加入') }}</div>
+                                </template>
+                            </el-table-column>
                         </el-table>
                     </div>
                 </div>
@@ -335,6 +343,7 @@ import {useI18n} from 'vue-i18n'
 import {useUserStore} from "@/store/user";
 import {getUserActivityProgress, getUserPendingReward, registerActivity} from "@/api/activity";
 import {ElMessage} from "element-plus";
+import {getInvitedUsers} from "@/api/user";
 
 const {t} = useI18n()
 const userStore = useUserStore()
@@ -409,18 +418,7 @@ const onReceive = (index: number) => {
     }
 }
 
-const tableData = ref([
-    {
-        addr: 'sajhfdshfudsh09548709234840238',
-        status: '已激活'
-    }, {
-        addr: 'sajhfdshfudsh09548709234840238',
-        status: '已激活'
-    }, {
-        addr: 'sajhfdshfudsh09548709234840238',
-        status: '已激活'
-    },
-])
+const invitedUsers = ref<any>([])
 
 const userPendingReward = ref({
     mintableNftCount: 0,//待领取的NFT数量
@@ -433,6 +431,11 @@ onMounted(() => {
 })
 
 const loadData = () => {
+    // 检查用户是否已登录
+    if (!userStore.userId) {
+        return
+    }
+    
     // 查询用户待领取的奖励
     getUserPendingReward(userStore.userId as any).then((res: any) => {
         if (res) {
@@ -443,8 +446,20 @@ const loadData = () => {
     getUserActivityProgress(userStore.userId as any).then((res: any) => {
 
     })
+    loadInvitedUsers()
 }
-
+const loadInvitedUsers = () => {
+    // 检查用户是否已登录
+    if (!userStore.userId) {
+        return
+    }
+    
+    getInvitedUsers(userStore.userId as any).then((res: any) => {
+        if (res) {
+            invitedUsers.value = res
+        }
+    })
+}
 const canRegister = (id: any) => {
     if (userPendingReward.value && userPendingReward.value.availableActivities && userPendingReward.value.availableActivities.length > 0) {
         userPendingReward.value.availableActivities.forEach((item: any) => {
@@ -458,20 +473,27 @@ const canRegister = (id: any) => {
 }
 
 const doRegister = (id: any) => {
-    if (!canRegister(id)) {
-        ElMessage.error(t('暂无法参加该活动'))
+    // 检查用户是否已登录
+    if (!userStore.userId) {
+        ElMessage.error(t('请先登录'))
+        return
     }
+    
     registerActivity({
         strategyId: id,
-        userId: Number(userStore.userId),
+        userId: userStore.userId,
         registrationSource: 'web',
         registrationChannel: 'direct',
         inviterId: Number(0)
     }).then(res => {
+        debugger
         if (res) {
             ElMessage.success(t('注册成功'))
             loadData()
         }
+    }).catch(err => {
+        debugger
+        ElMessage.error(err.message)
     })
 }
 

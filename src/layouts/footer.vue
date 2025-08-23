@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-27 16:41:21
- * @LastEditTime: 2025-08-21 00:51:55
+ * @LastEditTime: 2025-08-21 23:47:36
  * @LastEditors: JiangYK
  * @Description:
  * @FilePath: \ai-healthn-vue\src\layouts\footer.vue
@@ -67,7 +67,7 @@ const loadData = async () => {
 
 <template>
 
-    <section style="border-top: 1px solid #999; padding-top: 50px; margin-top: 50px;">
+    <section style="border-top: 1px solid #999; padding-top: 50px;">
 
         <div v-if="isMobile" class=""
             style="width: 90%; margin: 0 auto; padding: 20px 0; box-sizing: border-box; display: flex; flex-direction: column; height: 100%;">
