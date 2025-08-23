@@ -24,7 +24,7 @@
 				<template #dropdown>
 					<el-dropdown-menu>
 						<el-dropdown-item v-for="(nav, i) in navList" :key="i" @click="onNav(nav, i)">
-							{{ $t(nav.title) }}
+							{{ t(nav.title) }}
 						</el-dropdown-item>
 					</el-dropdown-menu>
 				</template>
@@ -44,7 +44,7 @@
 			<div class=" flex align-center justify-between" style="width: 425px;">
 				<el-button v-for="(nav, i) in navList" :key="i" round
 					:class="['nav-btn', active == i ? 'button-shadow' : '']"
-					@click="onNav(nav, i)">{{ $t(nav.title) }}</el-button>
+					@click="onNav(nav, i)">{{ t(nav.title) }}</el-button>
 			</div>
 		</div>
 
@@ -121,9 +121,8 @@
 	import { SignatureUtils } from '../utils/signature.js';
 	import { queryUserNotificationList } from '../api/notification.js';
 	import LoginModal from '../components/modal/login-modal.vue';
-    import {useI18nStore} from "@/store/i18n";
+    import { useI18nStore } from "@/store/i18n";
 	import { useI18n } from 'vue-i18n';
-
 
 	const global = inject('global') as any
     const i18nStore = useI18nStore()
@@ -271,7 +270,6 @@
 
 	onMounted(() => {
 		userStore.init()
-
 		// 初始化钱包监控
 		try {
 			initWalletMonitor()
