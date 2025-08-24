@@ -64,7 +64,7 @@ async function uploadImageToIrys(umi, image, fileNamePrefix = 'image') {
 	let imageUri = image;
 	
 	// 暂时只支持 HTTP URL，base64 和 blob 需要 Irys 上传器
-	if (image && image.startsWith('http')) {
+	if (image && (image.startsWith('http') || image.startsWith('https'))) {
 		// HTTP/HTTPS URL 直接使用，无需上传
 		console.log('🌐 使用 HTTP URL 图片:', image);
 		imageUri = image;
