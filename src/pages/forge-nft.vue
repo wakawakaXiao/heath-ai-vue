@@ -3,9 +3,9 @@
  * @Date: 2025-08-02 18:17:02
  * @LastEditTime: 2025-08-22 00:57:56
  * @LastEditors: JiangYK
- * @Description: 
+ * @Description:
  * @FilePath: \ai-healthn-vue\src\pages\forge-nft.vue
- * 
+ *
 -->
 <template>
     <section style="width: 100%; height: 100%; margin-top: 80px;">
@@ -15,7 +15,7 @@
 
             <div style="font-size: 62px; font-weight: bold; width: 650px; padding-top: 0px; width: 100%;">
                 <div class="flex animation-a" style="opacity: 0">
-                    <div>{{ $t('NFT铸造') }}</div>
+                    <div>{{ t('NFT铸造') }}</div>
                     <!-- <div style="color: rgba(40, 86, 250, 1);">{{ $t('AI问诊') }}</div> -->
                     <!-- <div>, {{ $t('健康咨询') }}</div> -->
                 </div>
@@ -24,7 +24,7 @@
 
                 <div class="animation-c"
                     style="opacity: 0; color: rgba(152, 154, 169, 1); font-size: 18px; font-weight: normal; margin-bottom: 40px; width: 400px;">
-                    {{ $t('nft铸造将在Health N 用于我们官方获得一些权益并为您带来更多价值') }}
+                    {{ t('nft铸造将在Health N 用于我们官方获得一些权益并为您带来更多价值') }}
                 </div>
 
 
@@ -43,9 +43,9 @@
             <div
                 style="color: rgba(152, 154, 169, 1); font-weight: normal; line-height: 40px; margin: 120px 0 40px 0; width: 100%;">
                 <div class="btn-wrapper">
-                    <div :class="['btn-item', active == 1 ? 'btn-active' : '']" @click="switchButton(1)">{{ $t('铸造NFT') }}
+                    <div :class="['btn-item', active == 1 ? 'btn-active' : '']" @click="switchButton(1)">{{ t('铸造NFT') }}
                     </div>
-                    <div :class="['btn-item', active == 2 ? 'btn-active' : '']" @click="switchButton(2)">{{ $t('我的NFT') }}
+                    <div :class="['btn-item', active == 2 ? 'btn-active' : '']" @click="switchButton(2)">{{ t('我的NFT') }}
                     </div>
                 </div>
             </div>
@@ -58,16 +58,31 @@
                     <div
                         style="width: 354px;height: 243px;background: #5D95FF;border-radius: 10px; margin-bottom: 30px; display: flex; flex-direction: column; align-items: center;">
 
-                        <div style="flex: 1.5; display: flex; align-items: center;">
-                            <el-icon :size="68">
-                                <Picture />
-                            </el-icon>
-                        </div>
+<!--                        <div style="flex: 1.5; display: flex; align-items: center;">-->
+<!--                            <el-icon :size="68">-->
+<!--                                <Picture />-->
+<!--                            </el-icon>-->
+<!--                        </div>-->
 
-                        <div style="flex: 1;">
-                            <div style="font-size: 22px;">上传图片</div>
-                            <div style="font-size: 16px; color: #eee;">图片可被压缩</div>
-                        </div>
+<!--                        <div style="flex: 1;">-->
+<!--                            <div style="font-size: 22px;">上传图片</div>-->
+<!--                            <div style="font-size: 16px; color: #eee;">图片可被压缩</div>-->
+<!--                        </div>-->
+
+                        <el-upload
+                            style="width: 100%"
+                            drag
+                            :show-file-list="false"
+                            :http-request="onImageUpload"
+                        >
+                            <el-icon class="el-icon--upload" color="#fff">
+                                <upload-filled />
+                            </el-icon>
+                            <div class="el-upload__text">
+                                <div style="font-size: 22px;">上传图片</div>
+                                <div style="font-size: 16px; color: #eee;">图片可被压缩</div>
+                            </div>
+                        </el-upload>
                     </div>
 
                     <div>IJSDFHOSDN</div>
@@ -125,6 +140,10 @@
 import { requestCreateNFT, requestTransferNFT, requestGetTransactionStatus } from '@/utils/metaplex.js'
 import { getOperationalWalletAddress, getSystemWalletKeyPair } from '@/config/metaplex.js'
 import { ElMessage } from 'element-plus'
+import { useI18n } from "vue-i18n";
+import {uploadImage} from "@/api/user";
+
+const {t} = useI18n()
 
 const isMobile = computed(() => {
     const storeage = localStorage.getItem('isMobile') as string
@@ -169,6 +188,13 @@ const rules = ref({
     imageUrl: { required: true, message: '', trigger: 'blur' },
     attributes: { required: false, message: '', trigger: 'blur' },
 })
+
+const onImageUpload = (option:any) => {
+    console.log(option)
+    uploadImage(option.file).then(res=>{
+
+    })
+}
 
 // 处理确认按钮点击
 const handleConfirm = async () => {
@@ -304,6 +330,10 @@ const handleConfirm = async () => {
         }
         isLoading.value = false
     }
+}
+
+const submitUpload = () => {
+    //uploadRef.value!.submit()
 }
 
 defineExpose({
