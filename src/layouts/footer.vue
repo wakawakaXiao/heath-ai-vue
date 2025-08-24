@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-27 16:41:21
- * @LastEditTime: 2025-08-21 23:47:36
+ * @LastEditTime: 2025-08-24 14:24:35
  * @LastEditors: JiangYK
  * @Description:
  * @FilePath: \ai-healthn-vue\src\layouts\footer.vue
@@ -86,13 +86,13 @@ const loadData = async () => {
             style="width: 90%; margin: 0 auto; padding: 20px 0; box-sizing: border-box; display: flex; flex-direction: column; height: 100%;">
             <div style="display: flex; flex-direction: column; flex: 1;">
 
-                <div style=" display: flex; color: #FFF; margin-bottom: 60px;">
+                <div style=" display: flex; align-items: center; color: #FFF; margin-bottom: 60px;">
                     <div style="display: flex; margin-right: 40px;">
-                        <img :src="logo" :width="80" :height="28" alt="">
-                        <div style="margin-left: 4px; font-size: 28px;">HEALTH N</div>
+                        <img :src="logo" :height="48" alt="">
+                        <!-- <div style="margin-left: 4px; font-size: 28px;">HEALTH N</div> -->
                     </div>
 
-                    <div style="display: flex; font-size: 16px;">
+                    <div style="display: flex; font-size: 24px;">
                         <div>{{ t('智能') }}</div>
                         <div style="color: rgba(40, 86, 250, 1);">{{t('AI问诊')}}}</div>
                         <div>，{{t('健康咨询触手可及')}}。</div>

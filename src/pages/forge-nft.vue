@@ -1,30 +1,138 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-08-02 18:17:02
- * @LastEditTime: 2025-08-22 00:57:56
+ * @LastEditTime: 2025-08-24 15:06:48
  * @LastEditors: JiangYK
- * @Description:
+ * @Description: 
  * @FilePath: \ai-healthn-vue\src\pages\forge-nft.vue
- *
+ * 
 -->
 <template>
     <section style="width: 100%; height: 100%; margin-top: 80px;">
 
-        <div class=" flex flex-direction text-white"
+        <div v-if="isMobile" class=" flex flex-direction text-white"
+            style="width: 90%; height: 100%; margin: 0 auto; padding: 40px 0; box-sizing: border-box; position: relative;">
+
+            <div style="font-size: 74px; font-weight: bold; width: 650px; padding-top: 0px; width: 100%; display: flex; flex-direction: column; align-items: center;">
+                <div class="flex animation-a" style="opacity: 0">
+                    <div>{{ $t('NFT铸造') }}</div>
+                </div>
+
+                <div class="animation-c"
+                    style="opacity: 0; text-align: center; color: rgba(152, 154, 169, 1); font-size: 24px; font-weight: normal; margin-bottom: 40px; width: 400px;">
+                    {{ $t('nft铸造将在Health N 用于我们官方获得一些权益并为您带来更多价值') }}
+                </div>
+
+
+                <div class="cost" style="width: 60%; height: 120px; background-size: 100% 100%;">
+                    <div style="font-size: 28px; color: #6AB9FF; flex-shrink: 0;">拥有NFT:</div>
+                    <div style="flex: 1; display: flex;align-items: center; justify-content: center;">
+                        <span style="font-size: 72px;">12</span>
+                        <span style="font-size: 20px; padding-top: 20px;">(个)</span>
+                    </div>
+                </div>
+
+                <!-- <img src="@/assets/images/forge/bg002.png"  alt="" style="height: 415px; position: absolute; top: 0; right: 0;"> -->
+            </div>
+
+
+            <div
+                style="color: rgba(152, 154, 169, 1); font-weight: normal; line-height: 40px; margin-top: 20px; width: 100%;">
+                <div class="btn-wrapper" style="height: auto;">
+                    <div :class="['btn-item', active == 1 ? 'btn-active' : '']" style="font-size: 24px; padding: 10px 0;" @click="switchButton(1)">{{ $t('铸造NFT') }}
+                    </div>
+                    <div :class="['btn-item', active == 2 ? 'btn-active' : '']" style="font-size: 24px; padding: 10px 0;" @click="switchButton(2)">{{ $t('我的NFT') }}
+                    </div>
+                </div>
+            </div>
+
+            
+            <div style="width: 100%; height: auto; color: #FFF; display: flex; flex-direction: column; margin: 0 auto; padding-bottom: 140px;">
+
+                <div
+                    style="width: 100%; height: 100%; background-color: #3666C0; display: flex; align-items: center; padding: 20px; box-sizing: border-box; margin-bottom: 30px;">
+
+
+                    <div style="margin-right: 30px;">
+                        <div
+                            style="width: 180px;height: 180px;background: #5D95FF;border-radius: 10px; margin-bottom: 30px; display: flex; flex-direction: column; align-items: center;">
+                    
+                            <div style="flex: 1.5; display: flex; align-items: center;">
+                                <el-icon :size="68">
+                                    <Picture />
+                                </el-icon>
+                            </div>
+
+                            <div style="flex: 1;">
+                                <div style="font-size: 22px;">上传图片</div>
+                                <div style="font-size: 16px; color: #eee;">图片可被压缩</div>
+                            </div>
+                        </div>
+
+                        <div style="text-align: center; font-size: 24px;">IJSDFHOSDN</div> 
+                    </div>
+
+
+                    <div style="flex: 1; height: 100%;">
+                        <div style="font-size: 24px; margin-bottom: 30px; color: #eee;">NFT名称</div>
+
+                        <div style="font-size: 20px; line-height: 24px;">
+                            描述文案描述文案描述文案描述文案描述文案描述文案描述文案描述文案描述文案描述文案描述文案描述文案描述文案描述文案描述文案描述文案
+                        </div>
+                    </div>
+                </div>
+
+
+                <div style="width: 100%;">
+                    <div
+                        style="width: 100%; height: auto; background-color: #3666C0; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-around;">
+                        <div style="font-size: 24px; margin-bottom: 30px;">您将获得</div>
+
+                        <div
+                            style="width: 100%; height: 74px; background-color: #0D3E71; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; box-sizing: border-box; margin-bottom: 50px;">
+                            <div style="font-size: 20px;">预估gas费用</div>
+                            <div style="font-size: 36px;">$0.09
+                                <span style="font-size: 14px;">scl</span>
+                            </div>
+
+                            <el-button
+                                style="width: 168px; height: 40px; background-color: #5D95FF; color: #FFF; font-size: 18px; border: none;">
+                                减免gas费用
+                            </el-button>
+                        </div>
+
+                        <div>
+                            <el-button
+                                style="width: 100%; height: 60px; background-image: linear-gradient( 180deg, #029AFF 0%, #0B3CFF 100%);; color: #FFF; font-size: 26px; border-radius: 30px; border: none;"
+                                @click="visible = false">
+                                立即铸造
+                            </el-button>
+                        </div>
+                    </div>
+
+                    <div
+                        style="width: 100%; height: 153px; background-color: #3666C0; font-size: 20px; padding: 20px; box-sizing: border-box;">
+                        <div style="font-size: 24px;">说明</div>
+                        <ol>
+                            <li>说明文案说明文案说明文案说明文案说明</li>
+                            <li>说明文案说明文案说明文案说明文案说明</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div v-else class=" flex flex-direction text-white"
             style="width: 1300px; height: 100%; margin: 0 auto; padding: 40px 0; box-sizing: border-box; position: relative;">
 
             <div style="font-size: 62px; font-weight: bold; width: 650px; padding-top: 0px; width: 100%;">
                 <div class="flex animation-a" style="opacity: 0">
-                    <div>{{ t('NFT铸造') }}</div>
-                    <!-- <div style="color: rgba(40, 86, 250, 1);">{{ $t('AI问诊') }}</div> -->
-                    <!-- <div>, {{ $t('健康咨询') }}</div> -->
+                    <div>{{ $t('NFT铸造') }}</div>
                 </div>
-
-                <!-- <div class="animation-b" style="margin-bottom: 20px; opacity: 0">{{ $t('触手可及') }}</div> -->
 
                 <div class="animation-c"
                     style="opacity: 0; color: rgba(152, 154, 169, 1); font-size: 18px; font-weight: normal; margin-bottom: 40px; width: 400px;">
-                    {{ t('nft铸造将在Health N 用于我们官方获得一些权益并为您带来更多价值') }}
+                    {{ $t('nft铸造将在Health N 用于我们官方获得一些权益并为您带来更多价值') }}
                 </div>
 
 
@@ -43,9 +151,9 @@
             <div
                 style="color: rgba(152, 154, 169, 1); font-weight: normal; line-height: 40px; margin: 120px 0 40px 0; width: 100%;">
                 <div class="btn-wrapper">
-                    <div :class="['btn-item', active == 1 ? 'btn-active' : '']" @click="switchButton(1)">{{ t('铸造NFT') }}
+                    <div :class="['btn-item', active == 1 ? 'btn-active' : '']" @click="switchButton(1)">{{ $t('铸造NFT') }}
                     </div>
-                    <div :class="['btn-item', active == 2 ? 'btn-active' : '']" @click="switchButton(2)">{{ t('我的NFT') }}
+                    <div :class="['btn-item', active == 2 ? 'btn-active' : '']" @click="switchButton(2)">{{ $t('我的NFT') }}
                     </div>
                 </div>
             </div>
@@ -58,31 +166,16 @@
                     <div
                         style="width: 354px;height: 243px;background: #5D95FF;border-radius: 10px; margin-bottom: 30px; display: flex; flex-direction: column; align-items: center;">
 
-<!--                        <div style="flex: 1.5; display: flex; align-items: center;">-->
-<!--                            <el-icon :size="68">-->
-<!--                                <Picture />-->
-<!--                            </el-icon>-->
-<!--                        </div>-->
-
-<!--                        <div style="flex: 1;">-->
-<!--                            <div style="font-size: 22px;">上传图片</div>-->
-<!--                            <div style="font-size: 16px; color: #eee;">图片可被压缩</div>-->
-<!--                        </div>-->
-
-                        <el-upload
-                            style="width: 100%"
-                            drag
-                            :show-file-list="false"
-                            :http-request="onImageUpload"
-                        >
-                            <el-icon class="el-icon--upload" color="#fff">
-                                <upload-filled />
+                        <div style="flex: 1.5; display: flex; align-items: center;">
+                            <el-icon :size="68">
+                                <Picture />
                             </el-icon>
-                            <div class="el-upload__text">
-                                <div style="font-size: 22px;">上传图片</div>
-                                <div style="font-size: 16px; color: #eee;">图片可被压缩</div>
-                            </div>
-                        </el-upload>
+                        </div>
+
+                        <div style="flex: 1;">
+                            <div style="font-size: 22px;">上传图片</div>
+                            <div style="font-size: 16px; color: #eee;">图片可被压缩</div>
+                        </div>
                     </div>
 
                     <div>IJSDFHOSDN</div>
@@ -140,10 +233,6 @@
 import { requestCreateNFT, requestTransferNFT, requestGetTransactionStatus } from '@/utils/metaplex.js'
 import { getOperationalWalletAddress, getSystemWalletKeyPair } from '@/config/metaplex.js'
 import { ElMessage } from 'element-plus'
-import { useI18n } from "vue-i18n";
-import {uploadImage} from "@/api/user";
-
-const {t} = useI18n()
 
 const isMobile = computed(() => {
     const storeage = localStorage.getItem('isMobile') as string
@@ -188,13 +277,6 @@ const rules = ref({
     imageUrl: { required: true, message: '', trigger: 'blur' },
     attributes: { required: false, message: '', trigger: 'blur' },
 })
-
-const onImageUpload = (option:any) => {
-    console.log(option)
-    uploadImage(option.file).then(res=>{
-
-    })
-}
 
 // 处理确认按钮点击
 const handleConfirm = async () => {
@@ -330,10 +412,6 @@ const handleConfirm = async () => {
         }
         isLoading.value = false
     }
-}
-
-const submitUpload = () => {
-    //uploadRef.value!.submit()
 }
 
 defineExpose({
