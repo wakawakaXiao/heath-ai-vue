@@ -39,18 +39,31 @@ const isMobile = computed(() => {
     return JSON.parse(storeage)?.value
 })
 
+// 挂载时加载数据
 onMounted(() => {
     loadData()
 })
 
+/**
+ * 加载数据
+ */
 const loadData = async () => {
     const pres = await getCMSSections({code:'footer',pageId:1});
     const subRes = await getCMSSections({parentId:pres.rows[0].id});
     const subs = subRes.rows;
+    // 排序
+    subs.sort((a:any,b:any)=>{
+        return a.sortOrder - b.sortOrder;
+    })
     let vs:any = []
     for (let i = 0; i < subs.length; i++) {
         const element = subs[i];
         const res = await getCMSContents({sectionId:element.id});
+        let contents = res.rows;
+        // 排序
+        contents.sort((a:any,b:any)=>{
+            return a.sortOrder - b.sortOrder;
+        })
         vs.push({
             title: element.title,
             contents: res.rows
