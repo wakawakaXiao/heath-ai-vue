@@ -3,9 +3,9 @@
  * @Date: 2025-08-02 18:17:02
  * @LastEditTime: 2025-08-11 21:27:25
  * @LastEditors: JiangYK
- * @Description: 
+ * @Description:
  * @FilePath: \ai-healthn-vue\src\components\modal\vip-modal.vue
- * 
+ *
 -->
 <template>
     <section>
@@ -18,13 +18,13 @@
 
 				<div class="" style="padding: 0 50px 0 50px;">
 					<div class="b-title b-title--style" style="margin-bottom: 30px;">
-                        开通会员解锁，更多功能
+                        {{ t('开通会员解锁，更多功能') }}
                     </div>
 
                     <el-row style="margin-bottom: 50px;">
                         <el-col v-for="i in 3" :span="24" style="margin-bottom: 20px;">
                             <div class="b-card" style="">
-                                <div class="b-title--style" style="font-size: 24px;">特色</div>
+                                <div class="b-title--style" style="font-size: 24px;">{{t('特色')}}</div>
 
                                 <div style="font-size: 28px; color: #FFF;">每日站内健康保养推送</div>
 
@@ -34,7 +34,7 @@
                     </el-row>
 
                     <div class="flex align-center" style="width: 100%; margin-bottom: 50px;">
-                        <div style="font-size: 32px; margin-right: 20px;">开通会员</div>
+                        <div style="font-size: 32px; margin-right: 20px;">{{t('开通会员')}}</div>
 
                         <div style="font-size: 60px; color: #FF9A67; font-weight: bold;">100</div>
 
@@ -43,39 +43,38 @@
 
 
                     <div class="flex justify-center" style="width: 100%; padding-bottom: 30px;">
-                        <el-button class="b-btn" size="large" style="width: 75%; height: 72px; border-radius: 50px; font-size: 28px;" @click="handleConfirmVip">
-                            确定开通
+                        <el-button class="b-btn" size="large" style="width: 75%; height: 72px; border-radius: 50px; font-size: 28px;"
+                                   @click="handleConfirmVip">
+                            {{ t('确定开通') }}
                         </el-button>
                     </div>
 				</div>
 			</div>
 		</div>
 
-        
+
         <el-dialog v-else v-model="visible" :before-close="hide">
 
             <div class="flex flex-direction align-center justify-between" style="">
 
-                <div class="b-title b-title--style" style="margin-bottom: 50px;">开通会员解锁，更多功能</div>
+                <div class="b-title b-title--style" style="margin-bottom: 50px;">{{ t('开通会员解锁，更多功能') }}</div>
 
 
                 <el-row :gutter="30" style="margin-bottom: 50px;">
-                    <el-col v-for="i in 3" :span="8">
-                        <div class="b-card" style="">
-                            <div class="b-title--style" style="font-size: 14px;">特色</div>
-
-                            <div style="font-size: 18; color: #FFF;">每日站内健康保养推送</div>
-
-                            <div style="font-size: 12px; color: #989AA9;">一点详细描述一行或者两行一点详细描述一行或者两行，</div>
+                    <el-col v-for="(item,index) in vipPackages" :span="8">
+                        <div class="b-card" style="" @click="selectPackage(item)">
+                            <div class="b-title--style" style="font-size: 14px;">{{t('特色')}}</div>
+                            <div style="font-size: 18px; color: #FFF;">{{getLanguage(item.data.title)}}</div>
+                            <div style="font-size: 12px; color: #989AA9;">{{getLanguage(item.data.desc)}}</div>
                         </div>
                     </el-col>
                 </el-row>
 
 
                 <div class="flex align-center" style="width: 100%; margin-bottom: 50px;">
-                    <div style="font-size: 16px; margin-right: 20px;">开通会员</div>
+                    <div style="font-size: 16px; margin-right: 20px;">{{t('开通会员')}}</div>
 
-                    <div style="font-size: 40px; color: #FF9A67; font-weight: bold;">100</div>
+                    <div style="font-size: 40px; color: #FF9A67; font-weight: bold;">{{ selectVip.price }}</div>
 
                     <div style="font-size: 14px; color: #989AA9; margin-left: 8px;">HN币</div>
                 </div>
@@ -84,7 +83,7 @@
             <template #footer>
                 <div class="flex justify-center" style="width: 100%;">
                     <el-button class="b-btn" round size="large" style="width: 300px;" @click="handleConfirmVip">
-                        确定开通
+                        {{ t('确定开通') }}
                     </el-button>
                 </div>
             </template>
@@ -98,7 +97,12 @@
 
 <script setup lang="ts">
 import { openWalletPay } from '@/utils/reown.js'
-
+import {getMembershipPackages, purchaseMembership} from "@/api/user";
+import {useUserStore} from "@/store/user";
+import {useI18nStore} from "@/store/i18n";
+import {useI18n} from "vue-i18n";
+import {nextTick, watch} from "vue";
+const userStore = useUserStore()
 const isMobile = computed(() => {
     const storeage = localStorage.getItem('isMobile') as string
     return JSON.parse(storeage)?.value
@@ -108,16 +112,21 @@ const QrModalRef = ref()
 const openQrModal = ()=> {
     QrModalRef.value.show()
 }
+const i18nStore = useI18nStore()
+const { t } = useI18n()
 
-
-
-
-
-
+// 监听语言切换
+watch(() => i18nStore.locale, (newValue) => {
+    //刷新组件
+    nextTick(() => {
+        loadData()
+    })
+})
 const visible = ref(false)
 
 const show = () => {
     visible.value = true
+    loadData()
 }
 
 const hide = () => {
@@ -126,8 +135,14 @@ const hide = () => {
 
 // 处理确定开通按钮点击
 const handleConfirmVip = async () => {
+    purchaseMembership({
+        userId: userStore.userId,
+        packageId: selectVip.value.id,
+        paymentMethod: "et dolore"
+    }).then(res=>{
+        QrModalRef.value.show()
+    })
 
-    QrModalRef.value.show()
     return
 
 	// 先不打开Reown对话框
@@ -138,7 +153,47 @@ const handleConfirmVip = async () => {
     //     console.error('❌ 打开钱包支付失败:', error)
     // }
 }
+const vipPackages = ref<any>([])
+const loadData = ()=>{
+    getMembershipPackages(userStore.userId).then(res=>{
+        let datas = res
+        datas.map(item=>{
+            item.data = JSON.parse(item.description)
+        })
+        vipPackages.value = datas
+        if (datas.length>0){
+            selectVip.value = datas[0]
+        }
+    })
+}
+const selectVip = ref<any>({})
+const selectPackage = (item:any)=>{
+    selectVip.value = item
+}
+const buyVIP = ()=>{
 
+}
+onMounted(()=>{
+
+})
+const getLanguage = (data:any)=>{
+    let v = ""
+    let lang = i18nStore.locale
+    switch (lang) {
+        case "en_US":
+            v = data.en_US
+            break;
+        case "zh_CN":
+            v = data.zh_CN
+            break;
+        case "zh_TW":
+            v = data.zh_TW
+            break;
+        default:
+            break;
+    }
+    return v
+}
 defineExpose({
     show, hide
 })
@@ -159,7 +214,7 @@ defineExpose({
 }
 
 .b-card {
-    width: 100%; 
+    width: 100%;
     height: 182px;
     border: 1px solid rgba(255, 183, 147, 0.1);
     box-shadow: 0px 1px 0px 0px rgba(255, 151, 98, 1) inset;

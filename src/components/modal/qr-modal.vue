@@ -3,9 +3,9 @@
  * @Date: 2025-08-02 18:17:02
  * @LastEditTime: 2025-08-11 21:30:26
  * @LastEditors: JiangYK
- * @Description: 
+ * @Description:
  * @FilePath: \ai-healthn-vue\src\components\modal\qr-modal.vue
- * 
+ *
 -->
 <template>
     <section>
@@ -17,7 +17,7 @@
 
                 <!-- 二维码 -->
                 <div style="width: 144px; height: 144px; background-color: #FFF; border-radius: 10px;">
-                    
+                    <img src="@/assets/images/dashboard/wallet.png" width="100%">
                 </div>
 
                 <div style="font-size: 18px; font-weight: bold; margin-top: 30px;">您的 Solana Devent 地址</div>
@@ -28,7 +28,7 @@
                     </div>
                     <el-button size="large" style="width: 100%;">复制</el-button>
                 </div>
-                
+
                 <div style="margin-top: 10px; display: flex; align-items: center;">
                     <div style="color: #777;">此地址只能用于接收兼容的代币。</div>
                     <el-button type="text">了解详情</el-button>
