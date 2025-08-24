@@ -75,7 +75,9 @@ if (savedLocale) {
 // 初始化用户状态
 const userStore = useUserStore();
 userStore.init();
-
+import 'animate.css';
+import WOW from 'wow.js';
+new WOW().init(); // 初始化 WOW.js
 app.mount("#app");
 
 // createApp(App).mount('#app')
