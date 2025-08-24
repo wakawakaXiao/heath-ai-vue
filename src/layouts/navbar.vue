@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-26 14:07:16
- * @LastEditTime: 2025-08-19 19:46:22
+ * @LastEditTime: 2025-08-24 10:14:00
  * @LastEditors: JiangYK
  * @Description:
  * @FilePath: \ai-healthn-vue\src\layouts\navbar.vue
@@ -473,6 +473,15 @@
 			return timeString;
 		}
 	};
+
+
+	const setActive = (path: string) => {
+		active.value = navList.value.findIndex(nav => nav.path == path)
+	}
+
+	defineExpose({
+		setActive
+	})
 </script>
 
 <style lang="css" scoped>
