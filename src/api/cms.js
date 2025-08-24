@@ -15,7 +15,10 @@ export function getCMSSections(query){
     const locale = useI18nStore();
     const req = {
         ...query,
-        lang: locale.locale
+        lang: locale.locale,
+        visible: 0,
+        orderByColumn:'sortOrder',
+        isAsc:'ascending'
     }
     return post(`${CMS_BASE_URL}/sections`,req)
 }
@@ -44,7 +47,10 @@ export function getCMSContents(query){
     const locale = useI18nStore();
     const req = {
         ...query,
-        lang: locale.locale
+        lang: locale.locale,
+        status: 'published',
+        orderByColumn:'sortOrder',
+        isAsc:'ascending'
     }
     return post(`${CMS_BASE_URL}/contents`,req)
 }
