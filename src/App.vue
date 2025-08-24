@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-26 13:31:34
- * @LastEditTime: 2025-08-24 10:12:39
+ * @LastEditTime: 2025-08-24 13:40:06
  * @LastEditors: JiangYK
  * @Description: 
  * @FilePath: \ai-healthn-vue\src\App.vue
@@ -124,7 +124,7 @@ router.beforeEach((to)=> {
                     <router-view />
 
                     <!-- 悬浮框 -->
-                    <div class="shortcuts">
+                    <div v-if="!isMobile" class="shortcuts">
                         <div class="shortcuts-item" @click="router.push('/ai')">
                             <img
                                 src="@/assets/images/shortcuts001.png"
