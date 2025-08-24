@@ -10,7 +10,7 @@
 <template>
     <section>
 
-        <div :class="['cu-modal', visible ? 'show' : '']" style="width: 100%; margin: 0 auto;">
+        <!--<div :class="['cu-modal', visible ? 'show' : '']" style="width: 100%; margin: 0 auto;">
             <div class="cu-dialog" style="background-color: transparent; width: 100%;">
 
                 <div style="width: 1300px; height: 540px; color: #FFF; display: flex; margin: 0 auto;">
@@ -70,9 +70,9 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </div>-->
 
-        <!-- <el-dialog v-model="visible" title="锻造NFT" width="620px" body-class="bodyCls" :before-close="hide" @close="hide">
+        <el-dialog v-model="visible" title="锻造NFT" width="620px" body-class="bodyCls" :before-close="hide" @close="hide">
 
             <div style="padding: 20px 30px 20px 0; height: auto; overflow: auto;">
                 <el-form :model="formData" :rules="rules" size="large" label-width="140px" label-position="top" style="width: 100%">
@@ -122,7 +122,7 @@
                     </el-button>
                 </div>
             </template>
-</el-dialog> -->
+</el-dialog>
     </section>
 </template>
 
@@ -141,6 +141,7 @@ const visible = ref(false)
 const isLoading = ref(false)
 
 const show = () => {
+    debugger
     visible.value = true
 }
 

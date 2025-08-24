@@ -106,15 +106,16 @@ const isMobile = computed(() => {
 
 
 const active = ref(0)
-const sectors = ref([
+//男性健康、中医传统医学、健康体态百科
+const sectors = computed(()=>[
     {
-        title: t('3D健康档案'),
+        title: t('男性健康'),
         conponent: '',
     }, {
-        title: t('3D人体百科'),
+        title: t('中医传统医学'),
         conponent: '',
     }, {
-        title: t('体态评估'),
+        title: t('健康体态百科'),
         conponent: '',
     },
 ])

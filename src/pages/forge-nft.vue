@@ -54,9 +54,11 @@
 
 
                     <div style="margin-right: 30px;">
-                        <div
-                            style="width: 180px;height: 180px;background: #5D95FF;border-radius: 10px; margin-bottom: 30px; display: flex; flex-direction: column; align-items: center;">
-
+                        <div class="upload-view"
+                             @click="uploadImageClick"
+                             style="width: 180px;height: 180px;background: #5D95FF;border-radius: 10px; margin-bottom: 30px; display: flex; flex-direction: column; align-items: center;">
+                            <input type="file" id="file" ref="inputFileRef" style="display: none;" accept="image/*"
+                                   @change="handleImageChange">
                             <div style="flex: 1.5; display: flex; align-items: center;">
                                 <el-icon :size="68">
                                     <Picture />
@@ -163,15 +165,16 @@
                 <div
                     style="width: 396px; height: 100%; background-color: #3666C0; display: flex; flex-direction: column; align-items: center; padding: 30px; box-sizing: border-box;">
 
-                    <div
-                        style="width: 354px;height: 243px;background: #5D95FF;border-radius: 10px; margin-bottom: 30px; display: flex; flex-direction: column; align-items: center;">
-
+                    <div class="upload-view"
+                         @click="uploadImageClick"
+                         style="width: 354px;height: 243px;background: #5D95FF;border-radius: 10px; margin-bottom: 30px; display: flex; flex-direction: column; align-items: center;">
+                        <input type="file" id="file" ref="inputFileRef" style="display: none;" accept="image/*"
+                               @change="handleImageChange">
                         <div style="flex: 1.5; display: flex; align-items: center;">
                             <el-icon :size="68">
                                 <Picture />
                             </el-icon>
                         </div>
-
                         <div style="flex: 1;">
                             <div style="font-size: 22px;">上传图片</div>
                             <div style="font-size: 16px; color: #eee;">图片可被压缩</div>
@@ -179,10 +182,12 @@
                     </div>
 
                     <div>IJSDFHOSDN</div>
-                    <div style="font-size: 14px; margin-bottom: 30px; color: #eee;">NFT名称</div>
+                    <div style="font-size: 14px; margin-bottom: 30px; color: #eee;">
+                        {{nftName || 'NFT名称'}}
+                    </div>
 
                     <div style="font-size: 14px; line-height: 24px;">
-                        描述文案描述文案描述文案描述文案描述文案描述文案描述文案描述文案描述文案描述文案描述文案描述文案描述文案描述文案描述文案描述文案
+                        {{nftDescription||'NFT描述'}}
                     </div>
                 </div>
 
@@ -191,9 +196,7 @@
                     <div
                         style="width: 849px; height: 367px; background-color: #3666C0; margin-bottom: 20px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-around;">
                         <div style="font-size: 28px;">您将获得</div>
-
-                        <div
-                            style="width: 100%; height: 74px; background-color: #0D3E71; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; box-sizing: border-box;">
+                        <div class="nft-input">
                             <div style="font-size: 20px;">预估gas费用</div>
                             <div style="font-size: 36px;">$0.09
                                 <span style="font-size: 14px;">scl</span>
@@ -205,10 +208,19 @@
                             </el-button>
                         </div>
 
+                        <div class="nft-input">
+                            <span>名称:</span>
+                            <el-input v-model="nftName" placeholder="请输入NFT名称"></el-input>
+                        </div>
+                        <div class="nft-input">
+                            <span>名称:</span>
+                            <el-input v-model="nftDescription" placeholder="请输入NFT描述"></el-input>
+                        </div>
+
                         <div>
                             <el-button
                                 style="width: 100%; height: 60px; background-image: linear-gradient( 180deg, #029AFF 0%, #0B3CFF 100%);; color: #FFF; font-size: 26px; border-radius: 30px; border: none;"
-                                @click="visible = false">
+                                @click="onSubmit">
                                 立即铸造
                             </el-button>
                         </div>
@@ -226,6 +238,7 @@
             </div>
         </div>
     </section>
+    <nft-modal ref="nftModel"></nft-modal>
 </template>
 
 <script setup lang="ts">
@@ -234,22 +247,20 @@ import { requestCreateNFT, requestTransferNFT, requestGetTransactionStatus } fro
 import { getOperationalWalletAddress, getSystemWalletKeyPair } from '@/config/metaplex.js'
 import { ElMessage } from 'element-plus'
 import {useI18n} from "vue-i18n";
+import {uploadImage} from "@/api/user";
 
 const {t} = useI18n()
-
+const nftModel = ref<any>(null);
 const isMobile = computed(() => {
     const storeage = localStorage.getItem('isMobile') as string
     return JSON.parse(storeage)?.value
 })
-
-
+const inputFileRef = ref<HTMLElement | null>(null)
 
 const active = ref(1)
 const switchButton = (index: number) => {
     active.value = index
 }
-
-
 
 const visible = ref(false)
 const isLoading = ref(false)
@@ -267,12 +278,12 @@ const hide = () => {
     emit('close')
 }
 
-const formData = reactive({
-    name: 'HealthN AI 诊断报告',
-    description: '基于人工智能的健康诊断报告 NFT，记录您的健康数据和诊断结果',
-    imageUrl: 'https://images.pexels.com/photos/7567436/pexels-photo-7567436.jpeg',
-    attributes: '',
-})
+// const formData = reactive({
+//     name: 'HealthN AI 诊断报告',
+//     description: '基于人工智能的健康诊断报告 NFT，记录您的健康数据和诊断结果',
+//     imageUrl: 'https://images.pexels.com/photos/7567436/pexels-photo-7567436.jpeg',
+//     attributes: '',
+// })
 
 const rules = ref({
     name: { required: true, message: '', trigger: 'blur' },
@@ -281,13 +292,25 @@ const rules = ref({
     attributes: { required: false, message: '', trigger: 'blur' },
 })
 
+const uploadImageClick = () => {
+    inputFileRef.value?.click()
+}
+const nftImageUrl = ref('')
+const nftName = ref('')
+const nftDescription = ref('')
+
+const handleImageChange = (e: any) => {
+    let img = e.target.files[0]
+    uploadImage(img).then(res => {
+        nftImageUrl.value = res
+    })
+}
+
 // 处理确认按钮点击
 const handleConfirm = async () => {
     let timeoutId: NodeJS.Timeout | null = null
-
     try {
         isLoading.value = true
-
         // 设置超时保护
         const timeoutPromise = new Promise((_, reject) => {
             timeoutId = setTimeout(() => {
@@ -416,7 +439,11 @@ const handleConfirm = async () => {
         isLoading.value = false
     }
 }
-
+const onSubmit = ()=>{
+    // debugger
+    // nftModel.value.show();
+    handleConfirm()
+}
 defineExpose({
     show, hide
 })
@@ -462,7 +489,24 @@ defineExpose({
     color: #FFF;
     border-radius: 50px;
 }
-
+.nft-input{
+    width: 100%;
+    height: 74px;
+    background-color: #0D3E71;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+.nft-input span{
+    width: 120px;
+    font-size: 16px;
+}
+.nft-input input{
+    flex: 1;
+}
 ::v-deep(.el-dialog) {
     background-color: #111120;
     border-radius: 25px;
