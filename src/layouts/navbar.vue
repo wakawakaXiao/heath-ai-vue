@@ -12,7 +12,6 @@
 
 		<div class="flex align-center">
 			<img :src="Logo" alt="" :height="32" class="margin-right-xs">
-			<!-- <span class="text-bold" style="font-size: 24px;">HEALTH N</span> -->
 		</div>
 
 		<div>
@@ -23,9 +22,16 @@
 
 				<template #dropdown>
 					<el-dropdown-menu>
-						<el-dropdown-item v-for="(nav, i) in navList" :key="i" @click="onNav(nav, i)">
-							{{ t(nav.title) }}
-						</el-dropdown-item>
+						<div v-for="(nav, i) in navList" :key="i" @click="onNav(nav, i)">
+							<div style="display: flex; flex-direction: column;"  v-if="nav.childs&&nav.childs.length" >
+								<el-dropdown-item v-for="(child, i) in nav.childs" :key="i" @click="onNav(child, i)">
+									<span>{{ t(child.title) }}</span>
+								</el-dropdown-item>
+							</div>
+							<el-dropdown-item v-else>
+								<span>{{ t(nav.title) }}</span>
+							</el-dropdown-item>
+						</div>
 					</el-dropdown-menu>
 				</template>
 			</el-dropdown>
@@ -41,10 +47,31 @@
 		</div>
 
 		<div class="flex-sub flex justify-center">
-			<div class=" flex align-center justify-between" style="width: 425px;">
-				<el-button v-for="(nav, i) in navList" :key="i" round
-					:class="['nav-btn', active == i ? 'button-shadow' : '']"
-					@click="onNav(nav, i)">{{ t(nav.title) }}</el-button>
+			<div class=" flex align-center justify-between" style="width: 600px;">
+				<div v-for="(nav, i) in navList" :key="i" style="font-size: 14px;">
+					<div class="" v-if="nav.childs&&nav.childs.length">
+						<el-dropdown style="margin-right: 30px;">
+							<div :class="['navs-btn', active == i ? 'active' : '']">
+								<span style="margin-right: 4px;">{{ t(nav.title) }}</span>
+								<el-icon :size="16">
+									<arrow-down />
+								</el-icon>
+							</div>
+							<template #dropdown>
+								<el-dropdown-menu>
+									<el-dropdown-item v-for="(item, i) in nav.childs" :key="i"
+										@click="handleClickPath(item)">{{t(item.title)}}</el-dropdown-item>
+								</el-dropdown-menu>
+							</template>
+						</el-dropdown>
+					</div>
+					<div v-else :class="['navs-btn', active == i ? 'active' : '']" @click="handleClickPath(nav)">
+						{{t(nav.title)}}
+					</div>
+				</div>
+				<div style="margin-right: 20px;">
+					<img :src="Icon02" :width="24" alt="" @click="showNotificationDialog" style="cursor: pointer;">
+				</div>
 			</div>
 		</div>
 
@@ -59,19 +86,13 @@
 
 				<template #dropdown>
 					<el-dropdown-menu>
-						<el-dropdown-item v-for="(item, i) in locales" :key="i" @click="switchLanguage(item.value)">{{ item.text }}</el-dropdown-item>
+						<el-dropdown-item v-for="(item, i) in locales" :key="i"
+							@click="switchLanguage(item.value)">{{ item.text }}</el-dropdown-item>
 					</el-dropdown-menu>
 				</template>
 			</el-dropdown>
-
-			<div style="margin-right: 20px;">
-				<img :src="Icon02" :width="24" alt="" @click="showNotificationDialog" style="cursor: pointer;">
-			</div>
-
 			<el-button round style="margin-right: 10px;">{{ t('代币购买') }}</el-button>
-			<el-button v-if="!userStore.isLoggedIn" round class="ex-button" @click="handleWalletLogin">
-				{{ t('钱包登录') }}
-			</el-button>
+			<div v-if="!userStore.isLoggedIn" class="login-btn" @click="handleWalletLogin">{{ t('钱包登录') }}</div>
 			<el-button v-else round class="wallet-info-button" @click="handleShowWallet">
 				{{ t('钱包信息') }}
 			</el-button>
@@ -80,10 +101,7 @@
 		<LoginModal ref="LoginModalRef" />
 
 		<!-- 通知消息对话框 -->
-		<el-dialog
-			v-model="notificationDialogVisible"
-			:title="t('通知消息')"
-			width="600px"
+		<el-dialog v-model="notificationDialogVisible" :title="t('通知消息')" width="600px"
 			:before-close="handleNotificationDialogClose">
 			<div v-if="notificationLoading" class="text-center">
 				<el-icon class="is-loading" :size="24">
@@ -121,11 +139,11 @@
 	import { SignatureUtils } from '../utils/signature.js';
 	import { queryUserNotificationList } from '../api/notification.js';
 	import LoginModal from '../components/modal/login-modal.vue';
-    import { useI18nStore } from "@/store/i18n";
+	import { useI18nStore } from "@/store/i18n";
 	import { useI18n } from 'vue-i18n';
 
 	const global = inject('global') as any
-    const i18nStore = useI18nStore()
+	const i18nStore = useI18nStore()
 	const { t, locale } = useI18n()
 
 	// 中文可选项
@@ -150,8 +168,8 @@
 	]
 
 	// 当前语言
-	const lang = computed(()=> {
-		switch(global.$i18n.locale){
+	const lang = computed(() => {
+		switch (global.$i18n.locale) {
 			case 'zh_CN':
 				return '中文'
 			case 'zh_TW':
@@ -165,8 +183,8 @@
 
 
 	// 根据当前语言 判断可选项
-	const locales = computed(()=> {
-		switch(global.$i18n.locale){
+	const locales = computed(() => {
+		switch (global.$i18n.locale) {
 			case 'zh_CN':
 				return zhLocales
 			case 'zh_TW':
@@ -180,11 +198,11 @@
 
 
 	// 国际化切换
-	const switchLanguage = (lang: string)=> {
+	const switchLanguage = (lang : string) => {
 		console.log("语言切换：" + lang);
 		// 使用正确的i18n实例
 		locale.value = lang
-        i18nStore.setLocale(lang)
+		i18nStore.setLocale(lang)
 	}
 
 
@@ -205,13 +223,13 @@
 	}
 
 	// 更新导航状态的函数
-	const updateActiveState = (index: number) => {
+	const updateActiveState = (index : number) => {
 		active.value = index
 		sessionStorage.setItem('nav', JSON.stringify({ value: index }))
 	}
 
 	// 监听全局导航状态变化事件
-	const handleNavStateChange = (event: CustomEvent) => {
+	const handleNavStateChange = (event : CustomEvent) => {
 		if (event.detail && typeof event.detail.value === 'number') {
 			updateActiveState(event.detail.value)
 		}
@@ -221,20 +239,61 @@
 			title: '首页',
 			path: '/',
 		}, {
-			title: '在线问诊',
+			title: 'AI健康管家',
 			path: '/ai',
 		}, {
-			title: '中医板块',
-			path: '/chinese-medicine',
+			title: '更多',
+			childs: [{
+				title: '健康百科',
+				path: '/chinese-medicine',
+			}, {
+				title: '白皮书',
+				path: '/',
+			}, {
+				title: '怎么赚钱',
+				path: '/',
+			}, {
+				title: 'nft铸造',
+				path: '/',
+			}, {
+				title: '排行榜',
+				path: '/',
+			},]
 		}, {
-			title: '活动',
-			path: '/activity',
-		}, {
-			title: '我的',
+			title: '仪表盘',
 			path: '/dashboard',
+		}, {
+			title: '存钱罐',
+			path: '/activity',
 		},
 	])
-
+	watch(() => router.currentRoute.value, (to) => {
+		console.log(router.currentRoute.value);
+		if (router.currentRoute.value) {
+			const data = router.currentRoute.value;
+			if (data.path == '/chinese-medicine') active.value = 2;
+			else {
+				const index = navList.value.findIndex(item => {
+					return item.path == data.path;
+				})
+				if (index != -1) active.value = index;
+			}
+		}
+	}, {
+		immediate: true,
+		deep: true,
+	})
+	const handleClickPath = (nav : any) => {
+		if (nav.path === '/dashboard' && !userStore.isLoggedIn) {
+			ElMessage.warning(t('请先登录后再访问个人中心'));
+			return;
+		}
+		if (nav.path) {
+			router.push({
+				path: nav.path
+			})
+		}
+	}
 	const onNav = (nav : any, index : number) => {
 		// 如果点击的是"我的"（个人中心），需要验证登录状态
 		if (nav.path === '/dashboard' && !userStore.isLoggedIn) {
@@ -407,10 +466,10 @@
 	// 通知相关状态
 	const notificationDialogVisible = ref(false);
 	const notifications = ref<Array<{
-		title?: string;
-		createTime?: string;
-		content?: string;
-		[key: string]: any;
+		title ?: string;
+		createTime ?: string;
+		content ?: string;
+		[key : string] : any;
 	}>>([]);
 	const notificationLoading = ref(false);
 
@@ -475,7 +534,7 @@
 	};
 
 
-	const setActive = (path: string) => {
+	const setActive = (path : string) => {
 		active.value = navList.value.findIndex(nav => nav.path == path)
 	}
 
@@ -617,5 +676,44 @@
 		padding: 20px;
 		color: #b0b0b0;
 		font-size: 14px;
+	}
+
+	::v-deep(.el-tooltip__trigger) {
+		outline: none !important;
+	}
+
+	.navs-btn {
+		font-size: 16px;
+		min-width: 60px;
+		line-height: 20px;
+		height: 20px;
+		padding: 4px 10px;
+		margin: 6px;
+		display: flex;
+		flex-direction: row;
+		justify-content: center;
+		border-radius: 5px;
+		cursor: pointer;
+	}
+
+	.navs-btn.active {
+		background-color: #2856FA;
+		color: white;
+	}
+
+	.login-btn {
+		font-size: 16px;
+		min-width: 60px;
+		line-height: 31px;
+		height: 31px;
+		font-size: 14px;
+		border-radius: 5px;
+		padding: 0 10px;
+		cursor: pointer;
+		border: 1px solid #125D9D
+	}
+
+	.el-button {
+		border: none !important;
 	}
 </style>

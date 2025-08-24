@@ -34,6 +34,10 @@ const routes = [
         path: '/forge-nft',
         name: '锻造NFT',
         component: ()=> import('@/pages/forge-nft.vue')
+    }, {
+        path: '/detail',
+        name: '详情',
+        component: ()=> import('@/pages/detail.vue')
     }, 
 ]
 

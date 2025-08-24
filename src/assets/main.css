@@ -28,6 +28,10 @@ body {
     font-weight: normal;
 }
 
+div{
+	word-break: break-all;
+}
+
 
 
 
