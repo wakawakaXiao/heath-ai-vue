@@ -3,9 +3,9 @@
  * @Date: 2025-08-02 18:17:02
  * @LastEditTime: 2025-08-24 15:06:48
  * @LastEditors: JiangYK
- * @Description: 
+ * @Description:
  * @FilePath: \ai-healthn-vue\src\pages\forge-nft.vue
- * 
+ *
 -->
 <template>
     <section style="width: 100%; height: 100%; margin-top: 80px;">
@@ -15,12 +15,12 @@
 
             <div style="font-size: 74px; font-weight: bold; width: 650px; padding-top: 0px; width: 100%; display: flex; flex-direction: column; align-items: center;">
                 <div class="flex animation-a" style="opacity: 0">
-                    <div>{{ $t('NFT铸造') }}</div>
+                    <div>{{ t('NFT铸造') }}</div>
                 </div>
 
                 <div class="animation-c"
                     style="opacity: 0; text-align: center; color: rgba(152, 154, 169, 1); font-size: 24px; font-weight: normal; margin-bottom: 40px; width: 400px;">
-                    {{ $t('nft铸造将在Health N 用于我们官方获得一些权益并为您带来更多价值') }}
+                    {{ t('nft铸造将在Health N 用于我们官方获得一些权益并为您带来更多价值') }}
                 </div>
 
 
@@ -39,14 +39,14 @@
             <div
                 style="color: rgba(152, 154, 169, 1); font-weight: normal; line-height: 40px; margin-top: 20px; width: 100%;">
                 <div class="btn-wrapper" style="height: auto;">
-                    <div :class="['btn-item', active == 1 ? 'btn-active' : '']" style="font-size: 24px; padding: 10px 0;" @click="switchButton(1)">{{ $t('铸造NFT') }}
+                    <div :class="['btn-item', active == 1 ? 'btn-active' : '']" style="font-size: 24px; padding: 10px 0;" @click="switchButton(1)">{{ t('铸造NFT') }}
                     </div>
-                    <div :class="['btn-item', active == 2 ? 'btn-active' : '']" style="font-size: 24px; padding: 10px 0;" @click="switchButton(2)">{{ $t('我的NFT') }}
+                    <div :class="['btn-item', active == 2 ? 'btn-active' : '']" style="font-size: 24px; padding: 10px 0;" @click="switchButton(2)">{{ t('我的NFT') }}
                     </div>
                 </div>
             </div>
 
-            
+
             <div style="width: 100%; height: auto; color: #FFF; display: flex; flex-direction: column; margin: 0 auto; padding-bottom: 140px;">
 
                 <div
@@ -56,7 +56,7 @@
                     <div style="margin-right: 30px;">
                         <div
                             style="width: 180px;height: 180px;background: #5D95FF;border-radius: 10px; margin-bottom: 30px; display: flex; flex-direction: column; align-items: center;">
-                    
+
                             <div style="flex: 1.5; display: flex; align-items: center;">
                                 <el-icon :size="68">
                                     <Picture />
@@ -69,7 +69,7 @@
                             </div>
                         </div>
 
-                        <div style="text-align: center; font-size: 24px;">IJSDFHOSDN</div> 
+                        <div style="text-align: center; font-size: 24px;">IJSDFHOSDN</div>
                     </div>
 
 
@@ -127,12 +127,12 @@
 
             <div style="font-size: 62px; font-weight: bold; width: 650px; padding-top: 0px; width: 100%;">
                 <div class="flex animation-a" style="opacity: 0">
-                    <div>{{ $t('NFT铸造') }}</div>
+                    <div>{{ t('NFT铸造') }}</div>
                 </div>
 
                 <div class="animation-c"
                     style="opacity: 0; color: rgba(152, 154, 169, 1); font-size: 18px; font-weight: normal; margin-bottom: 40px; width: 400px;">
-                    {{ $t('nft铸造将在Health N 用于我们官方获得一些权益并为您带来更多价值') }}
+                    {{ t('nft铸造将在Health N 用于我们官方获得一些权益并为您带来更多价值') }}
                 </div>
 
 
@@ -151,9 +151,9 @@
             <div
                 style="color: rgba(152, 154, 169, 1); font-weight: normal; line-height: 40px; margin: 120px 0 40px 0; width: 100%;">
                 <div class="btn-wrapper">
-                    <div :class="['btn-item', active == 1 ? 'btn-active' : '']" @click="switchButton(1)">{{ $t('铸造NFT') }}
+                    <div :class="['btn-item', active == 1 ? 'btn-active' : '']" @click="switchButton(1)">{{ t('铸造NFT') }}
                     </div>
-                    <div :class="['btn-item', active == 2 ? 'btn-active' : '']" @click="switchButton(2)">{{ $t('我的NFT') }}
+                    <div :class="['btn-item', active == 2 ? 'btn-active' : '']" @click="switchButton(2)">{{ t('我的NFT') }}
                     </div>
                 </div>
             </div>
@@ -233,6 +233,9 @@
 import { requestCreateNFT, requestTransferNFT, requestGetTransactionStatus } from '@/utils/metaplex.js'
 import { getOperationalWalletAddress, getSystemWalletKeyPair } from '@/config/metaplex.js'
 import { ElMessage } from 'element-plus'
+import {useI18n} from "vue-i18n";
+
+const {t} = useI18n()
 
 const isMobile = computed(() => {
     const storeage = localStorage.getItem('isMobile') as string
