@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-26 13:31:34
- * @LastEditTime: 2025-08-22 00:24:54
+ * @LastEditTime: 2025-08-24 13:40:06
  * @LastEditors: JiangYK
  * @Description: 
  * @FilePath: \ai-healthn-vue\src\App.vue
@@ -104,6 +104,12 @@ onMounted(() => {
     // 打开引导页
     // SplashModalRef.value.show()
 });
+
+
+const NavbarRef = ref()
+router.beforeEach((to)=> {
+    NavbarRef.value.setActive(to.path)
+})
 </script>
 
 <template>
@@ -111,14 +117,14 @@ onMounted(() => {
         <div class="full" style="position: absolute; background-color: #000">
             <div class="full flex flex-direction">
                 <div class="header">
-                    <Navbar />
+                    <Navbar ref="NavbarRef" />
                 </div>
 
                 <div id="main" class="main">
                     <router-view />
 
                     <!-- 悬浮框 -->
-                    <div class="shortcuts">
+                    <div v-if="!isMobile" class="shortcuts">
                         <div class="shortcuts-item" @click="router.push('/ai')">
                             <img
                                 src="@/assets/images/shortcuts001.png"

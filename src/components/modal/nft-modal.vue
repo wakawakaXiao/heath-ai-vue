@@ -3,14 +3,14 @@
  * @Date: 2025-08-02 18:17:02
  * @LastEditTime: 2025-08-20 01:58:18
  * @LastEditors: JiangYK
- * @Description: 
+ * @Description:
  * @FilePath: \ai-healthn-vue\src\components\modal\nft-modal.vue
- * 
+ *
 -->
 <template>
     <section>
 
-        <div :class="['cu-modal', visible ? 'show' : '']" style="width: 100%; margin: 0 auto;">
+        <!--<div :class="['cu-modal', visible ? 'show' : '']" style="width: 100%; margin: 0 auto;">
             <div class="cu-dialog" style="background-color: transparent; width: 100%;">
 
                 <div style="width: 1300px; height: 540px; color: #FFF; display: flex; margin: 0 auto;">
@@ -22,7 +22,7 @@
                             <div style="flex: 1.5; display: flex; align-items: center;">
                                 <el-icon :size="68"><Picture /></el-icon>
                             </div>
-                            
+
                             <div style="flex: 1;">
                                 <div style="font-size: 22px;">上传图片</div>
                                 <div style="font-size: 16px; color: #eee;">图片可被压缩</div>
@@ -70,12 +70,9 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </div>-->
 
-
-
-
-        <!-- <el-dialog v-model="visible" title="锻造NFT" width="620px" body-class="bodyCls" :before-close="hide" @close="hide">
+        <el-dialog v-model="visible" title="锻造NFT" width="620px" body-class="bodyCls" :before-close="hide" @close="hide">
 
             <div style="padding: 20px 30px 20px 0; height: auto; overflow: auto;">
                 <el-form :model="formData" :rules="rules" size="large" label-width="140px" label-position="top" style="width: 100%">
@@ -90,7 +87,7 @@
                         <el-col :span="24">
                             <el-form-item label="NFT描述" prop="description">
                                 <el-input v-model="formData.description" placeholder="请输入" type="textarea" :rows="3" resize="none">
-                                    
+
                                 </el-input>
                             </el-form-item>
                         </el-col>
@@ -100,7 +97,7 @@
                         <el-col :span="24">
                             <el-form-item label="图片URL" prop="imageUrl">
                                 <el-input v-model="formData.imageUrl" placeholder="请输入" type="textarea" :rows="3" resize="none">
-                                    
+
                                 </el-input>
                             </el-form-item>
                         </el-col>
@@ -109,7 +106,7 @@
                         <el-col :span="24">
                             <el-form-item label="属性(JSON格式)" prop="attributes">
                                 <el-input v-model="formData.attributes" placeholder="请输入" type="textarea" :rows="3" resize="none">
-                                    
+
                                 </el-input>
                             </el-form-item>
                         </el-col>
@@ -125,7 +122,7 @@
                     </el-button>
                 </div>
             </template>
-</el-dialog> -->
+</el-dialog>
     </section>
 </template>
 
@@ -144,6 +141,7 @@ const visible = ref(false)
 const isLoading = ref(false)
 
 const show = () => {
+    debugger
     visible.value = true
 }
 

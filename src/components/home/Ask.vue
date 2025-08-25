@@ -79,7 +79,7 @@ function loadContents(){
         let akss:any[] = []
         res.rows.forEach((item: any) => {
             akss.push({
-                text: item.content,
+                text: item.title,
             })
         })
         if (akss.length < 10) {

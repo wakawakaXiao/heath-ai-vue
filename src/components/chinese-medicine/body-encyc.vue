@@ -110,7 +110,7 @@
 
             <!-- 特色功能 -->
             <div style="margin-bottom: 60px;">
-                <div style="font-size: 28px; font-weight: bold; line-height: 72px;">{{ t('特色功能') }}</div>
+                <div style="font-size: 28px; font-weight: bold; line-height: 72px;">{{ section1.title }}</div>
 
                 <el-row :gutter="20">
                     <el-col v-for="(item,index) in features" :span="24" style="margin-bottom: 20px;">
@@ -170,7 +170,7 @@
 
             <!-- 人体九大系统 -->
             <div style="width: 100%; display: flex; flex-direction: column;">
-                <div style="font-size: 28px; font-weight: bold; line-height: 72px;">{{ t('人体九大系统') }}</div>
+                <div style="font-size: 28px; font-weight: bold; line-height: 72px;">{{ section2.title }}</div>
                 <el-row>
                     <el-col v-for="(item,index) in bodySystems" :key="index" :span="24" style="margin-bottom: 20px;">
                         <div
@@ -214,7 +214,7 @@
 
             <!-- 特色功能 -->
             <div style="margin-bottom: 60px;">
-                <div style="font-size: 28px; font-weight: bold; line-height: 72px;">{{ t('特色功能') }}</div>
+                <div style="font-size: 28px; font-weight: bold; line-height: 72px;">{{ section1.title }}</div>
 
                 <el-row :gutter="20">
                     <el-col v-for="(item,index) in features" :key="index" :span="12" style="margin-bottom: 20px;">
@@ -273,7 +273,7 @@
             <!-- 人体九大系统 -->
             <div style="width: 100%; display: flex; flex-direction: column;">
 
-                <div style="font-size: 28px; font-weight: bold; line-height: 72px;">{{ t('人体九大系统') }}</div>
+                <div style="font-size: 28px; font-weight: bold; line-height: 72px;">{{ section2.title }}</div>
                 <el-row>
                     <el-col v-for="(item,index) in bodySystems" :key="index" :span="24" style="height: 150px; margin-bottom: 20px;">
                         <div
@@ -332,7 +332,8 @@ watch(() => i18nStore.locale, (newValue) => {
         loadData()
     })
 })
-
+const section1 = ref<any>({})
+const section2 = ref<any>({})
 const features = ref<any>([])
 const bodySystems = ref<any>([])
 
@@ -345,15 +346,20 @@ const loadData = () => {
         code: 'cm-feature',
         pageId:2
     }).then(res=>{
-        if (res.rows && res.rows.length > 0)
-        loadContent(0, res.rows[0].id)
+        if (res.rows && res.rows.length > 0){
+            section1.value = res.rows[0]
+            loadContent(0, res.rows[0].id)
+        }
+
     })
     getCMSSections( {
         code: 'body-system',
         pageId:2
     }).then(res=>{
-        if (res.rows && res.rows.length > 0)
-        loadContent(1, res.rows[0].id)
+        if (res.rows && res.rows.length > 0){
+            section2.value = res.rows[0]
+            loadContent(1, res.rows[0].id)
+        }
     })
 }
 const loadContent = (index: number, id: number) => {

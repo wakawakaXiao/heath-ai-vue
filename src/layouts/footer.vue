@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-27 16:41:21
- * @LastEditTime: 2025-08-21 23:47:36
+ * @LastEditTime: 2025-08-24 14:24:35
  * @LastEditors: JiangYK
  * @Description:
  * @FilePath: \ai-healthn-vue\src\layouts\footer.vue
@@ -23,6 +23,7 @@ import {getCMSContents, getCMSSections} from "@/api/cms";
 
 const i18nStore = useI18nStore()
 const contents = ref<any>([])
+const datas = ref<any>([])
 const { t } = useI18n()
 
 // 监听语言切换
@@ -38,33 +39,40 @@ const isMobile = computed(() => {
     return JSON.parse(storeage)?.value
 })
 
+// 挂载时加载数据
 onMounted(() => {
     loadData()
 })
 
-const loadData = () => {
-
-    getCMSSections({code:'footer',pageId:1}).then(res=>{
-        if (res.rows){
-            loadContents(res.rows[0].id);
-        }
+/**
+ * 加载数据
+ */
+const loadData = async () => {
+    const pres = await getCMSSections({code:'footer',pageId:1});
+    const subRes = await getCMSSections({parentId:pres.rows[0].id});
+    const subs = subRes.rows;
+    // 排序
+    subs.sort((a:any,b:any)=>{
+        return a.sortOrder - b.sortOrder;
     })
+    let vs:any = []
+    for (let i = 0; i < subs.length; i++) {
+        const element = subs[i];
+        const res = await getCMSContents({sectionId:element.id});
+        let contents = res.rows;
+        // 排序
+        contents.sort((a:any,b:any)=>{
+            return a.sortOrder - b.sortOrder;
+        })
+        vs.push({
+            title: element.title,
+            contents: res.rows
+        })
+    }
+    datas.value = vs
+}
 
-}
-const loadContents = (id:any) => {
-    getCMSContents({sectionId:id}).then(res=>{
-        if (res.rows){
-            let vs:any = []
-            res.rows.forEach((item:any) => {
-                vs.push({
-                    title: item.title,
-                    contents: JSON.parse(item.content)
-                })
-            });
-            contents.value = vs
-        }
-    })
-}
+
 
 
 </script>
@@ -78,13 +86,13 @@ const loadContents = (id:any) => {
             style="width: 90%; margin: 0 auto; padding: 20px 0; box-sizing: border-box; display: flex; flex-direction: column; height: 100%;">
             <div style="display: flex; flex-direction: column; flex: 1;">
 
-                <div style=" display: flex; color: #FFF; margin-bottom: 60px;">
+                <div style=" display: flex; align-items: center; color: #FFF; margin-bottom: 60px;">
                     <div style="display: flex; margin-right: 40px;">
-                        <img :src="logo" :width="80" :height="28" alt="">
-                        <div style="margin-left: 4px; font-size: 28px;">HEALTH N</div>
+                        <img :src="logo" :height="48" alt="">
+                        <!-- <div style="margin-left: 4px; font-size: 28px;">HEALTH N</div> -->
                     </div>
 
-                    <div style="display: flex; font-size: 16px;">
+                    <div style="display: flex; font-size: 24px;">
                         <div>{{ t('智能') }}</div>
                         <div style="color: rgba(40, 86, 250, 1);">{{t('AI问诊')}}}</div>
                         <div>，{{t('健康咨询触手可及')}}。</div>
@@ -93,13 +101,7 @@ const loadContents = (id:any) => {
 
 
                 <div style="flex: 1; display: flex; flex-wrap: wrap; text-align: justify;">
-
-                    <div style="width: 33.33%;">
-                        <div class="label" style="font-size: 20px;">{{t('Health N 计划')}}</div>
-                        <div class="link" style="font-size: 18px; line-height: 36px;">{{t('怎么锻造NFT健康档案')}}</div>
-                    </div>
-
-                    <div style="width: 33.33%;" v-for="(item, index) in contents" :key="index">
+                    <div style="width: 33.33%;" v-for="(item, index) in datas" :key="index">
                         <div class="label" style="font-size: 20px;">{{ item.title }}</div>
                         <div class="link" style="font-size: 18px; line-height: 36px;" v-for="(sub, subIndex) in item.contents" :key="subIndex">{{sub.title}}</div>
                     </div>
@@ -146,13 +148,7 @@ const loadContents = (id:any) => {
 
 
                 <div style="flex: 2; display: flex; justify-content: space-around; text-align: justify;">
-
-                    <div>
-                        <div class="label">{{t('Health N 计划')}}</div>
-                        <div class="link">{{t('怎么锻造NFT健康档案')}}</div>
-                    </div>
-
-                    <div v-for="(item, index) in contents" :key="index">
+                    <div v-for="(item, index) in datas" :key="index">
                         <div class="label">{{ item.title }}</div>
                         <div class="link" v-for="(sub, subIndex) in item.contents">
                             {{sub.title}}

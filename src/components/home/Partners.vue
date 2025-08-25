@@ -148,7 +148,7 @@ function goTo(item:any){
                     <div v-for="(item,index) in datas" style="width: 20%; height: 132px; padding: 10px; box-sizing: border-box;"
                          :key="index"
                          @click="goTo(item)">
-                        <div style="width: 100%; height: 100%; background-color: #111120; border-radius: 15px; border: 1px solid #444;overflow: clip;cursor: pointer;">
+                        <div class="partner-item"  style="width: 100%; height: 100%; background-color: #111120; border-radius: 15px; border: 1px solid #444;overflow: clip;cursor: pointer;">
                             <img v-if="item.imageUrl!=null&&item.imageUrl!=''" :src="item.imageUrl" style="width: 100%; height: 100%;" :alt="item.title"/>
                             <span v-else style="width: 100%; height: 100%;text-align: center;display: flex;align-items: center;justify-content: center;">{{item.title}}</span>
                         </div>
@@ -164,5 +164,9 @@ function goTo(item:any){
 .col-5 {
     max-width: calc(100% - 12px);
     margin: 0 auto;
+}
+.partner-item:hover {
+    transform: scale(1.1);
+    transition: .4s;
 }
 </style>

@@ -30,21 +30,6 @@ const isMobile = computed(() => {
 })
 
 const active = ref('2025-2')
-// const cards = ref([
-//     {
-//         year: '2022',
-//         title: '第一季度 1月-3月',
-//     }, {
-//         year: '2023',
-//         title: '第二季度 4月-6月',
-//     }, {
-//         year: '2024',
-//         title: '第三季度 7月-9月',
-//     }, {
-//         year: '2025',
-//         title: '第四季度 10月-12月',
-//     },
-// ])
 const sectionInfo = ref<any>({});
 const cards = ref<any>([]);
 
@@ -375,10 +360,10 @@ onMounted(()=>{
                                 </div>
 
                                 <!-- :class="['card', active === (card.year+'-'+quarter.quarter) ? 'card-active' : '']" -->
-                                <div class="card">
+                                <div class="card wow animate__animated animate__bounceInLeft animate__delay-0.5s">
 
                                     <!-- :class="[active === (card.year+'-'+quarter.quarter) ? 'inner-card-active' : '']" -->
-                                    <div class="inner-card" 
+                                    <div class="inner-card"
                                          style="display: flex; flex-direction: column; width: 100%; height: 100%;">
                                         <div
                                             style="font-size: 32px; text-indent: 1em; color: rgba(40, 86, 250, 1); font-weight: bold;">
@@ -476,7 +461,7 @@ onMounted(()=>{
 } */
 
 .inner-card-active {
-    
+
 }
 
 ::v-deep(.el-timeline) {

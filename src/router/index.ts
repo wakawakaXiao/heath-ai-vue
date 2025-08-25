@@ -1,13 +1,13 @@
 /*
  * @Author: JiangYK
  * @Date: 2025-07-30 21:27:41
- * @LastEditTime: 2025-08-21 23:18:47
+ * @LastEditTime: 2025-08-24 12:17:39
  * @LastEditors: JiangYK
  * @Description: 
  * @FilePath: \ai-healthn-vue\src\router\index.ts
  * 
  */
-import { createRouter, createWebHashHistory } from 'vue-router'
+import { createRouter, createWebHistory } from 'vue-router'
 
 const routes = [
     {
@@ -34,14 +34,24 @@ const routes = [
         path: '/forge-nft',
         name: '锻造NFT',
         component: ()=> import('@/pages/forge-nft.vue')
+    }, {
+        path: '/detail',
+        name: '详情',
+        component: ()=> import('@/pages/detail.vue')
     }, 
 ]
 
 
 const router = createRouter({
-    history: createWebHashHistory(),
+    history: createWebHistory(),
     routes,
 })
 
+
+router.beforeEach((to, from, next) => {
+    const el = document.getElementById('main')
+    el?.scrollTo(0, 0)
+    next();
+});
 
 export default router;

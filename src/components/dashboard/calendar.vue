@@ -3,9 +3,9 @@
  * @Date: 2025-08-02 10:15:27
  * @LastEditTime: 2025-08-03 23:27:32
  * @LastEditors: JiangYK
- * @Description: 
+ * @Description:
  * @FilePath: \health\src\components\dashboard\calendar.vue
- * 
+ *
 -->
 <template>
     <div>
@@ -20,7 +20,7 @@
             </div>
 
             <div class="ctx flex flex-direction align-center"
-                style="height: auto; background-color: #111120; border-radius: 15px; padding: 40px 50px; box-sizing: border-box; 
+                style="height: auto; background-color: #111120; border-radius: 15px; padding: 40px 50px; box-sizing: border-box;
                 border: 1px solid #555; width: 100%;">
 
                 <div style="flex: 1; display: flex; width: 100%;">
@@ -54,7 +54,7 @@
             </div>
 
             <div class="ctx flex align-center"
-                style="height: 320px; background-color: #111120; border-radius: 15px; padding: 40px 50px; box-sizing: border-box; 
+                style="height: 320px; background-color: #111120; border-radius: 15px; padding: 40px 50px; box-sizing: border-box;
                 border: 1px solid #555; ">
 
                 <div style="flex: 1; display: flex;">
@@ -122,6 +122,9 @@ const openVipModal = ()=> {
     VipModalRef.value.show()
 }
 
+onMounted( ()=>{
+
+})
 
 </script>
 
