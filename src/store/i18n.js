@@ -1,6 +1,10 @@
 // src/stores/i18n.js
 import { defineStore } from 'pinia'
 
+/**
+ * i18n 语言切换
+ * @type {StoreDefinition<"i18n", {locale: string}, {}, {setLocale(*): void}>}
+ */
 export const useI18nStore = defineStore('i18n', {
     state: () => ({
         locale: 'zh-CN' // 默认语言
