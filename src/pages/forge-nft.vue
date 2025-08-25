@@ -49,37 +49,40 @@
 
             <div style="width: 100%; height: auto; color: #FFF; display: flex; flex-direction: column; margin: 0 auto; padding-bottom: 140px;">
 
-                <div
-                    style="width: 100%; height: 100%; background-color: #3666C0; display: flex; align-items: center; padding: 20px; box-sizing: border-box; margin-bottom: 30px;">
-
-
+                <div style="width: 100%; height: 100%; background-color: #3666C0; display: flex; align-items: center; padding: 20px; box-sizing: border-box; margin-bottom: 30px;">
                     <div style="margin-right: 30px;">
                         <div class="upload-view"
                              @click="uploadImageClick"
-                             style="width: 180px;height: 180px;background: #5D95FF;border-radius: 10px; margin-bottom: 30px; display: flex; flex-direction: column; align-items: center;">
+                             style="width: 210px;height: 210px;background: #5D95FF;border-radius: 10px; margin-bottom: 30px; display: flex; flex-direction: column; align-items: center;overflow: clip;">
                             <input type="file" id="file" ref="inputFileRef" style="display: none;" accept="image/*"
                                    @change="handleImageChange">
-                            <div style="flex: 1.5; display: flex; align-items: center;">
-                                <el-icon :size="68">
-                                    <Picture />
-                                </el-icon>
+                            <div v-if="nftImageUrl==null||nftImageUrl==''" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; flex-direction: column; box-sizing: border-box; padding: 20px; box-sizing: border-box;">
+                                <div style="flex: 1.5; display: flex; align-items: center;">
+                                    <el-icon :size="68">
+                                        <Picture />
+                                    </el-icon>
+                                </div>
+                                <div style="flex: 1;">
+                                    <div style="font-size: 22px;">上传图片</div>
+                                    <div style="font-size: 16px; color: #eee;">图片可被压缩</div>
+                                </div>
                             </div>
-
-                            <div style="flex: 1;">
-                                <div style="font-size: 22px;">上传图片</div>
-                                <div style="font-size: 16px; color: #eee;">图片可被压缩</div>
+                            <div v-else style="width: 100%;height: 100%;position: relative;">
+                                <img :src="nftImageUrl" width="100%" height="100%">
+                                <el-button type="danger" :icon="Close" circle style="position: absolute;top: 10px;right: 10px;" @click.stop="removeImage"></el-button>
                             </div>
                         </div>
-
-                        <div style="text-align: center; font-size: 24px;">IJSDFHOSDN</div>
                     </div>
 
 
                     <div style="flex: 1; height: 100%;">
-                        <div style="font-size: 24px; margin-bottom: 30px; color: #eee;">NFT名称</div>
-
-                        <div style="font-size: 20px; line-height: 24px;">
-                            描述文案描述文案描述文案描述文案描述文案描述文案描述文案描述文案描述文案描述文案描述文案描述文案描述文案描述文案描述文案描述文案
+                        <div class="nft-input-left">
+                            <span>NFT名称:</span>
+                            <el-input class="input-view" v-model="nftName" placeholder="请输入NFT名称"></el-input>
+                        </div>
+                        <div class="nft-input-left">
+                            <span>NFT描述(30字以内):</span>
+                            <el-input class="input-view" type="textarea" v-model="nftDescription" placeholder="请输入NFT描述" :autosize="{ minRows: 2, maxRows: 4 }"></el-input>
                         </div>
                     </div>
                 </div>
@@ -161,33 +164,36 @@
             </div>
 
             <div style="width: 1300px; height: 544px; color: #FFF; display: flex; margin: 0 auto; padding-bottom: 140px;">
-
-                <div
-                    style="width: 396px; height: 100%; background-color: #3666C0; display: flex; flex-direction: column; align-items: center; padding: 30px; box-sizing: border-box;">
+                <div style="width: 396px; height: 100%; background-color: #3666C0; display: flex; flex-direction: column; align-items: center; padding: 30px; box-sizing: border-box;">
+                    <div class="nft-input-left">
+                        <span>NFT名称:</span>
+                        <el-input class="input-view" v-model="nftName" placeholder="请输入NFT名称"></el-input>
+                    </div>
+                    <div class="nft-input-left">
+                        <span>NFT描述(30字以内):</span>
+                        <el-input class="input-view" type="textarea" v-model="nftDescription" placeholder="请输入NFT描述" :autosize="{ minRows: 2, maxRows: 4 }"></el-input>
+                    </div>
 
                     <div class="upload-view"
                          @click="uploadImageClick"
-                         style="width: 354px;height: 243px;background: #5D95FF;border-radius: 10px; margin-bottom: 30px; display: flex; flex-direction: column; align-items: center;">
+                         style="width: 354px;height: 243px;background: #5D95FF;border-radius: 10px; display: flex; flex-direction: column; align-items: center; overflow: clip;">
                         <input type="file" id="file" ref="inputFileRef" style="display: none;" accept="image/*"
                                @change="handleImageChange">
-                        <div style="flex: 1.5; display: flex; align-items: center;">
-                            <el-icon :size="68">
-                                <Picture />
-                            </el-icon>
+                        <div v-if="!nftImageUrl || nftImageUrl==''" style="width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; flex-direction: row;">
+                            <div style="display: flex; align-items: center;margin-right: 20px;">
+                                <el-icon :size="68">
+                                    <Picture />
+                                </el-icon>
+                            </div>
+                            <div>
+                                <div style="font-size: 22px;">上传图片</div>
+                                <div style="font-size: 16px; color: #eee;">图片可被压缩</div>
+                            </div>
                         </div>
-                        <div style="flex: 1;">
-                            <div style="font-size: 22px;">上传图片</div>
-                            <div style="font-size: 16px; color: #eee;">图片可被压缩</div>
+                        <div v-else style="width: 100%;height: 100%;position: relative;">
+                            <img :src="nftImageUrl" width="100%" height="100%">
+                            <el-button type="danger" :icon="Close" circle style="position: absolute;top: 10px;right: 10px;" @click.stop="removeImage"></el-button>
                         </div>
-                    </div>
-
-                    <div>IJSDFHOSDN</div>
-                    <div style="font-size: 14px; margin-bottom: 30px; color: #eee;">
-                        {{nftName || 'NFT名称'}}
-                    </div>
-
-                    <div style="font-size: 14px; line-height: 24px;">
-                        {{nftDescription||'NFT描述'}}
                     </div>
                 </div>
 
@@ -206,15 +212,6 @@
                                 style="width: 168px; height: 40px; background-color: #5D95FF; color: #FFF; font-size: 18px; border: none;">
                                 减免gas费用
                             </el-button>
-                        </div>
-
-                        <div class="nft-input">
-                            <span>名称:</span>
-                            <el-input v-model="nftName" placeholder="请输入NFT名称"></el-input>
-                        </div>
-                        <div class="nft-input">
-                            <span>名称:</span>
-                            <el-input v-model="nftDescription" placeholder="请输入NFT描述"></el-input>
                         </div>
 
                         <div>
@@ -248,6 +245,7 @@ import { getOperationalWalletAddress, getSystemWalletKeyPair } from '@/config/me
 import { ElMessage } from 'element-plus'
 import {useI18n} from "vue-i18n";
 import {uploadImage} from "@/api/user";
+import {Close, Picture, PictureFilled} from "@element-plus/icons-vue";
 
 const {t} = useI18n()
 const nftModel = ref<any>(null);
@@ -295,7 +293,7 @@ const rules = ref({
 const uploadImageClick = () => {
     inputFileRef.value?.click()
 }
-const nftImageUrl = ref('')
+const nftImageUrl = ref('https://pro.healthn.ai/ruoyi/2025/08/25/044cd1e7393a463f9ccf816f08b93ac2.png')
 const nftName = ref('')
 const nftDescription = ref('')
 
@@ -439,6 +437,11 @@ const handleConfirm = async () => {
         isLoading.value = false
     }
 }
+
+const removeImage = () => {
+    nftImageUrl.value = ''
+}
+
 const onSubmit = ()=>{
     // debugger
     // nftModel.value.show();
@@ -507,6 +510,24 @@ defineExpose({
 .nft-input input{
     flex: 1;
 }
+.nft-input-left {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    margin-bottom: 10px;
+}
+.nft-input-left span{
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+.nft-input-left .input-view{
+    min-height: 50px;
+    background-color: #0D3E71;
+    border-radius: 10px;
+}
+
+
 ::v-deep(.el-dialog) {
     background-color: #111120;
     border-radius: 25px;
