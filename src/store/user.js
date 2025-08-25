@@ -144,6 +144,10 @@ export const useUserStore = defineStore('user', {
 			// 用户需要重新登录才能获取状态
 			console.log('用户状态已初始化，需要重新登录')
             this.userId = localStorage.getItem('auth_user_id')
+            this.token = localStorage.getItem('auth_token')
+            if (this.userId || this.token){
+                this.isLoggedIn = true
+            }
 		},
 
 		/**

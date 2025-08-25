@@ -14,6 +14,7 @@ declare module 'vue' {
     BodyEncyc: typeof import('./components/chinese-medicine/body-encyc.vue')['default']
     Calendar: typeof import('./components/dashboard/calendar.vue')['default']
     Chat: typeof import('./components/dashboard/chat.vue')['default']
+    copy: typeof import('./components/modal/splash-modal copy.vue')['default']
     DigNTF: typeof import('./components/home/Dig-NTF.vue')['default']
     Features: typeof import('./components/home/Features.vue')['default']
     Footer: typeof import('./layouts/footer.vue')['default']

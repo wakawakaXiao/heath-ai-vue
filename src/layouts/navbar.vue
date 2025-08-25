@@ -348,7 +348,6 @@
 	onUnmounted(() => {
 		// 清理监听器
 		offWalletStatusChange(handleWalletStatusChange)
-
 		// 移除全局导航状态变化监听器
 		window.removeEventListener('navStateChange', handleNavStateChange as EventListener)
 	})
