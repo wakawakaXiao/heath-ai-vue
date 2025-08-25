@@ -80,3 +80,9 @@ export function getMembershipPackages(userId){
 export function purchaseMembership(data){
     return post(`${USER_BASE_URL}/purchase-membership`,data);
 }
+
+export function getSystemConfigs(keys){
+    return post(`${USER_BASE_URL}/system-config`, {
+        configKeys: keys
+    });
+}
