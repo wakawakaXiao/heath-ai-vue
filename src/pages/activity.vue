@@ -885,10 +885,10 @@ const doRegister =async (id: any) => {
         registrationSource: 'web',
         registrationChannel: 'direct',
         inviterId: Number(0)
-    }).then(async res => {
+    }).then(async ress => {
         debugger
-        if (res) {
-			console.log(res);
+        if (ress) {
+			console.log(ress);
             ElMessage.success(t('注册成功'))
 			const loadingInstance = ElLoading.service({
 					lock: true,
