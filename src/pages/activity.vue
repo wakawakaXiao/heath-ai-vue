@@ -714,11 +714,16 @@
 
 
 <script setup lang="ts">
+import {
+	sendTransaction,
+} from '@/utils/solanaService';
+import { ElMessage ,ElLoading} from "element-plus";
+import {nextTick} from "vue";
 import { useI18n } from 'vue-i18n'
 import { useUserStore } from "@/store/user";
 import { getUserActivityProgress, getUserPendingReward, registerActivity } from "@/api/activity";
-import { ElMessage } from "element-plus";
 import { getInvitedUsers } from "@/api/user";
+
 
 const { t } = useI18n()
 const userStore = useUserStore()
@@ -861,7 +866,13 @@ const canRegister = (id: any) => {
     return false;
 }
 
-const doRegister = (id: any) => {
+const doRegister =async (id: any) => {
+	
+	
+	// 购买会员套餐用这个币mint         4fW6pwYN7KY5qst6JNjTfepo5tQMMx74S8HDemhFrmbJ
+	// 购买活动用这个币mint                5SWf8B895w5C2fDG4KXmEAE2ZZaeU6VYckWJ9BNbarBC
+	// 平台收款地址          J5mJAiDSfm5CoHbY5a6TpFQ1LxRHmDShQuzzh8iit8VQ
+	
     // 检查用户是否已登录
     if (!userStore.userId) {
         ElMessage.error(t('请先登录'))
@@ -874,15 +885,58 @@ const doRegister = (id: any) => {
         registrationSource: 'web',
         registrationChannel: 'direct',
         inviterId: Number(0)
-    }).then(res => {
+    }).then(async res => {
         debugger
         if (res) {
+			console.log(res);
             ElMessage.success(t('注册成功'))
+			const loadingInstance = ElLoading.service({
+					lock: true,
+					text: t('支付中'),
+					background: 'rgba(0, 0, 0, 0.7)',
+				})
+			const wallet = {
+				mint:'5SWf8B895w5C2fDG4KXmEAE2ZZaeU6VYckWJ9BNbarBC',
+				to: 'J5mJAiDSfm5CoHbY5a6TpFQ1LxRHmDShQuzzh8iit8VQ',
+				amount: 10,
+			}
+			const res = await sendTransaction(wallet);
+			console.log(res);
+			if(res.success){
+				 ElMessage.success(t('支付成功'))
+			}else{
+				 ElMessage.error(t('支付失败！'))
+			}
+			nextTick(() => {
+			  // Loading should be closed asynchronously
+			  loadingInstance.close()
+			})
             loadData()
         }
-    }).catch(err => {
-        debugger
-        ElMessage.error(err.message)
+    }).catch(async err => {
+		// 现在接口返回错误，临时统一
+		
+		const loadingInstance = ElLoading.service({				lock: true,
+				text: t('支付中'),
+				background: 'rgba(0, 0, 0, 0.7)',			})
+		const wallet = {
+			mint:'5SWf8B895w5C2fDG4KXmEAE2ZZaeU6VYckWJ9BNbarBC',
+			to: 'J5mJAiDSfm5CoHbY5a6TpFQ1LxRHmDShQuzzh8iit8VQ',
+			amount: 10,
+		}
+		const res = await sendTransaction(wallet);
+		console.log(res);
+		if(res.success){
+			 ElMessage.success(t('支付成功'))
+		}else{
+			 ElMessage.error(t('支付失败！'))
+		}
+		nextTick(() => {
+		  // Loading should be closed asynchronously
+		  loadingInstance.close()
+		})
+        // debugger
+        // ElMessage.error(err.message)
     })
 }
 

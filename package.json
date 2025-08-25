@@ -28,6 +28,7 @@
     "@popperjs/core": "^2.11.8",
     "@reown/appkit": "1.7.11",
     "@reown/appkit-adapter-solana": "1.7.11",
+    "@solana/web3.js": "^1.98.4",
     "animate.css": "^4.1.1",
     "axios": "^1.10.0",
     "bs58": "^6.0.0",

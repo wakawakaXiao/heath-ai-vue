@@ -110,12 +110,15 @@ const NavbarRef = ref()
 router.beforeEach((to)=> {
     NavbarRef.value.setActive(to.path)
 })
+const isHome=computed(()=>{
+return router.currentRoute.value.path=='/'
+})
 </script>
 
 <template>
     <div id="container">
-        <div class="full" style="position: absolute; background-color: #000">
-            <div class="full flex flex-direction">
+        <div  :class="[isHome?'w-full':'full']" style="position: absolute; background-color: #000">
+            <div  :class="[isHome?'w-full':'full']" class=" flex flex-direction">
                 <div class="header">
                     <Navbar ref="NavbarRef" />
                 </div>
