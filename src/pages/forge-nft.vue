@@ -246,8 +246,10 @@ import { ElMessage } from 'element-plus'
 import {useI18n} from "vue-i18n";
 import {uploadImage} from "@/api/user";
 import {Close, Picture, PictureFilled} from "@element-plus/icons-vue";
+import {useUserStore} from "@/store/user";
 
 const {t} = useI18n()
+const userStore = useUserStore()
 const nftModel = ref<any>(null);
 const isMobile = computed(() => {
     const storeage = localStorage.getItem('isMobile') as string
@@ -293,7 +295,8 @@ const rules = ref({
 const uploadImageClick = () => {
     inputFileRef.value?.click()
 }
-const nftImageUrl = ref('https://pro.healthn.ai/ruoyi/2025/08/25/044cd1e7393a463f9ccf816f08b93ac2.png')
+const nftImageUrl = ref('')
+// const nftImageUrl = ref('https://pro.healthn.ai/ruoyi/2025/08/25/044cd1e7393a463f9ccf816f08b93ac2.png')
 const nftName = ref('')
 const nftDescription = ref('')
 
@@ -306,6 +309,21 @@ const handleImageChange = (e: any) => {
 
 // 处理确认按钮点击
 const handleConfirm = async () => {
+    if (!nftImageUrl.value || nftImageUrl.value === ''){
+        ElMessage.error('请上传图片')
+        return
+    }
+    if (!nftName.value || nftName.value === ''){
+        ElMessage.error('请输入NFT名称')
+        return
+    }
+    if (!nftDescription.value || nftDescription.value === ''){
+        ElMessage.error('请输入NFT描述')
+        return
+    }
+    // 获取钱包地址
+    // const walletAddress = getOperationalWalletAddress()
+
     let timeoutId: NodeJS.Timeout | null = null
     try {
         isLoading.value = true
@@ -404,7 +422,7 @@ const handleConfirm = async () => {
 
         const transferPromise = requestTransferNFT({
             nftMintAddress: createResult.nftMintAddress,
-            toAddress: operationalWalletAddress,
+            toAddress: users,
             privateKeyBytes: getSystemWalletKeyPair() as any
         })
 
