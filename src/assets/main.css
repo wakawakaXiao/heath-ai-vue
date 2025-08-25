@@ -18,7 +18,13 @@ body {
 
 .full {
     width: 100%;
-    /* height: 100%; */
+    height: 100%;
+}
+.w-full {
+    width: 100%;
+}
+.h-full {
+   height: 100%;
 }
 
 .content {
@@ -27,7 +33,9 @@ body {
     /* padding: 2rem; */
     font-weight: normal;
 }
-
+.pointer{
+	cursor: pointer;
+}
 div{
 	word-break: break-all;
 }

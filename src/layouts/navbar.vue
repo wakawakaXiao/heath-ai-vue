@@ -47,7 +47,7 @@
 		</div>
 
 		<div class="flex-sub flex justify-center">
-			<div class=" flex align-center justify-between" style="width: 600px;">
+			<div class=" flex align-center justify-between" style="width: 650px;">
 				<div v-for="(nav, i) in navList" :key="i" style="font-size: 14px;">
 					<div class="" v-if="nav.childs&&nav.childs.length">
 						<el-dropdown style="margin-right: 30px;">
@@ -77,7 +77,7 @@
 
 		<div class="flex align-center">
 			<el-dropdown style="margin-right: 30px;">
-				<div class="text-white flex align-center">
+				<div class="text-white flex align-center pointer">
 					<span style="margin-right: 4px;">{{ lang }}</span>
 					<el-icon :size="16">
 						<arrow-down />
@@ -92,7 +92,8 @@
 				</template>
 			</el-dropdown>
 			<el-button round style="margin-right: 10px;">{{ t('代币购买') }}</el-button>
-			<div v-if="!userStore.isLoggedIn" class="login-btn" @click="handleWalletLogin">{{ t('钱包登录') }}</div>
+			<!-- <div v-if="!userStore.isLoggedIn" class="login-btn" @click="handleWalletLogin">{{ t('钱包登录') }}</div> -->
+			<div v-if="!userStore.isLoggedIn" class="login-btn" @click="connectWallet">{{ t('钱包登录') }}</div>
 			<el-button v-else round class="wallet-info-button" @click="handleShowWallet">
 				{{ t('钱包信息') }}
 			</el-button>
@@ -128,6 +129,9 @@
 </template>
 
 <script setup lang="ts">
+	import {
+		connectToWallet,
+	} from '@/utils/solanaService';
 	import Logo from '@/assets/images/logo.png'
 	import Icon02 from '@/assets/images/icon02.png'
 	import { computed, onMounted, onUnmounted, ref } from 'vue';
@@ -268,7 +272,6 @@
 		},
 	])
 	watch(() => router.currentRoute.value, (to) => {
-		console.log(router.currentRoute.value);
 		if (router.currentRoute.value) {
 			const data = router.currentRoute.value;
 			if (data.path == '/chinese-medicine') active.value = 2;
@@ -351,7 +354,48 @@
 		// 移除全局导航状态变化监听器
 		window.removeEventListener('navStateChange', handleNavStateChange as EventListener)
 	})
-
+	const connectWallet = async () => {
+		let walletAddress : string | null = null;
+		try {
+			walletAddress = await connectToWallet();
+			if (!walletAddress) {
+				throw new Error(t('钱包连接失败'));
+			}
+			
+			// 获取后台challenge
+			const challenge = await getChallenge(walletAddress, 'solana');
+			
+			// 生成签名
+			const signature = SignatureUtils.signLoginRequest(walletAddress, 'solana', challenge.nonce);
+			
+			// 获取要使用的邀请码（来自URL，这是别人的邀请码）
+			const inviteCode = localStorage.getItem('invite_code');
+			
+			// 注意：这里不使用 userStore.getInviteCode()，因为那是用户自己的邀请码
+			// 而登录时需要的是要使用的邀请码（别人的）
+			// 这个 invite_code 是从URL解析出来的，用于建立邀请关系
+			
+			// 后台登录
+			const loginResponse = await login(walletAddress, 'solana', challenge.nonce, signature, inviteCode || undefined);
+			
+			if (loginResponse.success) {
+				// 记录到user store，包含邀请信息
+				userStore.setLogin(
+					walletAddress,
+					loginResponse.token,
+					loginResponse.userId,
+					loginResponse.inviteCode,    // 用户B自己的邀请码
+					loginResponse.inviteLink     // 用户B自己的邀请链接
+				);
+				// 显示登录成功提示
+				ElMessage.success(t('钱包登录成功！'));
+			} else {
+				throw new Error(loginResponse.message || t('后台认证失败'));
+			}
+		} catch (error) {
+			//TODO handle the exception
+		}
+	};
 	// 钱包登录按钮点击
 	const handleWalletLogin = async () => {
 		let walletAddress : string | null = null;
