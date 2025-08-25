@@ -321,10 +321,10 @@ const handleConfirm = async () => {
         // 第一步：铸造NFT
         console.log('🚀 开始铸造NFT...')
         const createPromise = requestCreateNFT({
-            name: formData.name,
-            description: formData.description,
-            image: formData.imageUrl,
-            attributes: formData.attributes ? JSON.parse(formData.attributes) : [],
+            name: nftName.value,
+            description: nftDescription.value,
+            image: nftImageUrl.value,
+            attributes: [],
             privateKeyBytes: getSystemWalletKeyPair() as any
         })
 
