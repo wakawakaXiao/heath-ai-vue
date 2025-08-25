@@ -28,7 +28,7 @@
 	import { useI18n } from "vue-i18n";
 	const i18nStore = useI18nStore()
 	const { t } = useI18n()
-
+	import router from '@/router'
 	// 监听语言切换
 	watch(() => i18nStore.locale, (newValue) => {
 		//刷新组件
@@ -36,14 +36,14 @@
 			loadData()
 		})
 	})
-
-	const sectionInfo = ref<any>({});
-	const cards = ref<any>([]);
+	const isMobile = computed(() => {
+		const storeage = localStorage.getItem('isMobile') as string
+		return JSON.parse(storeage)?.value
+	})
 	const detail = ref<any>({})
 	const loadData = () => {
-		console.log(555);
 		getCMSContentsDetail({
-			contentId: "1959455323281436674"
+			contentId: router.currentRoute.value.query.id
 		}).then(res => {
 			console.log(res);
 			if (res.id) {

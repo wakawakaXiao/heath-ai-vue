@@ -26,8 +26,6 @@
     "@metaplex-foundation/umi-signer-wallet-adapters": "^1.2.0",
     "@metaplex-foundation/umi-uploader-irys": "^1.2.0",
     "@popperjs/core": "^2.11.8",
-    "@privy-io/react-auth": "^2.21.4",
-    "@privy-io/server-auth": "^1.31.1",
     "@reown/appkit": "1.7.11",
     "@reown/appkit-adapter-solana": "1.7.11",
     "animate.css": "^4.1.1",
