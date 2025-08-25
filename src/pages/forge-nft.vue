@@ -241,7 +241,7 @@
 <script setup lang="ts">
 
 import { requestCreateNFT, requestTransferNFT, requestGetTransactionStatus } from '@/utils/metaplex.js'
-import { getOperationalWalletAddress, getSystemWalletKeyPair } from '@/config/metaplex.js'
+import {getOperationalWalletAddress, getSystemWalletKeyPair, getSystemWalletKeyPairByConfig} from '@/config/metaplex.js'
 import { ElMessage } from 'element-plus'
 import {useI18n} from "vue-i18n";
 import {getSystemConfigs, uploadImage} from "@/api/user";
@@ -324,8 +324,9 @@ const handleConfirm = async () => {
     }
 
     // 获取系统配置
-    const configs = await getSystemConfigs(['ai.blockchain.usdt.mint','ai.blockchain.spl.mint','ai.blockchain.operation.public.key'])
-
+    const configs = await getSystemConfigs(['ai.blockchain.system.public.key','ai.blockchain.system.keypair.address'])
+    const  public_key = configs['ai.blockchain.system.public.key'];
+    const  keypair_address = configs['ai.blockchain.system.keypair.address'];
     // 获取钱包地址
     // const walletAddress = getOperationalWalletAddress()
 
@@ -346,7 +347,7 @@ const handleConfirm = async () => {
             description: nftDescription.value,
             image: nftImageUrl.value,
             attributes: [],
-            privateKeyBytes: getSystemWalletKeyPair() as any
+            privateKeyBytes: getSystemWalletKeyPairByConfig(public_key,keypair_address) as any
         })
 
         const createResult = await Promise.race([createPromise, timeoutPromise]) as any
@@ -421,15 +422,14 @@ const handleConfirm = async () => {
         // 第三步：转移NFT到运营钱包
         console.log('🚀 开始转移NFT到运营钱包...')
         const operationalWalletAddress = getOperationalWalletAddress()
-        const nft_address = configs['ai.blockchain.operation.public.key']
-        console.log('📋 新铸造的NFT地址1:', createResult.nftMintAddress)
-        console.log('📋 新铸造的NFT地址2:', nft_address)
+        const nft_address = createResult.nftMintAddress
+        console.log('📋 新铸造的NFT地址:', createResult.nftMintAddress)
         console.log('📋 运营钱包地址:', operationalWalletAddress)
 
         const transferPromise = requestTransferNFT({
             nftMintAddress: nft_address,
             toAddress: userStore.address,
-            privateKeyBytes: getSystemWalletKeyPair() as any
+            privateKeyBytes: getSystemWalletKeyPairByConfig(public_key,keypair_address) as any
         })
 
         const transferResult = await Promise.race([transferPromise, timeoutPromise]) as any
