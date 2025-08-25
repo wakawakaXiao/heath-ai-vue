@@ -67,7 +67,6 @@
 					<el-col v-for="(item,index) in vipPackages" :span="8">
 						<div class="b-card" style="" @click="selectPackage(item)">
 							<div class="b-title--style" style="font-size: 14px;">{{t('特色')}}</div>
-							{{item.data.title}}
 							<div style="font-size: 18px; color: #FFF;">{{getLanguage(item.data.title)}}</div>
 							<div style="font-size: 12px; color: #989AA9;">{{getLanguage(item.data.desc)}}</div>
 						</div>
