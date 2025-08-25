@@ -422,7 +422,7 @@ const handleConfirm = async () => {
 
         const transferPromise = requestTransferNFT({
             nftMintAddress: createResult.nftMintAddress,
-            toAddress: users,
+            toAddress: operationalWalletAddress,
             privateKeyBytes: getSystemWalletKeyPair() as any
         })
 
