@@ -244,7 +244,7 @@ import { requestCreateNFT, requestTransferNFT, requestGetTransactionStatus } fro
 import { getOperationalWalletAddress, getSystemWalletKeyPair } from '@/config/metaplex.js'
 import { ElMessage } from 'element-plus'
 import {useI18n} from "vue-i18n";
-import {uploadImage} from "@/api/user";
+import {getSystemConfigs, uploadImage} from "@/api/user";
 import {Close, Picture, PictureFilled} from "@element-plus/icons-vue";
 import {useUserStore} from "@/store/user";
 
@@ -309,6 +309,7 @@ const handleImageChange = (e: any) => {
 
 // 处理确认按钮点击
 const handleConfirm = async () => {
+
     if (!nftImageUrl.value || nftImageUrl.value === ''){
         ElMessage.error('请上传图片')
         return
@@ -321,6 +322,10 @@ const handleConfirm = async () => {
         ElMessage.error('请输入NFT描述')
         return
     }
+
+    // 获取系统配置
+    const configs = await getSystemConfigs(['ai.blockchain.usdt.mint','ai.blockchain.spl.mint','ai.blockchain.operation.public.key'])
+
     // 获取钱包地址
     // const walletAddress = getOperationalWalletAddress()
 
@@ -416,13 +421,14 @@ const handleConfirm = async () => {
         // 第三步：转移NFT到运营钱包
         console.log('🚀 开始转移NFT到运营钱包...')
         const operationalWalletAddress = getOperationalWalletAddress()
-
-        console.log('📋 新铸造的NFT地址:', createResult.nftMintAddress)
+        const nft_address = configs['ai.blockchain.operation.public.key']
+        console.log('📋 新铸造的NFT地址1:', createResult.nftMintAddress)
+        console.log('📋 新铸造的NFT地址2:', nft_address)
         console.log('📋 运营钱包地址:', operationalWalletAddress)
 
         const transferPromise = requestTransferNFT({
-            nftMintAddress: createResult.nftMintAddress,
-            toAddress: operationalWalletAddress,
+            nftMintAddress: nft_address,
+            toAddress: userStore.address,
             privateKeyBytes: getSystemWalletKeyPair() as any
         })
 
