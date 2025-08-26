@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-31 23:07:45
- * @LastEditTime: 2025-08-26 21:36:23
+ * @LastEditTime: 2025-08-26 23:37:15
  * @LastEditors: JiangYK
  * @Description: 中医板块
  * @FilePath: \ai-healthn-vue\src\pages\activity.vue
@@ -443,11 +443,11 @@
 
                         <div style="flex: 1; display: flex; justify-content: flex-end; align-items: center;">
                             <el-button class="ex-btn btn--primary" @click="doRegister(2)"
-                                style="width: 200px; height: 50px; font-size: 22px; border-radius: 25px;">
+                                style="width: 200px; height: 50px; font-size: 22px; border-radius: 25px; line-height:50px;">
                                 {{ t('免费激活') }}
 
 
-                                <el-popover effect="light" placement="bottom">
+                                <el-popover effect="light" placement="bottom" :width="400">
                                     <template #reference>
                                         <el-icon style="margin-left: 6px;">
                                             <WarningFilled />
@@ -456,8 +456,12 @@
 
                                     <!-- content -->
                                     <div>
-                                        <div style="font-size: 14px; color: #0296ff; margin-bottom: 6px;">如何激活</div>
-                                        <div style="font-size: 12px;">
+                                        <div style="font-size: 24px; color: #0296ff; margin-bottom: 10px;">如何激活</div>
+                                        <div style="font-size: 20px; text-align: justify;">
+                                            免费激活 免费激活 免费激活
+                                            免费激活 免费激活 免费激活
+                                            免费激活 免费激活 免费激活
+                                            免费激活 免费激活 免费激活
                                             免费激活 免费激活 免费激活
                                         </div>
                                     </div>

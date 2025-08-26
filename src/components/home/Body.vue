@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-27 08:54:30
- * @LastEditTime: 2025-08-26 23:07:29
+ * @LastEditTime: 2025-08-26 23:23:49
  * @LastEditors: JiangYK
  * @Description:
  * @FilePath: \ai-healthn-vue\src\components\home\Body.vue
@@ -391,9 +391,13 @@ const onInviteModal = ()=> {
 
             <div style="color: rgba(152, 154, 169, 1); font-weight: normal; line-height: 32px; margin-top: 20px;">
                 <div class="btn-wrapper">
-                    <div :class="['btn-item', genderIndex == 1 ? 'btn-active' : '']" @click="onSwitchGender(1)">{{ t('我是男生') }}
+                    <div :class="['btn-item', genderIndex == 1 ? 'btn-active' : '']" @click="onSwitchGender(1)">
+                        <img src="@/assets/images/body15.png" :height="15" alt="" srcset="" style="margin-right: 4px;">
+                        <span>{{ t('我是男生') }}</span>
                     </div>
-                    <div :class="['btn-item', genderIndex == 0 ? 'btn-active' : '']" @click="onSwitchGender(0)">{{ t('我是女生') }}
+                    <div :class="['btn-item', genderIndex == 0 ? 'btn-active' : '']" @click="onSwitchGender(0)">
+                        <img src="@/assets/images/body16.png" :height="15" alt="" srcset="" style="margin-right: 4px;">
+                        <span>{{ t('我是女生') }}</span>
                     </div>
                     <div :class="['btn-item', genderIndex == 2 ? 'btn-active' : '']" @click="onSwitchGender(2)">{{ t('经络视频') }}
                     </div>
@@ -462,9 +466,13 @@ const onInviteModal = ()=> {
 
             <div style="color: rgba(152, 154, 169, 1); font-weight: normal; line-height: 32px; margin-top: 20px;">
                 <div class="btn-wrapper">
-                    <div :class="['btn-item', genderIndex == 1 ? 'btn-active' : '']" @click="onSwitchGender(1, '男生')">{{ t('我是男生') }}
+                    <div :class="['btn-item', genderIndex == 1 ? 'btn-active' : '']" @click="onSwitchGender(1, '男生')">
+                        <img src="@/assets/images/body15.png" :height="15" alt="" srcset="" style="margin-right: 4px;">
+                        <span>{{ t('我是男生') }}</span>
                     </div>
-                    <div :class="['btn-item', genderIndex == 0 ? 'btn-active' : '']" @click="onSwitchGender(0, '女生')">{{ t('我是女生') }}
+                    <div :class="['btn-item', genderIndex == 0 ? 'btn-active' : '']" @click="onSwitchGender(0, '女生')">
+                        <img src="@/assets/images/body16.png" :height="15" alt="" srcset="" style="margin-right: 4px;">
+                        <span>{{ t('我是女生') }}</span>
                     </div>
                     <div :class="['btn-item', genderIndex == 2 ? 'btn-active' : '']" @click="onSwitchGender(2)">
                         {{ t('经络视频')}}
@@ -575,7 +583,7 @@ const onInviteModal = ()=> {
 }
 
 .btn-wrapper {
-    width: 272px;
+    width: 342px;
     height: 48px;
     background-color: rgba(32, 35, 45, 0.6);
     border-radius: 50px;
@@ -590,6 +598,9 @@ const onInviteModal = ()=> {
 
 .btn-item {
     flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .btn-item:hover {

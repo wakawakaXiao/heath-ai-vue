@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-26 14:07:16
- * @LastEditTime: 2025-08-24 10:14:00
+ * @LastEditTime: 2025-08-27 00:06:54
  * @LastEditors: JiangYK
  * @Description:
  * @FilePath: \ai-healthn-vue\src\layouts\navbar.vue
@@ -75,9 +75,44 @@
 							</template>
 						</el-dropdown>
 					</template>
+
+
+					<!-- <el-popover effect="light" placement="bottom">
+						<template #reference>
+							<el-icon style="margin-left: 6px;">
+								<WarningFilled />
+							</el-icon>
+						</template>
+						<div>
+							<div style="font-size: 14px; color: #0296ff; margin-bottom: 6px;">如何激活</div>
+							<div style="font-size: 12px;">
+								免费激活 免费激活 免费激活
+							</div>
+						</div>
+					</el-popover> -->
+
 					<div v-else
 						:class="['navs-btn',{active:nav.path=='/activity'}, currentPath==nav.path ? 'line' : '']"
-						@click="handleClickPath(nav)">{{t(nav.title)}}</div>
+						@click="handleClickPath(nav)">
+					
+						<div class="rp" style="line-height: 40px; position: relative;">
+							{{t(nav.title)}}
+
+							<div v-if="nav.title == '存钱罐' && piggy" class="tips" style="position: absolute; left: -135px; top: 45px;">
+								<img src="@/assets/images/nav001.png" height="80%" alt="">
+
+								<div style="flex: 1; line-height: 24px; padding-top: 10px; ">
+									<div style="">点击上方 <span style="color: #50A6FF;">「存钱罐」</span></div>
+									<div style="">领取豪华礼包，快来试试吧</div>
+
+									<div style="display: flex; margin-top: 10px;">
+										<button style="margin-right: 15px; height: 32px; line-height: 20px; background-color: #394D6D; color: #FFF; border-radius: 6px;">我知道了</button>
+										<button style="flex: 1; background-color: #0064FF; color: #FFF; line-height: 20px; border-radius: 6px;">去领取</button>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
 				</div>
 				<div style="margin-right: 20px;">
 					<img :src="Icon02" :width="24" alt="" @click="showNotificationDialog" style="cursor: pointer;">
@@ -229,6 +264,10 @@
 		i18nStore.setLocale(lang)
 	}
 
+
+
+	// 存钱罐开关
+	const piggy = ref(true)
 
 
 	// 创建一个响应式的导航状态
@@ -618,6 +657,22 @@
 	}
 </style>
 <style lang="css" scoped>
+	.tips {
+		width: 320px;
+		height: 130px;
+		background-image: url('@/assets/images/nav002.png');
+		background-repeat: no-repeat;
+		background-size: contain;
+		z-index: 99999;
+		display: flex;
+		align-items: center;
+		padding: 10px;
+		box-sizing: border-box;
+		line-height: 100%;
+		font-size: 16px !important;
+	}
+
+
 	.mobile-bar {
 		height: 60px;
 		display: flex;
