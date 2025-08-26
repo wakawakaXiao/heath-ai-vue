@@ -185,7 +185,6 @@
 	}
 	const vipPackages = ref<any>([])
 	const loadData = () => {
-		console.log(55555);
 		getMembershipPackages(userStore.userId).then(res => {
 			let datas = res
 			datas.map(item => {
@@ -245,7 +244,6 @@
 
 	.b-card {
 		width: 100%;
-		width: 252px;
 		height: 182px;
 		border: 1px solid rgba(255, 183, 147, 0.1);
 		box-shadow: 0px 1px 0px 0px rgba(255, 151, 98, 1) inset;
