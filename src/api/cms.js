@@ -47,6 +47,8 @@ export function getCMSContents(query){
     const locale = useI18nStore();
     const req = {
         ...query,
+        pageNum: 1,
+        pageSize: 1000,
         lang: locale.locale,
         status: 'published',
         orderByColumn:'sortOrder',
