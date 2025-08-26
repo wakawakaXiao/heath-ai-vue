@@ -426,5 +426,7 @@
 	"勃起正常":"Normal erection",
 	"勃起不正常":"Abnormal erection",
 	"硬度正常":"Normal hardness",
-	"硬度不正常":"Abnormal hardness"
+	"硬度不正常":"Abnormal hardness",
+	"健康记录保存成功":"Health record saved successfully",
+	"保存失败，请重试":"Save failed, please try again"
 }

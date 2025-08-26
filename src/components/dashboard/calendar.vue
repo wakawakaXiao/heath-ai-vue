@@ -14,7 +14,7 @@
 				style="font-size: 28px; font-weight: bold; line-height: 56px;margin-bottom: 10px;">
 				<div>{{ t('会员健康日历') }}</div>
 				<div>
-					<el-button round class="ex-button" style="width: 108px; height: 40px; font-size: 20px;"
+					<el-button round class="ex-button" style=" height: 40px; font-size: 20px;"
 						@click="openVipModal">{{ t('开通会员') }}</el-button>
 				</div>
 			</div>

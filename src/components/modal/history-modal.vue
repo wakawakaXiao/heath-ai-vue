@@ -9,11 +9,11 @@
 -->
 <template>
 	<section>
-		<el-dialog v-model="visible" :title="t('编辑我的档案')" :width="isMobile?'90%':'50%'" body-class="bodyCls"
+		<el-dialog v-model="visible" :title="t('编辑我的档案')" :width="isMobile?'90%':'55%'" body-class="bodyCls"
 			:before-close="hide">
 			<div style="padding: 20px 30px 20px 0;" :style="isMobile?'height: 650px; overflow: auto;':''">
 				<el-form ref="formEl" :model="formData" :rules="rules" size="large"
-					:label-position="isMobile?'top':'left'" label-width="100px" style="width: 100%">
+					:label-position="isMobile?'top':'left'" label-width="120px" style="width: 100%">
 					<el-row :gutter="30">
 						<el-col :span="isMobile?24:12">
 							<el-form-item :label="t('身高')" required prop="heightCm">
@@ -121,6 +121,12 @@
 								</el-select>
 							</el-form-item>
 						</el-col>
+						<el-col :span="12" v-if="isReplace">
+							<el-form-item :label="t('时间')" prop="recordTime">
+								<el-date-picker v-model="formData.recordTime" type="datetime" :placeholder="t('请选择时间')"
+									format="YYYY-MM-DD HH:mm:ss" style="width: 100%" />
+							</el-form-item>
+						</el-col>
 					</el-row>
 
 				</el-form>
@@ -136,7 +142,6 @@
 				</div>
 			</template>
 
-<<<<<<< HEAD
 			<div class="flex align-center justify-center"
 				style="width: 100%; height: 48px; font-size: 12px; position: absolute; bottom: 0; left: 0; background-color: rgba(40, 86, 250, 0.1);">
 				<div style="line-height: 30px; margin-right: 8px; color: rgba(255, 255, 255, 0.5);">
@@ -155,256 +160,6 @@
 		<!-- 开通vip -->
 		<Vip-modal ref="VipModalRef" />
 	</section>
-=======
-                        <el-col :span="24">
-                            <el-form-item label="收缩压" prop="bpSystolic">
-                                <el-input v-model="formData.bpSystolic" placeholder="请输入收缩压(mmHg)" />
-                            </el-form-item>
-                        </el-col>
-
-                        <el-col :span="24">
-                            <el-form-item label="舒张压" prop="bpDiastolic">
-                                <el-input v-model="formData.bpDiastolic" placeholder="请输入舒张压(mmHg)" />
-                            </el-form-item>
-                        </el-col>
-
-                        <el-col :span="24">
-                            <el-form-item label="心率" prop="heartRateBpm">
-                                <el-input v-model="formData.heartRateBpm" placeholder="请输入心率(bpm)" />
-                            </el-form-item>
-                        </el-col>
-
-                        <el-col :span="24">
-                            <el-form-item label="睡眠时长" prop="sleepMinutes">
-                                <el-input v-model="formData.sleepMinutes" placeholder="请输入睡眠时长(分钟)">
-                                    <template #suffix>
-                                        <div style="color: #FFF;">分钟</div>
-                                    </template>
-                                </el-input>
-                            </el-form-item>
-                        </el-col>
-
-                        <el-col :span="24">
-                            <el-form-item label="肠胃情况" prop="giStatus">
-                                <el-select v-model="formData.giStatus" placeholder="请选择" style="width: 100%">
-                                    <el-option v-for="item in options" :key="item.value" :label="item.label"
-                                        :value="item.value" />
-                                </el-select>
-                            </el-form-item>
-                        </el-col>
-
-                        <el-col :span="24">
-                            <el-form-item label="皮肤情况" prop="skinStatus">
-                                <el-select v-model="formData.skinStatus" placeholder="请选择" style="width: 100%">
-                                    <el-option v-for="item in options" :key="item.value" :label="item.label"
-                                        :value="item.value" />
-                                </el-select>
-                            </el-form-item>
-                        </el-col>
-
-                        <el-col :span="24">
-                            <el-form-item label="心理健康" prop="mentalHealth">
-                                <el-select v-model="formData.mentalHealth" placeholder="请选择" style="width: 100%">
-                                    <el-option v-for="item in options" :key="item.value" :label="item.label"
-                                        :value="item.value" />
-                                </el-select>
-                            </el-form-item>
-                        </el-col>
-
-                        <el-col :span="24">
-                            <el-form-item label="呼吸情况" prop="respirationStatus">
-                                <el-select v-model="formData.respirationStatus" placeholder="请选择" style="width: 100%">
-                                    <el-option v-for="item in options" :key="item.value" :label="item.label"
-                                        :value="item.value" />
-                                </el-select>
-                            </el-form-item>
-                        </el-col>
-
-                        <el-col :span="isReplace?12:24">
-                            <el-form-item label="性生活情况" prop="sexActivityDesc">
-                                <el-select v-model="formData.sexActivityDesc" placeholder="请选择" style="width: 100%">
-                                    <el-option v-for="item in sexOptions" :key="item.value" :label="item.label"
-                                        :value="item.value" />
-                                </el-select>
-                            </el-form-item>
-                        </el-col>
-
-                        <el-col :span="12" v-if="isReplace">
-                            <el-form-item label="时间" prop="recordTime">
-                                <el-date-picker v-model="formData.recordTime"
-                                                type="datetime"
-                                                placeholder="请选择时间"
-                                                format="YYYY-MM-DD HH:mm:ss"
-                                    style="width: 100%" />
-                            </el-form-item>
-                        </el-col>
-
-                    </el-row>
-
-                </el-form>
-            </div>
-
-            <template #footer>
-                <div class="dialog-footer">
-                    <el-button round size="large" style="width: 96px;" @click="hide">取消</el-button>
-                    <el-button round type="primary" size="large" style="width: 96px;" @click="submitForm" :loading="loading">
-                        确定
-                    </el-button>
-                </div>
-            </template>
-
-            <div class="flex align-center justify-center"
-                style="width: 100%; height: 48px; font-size: 12px; position: absolute; bottom: 0; left: 0; background-color: rgba(40, 86, 250, 0.1);">
-                <div style="line-height: 30px; margin-right: 8px; color: rgba(255, 255, 255, 0.5);">开通会员每日会为您推送每日身体保养方式及食膳。</div>
-                <el-button link @click="openVipModal">
-                    <span>去开通</span>
-                    <el-icon><ArrowRightBold /></el-icon>
-                </el-button>
-            </div>
-        </el-dialog>
-
-
-        <el-dialog v-else v-model="visible" title="编辑我的档案" :before-close="hide">
-            <div style="padding: 20px 30px 20px 0;">
-                <el-form :model="formData" :rules="rules" size="large" label-width="140px" style="width: 100%">
-
-                    <el-row :gutter="30">
-                        <el-col :span="12">
-                            <el-form-item label="身高" prop="heightCm">
-                                <el-input v-model="formData.heightCm" placeholder="请输入身高(cm)" />
-                            </el-form-item>
-                        </el-col>
-
-                        <el-col :span="12">
-                            <el-form-item label="体重" prop="weightKg">
-                                <el-input v-model="formData.weightKg" placeholder="请输入体重(kg)" />
-                            </el-form-item>
-                        </el-col>
-
-                        <el-col :span="12">
-                            <el-form-item label="体温" prop="bodyTempC">
-                                <el-input v-model="formData.bodyTempC" placeholder="请输入体温(°C)" />
-                            </el-form-item>
-                        </el-col>
-
-                        <el-col :span="12">
-                            <el-form-item label="血糖" prop="bloodGlucoseMmol">
-                                <el-input v-model="formData.bloodGlucoseMmol" placeholder="请输入血糖(mmol/L)" />
-                            </el-form-item>
-                        </el-col>
-
-                        <el-col :span="12">
-                            <el-form-item label="收缩压" prop="bpSystolic">
-                                <el-input v-model="formData.bpSystolic" placeholder="请输入收缩压(mmHg)" />
-                            </el-form-item>
-                        </el-col>
-
-                        <el-col :span="12">
-                            <el-form-item label="舒张压" prop="bpDiastolic">
-                                <el-input v-model="formData.bpDiastolic" placeholder="请输入舒张压(mmHg)" />
-                            </el-form-item>
-                        </el-col>
-
-                        <el-col :span="12">
-                            <el-form-item label="心率" prop="heartRateBpm">
-                                <el-input v-model="formData.heartRateBpm" placeholder="请输入心率(bpm)" />
-                            </el-form-item>
-                        </el-col>
-
-                        <el-col :span="12">
-                            <el-form-item label="睡眠时长" prop="sleepMinutes">
-                                <el-input v-model="formData.sleepMinutes" placeholder="请输入睡眠时长(分钟)">
-                                    <template #suffix>
-                                        <div style="color: #FFF;">分钟</div>
-                                    </template>
-                                </el-input>
-                            </el-form-item>
-                        </el-col>
-
-                        <el-col :span="12">
-                            <el-form-item label="肠胃情况" prop="giStatus">
-                                <el-select v-model="formData.giStatus" placeholder="请选择" style="width: 100%">
-                                    <el-option v-for="item in options" :key="item.value" :label="item.label"
-                                        :value="item.value" />
-                                </el-select>
-                            </el-form-item>
-                        </el-col>
-
-                        <el-col :span="12">
-                            <el-form-item label="皮肤情况" prop="skinStatus">
-                                <el-select v-model="formData.skinStatus" placeholder="请选择" style="width: 100%">
-                                    <el-option v-for="item in options" :key="item.value" :label="item.label"
-                                        :value="item.value" />
-                                </el-select>
-                            </el-form-item>
-                        </el-col>
-
-                        <el-col :span="12">
-                            <el-form-item label="心理健康" prop="mentalHealth">
-                                <el-select v-model="formData.mentalHealth" placeholder="请选择" style="width: 100%">
-                                    <el-option v-for="item in options" :key="item.value" :label="item.label"
-                                        :value="item.value" />
-                                </el-select>
-                            </el-form-item>
-                        </el-col>
-
-                        <el-col :span="12">
-                            <el-form-item label="呼吸情况" prop="respirationStatus">
-                                <el-select v-model="formData.respirationStatus" placeholder="请选择" style="width: 100%">
-                                    <el-option v-for="item in options" :key="item.value" :label="item.label"
-                                        :value="item.value" />
-                                </el-select>
-                            </el-form-item>
-                        </el-col>
-
-                        <el-col :span="isReplace?12:24">
-                            <el-form-item label="性生活情况" prop="sexActivityDesc">
-                                <el-select v-model="formData.sexActivityDesc" placeholder="请选择" style="width: 100%">
-                                    <el-option v-for="item in sexOptions" :key="item.value" :label="item.label"
-                                        :value="item.value" />
-                                </el-select>
-                            </el-form-item>
-                        </el-col>
-
-                        <el-col :span="12" v-if="isReplace">
-                            <el-form-item label="时间" prop="recordTime">
-                                <el-date-picker v-model="formData.recordTime"
-                                                type="datetime"
-                                                placeholder="请选择时间"
-                                                format="YYYY-MM-DD HH:mm:ss"
-                                                style="width: 100%" />
-                            </el-form-item>
-                        </el-col>
-                    </el-row>
-
-                </el-form>
-            </div>
-
-            <template #footer>
-                <div class="dialog-footer">
-                    <el-button round size="large" style="width: 96px;" @click="hide">取消</el-button>
-                    <el-button round type="primary" size="large" style="width: 96px;" @click="submitForm" :loading="loading">
-                        确定
-                    </el-button>
-                </div>
-            </template>
-
-
-            <div class="flex align-center justify-center"
-                style="width: 100%; height: 48px; font-size: 12px; position: absolute; bottom: 0; left: 0; background-color: rgba(40, 86, 250, 0.1);">
-                <div style="line-height: 30px; margin-right: 8px; color: rgba(255, 255, 255, 0.5);">开通会员每日会为您推送每日身体保养方式及食膳。</div>
-                <el-button link @click="openVipModal">
-                    <span>去开通</span>
-                    <el-icon><ArrowRightBold /></el-icon>
-                </el-button>
-            </div>
-        </el-dialog>
-
-
-        <!-- 开通vip -->
-        <Vip-modal ref="VipModalRef" />
-    </section>
->>>>>>> b73bd9e3848632a8a792309e28b6edecfe22a48a
 
 </template>
 
@@ -413,32 +168,23 @@
 	import { ElMessage } from 'element-plus'
 	import { createHealthRecord } from '../../api/medical.js'
 	import { useUserStore } from '../../store/user.js'
-
-<<<<<<< HEAD
 	import icon1 from '@/assets/images/dashboard/bq_1.png'
 	import icon2 from '@/assets/images/dashboard/bq_1.png'
 	import icon3 from '@/assets/images/dashboard/bq_1.png'
 	import { useI18n } from "vue-i18n";
 	const { t } = useI18n()
-=======
-const  props = defineProps({
-    isReplace: {
-        type: Boolean,
-        default: false
-    }
-})
+	const props = defineProps({
+		isReplace: {
+			type: Boolean,
+			default: false
+		}
+	})
 
-const isMobile = computed(() => {
-    const storeage = localStorage.getItem('isMobile') as string
-    return JSON.parse(storeage)?.value
-})
->>>>>>> b73bd9e3848632a8a792309e28b6edecfe22a48a
-
-	const formEl = ref()
 	const isMobile = computed(() => {
 		const storeage = localStorage.getItem('isMobile') as string
 		return JSON.parse(storeage)?.value
 	})
+	const formEl = ref()
 	const bqList = ref([{ label: t('正常'), icon: icon1 },
 	{ label: t('一般'), icon: icon2 },
 	{ label: t('较差'), icon: icon3 }])
@@ -457,7 +203,7 @@ const isMobile = computed(() => {
 		visible.value = true
 		// 重置表单数据
 		// resetForm()
-		if(formEl.value)formEl.value.resetFields()
+		if (formEl.value) formEl.value.resetFields()
 	}
 
 	const hide = () => {
@@ -476,7 +222,6 @@ const isMobile = computed(() => {
 		})
 	}
 
-<<<<<<< HEAD
 	// 表单数据，与后端HealthMeasurementDto保持一致
 	const formData = reactive({
 		// 基础信息
@@ -488,143 +233,14 @@ const isMobile = computed(() => {
 		bpDiastolic: '', // 舒张压(mmHg)
 		heartRateBpm: '', // 心率(bpm)
 		sleepMinutes: '', // 睡眠时长(分钟)
-
 		// 质性指标
 		giStatus: '', // 肠胃情况
 		skinStatus: '', // 皮肤情况
 		mentalHealth: '', // 心理健康
 		respirationStatus: '', // 呼吸情况
 		sexActivityDesc: '', // 性生活情况描述
+		recordTime: '',// 记录时间
 	})
-=======
-// 表单数据，与后端HealthMeasurementDto保持一致
-const formData = reactive({
-    // 基础信息
-    heightCm: '', // 身高(cm)
-    weightKg: '', // 体重(kg)
-    bodyTempC: '', // 体温(°C)
-    bloodGlucoseMmol: '', // 血糖(mmol/L)
-    bpSystolic: '', // 收缩压(mmHg)
-    bpDiastolic: '', // 舒张压(mmHg)
-    heartRateBpm: '', // 心率(bpm)
-    sleepMinutes: '', // 睡眠时长(分钟)
-    // 质性指标
-    giStatus: '', // 肠胃情况
-    skinStatus: '', // 皮肤情况
-    mentalHealth: '', // 心理健康
-    respirationStatus: '', // 呼吸情况
-    sexActivityDesc: '', // 性生活情况描述
-    recordTime: '',// 记录时间
-})
-
-// 表单验证规则
-const rules = reactive({
-    heightCm: [
-        { required: false, message: '请输入身高', trigger: 'blur' },
-        {
-            validator: (rule, value, callback) => {
-                if (value && (isNaN(Number(value)) || Number(value) < 50 || Number(value) > 250)) {
-                    callback(new Error('身高范围50-250cm'));
-                } else {
-                    callback();
-                }
-            },
-            trigger: 'blur'
-        }
-    ],
-    weightKg: [
-        { required: false, message: '请输入体重', trigger: 'blur' },
-        {
-            validator: (rule, value, callback) => {
-                if (value && (isNaN(Number(value)) || Number(value) < 20 || Number(value) > 300)) {
-                    callback(new Error('体重范围20-300kg'));
-                } else {
-                    callback();
-                }
-            },
-            trigger: 'blur'
-        }
-    ],
-    bodyTempC: [
-        { required: false, message: '请输入体温', trigger: 'blur' },
-        {
-            validator: (rule, value, callback) => {
-                if (value && (isNaN(Number(value)) || Number(value) < 30 || Number(value) > 45)) {
-                    callback(new Error('体温范围30-45°C'));
-                } else {
-                    callback();
-                }
-            },
-            trigger: 'blur'
-        }
-    ],
-    bloodGlucoseMmol: [
-        { required: false, message: '请输入血糖', trigger: 'blur' },
-        {
-            validator: (rule, value, callback) => {
-                if (value && (isNaN(Number(value)) || Number(value) < 1 || Number(value) > 30)) {
-                    callback(new Error('血糖范围1-30mmol/L'));
-                } else {
-                    callback();
-                }
-            },
-            trigger: 'blur'
-        }
-    ],
-    bpSystolic: [
-        { required: false, message: '请输入收缩压', trigger: 'blur' },
-        {
-            validator: (rule, value, callback) => {
-                if (value && (isNaN(Number(value)) || Number(value) < 60 || Number(value) > 250)) {
-                    callback(new Error('收缩压范围60-250mmHg'));
-                } else {
-                    callback();
-                }
-            },
-            trigger: 'blur'
-        }
-    ],
-    bpDiastolic: [
-        { required: false, message: '请输入舒张压', trigger: 'blur' },
-        {
-            validator: (rule, value, callback) => {
-                if (value && (isNaN(Number(value)) || Number(value) < 40 || Number(value) > 150)) {
-                    callback(new Error('舒张压范围40-150mmHg'));
-                } else {
-                    callback();
-                }
-            },
-            trigger: 'blur'
-        }
-    ],
-    heartRateBpm: [
-        { required: false, message: '请输入心率', trigger: 'blur' },
-        {
-            validator: (rule, value, callback) => {
-                if (value && (isNaN(Number(value)) || Number(value) < 40 || Number(value) > 200)) {
-                    callback(new Error('心率范围40-200bpm'));
-                } else {
-                    callback();
-                }
-            },
-            trigger: 'blur'
-        }
-    ],
-    sleepMinutes: [
-        { required: false, message: '请输入睡眠时长', trigger: 'blur' },
-        {
-            validator: (rule, value, callback) => {
-                if (value && (isNaN(Number(value)) || Number(value) < 0 || Number(value) > 1440)) {
-                    callback(new Error('睡眠时长范围0-1440分钟'));
-                } else {
-                    callback();
-                }
-            },
-            trigger: 'blur'
-        }
-    ]
-})
->>>>>>> b73bd9e3848632a8a792309e28b6edecfe22a48a
 
 	// 表单验证规则
 	const rules = reactive({
@@ -737,8 +353,6 @@ const rules = reactive({
 		mentalHealth: [{ required: true, message: t('请选择心理健康'), trigger: ['change'] }],
 		respirationStatus: [{ required: true, message: t('请选择呼吸情况'), trigger: ['change'] }],
 		sexActivityDesc: [{ required: true, message: t('请选择性生活情况'), trigger: ['change'] }],
-
-
 	})
 
 	// 选项数据
@@ -761,7 +375,6 @@ const rules = reactive({
 		{ label: '喘鸣', value: '喘鸣' }
 	]
 
-<<<<<<< HEAD
 	// 性生活情况选项
 	const sexOptions = [
 		{ label: t('正常'), value: t('正常') },
@@ -775,66 +388,14 @@ const rules = reactive({
 
 	// 提交表单
 	const submitForm = async () => {
-
+		// 检查用户是否已登录
+		if (!userStore.isLoggedIn || !userStore.userId) {
+			ElMessage.error(t('请先登录'))
+			return
+		}
 		formEl.value.validate(async (valid, fields) => {
 			if (valid) {
-=======
-        // 构建提交数据 - 直接使用HealthMeasurementDto结构
-        const submitData = {
-            patientId: userStore.userId,
-            userId: userStore.userId,
-            recordTime: new Date().toISOString(), // 添加记录时间
-            heightCm: formData.heightCm ? Number(formData.heightCm) : null,
-            weightKg: formData.weightKg ? Number(formData.weightKg) : null,
-            bodyTempC: formData.bodyTempC ? Number(formData.bodyTempC) : null,
-            bloodGlucoseMmol: formData.bloodGlucoseMmol ? Number(formData.bloodGlucoseMmol) : null,
-            bpSystolic: formData.bpSystolic ? Number(formData.bpSystolic) : null,
-            bpDiastolic: formData.bpDiastolic ? Number(formData.bpDiastolic) : null,
-            heartRateBpm: formData.heartRateBpm ? Number(formData.heartRateBpm) : null,
-            sleepMinutes: formData.sleepMinutes ? Number(formData.sleepMinutes) : null,
-            giStatus: formData.giStatus || null,
-            skinStatus: formData.skinStatus || null,
-            mentalHealth: formData.mentalHealth || null,
-            respirationStatus: formData.respirationStatus || null,
-            sexActivityDesc: formData.sexActivityDesc || null,
-            extra: null // 额外字段
-        }
-        if (props.isReplace){
-            submitData.recordTime = formData.recordTime
-            debugger
-        }
-        console.log('原始表单数据:', formData)
-        console.log('转换后的提交数据:', submitData)
-        console.log('用户ID:', userStore.userId)
-        console.log('用户登录状态:', userStore.isLoggedIn)
-
-        // 调用API保存健康记录
-        const result = await createHealthRecord(submitData)
-
-        ElMessage.success('健康记录保存成功')
-
-        // 关闭模态框
-        hide()
-
-        // 触发父组件刷新数据
-        emit('success')
-
-    } catch (error) {
-        console.error('保存健康记录失败:', error)
-        ElMessage.error('保存失败，请重试')
-    } finally {
-        loading.value = false
-    }
-}
->>>>>>> b73bd9e3848632a8a792309e28b6edecfe22a48a
-
 				try {
-					// 检查用户是否已登录
-					if (!userStore.isLoggedIn || !userStore.userId) {
-						ElMessage.error('请先登录')
-						return
-					}
-
 					loading.value = true
 
 					// 构建提交数据 - 直接使用HealthMeasurementDto结构
@@ -857,7 +418,10 @@ const rules = reactive({
 						sexActivityDesc: formData.sexActivityDesc || null,
 						extra: null // 额外字段
 					}
-
+					if (props.isReplace) {
+						submitData.recordTime = formData.recordTime
+						debugger
+					}
 					console.log('原始表单数据:', formData)
 					console.log('转换后的提交数据:', submitData)
 					console.log('用户ID:', userStore.userId)
@@ -866,7 +430,7 @@ const rules = reactive({
 					// 调用API保存健康记录
 					const result = await createHealthRecord(submitData)
 
-					ElMessage.success('健康记录保存成功')
+					ElMessage.success(t('健康记录保存成功'))
 
 					// 关闭模态框
 					hide()
@@ -876,7 +440,7 @@ const rules = reactive({
 
 				} catch (error) {
 					console.error('保存健康记录失败:', error)
-					ElMessage.error('保存失败，请重试')
+					ElMessage.error(t('保存失败，请重试'))
 				} finally {
 					loading.value = false
 				}
@@ -884,7 +448,6 @@ const rules = reactive({
 				console.log('error submit!', fields)
 			}
 		})
-
 
 	}
 
@@ -922,34 +485,32 @@ const rules = reactive({
 		color: #ABAFBC;
 	}
 
-<<<<<<< HEAD
 	::v-deep(.el-checkbox__label) {
 		color: #ABAFBC;
 	}
-
+	::v-deep(.el-form-item__label) {
+		line-height: 20px;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+	}
 	.bg-item {
-		padding: 2px 10px;
-		margin-right: 12px;
+		padding: 0px 10px;
+		margin-right: 20px;
 		background-color: transparent;
 		border: 1px solid transparent;
 		border-radius: 8px;
 		font-size: 12px;
 		cursor: pointer;
 	}
-
+	
 	.bg-item img {
 		margin-right: 5px;
 	}
-
-
+	
+	
 	.bg-item.active {
 		background-color: #0E1E46;
 		border: 1px solid #158FCC;
 	}
 </style>
-=======
-::v-deep(.el-checkbox__label) {
-    color: #ABAFBC;
-}
-</style>
->>>>>>> b73bd9e3848632a8a792309e28b6edecfe22a48a
