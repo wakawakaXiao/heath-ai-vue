@@ -232,7 +232,7 @@
                         </div>
                     </div>
 
-                    
+
 
                     <div style="flex: 1; display: flex; flex-direction: column; border-top: 1px solid #999; padding-top: 30px;">
                         <div style="color: #6DBAFF; font-size: 24px; line-height: 45px; text-align: center;">{{ t('签到日历') }}</div>
@@ -241,11 +241,11 @@
                             <VCalendar isDark transparent expanded borderless title-position="left" :attributes="attrs"
                                 @update:pages="onMonthlyChange"
                             >
-                            
+
                                 <template #day-content="{ day }">
 
                                     <div @click="onDay(day)" style="cursor: pointer;">
-                                        <div 
+                                        <div
                                             :class="isChecked(day)"
                                             style="text-align: center; font-size: 20px; line-height: 40px;">{{ day.label }}</div>
                                     </div>
@@ -568,6 +568,7 @@
 
                         <div>
                             <el-button class="ex-btn"
+                                       @click="openHistoryModal"
                                 style="width: 142px; height: 42px; border-radius: 25px; font-size: 20px;">
                                 {{ t('去补卡') }}
                             </el-button>
@@ -583,11 +584,11 @@
                             <VCalendar isDark transparent expanded borderless title-position="left" :attributes="attrs"
                                 @update:pages="onMonthlyChange"
                             >
-                            
+
                                 <template #day-content="{ day }">
 
                                     <div @click="onDay(day)" style="cursor: pointer;">
-                                        <div 
+                                        <div
                                             :class="isChecked(day)"
                                             style="text-align: center; font-size: 20px; line-height: 40px;">{{ day.label }}</div>
                                     </div>
@@ -710,6 +711,8 @@
             </div>
         </div>
     </section>
+    <!-- 新增 -->
+    <HistoryModal ref="HistoryModalRef" @success="fetchHealthRecords" :is-replace="true" />
 </template>
 
 
@@ -718,7 +721,7 @@ import {
 	sendTransaction,
 } from '@/utils/solanaService';
 import { ElMessage ,ElLoading} from "element-plus";
-import {nextTick} from "vue";
+import {nextTick, ref} from "vue";
 import { useI18n } from 'vue-i18n'
 import { useUserStore } from "@/store/user";
 import { getUserActivityProgress, getUserPendingReward, registerActivity } from "@/api/activity";
@@ -751,7 +754,7 @@ const attrs = ref([
     //         color: 'red',
     //     },
     //     dates: [
-            
+
     //     ],
     // }
 ]);
@@ -867,12 +870,12 @@ const canRegister = (id: any) => {
 }
 
 const doRegister =async (id: any) => {
-	
-	
+
+
 	// 购买会员套餐用这个币mint         4fW6pwYN7KY5qst6JNjTfepo5tQMMx74S8HDemhFrmbJ
 	// 购买活动用这个币mint                5SWf8B895w5C2fDG4KXmEAE2ZZaeU6VYckWJ9BNbarBC
 	// 平台收款地址          J5mJAiDSfm5CoHbY5a6TpFQ1LxRHmDShQuzzh8iit8VQ
-	
+
     // 检查用户是否已登录
     if (!userStore.userId) {
         ElMessage.error(t('请先登录'))
@@ -915,10 +918,12 @@ const doRegister =async (id: any) => {
         }
     }).catch(async err => {
 		// 现在接口返回错误，临时统一
-		
-		const loadingInstance = ElLoading.service({				lock: true,
+
+		const loadingInstance = ElLoading.service({
+				lock: true,
 				text: t('支付中'),
-				background: 'rgba(0, 0, 0, 0.7)',			})
+				background: 'rgba(0, 0, 0, 0.7)',
+			})
 		const wallet = {
 			mint:'5SWf8B895w5C2fDG4KXmEAE2ZZaeU6VYckWJ9BNbarBC',
 			to: 'J5mJAiDSfm5CoHbY5a6TpFQ1LxRHmDShQuzzh8iit8VQ',
@@ -939,8 +944,13 @@ const doRegister =async (id: any) => {
         // ElMessage.error(err.message)
     })
 }
+const HistoryModalRef = ref()
+const openHistoryModal = ()=> {
+    HistoryModalRef.value.show()
+}
+const fetchHealthRecords = ()=>{
 
-
+}
 </script>
 
 

@@ -3,9 +3,9 @@
  * @Date: 2025-08-02 18:17:02
  * @LastEditTime: 2025-08-08 23:01:04
  * @LastEditors: JiangYK
- * @Description: 
+ * @Description:
  * @FilePath: \ai-healthn-vue\src\components\modal\history-modal.vue
- * 
+ *
 -->
 <template>
     <section>
@@ -103,7 +103,7 @@
                             </el-form-item>
                         </el-col>
 
-                        <el-col :span="24">
+                        <el-col :span="isReplace?12:24">
                             <el-form-item label="性生活情况" prop="sexActivityDesc">
                                 <el-select v-model="formData.sexActivityDesc" placeholder="请选择" style="width: 100%">
                                     <el-option v-for="item in sexOptions" :key="item.value" :label="item.label"
@@ -111,6 +111,17 @@
                                 </el-select>
                             </el-form-item>
                         </el-col>
+
+                        <el-col :span="12" v-if="isReplace">
+                            <el-form-item label="时间" prop="recordTime">
+                                <el-date-picker v-model="formData.recordTime"
+                                                type="datetime"
+                                                placeholder="请选择时间"
+                                                format="YYYY-MM-DD HH:mm:ss"
+                                    style="width: 100%" />
+                            </el-form-item>
+                        </el-col>
+
                     </el-row>
 
                 </el-form>
@@ -124,7 +135,6 @@
                     </el-button>
                 </div>
             </template>
-
 
             <div class="flex align-center justify-center"
                 style="width: 100%; height: 48px; font-size: 12px; position: absolute; bottom: 0; left: 0; background-color: rgba(40, 86, 250, 0.1);">
@@ -230,12 +240,22 @@
                             </el-form-item>
                         </el-col>
 
-                        <el-col :span="24">
+                        <el-col :span="isReplace?12:24">
                             <el-form-item label="性生活情况" prop="sexActivityDesc">
                                 <el-select v-model="formData.sexActivityDesc" placeholder="请选择" style="width: 100%">
                                     <el-option v-for="item in sexOptions" :key="item.value" :label="item.label"
                                         :value="item.value" />
                                 </el-select>
+                            </el-form-item>
+                        </el-col>
+
+                        <el-col :span="12" v-if="isReplace">
+                            <el-form-item label="时间" prop="recordTime">
+                                <el-date-picker v-model="formData.recordTime"
+                                                type="datetime"
+                                                placeholder="请选择时间"
+                                                format="YYYY-MM-DD HH:mm:ss"
+                                                style="width: 100%" />
                             </el-form-item>
                         </el-col>
                     </el-row>
@@ -275,6 +295,13 @@ import { ref, reactive, computed } from 'vue'
 import { ElMessage } from 'element-plus'
 import { createHealthRecord } from '../../api/medical.js'
 import { useUserStore } from '../../store/user.js'
+
+const  props = defineProps({
+    isReplace: {
+        type: Boolean,
+        default: false
+    }
+})
 
 const isMobile = computed(() => {
     const storeage = localStorage.getItem('isMobile') as string
@@ -325,119 +352,119 @@ const formData = reactive({
     bpDiastolic: '', // 舒张压(mmHg)
     heartRateBpm: '', // 心率(bpm)
     sleepMinutes: '', // 睡眠时长(分钟)
-    
     // 质性指标
     giStatus: '', // 肠胃情况
     skinStatus: '', // 皮肤情况
     mentalHealth: '', // 心理健康
     respirationStatus: '', // 呼吸情况
     sexActivityDesc: '', // 性生活情况描述
+    recordTime: '',// 记录时间
 })
 
 // 表单验证规则
 const rules = reactive({
     heightCm: [
         { required: false, message: '请输入身高', trigger: 'blur' },
-        { 
+        {
             validator: (rule, value, callback) => {
                 if (value && (isNaN(Number(value)) || Number(value) < 50 || Number(value) > 250)) {
                     callback(new Error('身高范围50-250cm'));
                 } else {
                     callback();
                 }
-            }, 
-            trigger: 'blur' 
+            },
+            trigger: 'blur'
         }
     ],
     weightKg: [
         { required: false, message: '请输入体重', trigger: 'blur' },
-        { 
+        {
             validator: (rule, value, callback) => {
                 if (value && (isNaN(Number(value)) || Number(value) < 20 || Number(value) > 300)) {
                     callback(new Error('体重范围20-300kg'));
                 } else {
                     callback();
                 }
-            }, 
-            trigger: 'blur' 
+            },
+            trigger: 'blur'
         }
     ],
     bodyTempC: [
         { required: false, message: '请输入体温', trigger: 'blur' },
-        { 
+        {
             validator: (rule, value, callback) => {
                 if (value && (isNaN(Number(value)) || Number(value) < 30 || Number(value) > 45)) {
                     callback(new Error('体温范围30-45°C'));
                 } else {
                     callback();
                 }
-            }, 
-            trigger: 'blur' 
+            },
+            trigger: 'blur'
         }
     ],
     bloodGlucoseMmol: [
         { required: false, message: '请输入血糖', trigger: 'blur' },
-        { 
+        {
             validator: (rule, value, callback) => {
                 if (value && (isNaN(Number(value)) || Number(value) < 1 || Number(value) > 30)) {
                     callback(new Error('血糖范围1-30mmol/L'));
                 } else {
                     callback();
                 }
-            }, 
-            trigger: 'blur' 
+            },
+            trigger: 'blur'
         }
     ],
     bpSystolic: [
         { required: false, message: '请输入收缩压', trigger: 'blur' },
-        { 
+        {
             validator: (rule, value, callback) => {
                 if (value && (isNaN(Number(value)) || Number(value) < 60 || Number(value) > 250)) {
                     callback(new Error('收缩压范围60-250mmHg'));
                 } else {
                     callback();
                 }
-            }, 
-            trigger: 'blur' 
+            },
+            trigger: 'blur'
         }
     ],
     bpDiastolic: [
         { required: false, message: '请输入舒张压', trigger: 'blur' },
-        { 
+        {
             validator: (rule, value, callback) => {
                 if (value && (isNaN(Number(value)) || Number(value) < 40 || Number(value) > 150)) {
                     callback(new Error('舒张压范围40-150mmHg'));
                 } else {
                     callback();
                 }
-            }, 
-            trigger: 'blur' 
+            },
+            trigger: 'blur'
         }
     ],
     heartRateBpm: [
         { required: false, message: '请输入心率', trigger: 'blur' },
-        { 
+        {
             validator: (rule, value, callback) => {
                 if (value && (isNaN(Number(value)) || Number(value) < 40 || Number(value) > 200)) {
                     callback(new Error('心率范围40-200bpm'));
                 } else {
                     callback();
                 }
-            }, 
-            trigger: 'blur' 
+            },
+            trigger: 'blur'
         }
     ],
     sleepMinutes: [
         { required: false, message: '请输入睡眠时长', trigger: 'blur' },
-        { 
+        {
             validator: (rule, value, callback) => {
                 if (value && (isNaN(Number(value)) || Number(value) < 0 || Number(value) > 1440)) {
                     callback(new Error('睡眠时长范围0-1440分钟'));
                 } else {
                     callback();
                 }
-            }, 
-            trigger: 'blur' 
+            },
+            trigger: 'blur'
         }
     ]
 })
@@ -504,7 +531,10 @@ const submitForm = async () => {
             sexActivityDesc: formData.sexActivityDesc || null,
             extra: null // 额外字段
         }
-
+        if (props.isReplace){
+            submitData.recordTime = formData.recordTime
+            debugger
+        }
         console.log('原始表单数据:', formData)
         console.log('转换后的提交数据:', submitData)
         console.log('用户ID:', userStore.userId)
@@ -512,15 +542,15 @@ const submitForm = async () => {
 
         // 调用API保存健康记录
         const result = await createHealthRecord(submitData)
-        
+
         ElMessage.success('健康记录保存成功')
-        
+
         // 关闭模态框
         hide()
-        
+
         // 触发父组件刷新数据
         emit('success')
-        
+
     } catch (error) {
         console.error('保存健康记录失败:', error)
         ElMessage.error('保存失败，请重试')
