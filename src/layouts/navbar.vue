@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-26 14:07:16
- * @LastEditTime: 2025-08-27 00:06:54
+ * @LastEditTime: 2025-08-27 00:15:17
  * @LastEditors: JiangYK
  * @Description:
  * @FilePath: \ai-healthn-vue\src\layouts\navbar.vue
@@ -91,13 +91,12 @@
 						</div>
 					</el-popover> -->
 
-					<div v-else
-						:class="['navs-btn',{active:nav.path=='/activity'}, currentPath==nav.path ? 'line' : '']"
-						@click="handleClickPath(nav)">
-					
-						<div class="rp" style="line-height: 40px; position: relative;">
-							{{t(nav.title)}}
+					<div v-else :class="['navs-btn',{active:nav.path=='/activity'}, currentPath==nav.path ? 'line' : '']">
 
+						<div style="line-height: 40px; position: relative;">
+							<div @click.stop="handleClickPath(nav)">{{t(nav.title)}}</div>
+
+							<!-- 存钱罐弹窗 -->
 							<div v-if="nav.title == '存钱罐' && piggy" class="tips" style="position: absolute; left: -135px; top: 45px;">
 								<img src="@/assets/images/nav001.png" height="80%" alt="">
 

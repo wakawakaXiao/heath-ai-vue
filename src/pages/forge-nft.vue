@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-08-02 18:17:02
- * @LastEditTime: 2025-08-24 15:06:48
+ * @LastEditTime: 2025-08-27 00:35:05
  * @LastEditors: JiangYK
  * @Description:
  * @FilePath: \ai-healthn-vue\src\pages\forge-nft.vue
@@ -47,7 +47,7 @@
             </div>
 
 
-            <div style="width: 100%; height: auto; color: #FFF; display: flex; flex-direction: column; margin: 0 auto; padding-bottom: 140px;">
+            <div v-if="active ==1" style="width: 100%; height: auto; color: #FFF; display: flex; flex-direction: column; margin: 0 auto; padding-bottom: 140px;">
 
                 <div style="width: 100%; height: 100%; background-color: #3666C0; display: flex; align-items: center; padding: 20px; box-sizing: border-box; margin-bottom: 30px;">
                     <div style="margin-right: 30px;">
@@ -125,6 +125,26 @@
                     </div>
                 </div>
             </div>
+
+
+            <!-- 我的NFT -->
+            <div v-else style="width: 100%;  color: #FFF; margin: 0 auto; padding-bottom: 140px;">
+                <el-row>
+                    <el-col v-for="i in 8" :key="i" :span="24" style="margin-bottom: 20px;">
+                        <div class="item">
+                            <img src="@/assets/images/forge002.png" alt="" style="margin-right: 20px;">
+                            <div>
+                                jkshcshdcnxkjznc.8377398787hshfhsjhdvhdnvh
+                                jkshcshdcnxkjznc.
+
+                                <el-button type="text">
+                                    <el-icon class="el-icon--right" style="font-size: 24px;"><ArrowRight /></el-icon>
+                                </el-button>
+                            </div>
+                        </div>
+                    </el-col>
+                </el-row>
+            </div>
         </div>
 
         <div v-else class=" flex flex-direction text-white"
@@ -163,7 +183,9 @@
                 </div>
             </div>
 
-            <div style="width: 1300px; height: 544px; color: #FFF; display: flex; margin: 0 auto; padding-bottom: 140px;">
+
+            <!-- 铸造NFT -->
+            <div v-if="active == 1" style="width: 1300px; height: 544px; color: #FFF; display: flex; margin: 0 auto; padding-bottom: 140px;">
                 <div style="width: 396px; height: 100%; background-color: #3666C0; display: flex; flex-direction: column; align-items: center; padding: 30px; box-sizing: border-box;">
                     <div class="nft-input-left">
                         <span>{{t('NFT名称')}}:</span>
@@ -233,6 +255,26 @@
                         </ol>
                     </div>
                 </div>
+            </div>
+
+
+            <!-- 我的NFT -->
+            <div v-else style="width: 1300px;  color: #FFF; margin: 0 auto; padding-bottom: 140px;">
+                <el-row :gutter="20">
+                    <el-col v-for="i in 8" :key="i" :span="12" style="margin-bottom: 20px;">
+                        <div class="item">
+                            <img src="@/assets/images/forge002.png" alt="" style="margin-right: 20px;">
+                            <div>
+                                jkshcshdcnxkjznc.8377398787hshfhsjhdvhdnvh
+                                jkshcshdcnxkjznc.
+
+                                <el-button type="text">
+                                    <el-icon class="el-icon--right" style="font-size: 24px;"><ArrowRight /></el-icon>
+                                </el-button>
+                            </div>
+                        </div>
+                    </el-col>
+                </el-row>
             </div>
         </div>
     </section>
@@ -498,6 +540,22 @@ defineExpose({
 
 
 <style lang="css" scoped>
+
+.item {
+    width: 100%;
+    height: 108px;
+    background-image: url('@/assets/images/forge001.png');
+    background-repeat: no-repeat;
+    background-size: 100%;
+    display: flex;
+    padding: 20px;
+    box-sizing: border-box;
+    font-size: 24px;
+    text-align: justify;
+    line-height: 34px;
+}
+
+
 .cost {
     width: 295px;
     height: 96px;

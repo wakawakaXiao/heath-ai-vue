@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-31 23:07:45
- * @LastEditTime: 2025-08-26 23:37:15
+ * @LastEditTime: 2025-08-27 00:40:09
  * @LastEditors: JiangYK
  * @Description: 中医板块
  * @FilePath: \ai-healthn-vue\src\pages\activity.vue
@@ -473,7 +473,22 @@
 
                 <!-- 更多奖励 -->
                 <div style="color: #FFF; margin-top: 90px;">
-                    <div style="font-size: 26px; margin-bottom: 30px; text-align: center;">{{ t('升级更多奖励') }}</div>
+                    <!-- <div style="font-size: 26px; margin-bottom: 30px; text-align: center;">{{ t('升级更多奖励') }}</div> -->
+
+                    <div style="display: flex; align-items: center;">
+                        <img src="@/assets/images/activity/img20.png" alt="" style="margin-right: 10px;">
+                        <div style="line-height: 32px;">
+                            <div style="font-size: 24px;">升级健康存钱罐</div>
+                            <div style="font-size: 18px; color: #DFECFF;">资金在链上合约质押，完成打卡任务自动释放
+
+                                <el-button type="text" style="background-color: transparent; color: #7FB1FF;">查看智能合约
+
+                                    <el-icon class="el-icon--right" style="font-size: 16px;"><ArrowRight /></el-icon>
+                                </el-button>
+                            </div>
+                        </div>
+                    </div>
+
                     <div class="reward">
                         <!-- 7天 -->
                         <div class="reward-item reward-item--bg1" @mouseenter="rewardIndex = '7'"
