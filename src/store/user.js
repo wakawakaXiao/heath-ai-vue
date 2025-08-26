@@ -29,7 +29,8 @@ export const useUserStore = defineStore('user', {
 		// 重连次数
 		reconnectCount: 0,
 		// 最大重连次数
-		maxReconnectAttempts: 10
+		maxReconnectAttempts: 10,
+		scrollTop:0,//页面滚动，用于首页加载到线路图动效
 	}),
 
 	getters: {
@@ -82,7 +83,13 @@ export const useUserStore = defineStore('user', {
 			// 建立通知连接
 			this.connectNotification()
 		},
-
+		/**
+		 * 页面滚动scrollTop
+		 * @param {number} scrollTop
+		 */
+		setHomeScrollTop(scrollTop){
+			this.scrollTop=scrollTop
+		},
 		/**
 		 * 设置用户自己的邀请码
 		 * @param {string} myInviteCode - 用户自己的邀请码

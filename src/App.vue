@@ -11,6 +11,8 @@
 import { createAppKit } from "@reown/appkit/vue";
 import { solanaWeb3JsAdapter, networks, projectId } from "./config/reown";
 import { ScreenAdapter, ScreenAdapterMode } from "@jyostudio/screen-adapter";
+import { useUserStore } from '@/store/user.js'
+const userStore = useUserStore()
 import { onMounted } from "vue";
 import router from "./router";
 
@@ -113,6 +115,12 @@ router.beforeEach((to)=> {
 const isHome=computed(()=>{
 return router.currentRoute.value.path=='/'
 })
+const handleScroll=(e)=>{
+	if( router.currentRoute.value.path=='/'){
+		const scrollTop=e.target.scrollTop
+		userStore.setHomeScrollTop(scrollTop)
+	}
+}
 </script>
 
 <template>
@@ -123,7 +131,7 @@ return router.currentRoute.value.path=='/'
                     <Navbar ref="NavbarRef" />
                 </div>
 
-                <div id="main" class="main" @click.stop="shortcuts = false">
+                <div id="main" class="main" @click.stop="shortcuts = false" @scroll="handleScroll">
                     <router-view />
 
                     <!-- 悬浮框 -->
