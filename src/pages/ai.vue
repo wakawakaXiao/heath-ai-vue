@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-08-02 09:50:10
- * @LastEditTime: 2025-08-08 23:02:36
+ * @LastEditTime: 2025-08-26 21:03:34
  * @LastEditors: JiangYK
  * @Description:
  * @FilePath: \ai-healthn-vue\src\pages\ai.vue
@@ -117,7 +117,7 @@
 
                     </div>
 
-                    <div v-if="!HistoryChatVisbile" class="history-chat-flag" style="top: 68%;" @click="openHistoryChatModal">{{ t('历史对话') }}</div>
+                    <div v-if="!HistoryChatVisbile" class="history-chat-flag" style="top: 55%;" @click="openHistoryChatModal">{{ t('历史对话') }}</div>
 
                     <!-- <div v-else class="history-chat-window" style="top: 68%;">
                         <div class="flex align-center justify-between"
@@ -159,7 +159,7 @@
         <div v-else style="width: 100%; height: 1100px;">
             <div class="bg1">
                 <div class="bg2">
-                    <div class="bg3">
+                    <div class="bg3" @click.stop="HistoryChatVisbile = false">
 
                         <div class="content flex flex-direction justify-center align-center text-white">
                             <div class="flex flex-direction justify-center align-center"
@@ -282,16 +282,16 @@
 
 
                             <!-- 历史 -->
-                            <div v-if="!HistoryChatVisbile" class="history-chat-flag" @click="HistoryChatVisbile = true">{{ t('历史对话') }}</div>
+                            <div v-if="!HistoryChatVisbile" class="history-chat-flag" @click.stop="HistoryChatVisbile = true">{{ t('历史对话') }}</div>
 
-                            <div v-else class="history-chat-window">
+                            <div v-else class="history-chat-window" @click.stop="HistoryChatVisbile = true">
                                 <div class="flex align-center justify-between"
                                     style="border-bottom: 1px solid #666; padding: 10px;">
                                     <div style="font-size: 16px;">{{ t('历史对话') }}</div>
-                                    <el-icon :size="16" style="color: #666; cursor: pointer;"
+                                    <!-- <el-icon :size="16" style="color: #666; cursor: pointer;"
                                         @click="HistoryChatVisbile = false">
                                         <ArrowRightBold />
-                                    </el-icon>
+                                    </el-icon> -->
                                 </div>
 
                                 <div class="flex-sub" style="overflow: auto;">
@@ -953,9 +953,9 @@ const openHistoryChatModal = () => {
     height: 170px;
     background-color: rgba(52, 58, 77, 0.6);
     position: absolute;
-    right: 0;
+    left: 0;
     top: 0;
-    border-radius: 15px 0 0 15px;
+    border-radius: 0 15px 15px 0;
     color: #FFF;
     padding: 15px;
     box-sizing: border-box;
@@ -970,9 +970,9 @@ const openHistoryChatModal = () => {
     height: 640px;
     background-color: #0A0F1E;
     position: absolute;
-    right: 0;
+    left: 0;
     top: 0;
-    border-radius: 15px 0 0 15px;
+    border-radius: 0 15px 15px 0;
     color: #FFF;
     box-sizing: border-box;
     font-size: 24px;

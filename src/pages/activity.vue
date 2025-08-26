@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-31 23:07:45
- * @LastEditTime: 2025-08-24 14:52:47
+ * @LastEditTime: 2025-08-26 21:36:23
  * @LastEditors: JiangYK
  * @Description: 中医板块
  * @FilePath: \ai-healthn-vue\src\pages\activity.vue
@@ -69,8 +69,8 @@
                         <div class="flex flex-direction justify-between" style="flex: 2; height: 100%; color: #FFF;">
                             <div class="flex align-center">
                                 <div style="font-size: 24px; margin-right: 1em;">{{ t('健康奖励体验包') }}</div>
-                                <div style="font-size: 20px; " :style="{ color: isActive ? '#999' : '#ff9800' }">{{
-                                    t('未激活') }}</div>
+                                <div style="font-size: 20px; " :style="{ color: isActive ? '#999' : '#ff9800' }">
+                                    {{t('未激活') }}</div>
                             </div>
 
                             <div style="font-size: 20px;">
@@ -426,9 +426,11 @@
                     <div class="safe-health-right">
 
                         <div class="flex flex-direction justify-between" style="flex: 1; height: 100%; color: #FFF;">
-                            <div class="flex align-center">
-                                <div style="font-size: 24px; margin-right: 1em;">{{ t('健康奖励体验包') }}</div>
-                                <div style="font-size: 20px; " :style="{ color: isActive ? '#999' : '#ff9800' }">{{
+                            <div class="flex align-center" style="padding-top: 6px;">
+                                <div style="font-size: 24px; margin-right: 1em; line-height: 24px;">{{ t('健康奖励体验包') }}</div>
+                                <!-- :style="{ color: isActive ? '#999' : '#ff9800' }" -->
+
+                                <div class="ex-btn" style="font-size: 14px; padding: 3px 12px; border-radius: 25px;" >{{
                                     t('未激活') }}</div>
                             </div>
 
@@ -445,7 +447,7 @@
                                 {{ t('免费激活') }}
 
 
-                                <el-popover effect="light" placement="right">
+                                <el-popover effect="light" placement="bottom">
                                     <template #reference>
                                         <el-icon style="margin-left: 6px;">
                                             <WarningFilled />
@@ -454,7 +456,10 @@
 
                                     <!-- content -->
                                     <div>
-                                        免费激活 免费激活 免费激活
+                                        <div style="font-size: 14px; color: #0296ff; margin-bottom: 6px;">如何激活</div>
+                                        <div style="font-size: 12px;">
+                                            免费激活 免费激活 免费激活
+                                        </div>
                                     </div>
                                 </el-popover>
                             </el-button>
