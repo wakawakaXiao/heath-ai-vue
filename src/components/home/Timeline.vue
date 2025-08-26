@@ -254,7 +254,7 @@ onMounted(()=>{
                     type="primary" color="#2856FA" size="large" :hollow="true"
                     :timestamp="year.year">
 
-                    <div style="color: #FFF; background-color: #111120; border-radius: 15px;" v-for="(quarter,qIndex) in year.children">
+                    <div style="color: #FFF; background-color: #111120; border-radius: 15px; margin-bottom: 20px;" v-for="(quarter,qIndex) in year.children">
                         <div style="font-size: 18px; padding: 20px;">{{ quarter.quarter }}{{ t('季度') }}</div>
 
                         <div>
