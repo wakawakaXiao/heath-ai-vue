@@ -235,14 +235,13 @@
             </div>
         </div>
     </section>
-    <nft-modal ref="nftModel"></nft-modal>
 </template>
 
 <script setup lang="ts">
 
 import { requestCreateNFT, requestTransferNFT, requestGetTransactionStatus } from '@/utils/metaplex.js'
 import {getOperationalWalletAddress, getSystemWalletKeyPair, getSystemWalletKeyPairByConfig} from '@/config/metaplex.js'
-import { ElMessage } from 'element-plus'
+import {ElLoading, ElMessage} from 'element-plus'
 import {useI18n} from "vue-i18n";
 import {getSystemConfigs, uploadImage} from "@/api/user";
 import {Close, Picture, PictureFilled} from "@element-plus/icons-vue";
@@ -250,7 +249,7 @@ import {useUserStore} from "@/store/user";
 
 const {t} = useI18n()
 const userStore = useUserStore()
-const nftModel = ref<any>(null);
+
 const isMobile = computed(() => {
     const storeage = localStorage.getItem('isMobile') as string
     return JSON.parse(storeage)?.value
@@ -322,14 +321,19 @@ const handleConfirm = async () => {
         ElMessage.error('请输入NFT描述')
         return
     }
-
+    let messageTool = ElMessage
     // 获取系统配置
     const configs = await getSystemConfigs(['ai.blockchain.system.public.key','ai.blockchain.system.keypair.address'])
-    const  public_key = configs['ai.blockchain.system.public.key'];
-    const  keypair_address = configs['ai.blockchain.system.keypair.address'];
+    const  publicKey = configs['ai.blockchain.system.public.key'];
+    const  privateKey = configs['ai.blockchain.system.keypair.address'];
+    console.log('publicKey',publicKey)
+    console.log('privateKey',privateKey)
     // 获取钱包地址
     // const walletAddress = getOperationalWalletAddress()
-
+    let loadingInstance = ElLoading.service({
+        lock: true,
+        background: 'rgba(0, 0, 0, 0.7)'
+    })
     let timeoutId: NodeJS.Timeout | null = null
     try {
         isLoading.value = true
@@ -342,12 +346,13 @@ const handleConfirm = async () => {
 
         // 第一步：铸造NFT
         console.log('🚀 开始铸造NFT...')
+        loadingInstance.setText('🚀 开始铸造NFT...');
         const createPromise = requestCreateNFT({
             name: nftName.value,
             description: nftDescription.value,
             image: nftImageUrl.value,
             attributes: [],
-            privateKeyBytes: getSystemWalletKeyPairByConfig(public_key,keypair_address) as any
+            privateKeyBytes: getSystemWalletKeyPairByConfig(publicKey,privateKey) as any
         })
 
         const createResult = await Promise.race([createPromise, timeoutPromise]) as any
@@ -355,7 +360,7 @@ const handleConfirm = async () => {
         if (!createResult.success) {
             throw new Error(`NFT铸造失败: ${createResult.error || '未知错误'}`)
         }
-
+        loadingInstance.close();
         console.log('✅ NFT铸造成功，地址:', createResult.nftMintAddress)
         console.log('📋 交易签名:', createResult.signature)
         ElMessage.success('NFT铸造成功！等待确认...')
@@ -363,8 +368,13 @@ const handleConfirm = async () => {
         // 第二步：等待并验证NFT铸造交易最终确认
         console.log('⏳ 等待NFT铸造交易最终确认...')
 
+        loadingInstance = ElLoading.service({
+            lock: true,
+            background: 'rgba(0, 0, 0, 0.7)'
+        })
         // 等待5秒钟让交易开始确认
         console.log('⏳ 等待5秒钟让NFT铸造交易开始确认...')
+        loadingInstance.setText('NFT铸造交易开始确认中...')
         await new Promise(resolve => setTimeout(resolve, 5000))
 
         // 验证交易状态，确保NFT最终确认
@@ -374,6 +384,7 @@ const handleConfirm = async () => {
 
         while (!isFinalized && retryCount < maxRetries) {
             try {
+                loadingInstance.setText(`🔍 第${retryCount + 1}次检查NFT最终确认状态...`)
                 console.log(`🔍 第${retryCount + 1}次检查NFT最终确认状态...`)
 
                 // 使用requestGetTransactionStatus查询交易状态
@@ -421,6 +432,7 @@ const handleConfirm = async () => {
 
         // 第三步：转移NFT到运营钱包
         console.log('🚀 开始转移NFT到运营钱包...')
+        loadingInstance.setText(`🚀 开始转移NFT到运营钱包...`)
         const operationalWalletAddress = getOperationalWalletAddress()
         const nft_address = createResult.nftMintAddress
         console.log('📋 新铸造的NFT地址:', createResult.nftMintAddress)
@@ -429,7 +441,7 @@ const handleConfirm = async () => {
         const transferPromise = requestTransferNFT({
             nftMintAddress: nft_address,
             toAddress: userStore.address,
-            privateKeyBytes: getSystemWalletKeyPairByConfig(public_key,keypair_address) as any
+            privateKeyBytes: getSystemWalletKeyPairByConfig(publicKey,privateKey) as any
         })
 
         const transferResult = await Promise.race([transferPromise, timeoutPromise]) as any
@@ -439,14 +451,14 @@ const handleConfirm = async () => {
         }
 
         console.log('✅ NFT转移成功')
+        loadingInstance.close();
         ElMessage.success('NFT铸造并转移成功！')
-
         // 关闭弹窗
         hide()
 
     } catch (error: any) {
+        loadingInstance.close();
         console.error('❌ NFT处理失败:', error)
-
         // 检查是否是超时错误
         if (error.message && error.message.includes('超时')) {
             ElMessage.error('操作超时，请检查网络连接后重试')
@@ -454,6 +466,9 @@ const handleConfirm = async () => {
             ElMessage.error(`NFT处理失败: ${error.message || '未知错误'}`)
         }
     } finally {
+        if (loadingInstance) {
+            loadingInstance.close()
+        }
         // 清除超时定时器
         if (timeoutId) {
             clearTimeout(timeoutId)
@@ -467,8 +482,6 @@ const removeImage = () => {
 }
 
 const onSubmit = ()=>{
-    // debugger
-    // nftModel.value.show();
     handleConfirm()
 }
 defineExpose({
