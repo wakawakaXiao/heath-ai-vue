@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-08-02 09:50:10
- * @LastEditTime: 2025-08-08 23:02:36
+ * @LastEditTime: 2025-08-26 21:03:34
  * @LastEditors: JiangYK
  * @Description:
  * @FilePath: \ai-healthn-vue\src\pages\ai.vue
@@ -64,11 +64,11 @@
                                         <div v-if="chat.file.type == 'image/png'" >
                                             <img :src="chat.file.url" :height="60" alt="">
                                         </div>
-                                        
+
                                         <div v-else-if="chat.file.type == 'multiple_images'" >
                                             <div class="flex flex-wrap gap-5">
-                                                <img v-for="(img, index) in chat.images" :key="index" 
-                                                     :src="img.url" :height="60" :alt="`图片${index + 1}`" 
+                                                <img v-for="(img, index) in chat.images" :key="index"
+                                                     :src="img.url" :height="60" :alt="`图片${index + 1}`"
                                                      style="border-radius: 4px;">
                                             </div>
                                         </div>
@@ -117,7 +117,7 @@
 
                     </div>
 
-                    <div v-if="!HistoryChatVisbile" class="history-chat-flag" style="top: 68%;" @click="openHistoryChatModal">{{ t('历史对话') }}</div>
+                    <div v-if="!HistoryChatVisbile" class="history-chat-flag" style="top: 55%;" @click="openHistoryChatModal">{{ t('历史对话') }}</div>
 
                     <!-- <div v-else class="history-chat-window" style="top: 68%;">
                         <div class="flex align-center justify-between"
@@ -159,7 +159,7 @@
         <div v-else style="width: 100%; height: 1100px;">
             <div class="bg1">
                 <div class="bg2">
-                    <div class="bg3">
+                    <div class="bg3" @click.stop="HistoryChatVisbile = false">
 
                         <div class="content flex flex-direction justify-center align-center text-white">
                             <div class="flex flex-direction justify-center align-center"
@@ -216,12 +216,12 @@
                                                     <!-- {{ chat.content }} -->
                                                     <img :src="chat.file.url" :height="48" alt="">
                                                 </div>
-                                                
+
                                                 <div v-else-if="chat.file.type == 'multiple_images'" class="text"
                                                     style="color: #FFF; font-size: 14px;">
                                                     <div class="flex flex-wrap gap-5">
-                                                        <img v-for="(img, index) in chat.images" :key="index" 
-                                                             :src="img.url" :height="48" :alt="`图片${index + 1}`" 
+                                                        <img v-for="(img, index) in chat.images" :key="index"
+                                                             :src="img.url" :height="48" :alt="`图片${index + 1}`"
                                                              style="border-radius: 4px;">
                                                     </div>
                                                 </div>
@@ -247,7 +247,7 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        
+
                                         <el-input v-model="words" type="textarea" :placeholder="t('输入您的问题，帮您深度解答')"
                                             resize="none" @keydown.enter.prevent="onSend"></el-input>
 
@@ -282,16 +282,16 @@
 
 
                             <!-- 历史 -->
-                            <div v-if="!HistoryChatVisbile" class="history-chat-flag" @click="HistoryChatVisbile = true">{{ t('历史对话') }}</div>
+                            <div v-if="!HistoryChatVisbile" class="history-chat-flag" @click.stop="HistoryChatVisbile = true">{{ t('历史对话') }}</div>
 
-                            <div v-else class="history-chat-window">
+                            <div v-else class="history-chat-window" @click.stop="HistoryChatVisbile = true">
                                 <div class="flex align-center justify-between"
                                     style="border-bottom: 1px solid #666; padding: 10px;">
                                     <div style="font-size: 16px;">{{ t('历史对话') }}</div>
-                                    <el-icon :size="16" style="color: #666; cursor: pointer;"
+                                    <!-- <el-icon :size="16" style="color: #666; cursor: pointer;"
                                         @click="HistoryChatVisbile = false">
                                         <ArrowRightBold />
-                                    </el-icon>
+                                    </el-icon> -->
                                 </div>
 
                                 <div class="flex-sub" style="overflow: auto;">
@@ -525,7 +525,7 @@ const restoreSession = async (session: any) => {
                                 chatList.value = [
                         {
                             date: new Date().toLocaleDateString('zh-CN', { month: '2-digit', day: '2-digit' }),
-                            content: '你好，请问哪些症状呢？',
+                            content: t('你好，请问哪些症状呢？'),
                             status: 0,
                             type: 0,
                             file: {
@@ -664,7 +664,10 @@ const clearSessionAndChat = () => {
 // 跳转我的 -> 我的健康档案
 const toDashboard = ()=> {
     router.push({
-        name: '我的',
+		path:'/dashboard',
+		query:{
+			type:'wallet'
+		}
     })
 }
 
@@ -689,8 +692,7 @@ const words = ref(route.query.keywords)
 const chatList = ref<ChatMessage[]>([
     {
         date: new Date().toLocaleDateString('zh-CN', { month: '2-digit', day: '2-digit' }),
-        // content: '你好，请问哪些症状呢？',
-        content: '你好，请问哪些症状呢？',
+        content: t('你好，请问哪些症状呢？'),
 		status: 0,
         type: 0,
         file: {
@@ -712,7 +714,7 @@ const onSend = async (keywords?: string) => {
 
     const userMessage = words.value as string || keywords
     if (!userMessage?.trim()) {
-        ElMessage.warning('请输入您的问题')
+        ElMessage.warning(t('请输入您的问题'))
         return
     }
 
@@ -786,7 +788,7 @@ const onSend = async (keywords?: string) => {
 
         // 根据是否有图片选择调用不同的接口
         const chatFunction = hasImage ? multimodalChatStream : chatStream
-        
+
         // 调用聊天接口
         await chatFunction(
             request,
@@ -878,24 +880,24 @@ const onFileChange = async (file: any) => {
 
         // 调用图片上传接口
         const response = await uploadImage(file.raw)
-        
+
         console.log('图片上传响应:', response)
-        
+
         // 处理响应数据 - request.js的响应拦截器已经处理了R对象，直接获取数据
         if (response) {
             // response 直接就是后端返回的数据（字符串URL）
             const imageUrl = typeof response === 'string' ? response : (response.url || response.data || response)
-            
+
             if (imageUrl && typeof imageUrl === 'string') {
                 // 添加到当前图片列表
                 currentImages.value.push({
                     type: file.raw.type,
                     url: imageUrl,
                 })
-                
+
                 // 显示图片预览（不立即添加到聊天列表）
                 ElMessage.success(`图片上传成功 (${currentImages.value.length}/5)`)
-                
+
                 // 滚动到底部
                 scrollTo()
             } else {
@@ -951,9 +953,9 @@ const openHistoryChatModal = () => {
     height: 170px;
     background-color: rgba(52, 58, 77, 0.6);
     position: absolute;
-    right: 0;
+    left: 0;
     top: 0;
-    border-radius: 15px 0 0 15px;
+    border-radius: 0 15px 15px 0;
     color: #FFF;
     padding: 15px;
     box-sizing: border-box;
@@ -968,9 +970,9 @@ const openHistoryChatModal = () => {
     height: 640px;
     background-color: #0A0F1E;
     position: absolute;
-    right: 0;
+    left: 0;
     top: 0;
-    border-radius: 15px 0 0 15px;
+    border-radius: 0 15px 15px 0;
     color: #FFF;
     box-sizing: border-box;
     font-size: 24px;

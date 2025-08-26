@@ -12,7 +12,8 @@
 import {computed, ref, watch} from 'vue';
 import {getCMSContents, getCMSSections} from "@/api/cms";
 import {useI18nStore} from "@/store/i18n";
-
+import {useI18n} from "vue-i18n";
+const { t} = useI18n()
 const i18nStore = useI18nStore()
 // 监听语言切换
 watch(() => i18nStore.locale, (newValue) => {
@@ -98,8 +99,8 @@ function goTo(item:any){
 
         <div class="flex flex-direction align-center" style="font-size: 46px; font-weight: bold;">
             <div class="flex">
-                <div>合作</div>
-                <div style="color: rgba(40, 86, 250, 1);">机构</div>
+                <div>{{ t('合作') }}</div>
+                <div style="color: rgba(40, 86, 250, 1);">{{t('机构')}}</div>
             </div>
 
             <div style="color: rgba(152, 154, 169, 1); font-size: 16px; font-weight: normal; line-height: 32px;">
@@ -131,8 +132,8 @@ function goTo(item:any){
 
         <div class="flex flex-direction align-center" style="font-size: 46px; font-weight: bold;">
             <div class="flex">
-                <div>合作</div>
-                <div style="color: rgba(40, 86, 250, 1);">机构</div>
+                <div>{{ t('合作') }}</div>
+                <div style="color: rgba(40, 86, 250, 1);">{{ t('机构') }}</div>
             </div>
 
             <div style="color: rgba(152, 154, 169, 1); font-size: 16px; font-weight: normal; line-height: 32px;">

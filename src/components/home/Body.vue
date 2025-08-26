@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-27 08:54:30
- * @LastEditTime: 2025-08-22 00:21:19
+ * @LastEditTime: 2025-08-26 23:07:29
  * @LastEditors: JiangYK
  * @Description:
  * @FilePath: \ai-healthn-vue\src\components\home\Body.vue
@@ -483,13 +483,13 @@ const onInviteModal = ()=> {
             </div>
 
             <div v-if="genderIndex == 1" class="body">
-                <img v-for="i in caseData.length" :src="body02" :width="32" alt="" :class="[`pos${i}`]"
+                <img v-for="i in caseData.length" :src="body02" :width="32" alt="" :class="[`pos${i}`, 'animation']"
                     style="position: absolute;" @mouseenter="onCase($event, i)">
             </div>
 
 
             <div v-else-if="genderIndex == 0" class="body0">
-                <img v-for="i in (caseData.length + 1)" :src="body02" :width="32" alt="" :class="[`pos2${i}`]"
+                <img v-for="i in (caseData.length + 1)" :src="body02" :width="32" alt="" :class="[`pos2${i}`, 'animation']"
                     style="position: absolute;" @mouseenter="onCase($event, i)">
             </div>
 
@@ -842,4 +842,24 @@ const onInviteModal = ()=> {
     width: 60px; 
     height: 340px; 
 }
+
+.animation:hover {
+    animation: scale infinite 2s;
+}
+
+
+@keyframes scale {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(0.6);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
 </style>

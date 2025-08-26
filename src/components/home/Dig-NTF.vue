@@ -3,16 +3,14 @@
  * @Date: 2025-07-26 14:21:42
  * @LastEditTime: 2025-08-21 23:45:43
  * @LastEditors: JiangYK
- * @Description: 
+ * @Description:
  * @FilePath: \ai-healthn-vue\src\components\home\Dig-NTF.vue
- * 
+ *
 -->
 <script setup lang="ts">
-import bg04 from '@/assets/images/bg04.png'
 import { computed, ref } from 'vue'
-import NftModal from '@/components/modal/nft-modal.vue'
 import { useI18n } from 'vue-i18n'
-
+import router from '@/router'
 const { t } = useI18n()
 
 const isMobile = computed(()=> {
@@ -26,6 +24,9 @@ const nftModalRef = ref()
 // 显示NFT模态框
 const showNftModal = () => {
     nftModalRef.value?.show()
+	router.push({
+	    path: '/forge-nft'
+	})
 }
 
 </script>
@@ -38,7 +39,7 @@ const showNftModal = () => {
                     <div class="flex" style="margin-bottom: 20px;">
                         <div>{{ t('数字健康点-NTF') }}</div>
                     </div>
-                    
+
                     <div style="color: #ddd; font-size: 16px; font-weight: normal; width: 60%; text-align: center; line-height: 32px; margin-bottom: 80px;">
                         {{ t('依托全球前沿人工智能与深度医学知识图谱，为您提供超越时空界限的精准健康初筛。') }}
                     </div>
@@ -57,7 +58,7 @@ const showNftModal = () => {
                     <div class="flex" style="margin-bottom: 20px;">
                         <div>{{ t('数字健康点-NTF') }}</div>
                     </div>
-                    
+
                     <div style="color: #ddd; font-size: 16px; font-weight: normal; width: 680px; text-align: justify; line-height: 32px; margin-bottom: 80px;">
                         {{ t('这是对数字健康-NFT的描述这是对数字健康-NFT的描述这是对数字健康-NFT的描述这是对数字健康-NFT的描述这是对数字健康-NFT的描述这是对数字健康-NFT的描述这是对数字健康-NFT的描述这是对数字健康-NFT的描述') }}
                     </div>

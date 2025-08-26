@@ -19,7 +19,7 @@ import { computed } from 'vue'
 import {useI18nStore} from "@/store/i18n";
 import {useI18n} from "vue-i18n";
 import {getCMSContents, getCMSSections} from "@/api/cms";
-
+import router from '@/router';
 
 const i18nStore = useI18nStore()
 const contents = ref<any>([])
@@ -72,7 +72,17 @@ const loadData = async () => {
     datas.value = vs
 }
 
-
+const handleClickLink=(e)=>{
+	if (e.id) {
+		router.push({
+			path:'/detail',
+			query:{
+				id:e.id
+			}
+			
+		})
+	}
+}
 
 
 </script>
@@ -103,7 +113,7 @@ const loadData = async () => {
                 <div style="flex: 1; display: flex; flex-wrap: wrap; text-align: justify;">
                     <div style="width: 33.33%;" v-for="(item, index) in datas" :key="index">
                         <div class="label" style="font-size: 20px;">{{ item.title }}</div>
-                        <div class="link" style="font-size: 18px; line-height: 36px;" v-for="(sub, subIndex) in item.contents" :key="subIndex">{{sub.title}}</div>
+                        <div class="link" style="font-size: 18px; line-height: 36px;" v-for="(sub, subIndex) in item.contents" :key="subIndex" @click="handleClickLink(sub)">{{sub.title}}</div>
                     </div>
                 </div>
 
@@ -150,7 +160,7 @@ const loadData = async () => {
                 <div style="flex: 2; display: flex; justify-content: space-around; text-align: justify;">
                     <div v-for="(item, index) in datas" :key="index">
                         <div class="label">{{ item.title }}</div>
-                        <div class="link" v-for="(sub, subIndex) in item.contents">
+                        <div class="link" v-for="(sub, subIndex) in item.contents" @click="handleClickLink(sub)">
                             {{sub.title}}
                         </div>
                     </div>

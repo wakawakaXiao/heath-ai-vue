@@ -12,8 +12,8 @@
 
         <div v-if="isMobile" style="width: 90%;  display: flex; flex-direction: column; margin: 0 auto;">
 
-            <div class="flex justify-between align-center"
-                style="font-size: 28px; font-weight: bold; line-height: 56px;">
+            <div class="flex justify-between align-center text-white"
+                style="font-size: 28px; font-weight: bold; line-height: 56px;margin-bottom: 10px;">
                 <div>{{ t('我的档案') }}</div>
                 <div>
                     <el-button round class="ex-button" style="width: 108px; height: 40px; font-size: 20px;" @click="openRecordModal">{{ t('编辑') }}</el-button>
@@ -96,7 +96,7 @@
         
         <div v-else style="width: 100%; display: flex; flex-direction: column; ">
 
-            <div class="flex justify-between align-center"
+            <div class="flex justify-between align-center text-white"
                 style="font-size: 20px; font-weight: bold; line-height: 56px;">
                 <div>{{ t('我的档案') }}</div>
                 <div>

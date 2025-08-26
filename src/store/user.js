@@ -121,6 +121,7 @@ export const useUserStore = defineStore('user', {
 			// 清理localStorage中的token
 			localStorage.removeItem('auth_token')
             localStorage.removeItem('auth_user_id')
+            localStorage.removeItem('auth_user_address')
 
 			// 清理AI会话ID
 			this.aiSessionId = ''

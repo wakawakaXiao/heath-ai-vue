@@ -13,12 +13,12 @@ const isMobile = computed(() => {
 // 是否显示
 const show = ref(true)
 // 轮播
-setInterval(() => {
-    show.value = false
-    nextTick(() => {
-        show.value = true
-    })
-}, 10000)
+// setInterval(() => {
+//     show.value = false
+//     nextTick(() => {
+//         show.value = true
+//     })
+// }, 10000)
 
 
 const NftModalRef = ref()

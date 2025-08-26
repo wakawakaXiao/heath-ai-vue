@@ -25,7 +25,7 @@
 
 
                 <div class="cost" style="width: 60%; height: 120px; background-size: 100% 100%;">
-                    <div style="font-size: 28px; color: #6AB9FF; flex-shrink: 0;">拥有NFT:</div>
+                    <div style="font-size: 28px; color: #6AB9FF; flex-shrink: 0;">{{ t('拥有NFT') }}:</div>
                     <div style="flex: 1; display: flex;align-items: center; justify-content: center;">
                         <span style="font-size: 72px;">12</span>
                         <span style="font-size: 20px; padding-top: 20px;">(个)</span>
@@ -77,12 +77,12 @@
 
                     <div style="flex: 1; height: 100%;">
                         <div class="nft-input-left">
-                            <span>NFT名称:</span>
-                            <el-input class="input-view" v-model="nftName" placeholder="请输入NFT名称"></el-input>
+                            <span>{{t('NFT名称')}}:</span>
+                            <el-input class="input-view" v-model="nftName" :placeholder="t('请填写NFT名称')"></el-input>
                         </div>
                         <div class="nft-input-left">
-                            <span>NFT描述(30字以内):</span>
-                            <el-input class="input-view" type="textarea" v-model="nftDescription" placeholder="请输入NFT描述" :autosize="{ minRows: 2, maxRows: 4 }"></el-input>
+                            <span>{{t('NFT描述(30字以内):')}}</span>
+                            <el-input class="input-view" type="textarea" v-model="nftDescription" :placeholder="t('请填写NFT描述')" :autosize="{ minRows: 2, maxRows: 4 }"></el-input>
                         </div>
                     </div>
                 </div>
@@ -91,18 +91,18 @@
                 <div style="width: 100%;">
                     <div
                         style="width: 100%; height: auto; background-color: #3666C0; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-around;">
-                        <div style="font-size: 24px; margin-bottom: 30px;">您将获得</div>
+                        <div style="font-size: 24px; margin-bottom: 30px;">{{t('您将获得')}}</div>
 
                         <div
                             style="width: 100%; height: 74px; background-color: #0D3E71; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; box-sizing: border-box; margin-bottom: 50px;">
-                            <div style="font-size: 20px;">预估gas费用</div>
+                            <div style="font-size: 20px;">{{t('预估gas费用')}}</div>
                             <div style="font-size: 36px;">$0.09
                                 <span style="font-size: 14px;">scl</span>
                             </div>
 
                             <el-button
                                 style="width: 168px; height: 40px; background-color: #5D95FF; color: #FFF; font-size: 18px; border: none;">
-                                减免gas费用
+                                {{t('减免gas费用')}}
                             </el-button>
                         </div>
 
@@ -110,7 +110,7 @@
                             <el-button
                                 style="width: 100%; height: 60px; background-image: linear-gradient( 180deg, #029AFF 0%, #0B3CFF 100%);; color: #FFF; font-size: 26px; border-radius: 30px; border: none;"
                                 @click="visible = false">
-                                立即铸造
+                                {{t('立即铸造')}}
                             </el-button>
                         </div>
                     </div>
@@ -142,10 +142,10 @@
 
 
                 <div class="cost">
-                    <div style="font-size: 22px; color: #6AB9FF; flex-shrink: 0;">拥有NFT:</div>
+                    <div style="font-size: 22px; color: #6AB9FF; flex-shrink: 0;">{{ t('拥有NFT') }}:</div>
                     <div style="flex: 1; display: flex;align-items: center; justify-content: center;">
                         <span style="font-size: 60px;">12</span>
-                        <span style="font-size: 20px; padding-top: 20px;">(个)</span>
+                        <span style="font-size: 20px; padding-top: 20px;">({{t('个')}})</span>
                     </div>
                 </div>
 
@@ -166,12 +166,12 @@
             <div style="width: 1300px; height: 544px; color: #FFF; display: flex; margin: 0 auto; padding-bottom: 140px;">
                 <div style="width: 396px; height: 100%; background-color: #3666C0; display: flex; flex-direction: column; align-items: center; padding: 30px; box-sizing: border-box;">
                     <div class="nft-input-left">
-                        <span>NFT名称:</span>
-                        <el-input class="input-view" v-model="nftName" placeholder="请输入NFT名称"></el-input>
+                        <span>{{t('NFT名称')}}:</span>
+                        <el-input class="input-view" v-model="nftName" :placeholder="t('请填写NFT名称')"></el-input>
                     </div>
                     <div class="nft-input-left">
-                        <span>NFT描述(30字以内):</span>
-                        <el-input class="input-view" type="textarea" v-model="nftDescription" placeholder="请输入NFT描述" :autosize="{ minRows: 2, maxRows: 4 }"></el-input>
+                        <span>{{t('NFT描述(30字以内)')}}:</span>
+                        <el-input class="input-view" type="textarea" v-model="nftDescription" :placeholder="t('请填写NFT描述')" :autosize="{ minRows: 2, maxRows: 4 }"></el-input>
                     </div>
 
                     <div class="upload-view"
@@ -186,8 +186,9 @@
                                 </el-icon>
                             </div>
                             <div>
-                                <div style="font-size: 22px;">上传图片</div>
-                                <div style="font-size: 16px; color: #eee;">图片可被压缩</div>
+                                <div style="font-size: 22px;">{{t('上传图片')}}</div>
+                                <div style="font-size: 16px; color: #eee;">{{t('图片可被压缩Xll1128520.' +
+                                    '')}}</div>
                             </div>
                         </div>
                         <div v-else style="width: 100%;height: 100%;position: relative;">
@@ -201,16 +202,16 @@
                 <div style="flex: 1; margin-left: 20px; text-align: left;">
                     <div
                         style="width: 849px; height: 367px; background-color: #3666C0; margin-bottom: 20px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-around;">
-                        <div style="font-size: 28px;">您将获得</div>
+                        <div style="font-size: 28px;">{{t('您将获得')}}</div>
                         <div class="nft-input">
-                            <div style="font-size: 20px;">预估gas费用</div>
+                            <div style="font-size: 20px;">{{t('预估gas费用')}}</div>
                             <div style="font-size: 36px;">$0.09
                                 <span style="font-size: 14px;">scl</span>
                             </div>
 
                             <el-button
                                 style="width: 168px; height: 40px; background-color: #5D95FF; color: #FFF; font-size: 18px; border: none;">
-                                减免gas费用
+                                {{t('减免gas费用')}}
                             </el-button>
                         </div>
 
@@ -218,14 +219,14 @@
                             <el-button
                                 style="width: 100%; height: 60px; background-image: linear-gradient( 180deg, #029AFF 0%, #0B3CFF 100%);; color: #FFF; font-size: 26px; border-radius: 30px; border: none;"
                                 @click="onSubmit">
-                                立即铸造
+                                {{t('立即铸造')}}
                             </el-button>
                         </div>
                     </div>
 
                     <div
                         style="width: 849px; height: 153px; background-color: #3666C0; font-size: 16px; padding: 20px; box-sizing: border-box;">
-                        <div style="font-size: 18px;">说明</div>
+                        <div style="font-size: 18px;">{{ t('说明') }}</div>
                         <ol>
                             <li>说明文案说明文案说明文案说明文案说明</li>
                             <li>说明文案说明文案说明文案说明文案说明</li>
@@ -235,21 +236,22 @@
             </div>
         </div>
     </section>
+    <nft-modal ref="nftModel"></nft-modal>
 </template>
 
 <script setup lang="ts">
 
 import { requestCreateNFT, requestTransferNFT, requestGetTransactionStatus } from '@/utils/metaplex.js'
 import {getOperationalWalletAddress, getSystemWalletKeyPair, getSystemWalletKeyPairByConfig} from '@/config/metaplex.js'
-import {ElLoading, ElMessage} from 'element-plus'
+import { ElMessage } from 'element-plus'
 import {useI18n} from "vue-i18n";
-import {getSystemConfigs, uploadImage} from "@/api/user";
+import {getInvitedUsers, getSystemConfigs, uploadImage} from "@/api/user";
 import {Close, Picture, PictureFilled} from "@element-plus/icons-vue";
 import {useUserStore} from "@/store/user";
 
 const {t} = useI18n()
 const userStore = useUserStore()
-
+const nftModel = ref<any>(null);
 const isMobile = computed(() => {
     const storeage = localStorage.getItem('isMobile') as string
     return JSON.parse(storeage)?.value
@@ -310,30 +312,30 @@ const handleImageChange = (e: any) => {
 const handleConfirm = async () => {
 
     if (!nftImageUrl.value || nftImageUrl.value === ''){
-        ElMessage.error('请上传图片')
+        ElMessage.error(t('请上传NFT图片'))
         return
     }
     if (!nftName.value || nftName.value === ''){
-        ElMessage.error('请输入NFT名称')
+        ElMessage.error(t('请填写NFT名称'))
         return
     }
     if (!nftDescription.value || nftDescription.value === ''){
-        ElMessage.error('请输入NFT描述')
+        ElMessage.error(t('请填写NFT描述'))
         return
     }
-    let messageTool = ElMessage
+    // 查询邀请人
+    const inviteUsers = await getInvitedUsers(userStore.userId as any)
+    if (inviteUsers.length < 3){
+        ElMessage.error(t('请邀请至少3位好友'))
+        return
+    }
     // 获取系统配置
     const configs = await getSystemConfigs(['ai.blockchain.system.public.key','ai.blockchain.system.keypair.address'])
-    const  publicKey = configs['ai.blockchain.system.public.key'];
-    const  privateKey = configs['ai.blockchain.system.keypair.address'];
-    console.log('publicKey',publicKey)
-    console.log('privateKey',privateKey)
+    const public_key = configs['ai.blockchain.system.public.key'];
+    const keypair_address = configs['ai.blockchain.system.keypair.address'];
     // 获取钱包地址
     // const walletAddress = getOperationalWalletAddress()
-    let loadingInstance = ElLoading.service({
-        lock: true,
-        background: 'rgba(0, 0, 0, 0.7)'
-    })
+
     let timeoutId: NodeJS.Timeout | null = null
     try {
         isLoading.value = true
@@ -346,13 +348,12 @@ const handleConfirm = async () => {
 
         // 第一步：铸造NFT
         console.log('🚀 开始铸造NFT...')
-        loadingInstance.setText('🚀 开始铸造NFT...');
         const createPromise = requestCreateNFT({
             name: nftName.value,
             description: nftDescription.value,
             image: nftImageUrl.value,
             attributes: [],
-            privateKeyBytes: getSystemWalletKeyPairByConfig(publicKey,privateKey) as any
+            privateKeyBytes: getSystemWalletKeyPairByConfig(public_key,keypair_address) as any
         })
 
         const createResult = await Promise.race([createPromise, timeoutPromise]) as any
@@ -360,7 +361,7 @@ const handleConfirm = async () => {
         if (!createResult.success) {
             throw new Error(`NFT铸造失败: ${createResult.error || '未知错误'}`)
         }
-        loadingInstance.close();
+
         console.log('✅ NFT铸造成功，地址:', createResult.nftMintAddress)
         console.log('📋 交易签名:', createResult.signature)
         ElMessage.success('NFT铸造成功！等待确认...')
@@ -368,13 +369,8 @@ const handleConfirm = async () => {
         // 第二步：等待并验证NFT铸造交易最终确认
         console.log('⏳ 等待NFT铸造交易最终确认...')
 
-        loadingInstance = ElLoading.service({
-            lock: true,
-            background: 'rgba(0, 0, 0, 0.7)'
-        })
         // 等待5秒钟让交易开始确认
         console.log('⏳ 等待5秒钟让NFT铸造交易开始确认...')
-        loadingInstance.setText('NFT铸造交易开始确认中...')
         await new Promise(resolve => setTimeout(resolve, 5000))
 
         // 验证交易状态，确保NFT最终确认
@@ -384,7 +380,6 @@ const handleConfirm = async () => {
 
         while (!isFinalized && retryCount < maxRetries) {
             try {
-                loadingInstance.setText(`🔍 第${retryCount + 1}次检查NFT最终确认状态...`)
                 console.log(`🔍 第${retryCount + 1}次检查NFT最终确认状态...`)
 
                 // 使用requestGetTransactionStatus查询交易状态
@@ -432,7 +427,6 @@ const handleConfirm = async () => {
 
         // 第三步：转移NFT到运营钱包
         console.log('🚀 开始转移NFT到运营钱包...')
-        loadingInstance.setText(`🚀 开始转移NFT到运营钱包...`)
         const operationalWalletAddress = getOperationalWalletAddress()
         const nft_address = createResult.nftMintAddress
         console.log('📋 新铸造的NFT地址:', createResult.nftMintAddress)
@@ -441,7 +435,7 @@ const handleConfirm = async () => {
         const transferPromise = requestTransferNFT({
             nftMintAddress: nft_address,
             toAddress: userStore.address,
-            privateKeyBytes: getSystemWalletKeyPairByConfig(publicKey,privateKey) as any
+            privateKeyBytes: getSystemWalletKeyPairByConfig(public_key,keypair_address) as any
         })
 
         const transferResult = await Promise.race([transferPromise, timeoutPromise]) as any
@@ -451,14 +445,14 @@ const handleConfirm = async () => {
         }
 
         console.log('✅ NFT转移成功')
-        loadingInstance.close();
         ElMessage.success('NFT铸造并转移成功！')
+
         // 关闭弹窗
         hide()
 
     } catch (error: any) {
-        loadingInstance.close();
         console.error('❌ NFT处理失败:', error)
+
         // 检查是否是超时错误
         if (error.message && error.message.includes('超时')) {
             ElMessage.error('操作超时，请检查网络连接后重试')
@@ -466,9 +460,6 @@ const handleConfirm = async () => {
             ElMessage.error(`NFT处理失败: ${error.message || '未知错误'}`)
         }
     } finally {
-        if (loadingInstance) {
-            loadingInstance.close()
-        }
         // 清除超时定时器
         if (timeoutId) {
             clearTimeout(timeoutId)
@@ -482,6 +473,8 @@ const removeImage = () => {
 }
 
 const onSubmit = ()=>{
+    // debugger
+    // nftModel.value.show();
     handleConfirm()
 }
 defineExpose({

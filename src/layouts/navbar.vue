@@ -14,7 +14,15 @@
 			<img :src="Logo" alt="" :height="32" class="margin-right-xs">
 		</div>
 
-		<div>
+		<div class="flex align-center">
+			<div v-if="!userStore.isLoggedIn" class="login-btn" @click="connectWallet">{{ t('钱包登录') }}</div>
+			<div class="flex align-center" v-else>
+				<el-button round class="wallet-info-button" @click="handleShowWallet">
+					<!-- {{ t('钱包信息') }} -->
+					{{addressFormat(address)}}
+				</el-button>
+				<div class="sign-out" @click="handleSignOut">{{t('退出登录')}}</div>
+			</div>
 			<el-dropdown>
 				<el-icon :size="30" style="color: #FFF;">
 					<MoreFilled />
@@ -23,7 +31,7 @@
 				<template #dropdown>
 					<el-dropdown-menu>
 						<div v-for="(nav, i) in navList" :key="i" @click="onNav(nav, i)">
-							<div style="display: flex; flex-direction: column;"  v-if="nav.childs&&nav.childs.length" >
+							<div style="display: flex; flex-direction: column;" v-if="nav.childs&&nav.childs.length">
 								<el-dropdown-item v-for="(child, i) in nav.childs" :key="i" @click="onNav(child, i)">
 									<span>{{ t(child.title) }}</span>
 								</el-dropdown-item>
@@ -49,9 +57,9 @@
 		<div class="flex-sub flex justify-center">
 			<div class=" flex align-center justify-between" style="width: 650px;">
 				<div v-for="(nav, i) in navList" :key="i" style="font-size: 14px;">
-					<div class="" v-if="nav.childs&&nav.childs.length">
-						<el-dropdown style="margin-right: 30px;">
-							<div :class="['navs-btn', active == i ? 'active' : '']">
+					<template class="" v-if="nav.childs&&nav.childs.length">
+						<el-dropdown class="text-white flex justify-center navs-btn">
+							<div class="w-full text-white flex justify-center ">
 								<span style="margin-right: 4px;">{{ t(nav.title) }}</span>
 								<el-icon :size="16">
 									<arrow-down />
@@ -60,14 +68,16 @@
 							<template #dropdown>
 								<el-dropdown-menu>
 									<el-dropdown-item v-for="(item, i) in nav.childs" :key="i"
-										@click="handleClickPath(item)">{{t(item.title)}}</el-dropdown-item>
+										@click="handleClickPath(item)">
+										<span :class="[{'menu__item':currentPath==item.path}]">{{t(item.title)}}</span>
+									</el-dropdown-item>
 								</el-dropdown-menu>
 							</template>
 						</el-dropdown>
-					</div>
-					<div v-else :class="['navs-btn', active == i ? 'active' : '']" @click="handleClickPath(nav)">
-						{{t(nav.title)}}
-					</div>
+					</template>
+					<div v-else
+						:class="['navs-btn',{active:nav.path=='/activity'}, currentPath==nav.path ? 'line' : '']"
+						@click="handleClickPath(nav)">{{t(nav.title)}}</div>
 				</div>
 				<div style="margin-right: 20px;">
 					<img :src="Icon02" :width="24" alt="" @click="showNotificationDialog" style="cursor: pointer;">
@@ -94,9 +104,14 @@
 			<el-button round style="margin-right: 10px;">{{ t('代币购买') }}</el-button>
 			<!-- <div v-if="!userStore.isLoggedIn" class="login-btn" @click="handleWalletLogin">{{ t('钱包登录') }}</div> -->
 			<div v-if="!userStore.isLoggedIn" class="login-btn" @click="connectWallet">{{ t('钱包登录') }}</div>
-			<el-button v-else round class="wallet-info-button" @click="handleShowWallet">
-				{{ t('钱包信息') }}
-			</el-button>
+			<div class="flex align-center" v-else>
+				<el-button round class="wallet-info-button" @click="handleShowWallet">
+					<!-- {{ t('钱包信息') }} -->
+					{{addressFormat(address)}}
+				</el-button>
+				<div class="sign-out" @click="handleSignOut">{{t('退出登录')}}</div>
+			</div>
+
 		</div>
 
 		<LoginModal ref="LoginModalRef" />
@@ -135,7 +150,7 @@
 	import Logo from '@/assets/images/logo.png'
 	import Icon02 from '@/assets/images/icon02.png'
 	import { computed, onMounted, onUnmounted, ref } from 'vue';
-	import { ElMessage } from 'element-plus';
+	import { ElMessage, ElMessageBox } from 'element-plus';
 	import router from '@/router';
 	import { useUserStore } from '../store/user.js';
 	import { loginWallet, openWallet, logoutWallet, initWalletMonitor, onWalletStatusChange, offWalletStatusChange } from '../utils/reown.js';
@@ -145,11 +160,16 @@
 	import LoginModal from '../components/modal/login-modal.vue';
 	import { useI18nStore } from "@/store/i18n";
 	import { useI18n } from 'vue-i18n';
-
+	const userStore = useUserStore()
 	const global = inject('global') as any
 	const i18nStore = useI18nStore()
 	const { t, locale } = useI18n()
-
+	const address = computed(() => {
+		return userStore.address || ''
+	})
+	const addressFormat = (value : String) => {
+		return value.replace(/^(.{4})(?:\w+)(.{4})$/, "$1****$2");
+	}
 	// 中文可选项
 	const zhLocales = [
 		{ value: 'zh_CN', text: '中文' },
@@ -258,7 +278,7 @@
 				path: '/',
 			}, {
 				title: 'nft铸造',
-				path: '/',
+				path: '/forge-nft',
 			}, {
 				title: '排行榜',
 				path: '/',
@@ -271,9 +291,11 @@
 			path: '/activity',
 		},
 	])
+	const currentPath = ref()
 	watch(() => router.currentRoute.value, (to) => {
 		if (router.currentRoute.value) {
 			const data = router.currentRoute.value;
+			currentPath.value = router.currentRoute.value.path
 			if (data.path == '/chinese-medicine') active.value = 2;
 			else {
 				const index = navList.value.findIndex(item => {
@@ -310,6 +332,9 @@
 			path: nav.path
 		})
 	}
+	const handleSignOut = () => {
+		userStore.logout()
+	}
 
 	const isMobile = computed(() => {
 		const storeage = localStorage.getItem('isMobile') as string
@@ -317,7 +342,7 @@
 	})
 
 
-	const userStore = useUserStore()
+
 
 	// 钱包状态变化处理函数
 	const handleWalletStatusChange = (status) => {
@@ -361,23 +386,23 @@
 			if (!walletAddress) {
 				throw new Error(t('钱包连接失败'));
 			}
-			
+
 			// 获取后台challenge
 			const challenge = await getChallenge(walletAddress, 'solana');
-			
+
 			// 生成签名
 			const signature = SignatureUtils.signLoginRequest(walletAddress, 'solana', challenge.nonce);
-			
+
 			// 获取要使用的邀请码（来自URL，这是别人的邀请码）
 			const inviteCode = localStorage.getItem('invite_code');
-			
+
 			// 注意：这里不使用 userStore.getInviteCode()，因为那是用户自己的邀请码
 			// 而登录时需要的是要使用的邀请码（别人的）
 			// 这个 invite_code 是从URL解析出来的，用于建立邀请关系
-			
+
 			// 后台登录
 			const loginResponse = await login(walletAddress, 'solana', challenge.nonce, signature, inviteCode || undefined);
-			
+
 			if (loginResponse.success) {
 				// 记录到user store，包含邀请信息
 				userStore.setLogin(
@@ -586,6 +611,12 @@
 	})
 </script>
 
+<style lang="css">
+	.el-dropdown-menu__item:not(.is-disabled):focus,
+	.el-dropdown-menu__item:not(.is-disabled):hover {
+		background-color: transparent;
+	}
+</style>
 <style lang="css" scoped>
 	.mobile-bar {
 		height: 60px;
@@ -727,21 +758,36 @@
 
 	.navs-btn {
 		font-size: 16px;
-		min-width: 60px;
 		line-height: 20px;
-		height: 20px;
-		padding: 4px 10px;
+		height: 30px;
 		margin: 6px;
 		display: flex;
 		flex-direction: row;
 		justify-content: center;
-		border-radius: 5px;
+		align-items: center;
 		cursor: pointer;
 	}
 
+	.line {
+		border-bottom: 1px solid #0064FF;
+	}
+
 	.navs-btn.active {
+		padding: 0 10px;
 		background-color: #2856FA;
 		color: white;
+		border-radius: 5px;
+	}
+
+	.menu__item {
+		color: #409eff
+	}
+
+	.sign-out {
+		font-size: 18px;
+		margin: 0 20px;
+		color: #999;
+		cursor: pointer;
 	}
 
 	.login-btn {

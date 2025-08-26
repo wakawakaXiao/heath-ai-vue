@@ -8,65 +8,190 @@
  *
 -->
 <template>
-    <section>
+	<section>
 
-        <div class="bg1" style="padding-top: 100px;">
-            <div class="content flex flex-direction justify-between text-white">
-                <!-- 档案 -->
-                <div style="margin-bottom: 50px;">
-                    <Record />
-                </div>
-                <!-- 图表 -->
-                <div style="margin-bottom: 50px;">
-                    <Trends />
-                </div>
-                <!-- 档案管理 -->
-                <div style="margin-bottom: 50px;">
-                    <History />
-                </div>
-                <!-- 对话记录 -->
-                <div style="margin-bottom: 50px;">
-                    <Chat />
-                </div>
-                <!-- 日历 -->
-                <div style="margin-bottom: 50px;">
-                    <Calendar />
-                </div>
-                <!-- 钱包 -->
-                <div style="margin-bottom: 50px;">
-                    <Wallet />
-                </div>
-            </div>
-        </div>
+		<div class="bg1" style="padding-top: 100px;">
+			<div class="user-box">
+				<div class="left">
+					<div>
+						<div class="img-box flex justify-center align-center pointer"
+							@click="handleChangeNav(item.code)" :class="[isActiveCode==item.code?'active':'']"
+							v-for="item in navList" :key="item.code">
+							<img :src="item.icon" alt="" :height="27" class="">
+						</div>
+					</div>
+					<img :src="userVip" alt="" :height="72" class="pointer" style="margin-bottom: 50px;"
+						@click="openVipModal">
 
-        <div :style="{ height: isMobile ? '560px' : '360px' }">
-            <Footer />
-        </div>
-    </section>
+				</div>
+				<div class="right">
+					<!-- 档案 -->
+					<div class="item-box" :class="isActiveCode=='user'?'active':''">
+						<Record />
+						<Trends />
+						<Calendar />
+					</div>
+					<!-- 档案管理 -->
+					<div class="item-box" :class="isActiveCode=='archive'?'active':''">
+						<History />
+					</div>
+					<!-- 对话记录 -->
+					<div class="item-box" :class="isActiveCode=='record'?'active':''">
+						<Chat />
+					</div>
+					<!-- 钱包 -->
+					<div class="item-box" :class="isActiveCode=='wallet'?'active':''">
+						<Wallet />
+					</div>
+				</div>
+			</div>
+			<div class="content flex flex-direction justify-between text-white">
+
+			</div>
+		</div>
+
+		<div :style="{ height: isMobile ? '560px' : '360px' }">
+			<Footer />
+		</div>
+		<!-- 开通vip -->
+		<Vip-modal ref="VipModalRef" />
+	</section>
 </template>
 
 <script setup lang="ts">
+	import { useI18n } from 'vue-i18n'
+	import { onMounted } from 'vue';
+	import router from '@/router';
+	const { t } = useI18n()
 
-import { useI18n } from 'vue-i18n'
+	import userVip from '@/assets/images/dashboard/user-vip.png'
+	import icon_user from '@/assets/images/dashboard/user.png'
+	import icon_archive from '@/assets/images/dashboard/user-archive.png'
+	import icon_record from '@/assets/images/dashboard/user-record.png'
+	import icon_wallet from '@/assets/images/dashboard/user-wallet.png'
+	const VipModalRef = ref()
+	const openVipModal = () => {
+		VipModalRef.value.show()
+	}
 
-const { t } = useI18n()
+	const isMobile = computed(() => {
+		const storeage = localStorage.getItem('isMobile') as string
+		return JSON.parse(storeage)?.value
+	})
 
-const isMobile = computed(() => {
-    const storeage = localStorage.getItem('isMobile') as string
-    return JSON.parse(storeage)?.value
-})
-
-
+	const navList = ref([
+		{
+			title: '钱包明细',
+			code: 'user',
+			icon: icon_user
+		}, {
+			title: '健康档案管理',
+			code: 'archive',
+			icon: icon_archive
+		}, {
+			title: '历史AI对话记录',
+			code: 'record',
+			icon: icon_record
+		}, {
+			title: '钱包明细',
+			code: 'wallet',
+			icon: icon_wallet
+		}
+	])
+	const isActiveCode = ref<string>('user')
+	const handleChangeNav = (code : string) => {
+		isActiveCode.value = code
+	}
+	onMounted(() => {
+		if (router.currentRoute.value.query?.type) {
+			const code : any = router.currentRoute.value.query?.type;
+			const obj = navList.value.find(item => {
+				return item.code == code;
+			})
+			if (obj?.code) isActiveCode.value = code
+		}
+	})
 </script>
 
 
 <style lang="css" scoped>
-.bg1 {
-    background-image: url('@/assets/images/dashboard/img12.png');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    width: 100%;
-    height: 100%;
-}
+	.bg1 {
+		background-image: url('@/assets/images/dashboard/img12.png');
+		background-size: cover;
+		background-position: center;
+		background-repeat: no-repeat;
+		width: 100%;
+		height: 100%;
+	}
+
+	.user-box {
+		margin-bottom: 50px;
+
+		.left {
+			display: none;
+		}
+
+		.right {
+			flex: 1;
+
+			.item-box {
+				margin-bottom: 20px;
+			}
+		}
+	}
+
+	@media screen and (min-width:678px) {
+		.user-box {
+			width: 1200px;
+			height: 1031px;
+			margin: 0 auto;
+			display: flex;
+			flex-direction: row;
+			background-color: #152144;
+			margin-bottom: 50px;
+
+			.left {
+				width: 80px;
+				display: flex;
+				flex-direction: column;
+				align-items: center;
+				justify-content: space-between;
+				margin-top: 20px;
+
+				.img-box {
+					width: 48px;
+					height: 48px;
+					margin: 10px;
+					border-radius: 99px;
+					background-color: #0d3987;
+					margin-bottom: 30px;
+
+				}
+
+				.active {
+					background-color: #0064FF;
+				}
+
+			}
+
+			.right {
+				flex: 1;
+				padding: 20px;
+				overflow: auto;
+				background-color: #171726;
+
+				.item-box {
+
+					display: none;
+				}
+
+				.active {
+					display: block;
+				}
+			}
+
+
+
+		}
+	}
 </style>
