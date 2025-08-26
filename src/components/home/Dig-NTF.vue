@@ -12,7 +12,7 @@ import bg04 from '@/assets/images/bg04.png'
 import { computed, ref } from 'vue'
 import NftModal from '@/components/modal/nft-modal.vue'
 import { useI18n } from 'vue-i18n'
-
+import router from '@/router'
 const { t } = useI18n()
 
 const isMobile = computed(()=> {
@@ -26,6 +26,9 @@ const nftModalRef = ref()
 // 显示NFT模态框
 const showNftModal = () => {
     nftModalRef.value?.show()
+	router.push({
+	    path: '/forge-nft'
+	})
 }
 
 </script>

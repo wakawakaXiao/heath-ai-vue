@@ -664,7 +664,10 @@ const clearSessionAndChat = () => {
 // 跳转我的 -> 我的健康档案
 const toDashboard = ()=> {
     router.push({
-        name: '我的',
+		path:'/dashboard',
+		query:{
+			type:'wallet'
+		}
     })
 }
 

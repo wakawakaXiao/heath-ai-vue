@@ -49,9 +49,9 @@
 		<div class="flex-sub flex justify-center">
 			<div class=" flex align-center justify-between" style="width: 650px;">
 				<div v-for="(nav, i) in navList" :key="i" style="font-size: 14px;">
-					<div class="" v-if="nav.childs&&nav.childs.length">
-						<el-dropdown style="margin-right: 30px;">
-							<div :class="['navs-btn', active == i ? 'active' : '']">
+					<template class="" v-if="nav.childs&&nav.childs.length">
+						<el-dropdown class="text-white flex justify-center">
+							<div class="w-full text-white flex justify-center" :class="['navs-btn', active == i ? 'active' : '']">
 								<span style="margin-right: 4px;">{{ t(nav.title) }}</span>
 								<el-icon :size="16">
 									<arrow-down />
@@ -64,7 +64,7 @@
 								</el-dropdown-menu>
 							</template>
 						</el-dropdown>
-					</div>
+					</template>
 					<div v-else :class="['navs-btn', active == i ? 'active' : '']" @click="handleClickPath(nav)">
 						{{t(nav.title)}}
 					</div>
@@ -95,7 +95,8 @@
 			<!-- <div v-if="!userStore.isLoggedIn" class="login-btn" @click="handleWalletLogin">{{ t('钱包登录') }}</div> -->
 			<div v-if="!userStore.isLoggedIn" class="login-btn" @click="connectWallet">{{ t('钱包登录') }}</div>
 			<el-button v-else round class="wallet-info-button" @click="handleShowWallet">
-				{{ t('钱包信息') }}
+				<!-- {{ t('钱包信息') }} -->
+				{{addressFormat(address)}}
 			</el-button>
 		</div>
 
@@ -145,11 +146,16 @@
 	import LoginModal from '../components/modal/login-modal.vue';
 	import { useI18nStore } from "@/store/i18n";
 	import { useI18n } from 'vue-i18n';
-
+	const userStore = useUserStore()
 	const global = inject('global') as any
 	const i18nStore = useI18nStore()
 	const { t, locale } = useI18n()
-
+	const address=computed(()=>{
+		return userStore.address||''
+	})
+	const addressFormat=(value:String)=>{
+		return value.replace(/^(.{4})(?:\w+)(.{4})$/, "$1****$2");
+	}
 	// 中文可选项
 	const zhLocales = [
 		{ value: 'zh_CN', text: '中文' },
@@ -317,7 +323,7 @@
 	})
 
 
-	const userStore = useUserStore()
+	
 
 	// 钱包状态变化处理函数
 	const handleWalletStatusChange = (status) => {
