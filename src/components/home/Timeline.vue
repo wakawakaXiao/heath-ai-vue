@@ -360,7 +360,7 @@ onMounted(()=>{
                                 </div>
 
                                 <!-- :class="['card', active === (card.year+'-'+quarter.quarter) ? 'card-active' : '']" -->
-                                <div class="card wow animate__animated animate__bounceInLeft animate__delay-0.5s">
+                                <div class="card  animate__animated animate__bounceInLeft animate__delay-0.5s">
 
                                     <!-- :class="[active === (card.year+'-'+quarter.quarter) ? 'inner-card-active' : '']" -->
                                     <div class="inner-card"
