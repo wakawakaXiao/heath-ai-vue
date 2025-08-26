@@ -64,11 +64,11 @@
                                         <div v-if="chat.file.type == 'image/png'" >
                                             <img :src="chat.file.url" :height="60" alt="">
                                         </div>
-                                        
+
                                         <div v-else-if="chat.file.type == 'multiple_images'" >
                                             <div class="flex flex-wrap gap-5">
-                                                <img v-for="(img, index) in chat.images" :key="index" 
-                                                     :src="img.url" :height="60" :alt="`图片${index + 1}`" 
+                                                <img v-for="(img, index) in chat.images" :key="index"
+                                                     :src="img.url" :height="60" :alt="`图片${index + 1}`"
                                                      style="border-radius: 4px;">
                                             </div>
                                         </div>
@@ -216,12 +216,12 @@
                                                     <!-- {{ chat.content }} -->
                                                     <img :src="chat.file.url" :height="48" alt="">
                                                 </div>
-                                                
+
                                                 <div v-else-if="chat.file.type == 'multiple_images'" class="text"
                                                     style="color: #FFF; font-size: 14px;">
                                                     <div class="flex flex-wrap gap-5">
-                                                        <img v-for="(img, index) in chat.images" :key="index" 
-                                                             :src="img.url" :height="48" :alt="`图片${index + 1}`" 
+                                                        <img v-for="(img, index) in chat.images" :key="index"
+                                                             :src="img.url" :height="48" :alt="`图片${index + 1}`"
                                                              style="border-radius: 4px;">
                                                     </div>
                                                 </div>
@@ -247,7 +247,7 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        
+
                                         <el-input v-model="words" type="textarea" :placeholder="t('输入您的问题，帮您深度解答')"
                                             resize="none" @keydown.enter.prevent="onSend"></el-input>
 
@@ -525,7 +525,7 @@ const restoreSession = async (session: any) => {
                                 chatList.value = [
                         {
                             date: new Date().toLocaleDateString('zh-CN', { month: '2-digit', day: '2-digit' }),
-                            content: '你好，请问哪些症状呢？',
+                            content: t('你好，请问哪些症状呢？'),
                             status: 0,
                             type: 0,
                             file: {
@@ -692,8 +692,7 @@ const words = ref(route.query.keywords)
 const chatList = ref<ChatMessage[]>([
     {
         date: new Date().toLocaleDateString('zh-CN', { month: '2-digit', day: '2-digit' }),
-        // content: '你好，请问哪些症状呢？',
-        content: '你好，请问哪些症状呢？',
+        content: t('你好，请问哪些症状呢？'),
 		status: 0,
         type: 0,
         file: {
@@ -715,7 +714,7 @@ const onSend = async (keywords?: string) => {
 
     const userMessage = words.value as string || keywords
     if (!userMessage?.trim()) {
-        ElMessage.warning('请输入您的问题')
+        ElMessage.warning(t('请输入您的问题'))
         return
     }
 
@@ -789,7 +788,7 @@ const onSend = async (keywords?: string) => {
 
         // 根据是否有图片选择调用不同的接口
         const chatFunction = hasImage ? multimodalChatStream : chatStream
-        
+
         // 调用聊天接口
         await chatFunction(
             request,
@@ -881,24 +880,24 @@ const onFileChange = async (file: any) => {
 
         // 调用图片上传接口
         const response = await uploadImage(file.raw)
-        
+
         console.log('图片上传响应:', response)
-        
+
         // 处理响应数据 - request.js的响应拦截器已经处理了R对象，直接获取数据
         if (response) {
             // response 直接就是后端返回的数据（字符串URL）
             const imageUrl = typeof response === 'string' ? response : (response.url || response.data || response)
-            
+
             if (imageUrl && typeof imageUrl === 'string') {
                 // 添加到当前图片列表
                 currentImages.value.push({
                     type: file.raw.type,
                     url: imageUrl,
                 })
-                
+
                 // 显示图片预览（不立即添加到聊天列表）
                 ElMessage.success(`图片上传成功 (${currentImages.value.length}/5)`)
-                
+
                 // 滚动到底部
                 scrollTo()
             } else {

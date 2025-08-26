@@ -94,6 +94,8 @@
     "累积注册量": "Total Registrations",
     "当月注册量": "Monthly Registrations",
     "登录与注册": "Login & Register",
+    "合作": "Cooperation",
+    "机构": "Institution",
     "搜索钱包": "Search Wallet",
     "用户拒绝了请求": "User rejected the request",
     "特色功能": "Special Features",
@@ -366,5 +368,7 @@
     "您将获得": "You will get",
     "预估gas费用": "Estimated gas fee",
     "减免gas费用": "Reduce gas fee",
-    "立即铸造": "Mint Now"
+    "立即铸造": "Mint Now",
+    "你好，请问哪些症状呢？": "Hi, what symptoms are there?",
+    "请输入您的问题": "Please enter your question"
 }
