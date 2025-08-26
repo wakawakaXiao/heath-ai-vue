@@ -112,7 +112,7 @@
 								</el-input>
 							</el-form-item>
 						</el-col>
-						<el-col :span="24">
+						<el-col :span="isMobile||!isReplace?24:12">
 							<el-form-item :label="t('性生活情况')" required prop="sexActivityDesc">
 								<el-select v-model="formData.sexActivityDesc" :placeholder="t('请选择')"
 									style="width: 100%">
@@ -202,7 +202,7 @@
 	const show = () => {
 		visible.value = true
 		// 重置表单数据
-		// resetForm()
+		resetForm()
 		if (formEl.value) formEl.value.resetFields()
 	}
 
@@ -388,66 +388,60 @@
 
 	// 提交表单
 	const submitForm = async () => {
-		// 检查用户是否已登录
-		if (!userStore.isLoggedIn || !userStore.userId) {
-			ElMessage.error(t('请先登录'))
-			return
-		}
-		formEl.value.validate(async (valid, fields) => {
-			if (valid) {
-				try {
-					loading.value = true
-
-					// 构建提交数据 - 直接使用HealthMeasurementDto结构
-					const submitData = {
-						patientId: userStore.userId,
-						userId: userStore.userId,
-						recordTime: new Date().toISOString(), // 添加记录时间
-						heightCm: formData.heightCm ? Number(formData.heightCm) : null,
-						weightKg: formData.weightKg ? Number(formData.weightKg) : null,
-						bodyTempC: formData.bodyTempC ? Number(formData.bodyTempC) : null,
-						bloodGlucoseMmol: formData.bloodGlucoseMmol ? Number(formData.bloodGlucoseMmol) : null,
-						bpSystolic: formData.bpSystolic ? Number(formData.bpSystolic) : null,
-						bpDiastolic: formData.bpDiastolic ? Number(formData.bpDiastolic) : null,
-						heartRateBpm: formData.heartRateBpm ? Number(formData.heartRateBpm) : null,
-						sleepMinutes: formData.sleepMinutes ? Number(formData.sleepMinutes) : null,
-						giStatus: formData.giStatus || null,
-						skinStatus: formData.skinStatus || null,
-						mentalHealth: formData.mentalHealth || null,
-						respirationStatus: formData.respirationStatus || null,
-						sexActivityDesc: formData.sexActivityDesc || null,
-						extra: null // 额外字段
-					}
-					if (props.isReplace) {
-						submitData.recordTime = formData.recordTime
-						debugger
-					}
-					console.log('原始表单数据:', formData)
-					console.log('转换后的提交数据:', submitData)
-					console.log('用户ID:', userStore.userId)
-					console.log('用户登录状态:', userStore.isLoggedIn)
-
-					// 调用API保存健康记录
-					const result = await createHealthRecord(submitData)
-
-					ElMessage.success(t('健康记录保存成功'))
-
-					// 关闭模态框
-					hide()
-
-					// 触发父组件刷新数据
-					emit('success')
-
-				} catch (error) {
-					console.error('保存健康记录失败:', error)
-					ElMessage.error(t('保存失败，请重试'))
-				} finally {
-					loading.value = false
-				}
-			} else {
-				console.log('error submit!', fields)
+		
+		try {
+			// 检查用户是否已登录
+			if (!userStore.isLoggedIn || !userStore.userId) {
+				ElMessage.error(t('请先登录'))
+				return
 			}
-		})
+			loading.value = true
+
+			// 构建提交数据 - 直接使用HealthMeasurementDto结构
+			let submitData = {
+				patientId: userStore.userId,
+				userId: userStore.userId,
+				recordTime: new Date().toISOString(), // 添加记录时间
+				heightCm: formData.heightCm ? Number(formData.heightCm) : null,
+				weightKg: formData.weightKg ? Number(formData.weightKg) : null,
+				bodyTempC: formData.bodyTempC ? Number(formData.bodyTempC) : null,
+				bloodGlucoseMmol: formData.bloodGlucoseMmol ? Number(formData.bloodGlucoseMmol) : null,
+				bpSystolic: formData.bpSystolic ? Number(formData.bpSystolic) : null,
+				bpDiastolic: formData.bpDiastolic ? Number(formData.bpDiastolic) : null,
+				heartRateBpm: formData.heartRateBpm ? Number(formData.heartRateBpm) : null,
+				sleepMinutes: formData.sleepMinutes ? Number(formData.sleepMinutes) : null,
+				giStatus: formData.giStatus || null,
+				skinStatus: formData.skinStatus || null,
+				mentalHealth: formData.mentalHealth || null,
+				respirationStatus: formData.respirationStatus || null,
+				sexActivityDesc: formData.sexActivityDesc || null,
+				extra: null // 额外字段
+			}
+			if (props.isReplace) {
+				submitData.recordTime = formData.recordTime
+				debugger
+			}
+			console.log('原始表单数据:', formData)
+			console.log('转换后的提交数据:', submitData)
+			console.log('用户ID:', userStore.userId)
+			console.log('用户登录状态:', userStore.isLoggedIn)
+
+			// 调用API保存健康记录
+			const result = await createHealthRecord(submitData)
+			ElMessage.success(t('健康记录保存成功'))
+
+			// 关闭模态框
+			hide()
+
+			// 触发父组件刷新数据
+			emit('success')
+
+		} catch (error) {
+			console.error('保存健康记录失败:', error)
+			ElMessage.error(t('保存失败，请重试'))
+		} finally {
+			loading.value = false
+		}
 
 	}
 
@@ -488,12 +482,14 @@
 	::v-deep(.el-checkbox__label) {
 		color: #ABAFBC;
 	}
+
 	::v-deep(.el-form-item__label) {
 		line-height: 20px;
 		display: flex;
 		flex-direction: row;
 		align-items: center;
 	}
+
 	.bg-item {
 		padding: 0px 10px;
 		margin-right: 20px;
@@ -503,12 +499,12 @@
 		font-size: 12px;
 		cursor: pointer;
 	}
-	
+
 	.bg-item img {
 		margin-right: 5px;
 	}
-	
-	
+
+
 	.bg-item.active {
 		background-color: #0E1E46;
 		border: 1px solid #158FCC;
