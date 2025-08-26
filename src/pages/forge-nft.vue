@@ -77,12 +77,12 @@
 
                     <div style="flex: 1; height: 100%;">
                         <div class="nft-input-left">
-                            <span>NFT名称:</span>
-                            <el-input class="input-view" v-model="nftName" placeholder="请输入NFT名称"></el-input>
+                            <span>{{t('NFT名称')}}:</span>
+                            <el-input class="input-view" v-model="nftName" :placeholder="t('请填写NFT名称')"></el-input>
                         </div>
                         <div class="nft-input-left">
-                            <span>NFT描述(30字以内):</span>
-                            <el-input class="input-view" type="textarea" v-model="nftDescription" placeholder="请输入NFT描述" :autosize="{ minRows: 2, maxRows: 4 }"></el-input>
+                            <span>{{t('NFT描述(30字以内):')}}</span>
+                            <el-input class="input-view" type="textarea" v-model="nftDescription" :placeholder="t('请填写NFT描述')" :autosize="{ minRows: 2, maxRows: 4 }"></el-input>
                         </div>
                     </div>
                 </div>
@@ -91,18 +91,18 @@
                 <div style="width: 100%;">
                     <div
                         style="width: 100%; height: auto; background-color: #3666C0; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-around;">
-                        <div style="font-size: 24px; margin-bottom: 30px;">您将获得</div>
+                        <div style="font-size: 24px; margin-bottom: 30px;">{{t('您将获得')}}</div>
 
                         <div
                             style="width: 100%; height: 74px; background-color: #0D3E71; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; box-sizing: border-box; margin-bottom: 50px;">
-                            <div style="font-size: 20px;">预估gas费用</div>
+                            <div style="font-size: 20px;">{{t('预估gas费用')}}</div>
                             <div style="font-size: 36px;">$0.09
                                 <span style="font-size: 14px;">scl</span>
                             </div>
 
                             <el-button
                                 style="width: 168px; height: 40px; background-color: #5D95FF; color: #FFF; font-size: 18px; border: none;">
-                                减免gas费用
+                                {{t('减免gas费用')}}
                             </el-button>
                         </div>
 
@@ -110,7 +110,7 @@
                             <el-button
                                 style="width: 100%; height: 60px; background-image: linear-gradient( 180deg, #029AFF 0%, #0B3CFF 100%);; color: #FFF; font-size: 26px; border-radius: 30px; border: none;"
                                 @click="visible = false">
-                                立即铸造
+                                {{t('立即铸造')}}
                             </el-button>
                         </div>
                     </div>
@@ -245,7 +245,7 @@ import { requestCreateNFT, requestTransferNFT, requestGetTransactionStatus } fro
 import {getOperationalWalletAddress, getSystemWalletKeyPair, getSystemWalletKeyPairByConfig} from '@/config/metaplex.js'
 import { ElMessage } from 'element-plus'
 import {useI18n} from "vue-i18n";
-import {getSystemConfigs, uploadImage} from "@/api/user";
+import {getInvitedUsers, getSystemConfigs, uploadImage} from "@/api/user";
 import {Close, Picture, PictureFilled} from "@element-plus/icons-vue";
 import {useUserStore} from "@/store/user";
 
@@ -323,11 +323,16 @@ const handleConfirm = async () => {
         ElMessage.error(t('请填写NFT描述'))
         return
     }
-
+    // 查询邀请人
+    const inviteUsers = await getInvitedUsers(userStore.userId as any)
+    if (inviteUsers.length < 3){
+        ElMessage.error(t('请邀请至少3位好友'))
+        return
+    }
     // 获取系统配置
     const configs = await getSystemConfigs(['ai.blockchain.system.public.key','ai.blockchain.system.keypair.address'])
-    const  public_key = configs['ai.blockchain.system.public.key'];
-    const  keypair_address = configs['ai.blockchain.system.keypair.address'];
+    const public_key = configs['ai.blockchain.system.public.key'];
+    const keypair_address = configs['ai.blockchain.system.keypair.address'];
     // 获取钱包地址
     // const walletAddress = getOperationalWalletAddress()
 

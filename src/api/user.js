@@ -49,7 +49,7 @@ export function login(address, chain, nonce, signature, inviteCode = null) {
 /**
  * 查询被邀请用户列表
  *
- * @param {number} userId - 邀请人用户ID
+ * @param {number|string} userId - 邀请人用户ID
  * @returns {Promise<Array>} 被邀请用户列表
  */
 export function getInvitedUsers(userId) {
