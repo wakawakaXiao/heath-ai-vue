@@ -25,7 +25,7 @@
 
 
                 <div class="cost" style="width: 60%; height: 120px; background-size: 100% 100%;">
-                    <div style="font-size: 28px; color: #6AB9FF; flex-shrink: 0;">拥有NFT:</div>
+                    <div style="font-size: 28px; color: #6AB9FF; flex-shrink: 0;">{{ t('拥有NFT') }}:</div>
                     <div style="flex: 1; display: flex;align-items: center; justify-content: center;">
                         <span style="font-size: 72px;">12</span>
                         <span style="font-size: 20px; padding-top: 20px;">(个)</span>
@@ -142,10 +142,10 @@
 
 
                 <div class="cost">
-                    <div style="font-size: 22px; color: #6AB9FF; flex-shrink: 0;">拥有NFT:</div>
+                    <div style="font-size: 22px; color: #6AB9FF; flex-shrink: 0;">{{ t('拥有NFT') }}:</div>
                     <div style="flex: 1; display: flex;align-items: center; justify-content: center;">
                         <span style="font-size: 60px;">12</span>
-                        <span style="font-size: 20px; padding-top: 20px;">(个)</span>
+                        <span style="font-size: 20px; padding-top: 20px;">({{t('个')}})</span>
                     </div>
                 </div>
 
@@ -166,12 +166,12 @@
             <div style="width: 1300px; height: 544px; color: #FFF; display: flex; margin: 0 auto; padding-bottom: 140px;">
                 <div style="width: 396px; height: 100%; background-color: #3666C0; display: flex; flex-direction: column; align-items: center; padding: 30px; box-sizing: border-box;">
                     <div class="nft-input-left">
-                        <span>NFT名称:</span>
-                        <el-input class="input-view" v-model="nftName" placeholder="请输入NFT名称"></el-input>
+                        <span>{{t('NFT名称')}}:</span>
+                        <el-input class="input-view" v-model="nftName" :placeholder="t('请填写NFT名称')"></el-input>
                     </div>
                     <div class="nft-input-left">
-                        <span>NFT描述(30字以内):</span>
-                        <el-input class="input-view" type="textarea" v-model="nftDescription" placeholder="请输入NFT描述" :autosize="{ minRows: 2, maxRows: 4 }"></el-input>
+                        <span>{{t('NFT描述(30字以内)')}}:</span>
+                        <el-input class="input-view" type="textarea" v-model="nftDescription" :placeholder="t('请填写NFT描述')" :autosize="{ minRows: 2, maxRows: 4 }"></el-input>
                     </div>
 
                     <div class="upload-view"
@@ -186,8 +186,9 @@
                                 </el-icon>
                             </div>
                             <div>
-                                <div style="font-size: 22px;">上传图片</div>
-                                <div style="font-size: 16px; color: #eee;">图片可被压缩</div>
+                                <div style="font-size: 22px;">{{t('上传图片')}}</div>
+                                <div style="font-size: 16px; color: #eee;">{{t('图片可被压缩Xll1128520.' +
+                                    '')}}</div>
                             </div>
                         </div>
                         <div v-else style="width: 100%;height: 100%;position: relative;">
@@ -201,16 +202,16 @@
                 <div style="flex: 1; margin-left: 20px; text-align: left;">
                     <div
                         style="width: 849px; height: 367px; background-color: #3666C0; margin-bottom: 20px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-around;">
-                        <div style="font-size: 28px;">您将获得</div>
+                        <div style="font-size: 28px;">{{t('您将获得')}}</div>
                         <div class="nft-input">
-                            <div style="font-size: 20px;">预估gas费用</div>
+                            <div style="font-size: 20px;">{{t('预估gas费用')}}</div>
                             <div style="font-size: 36px;">$0.09
                                 <span style="font-size: 14px;">scl</span>
                             </div>
 
                             <el-button
                                 style="width: 168px; height: 40px; background-color: #5D95FF; color: #FFF; font-size: 18px; border: none;">
-                                减免gas费用
+                                {{t('减免gas费用')}}
                             </el-button>
                         </div>
 
@@ -218,14 +219,14 @@
                             <el-button
                                 style="width: 100%; height: 60px; background-image: linear-gradient( 180deg, #029AFF 0%, #0B3CFF 100%);; color: #FFF; font-size: 26px; border-radius: 30px; border: none;"
                                 @click="onSubmit">
-                                立即铸造
+                                {{t('立即铸造')}}
                             </el-button>
                         </div>
                     </div>
 
                     <div
                         style="width: 849px; height: 153px; background-color: #3666C0; font-size: 16px; padding: 20px; box-sizing: border-box;">
-                        <div style="font-size: 18px;">说明</div>
+                        <div style="font-size: 18px;">{{ t('说明') }}</div>
                         <ol>
                             <li>说明文案说明文案说明文案说明文案说明</li>
                             <li>说明文案说明文案说明文案说明文案说明</li>
@@ -311,15 +312,15 @@ const handleImageChange = (e: any) => {
 const handleConfirm = async () => {
 
     if (!nftImageUrl.value || nftImageUrl.value === ''){
-        ElMessage.error('请上传图片')
+        ElMessage.error(t('请上传NFT图片'))
         return
     }
     if (!nftName.value || nftName.value === ''){
-        ElMessage.error('请输入NFT名称')
+        ElMessage.error(t('请填写NFT名称'))
         return
     }
     if (!nftDescription.value || nftDescription.value === ''){
-        ElMessage.error('请输入NFT描述')
+        ElMessage.error(t('请填写NFT描述'))
         return
     }
 
