@@ -1,12 +1,3 @@
-<!--
- * @Author: yanji
- * @Date: 2025-08-24 18:0:00
- * @LastEditTime: 2025-08-24 18:0:00
- * @LastEditors: yanji
- * @Description:
- * @FilePath: \ai-healthn-vue\src\pages\detail.vue
- *
--->
 <template>
 	<section style="border-top: 1px solid #999; padding-top: 80px;">
 		<div class="content text-white" style=" min-height: 600px;">
@@ -16,7 +7,7 @@
 			</div>
 		</div>
 
-		<div :style="{ height: isMobile ? '560px' : '360px' }">
+		<div v-if="!isMobile" :style="{ height: isMobile ? '560px' : '360px' }">
 			<Footer />
 		</div>
 	</section>

@@ -3,20 +3,36 @@ import bs58 from 'bs58';
 export function getRpcUrl() {
 	return import.meta.env.VITE_RPC_URL;
 }
+export function getSystemWalletKeyPairByConfig(publicKey,privateKey) {
+    try {
+        const publicKeyBase58 = publicKey;
+        const privateKeyBase58 = privateKey;
 
+        const publicKeyBytes = bs58.decode(publicKeyBase58);
+        const privateKeyBytes = bs58.decode(privateKeyBase58);
+
+        const fullKeyPair = new Uint8Array(64);
+        fullKeyPair.set(privateKeyBytes, 0);
+        fullKeyPair.set(publicKeyBytes, 32);
+
+        return fullKeyPair;
+    } catch (error) {
+        console.error('解码钱包密钥失败:', error);
+    }
+}
 // 获取钱包私钥的函数
 export function getSystemWalletKeyPair() {
 	try {
 		const publicKeyBase58 = import.meta.env.VITE_SYSTEM_WALLET_PUBLIC_KEY;
 		const privateKeyBase58 = import.meta.env.VITE_SYSTEM_WALLET_PRIVATE_KEY;
-		
+
 		const publicKeyBytes = bs58.decode(publicKeyBase58);
 		const privateKeyBytes = bs58.decode(privateKeyBase58);
-		
+
 		const fullKeyPair = new Uint8Array(64);
 		fullKeyPair.set(privateKeyBytes, 0);
 		fullKeyPair.set(publicKeyBytes, 32);
-		
+
 		return fullKeyPair;
 	} catch (error) {
 		console.error('解码钱包密钥失败:', error);

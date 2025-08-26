@@ -71,6 +71,7 @@ export const useUserStore = defineStore('user', {
 			// 保存token到localStorage，供request.js使用
 			localStorage.setItem('auth_token', token)
             localStorage.setItem('auth_user_id', userId)
+            localStorage.setItem('auth_user_address', address)
 
 			// 为新用户生成AI会话ID
 			this.generateAiSessionId()
@@ -143,7 +144,12 @@ export const useUserStore = defineStore('user', {
 			// 页面刷新后，所有状态都会重置
 			// 用户需要重新登录才能获取状态
 			console.log('用户状态已初始化，需要重新登录')
+            this.token = localStorage.getItem('auth_token')
             this.userId = localStorage.getItem('auth_user_id')
+            this.address = localStorage.getItem('auth_user_address')
+            if (this.userId || this.token){
+                this.isLoggedIn = true
+            }
 		},
 
 		/**
