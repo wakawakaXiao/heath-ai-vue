@@ -347,5 +347,8 @@
 	"nft铸造":"NFT casting",
 	"排行榜":"Ranking List",
 	"仪表盘":"Dashboard",
-	"存钱罐":"Piggy bank"
+	"存钱罐":"Piggy bank",
+    "请上传NFT图片": "Please upload NFT image",
+    "请填写NFT名称": "Please fill in NFT name",
+    "请填写NFT描述": "Please fill in NFT description"
 }

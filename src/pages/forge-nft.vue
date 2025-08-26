@@ -310,15 +310,15 @@ const handleImageChange = (e: any) => {
 // 处理确认按钮点击
 const handleConfirm = async () => {
     if (!nftImageUrl.value || nftImageUrl.value === ''){
-        ElMessage.error('请上传图片')
+        ElMessage.error(t('请上传NFT图片'))
         return
     }
     if (!nftName.value || nftName.value === ''){
-        ElMessage.error('请输入NFT名称')
+        ElMessage.error(t('请填写NFT名称'))
         return
     }
     if (!nftDescription.value || nftDescription.value === ''){
-        ElMessage.error('请输入NFT描述')
+        ElMessage.error(t('请填写NFT描述'))
         return
     }
     // 获取钱包地址
