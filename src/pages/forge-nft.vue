@@ -289,6 +289,8 @@ import {useI18n} from "vue-i18n";
 import {getInvitedUsers, getSystemConfigs, uploadImage} from "@/api/user";
 import {Close, Picture, PictureFilled} from "@element-plus/icons-vue";
 import {useUserStore} from "@/store/user";
+import {getAllStrategys} from "@/api/activity";
+import {ref} from "vue";
 
 const {t} = useI18n()
 const userStore = useUserStore()
@@ -364,10 +366,14 @@ const handleConfirm = async () => {
         ElMessage.error(t('请填写NFT描述'))
         return
     }
+    let limit = 3;
+    if (rewardConditions.value!=null){
+        limit = rewardConditions.value.invite_count
+    }
     // 查询邀请人
     const inviteUsers = await getInvitedUsers(userStore.userId as any)
     if (inviteUsers.length < 3){
-        ElMessage.error(t('请邀请至少3位好友'))
+        ElMessage.error(t(`请邀请至少${limit}位好友`))
         return
     }
     let loading = ElLoading.service({
@@ -531,6 +537,28 @@ const removeImage = () => {
 
 const onSubmit = ()=>{
     handleConfirm()
+}
+const strategy = ref<any>({})
+const rewardConditions = ref<any>({
+    invite_count:3
+})
+onMounted(()=>{
+    loadStrategy()
+})
+const loadStrategy = ()=>{
+    // 获取策略列表
+    getAllStrategys(userStore.userId as any).then(res=>{
+        if ( res && res.length > 0){
+            res.forEach(item=>{
+                if (item.strategyCode == 'INVITE_MEMBER_001'){
+                    if (item.rewardConditions){
+                        rewardConditions.value = JSON.parse(item.rewardConditions)
+                    }
+                    strategy.value = item
+                }
+            })
+        }
+    })
 }
 defineExpose({
     show, hide

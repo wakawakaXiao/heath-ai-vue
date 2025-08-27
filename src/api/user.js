@@ -89,7 +89,7 @@ export function purchaseMembership(data){
 
 /**
  * 获取系统配置
- * @param keys {[string]} key数组
+ * @param keys key数组
  * @returns {Promise}
  */
 export function getSystemConfigs(keys){
