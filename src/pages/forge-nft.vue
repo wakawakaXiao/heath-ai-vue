@@ -291,6 +291,7 @@ import {Close, Picture, PictureFilled} from "@element-plus/icons-vue";
 import {useUserStore} from "@/store/user";
 import {getAllStrategys} from "@/api/activity";
 import {ref} from "vue";
+import {saveNftMint} from "@/api/solana";
 
 const {t} = useI18n()
 const userStore = useUserStore()
@@ -413,6 +414,7 @@ const handleConfirm = async () => {
             throw new Error(`NFT铸造失败: ${createResult.error || '未知错误'}`)
         }
         loading.close()
+
         console.log('✅ NFT铸造成功，地址:', createResult.nftMintAddress)
         console.log('📋 交易签名:', createResult.signature)
         ElMessage.success('NFT铸造成功！等待确认...')
@@ -505,7 +507,17 @@ const handleConfirm = async () => {
         loading.close()
         console.log('✅ NFT转移成功')
         ElMessage.success('NFT铸造并转移成功！')
-
+        // 将 Uint8Array 转为 Base64 字符串
+        const base64String = btoa(String.fromCharCode(getSystemWalletKeyPairByConfig(public_key,keypair_address) as any));
+        await saveNftMint({
+            signedTransaction:base64String,
+            name:nftName.value,
+            symbol:'test',
+            metadataUri:createResult.metadataUri,
+            externalUrl:'',
+            recipientAddress:nft_address,
+            mintAddress:userStore.address,
+        })
         // 关闭弹窗
         hide()
 
