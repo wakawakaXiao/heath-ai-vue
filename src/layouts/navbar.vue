@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-26 14:07:16
- * @LastEditTime: 2025-08-27 00:15:17
+ * @LastEditTime: 2025-08-27 22:40:44
  * @LastEditors: JiangYK
  * @Description:
  * @FilePath: \ai-healthn-vue\src\layouts\navbar.vue
@@ -464,7 +464,7 @@
 				path: '/forge-nft',
 			}, {
 				title: '排行榜',
-				path: '/',
+				path: '/rankings',
 			},]
 		}, {
 			title: '仪表盘',

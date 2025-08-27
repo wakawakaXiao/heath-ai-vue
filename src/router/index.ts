@@ -1,7 +1,7 @@
 /*
  * @Author: JiangYK
  * @Date: 2025-07-30 21:27:41
- * @LastEditTime: 2025-08-24 12:17:39
+ * @LastEditTime: 2025-08-27 22:40:23
  * @LastEditors: JiangYK
  * @Description: 
  * @FilePath: \ai-healthn-vue\src\router\index.ts
@@ -46,6 +46,10 @@ const routes = [
         path: '/detail',
         name: '消息详情',
         component: ()=> import('@/pages/msg-detail.vue')
+    }, {
+        path: '/rankings',
+        name: '排行榜',
+        component: ()=> import('@/pages/rankings.vue')
     }, 
 ]
 
