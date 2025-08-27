@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-08-02 09:50:10
- * @LastEditTime: 2025-08-26 21:03:34
+ * @LastEditTime: 2025-08-28 01:44:35
  * @LastEditors: JiangYK
  * @Description:
  * @FilePath: \ai-healthn-vue\src\pages\ai.vue
@@ -955,9 +955,9 @@ div{
     height: 170px;
     background-color: rgba(52, 58, 77, 0.6);
     position: absolute;
-    left: 0;
+    right: 0;
     top: 0;
-    border-radius: 0 15px 15px 0;
+    border-radius:  15px 0 0 15px ;
     color: #FFF;
     padding: 15px;
     box-sizing: border-box;
@@ -972,9 +972,9 @@ div{
     height: 640px;
     background-color: #0A0F1E;
     position: absolute;
-    left: 0;
+    right: 0;
     top: 0;
-    border-radius: 0 15px 15px 0;
+    border-radius: 15px 0 0 15px ;
     color: #FFF;
     box-sizing: border-box;
     font-size: 24px;
