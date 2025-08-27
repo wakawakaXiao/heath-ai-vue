@@ -4,7 +4,7 @@
 			<div class="text-white" style="font-size: 70px;margin-bottom: 20px;">{{t('消息')}}</div>
 			<div class="" style="border-radius: 15px; border: 1px solid #555;min-height: 500px;">
 				<div class="flex align-center" style="height: 60px;background: rgba(33, 75, 212, 0.2);">
-					<div class="tab" :class="[item.code===pageData.messageType?'active':'']" v-for="item in TabList"
+					<div class="tab" :class="[item.code===messageType?'active':'']" v-for="item in TabList"
 						:key="item.code" @click="handleChangeTab(item.code)">{{t(item.name)}}</div>
 				</div>
 				<div class="center">
@@ -58,17 +58,18 @@
 		content ?: string;
 		[key : string] : any;
 	}>>([]);
+
+	const messageType = ref('')
 	const pageData = reactive({
 		pageNum: 1,
 		pageSize: 10,
 		total: 0,
 		loading: false,
-		messageType: '',
 		orderByColumn: 'createTime',
 		isAsc: 'desc'
 	})
 	const handleChangeTab = (code) => {
-		pageData.messageType = code;
+		messageType.value = code;
 		pageData.pageNum = 1;
 
 		fetchNotifications();
@@ -95,10 +96,15 @@
 			}
 			const queryDto = {
 				userId: userStore.userId,
-				...pageData,
+				...pageData
 			};
-			if(!pageData.messageType)delete queryDto.messageType
-			const response = await queryUserNotificationList(queryDto);
+			const queryDto1 = {
+				userId: userStore.userId,
+				...pageData,
+				messageType:messageType.value
+			};
+			console.log(messageType.value);
+			const response = await queryUserNotificationList(messageType.value==''?queryDto:queryDto1);
 
 			if (response && response.rows) {
 				notifications.value = response.rows;
