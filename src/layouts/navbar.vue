@@ -167,7 +167,7 @@
 					<el-popover :visible="msgVisible" placement="bottom" :width="300">
 						<div class="flex-direction">
 							<div style="padding: 6px 0;" v-for="item in notifications" :key="item.id"
-								@click="handleMsg(item.id)">
+								@click="handleMsg()">
 								<div class="truncate-1 pointer">
 									<span v-text="item.title"></span>/
 									<span v-text="item.content"></span>
@@ -813,15 +813,19 @@
 		.el-dialog__header {
 			display: none !important;
 		}
-
+		.more-menu{
+			background-color: rgba(7, 13, 50, 0.73);
+			backdrop-filter:  blur(5px);
+		}
+		
 		.more-menu-item {
 			display: flex;
 			flex-direction: row;
 			align-items: center;
 			justify-content: space-between;
-			height: 80px;
+			height: 100px;
 			border: 1px solid #565865;
-			font-size: 30px;
+			font-size: 28px;
 			color: white !important;
 			padding: 0 30px !important;
 
@@ -831,8 +835,8 @@
 
 
 	::v-deep(.el-menu) {
-		background-color: rgba(7, 13, 50, 0.73);
-
+		background-color: rgba(7, 13, 50, 0.23);
+		backdrop-filter:  blur(5px);
 		span {
 			font-size: 28px !important;
 			color: white;
@@ -840,7 +844,10 @@
 
 		.el-sub-menu__title,
 		.el-menu-item {
-			height: 80px;
+			height: 100px;
+		}
+		.el-menu-item {
+			border: 1px solid #565865;
 		}
 
 		.el-sub-menu__title:hover,
@@ -853,10 +860,6 @@
 			color: white !important;
 		}
 
-		.el-menu-item {
-			height: 80px;
-			border: 1px solid #565865;
-		}
 	}
 
 
