@@ -370,7 +370,9 @@ const handleConfirm = async () => {
     // 查询邀请人
     const inviteUsers = await getInvitedUsers(userStore.userId as any)
     if (inviteUsers.length < 3){
-        ElMessage.error(t(`请邀请至少${limit}位好友`))
+        let msg = t(`请邀请至少X位好友`)
+        msg = msg.replace('X',limit.toString())
+        ElMessage.error(msg)
         return
     }
     let loading = ElLoading.service({
