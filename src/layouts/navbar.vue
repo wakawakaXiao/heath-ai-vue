@@ -168,7 +168,7 @@
 						<div class="flex-direction">
 							<div style="padding: 6px 0;" v-for="item in notifications" :key="item.id"
 								@click="handleMsg()">
-								<div class="truncate-1 pointer">
+								<div class="truncate-1 pointer msg-item">
 									<span v-text="item.title"></span>/
 									<span v-text="item.content"></span>
 								</div>
@@ -1020,7 +1020,10 @@
 	::v-deep(.el-tooltip__trigger) {
 		outline: none !important;
 	}
-
+	.msg-item:hover{
+		color: #60BEFF;
+		cursor: pointer;
+	}
 	.navs-btn {
 		font-size: 16px;
 		line-height: 20px;

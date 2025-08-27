@@ -744,7 +744,7 @@ import {nextTick, ref} from "vue";
 import { useI18n } from 'vue-i18n'
 import { useUserStore } from "@/store/user";
 import {getAllStrategys, getUserActivityProgress, getUserPendingReward, registerActivity} from "@/api/activity";
-import { getInvitedUsers } from "@/api/user";
+import { getInvitedUsers,getSystemConfigs } from "@/api/user";
 
 
 const { t } = useI18n()
@@ -843,7 +843,10 @@ const userPendingReward = ref({
     claimableTokens: [],//可以领取的Token数量列表
     availableActivities: []//可以参与的活动列表
 })
-
+const payInfo = ref<any>({
+	mint: '',
+	to: '',
+})
 onMounted(() => {
     loadData()
 })
@@ -869,6 +872,13 @@ const loadData = () => {
     }).catch(err=>{
         console.log(err)
     })
+	// 获取支付钱包信息
+	getSystemConfigs(['ai.blockchain.usdt.mint','ai.blockchain.operation.public.key']).then(res => {
+		if(res){
+			payInfo.value.mint=res['ai.blockchain.usdt.mint']
+			payInfo.value.to=res['ai.blockchain.operation.public.key']
+		}
+	})
     loadInvitedUsers()
 }
 
@@ -948,9 +958,10 @@ const doRegister =async (code: any) => {
 					background: 'rgba(0, 0, 0, 0.7)',
 				})
 			const wallet = {
-				mint:'5SWf8B895w5C2fDG4KXmEAE2ZZaeU6VYckWJ9BNbarBC',
-				to: 'J5mJAiDSfm5CoHbY5a6TpFQ1LxRHmDShQuzzh8iit8VQ',
-				amount: 10,
+				...payInfo.value,
+				// mint:'5SWf8B895w5C2fDG4KXmEAE2ZZaeU6VYckWJ9BNbarBC',
+				// to: 'J5mJAiDSfm5CoHbY5a6TpFQ1LxRHmDShQuzzh8iit8VQ',
+				amount: ress.feeAmount,
 			}
 			const res = await sendTransaction(wallet);
 			console.log(res);
