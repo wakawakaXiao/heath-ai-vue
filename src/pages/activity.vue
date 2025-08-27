@@ -822,9 +822,9 @@ const steps = ref([
 // 格式化显示文本
 const stepText = (item, i) => {
     if (current.value == i) {
-        return '领取奖励'
+        return t('领取奖励')
     } else if (current.value > i) {
-        return '已领取'
+        return t('已领取')
     } else {
         return item.value + 'HAN'
     }
@@ -969,7 +969,6 @@ const doRegister =async (code: any) => {
         }
     }).catch(async err => {
 		// 现在接口返回错误，临时统一
-
 		const loadingInstance = ElLoading.service({
 				lock: true,
 				text: t('支付中'),
