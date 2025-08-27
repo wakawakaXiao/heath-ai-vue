@@ -77,10 +77,21 @@ export function uploadImage(file) {
 export function getMembershipPackages(userId){
     return get(`${USER_BASE_URL}/membership-packages/${userId}`);
 }
+
+/**
+ * 购买会员
+ * @param data
+ * @returns {Promise}
+ */
 export function purchaseMembership(data){
     return post(`${USER_BASE_URL}/purchase-membership`,data);
 }
 
+/**
+ * 获取系统配置
+ * @param keys {[string]} key数组
+ * @returns {Promise}
+ */
 export function getSystemConfigs(keys){
     return post(`${USER_BASE_URL}/system-config`, {
         configKeys: keys

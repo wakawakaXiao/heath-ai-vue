@@ -241,13 +241,11 @@
                             <VCalendar isDark transparent expanded borderless title-position="left" :attributes="attrs"
                                 @update:pages="onMonthlyChange"
                             >
-
-                                <template #day-content="{ day }">
-
-                                    <div @click="onDay(day)" style="cursor: pointer;">
+                                <template #day-content="e">
+                                    <div @click="onDay(e)" style="cursor: pointer;">
                                         <div
-                                            :class="isChecked(day)"
-                                            style="text-align: center; font-size: 20px; line-height: 40px;">{{ day.label }}</div>
+                                            :class="isChecked(e)"
+                                            style="text-align: center; font-size: 20px; line-height: 40px;">{{ e.day.label }}</div>
                                     </div>
                                 </template>
                             </VCalendar>
@@ -584,12 +582,9 @@
                             <VCalendar isDark transparent expanded borderless title-position="left" :attributes="attrs"
                                 @update:pages="onMonthlyChange"
                             >
-
                                 <template #day-content="{ day }">
-
                                     <div @click="onDay(day)" style="cursor: pointer;">
-                                        <div
-                                            :class="isChecked(day)"
+                                        <div :class="isChecked(day)"
                                             style="text-align: center; font-size: 20px; line-height: 40px;">{{ day.label }}</div>
                                     </div>
                                 </template>
@@ -762,21 +757,23 @@ const attrs = ref([
 
 // 已打卡日期
 const checked = ref([
-    '12', '13', '14'
+    '2025-08-12', '2025-08-15', '2025-08-17'
 ])
 
 
-const isChecked = (day: any)=> {
-    return checked.value.includes(day.label) ? 'checked' : ''
+const isChecked = (e: any)=> {
+    console.log('isCheck:',e)
+    return checked.value.includes(e.day.label) ? 'checked' : ''
 }
 
 // 日历-点击日期
 const onDay = (daily: any)=> {
-    console.log(daily.day)
+    console.log(daily)
 }
 
 // 日历-点击分页-月份
 const onMonthlyChange = (monthly: any)=> {
+    console.log(monthly)
     const { id, month } = monthly[0]
     console.log(id) // 年-月
     console.log(month) // 月
