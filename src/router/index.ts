@@ -38,6 +38,14 @@ const routes = [
         path: '/detail',
         name: '详情',
         component: ()=> import('@/pages/detail.vue')
+    },  {
+        path: '/msg-list',
+        name: '消息列表',
+        component: ()=> import('@/pages/msg-list.vue')
+    },  {
+        path: '/detail',
+        name: '消息详情',
+        component: ()=> import('@/pages/msg-detail.vue')
     }, 
 ]
 
