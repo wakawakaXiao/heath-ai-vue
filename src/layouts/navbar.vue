@@ -164,7 +164,25 @@
 					</div>
 				</div>
 				<div style="margin-right: 20px;">
-					<img :src="Icon02" :width="24" alt="" @click="showNotificationDialog" style="cursor: pointer;">
+					<el-popover :visible="msgVisible" placement="bottom" :width="300">
+						<div class="flex-direction">
+							<div style="padding: 6px 0;" v-for="item in notifications" :key="item.id"
+								@click="handleMsg(item.id)">
+								<div class="truncate-1 pointer">
+									<span v-text="item.title"></span>/
+									<span v-text="item.content"></span>
+								</div>
+							</div>
+							<div style="border-top: 1px solid #394D6D;color: #0064FF;margin-top:10px;padding-top:10px;"
+								class="pointer flex justify-center" @click="handleMsg()">
+								{{t('查看全部')}}
+							</div>
+						</div>
+						<template #reference>
+							<img :src="Icon02" :width="24" alt="" @click="handleOpenMsg" style="cursor: pointer;">
+						</template>
+					</el-popover>
+					<!-- <img :src="Icon02" :width="24" alt="" @click="showNotificationDialog" style="cursor: pointer;"> -->
 				</div>
 			</div>
 		</div>
@@ -277,11 +295,39 @@
 			case 'sign':
 				return handleSignOut()
 			case 'msg':
-				return ''
+				return handleMsg()
 			case 'buy':
 				return ''
 			default:
 				return 'English'
+		}
+	}
+	const msgVisible = ref(false)
+	const handleOpenMsg = async () => {
+		if (!userStore.isLoggedIn) {
+			ElMessage.warning(t('请先登录后再查看通知消息'));
+			return;
+		}
+		await fetchNotifications();
+		if (notifications.value.length) msgVisible.value = true;
+	}
+	const handleMsg = (id : string = '') => {
+		if (!userStore.isLoggedIn) {
+			ElMessage.warning(t('请先登录后再查看通知消息'));
+			return;
+		}
+		msgVisible.value = false;
+		if (id) {
+			router.push({
+				path: '/msg-detail',
+				query: {
+					id: id
+				}
+			})
+		} else {
+			router.push({
+				path: '/msg-list'
+			})
 		}
 	}
 	// 中文可选项
@@ -700,7 +746,8 @@
 			ElMessage.error(t('获取通知消息失败，请稍后重试'));
 			notifications.value = [];
 		} finally {
-			notificationLoading.value = false;
+			if (notificationLoading.value) notificationLoading.value = false;
+			if (msgVisible.value) msgVisible.value = false
 		}
 	};
 
@@ -738,17 +785,17 @@
 	}
 </style>
 <style lang="css" scoped>
-	::v-deep(.navMenuDialog){
-		.el-dialog{
+	::v-deep(.navMenuDialog) {
+		.el-dialog {
 			padding: 0 !important;
 			margin: 0 !important;
 		}
-		
+
 		.el-dialog__title,
 		.el-dialog__header {
 			display: none !important;
 		}
-		
+
 		.more-menu-item {
 			display: flex;
 			flex-direction: row;
@@ -759,10 +806,10 @@
 			font-size: 30px;
 			color: white !important;
 			padding: 0 30px !important;
-		
+
 		}
 	}
-	
+
 
 
 	::v-deep(.el-menu) {
@@ -1001,5 +1048,13 @@
 
 	.el-button {
 		border: none !important;
+	}
+
+	.truncate-1 {
+		display: -webkit-box;
+		-webkit-line-clamp: 1;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
+		text-overflow: ellipsis;
 	}
 </style>
