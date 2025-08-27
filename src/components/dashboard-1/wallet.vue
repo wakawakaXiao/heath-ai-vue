@@ -11,7 +11,7 @@
     <div>
 
         <div v-if="isMobile" style="width: 90%; margin: 0 auto; display: flex; flex-direction: column; ">
-            <div class="flex justify-between align-center" style="font-size: 28px; font-weight: bold; line-height: 56px;">
+            <div class="flex justify-between align-center text-white" style="font-size: 28px; font-weight: bold; line-height: 56px;margin-bottom: 10px">
                 <div>{{ t('钱包明细') }}</div>
                 <div>
                     <el-button round class="ex-button" @click="refreshData" :loading="pageData.loading">
@@ -58,13 +58,13 @@
 
 
         <div v-else style="width: 100%; display: flex; flex-direction: column; ">
-            <div class="flex justify-between align-center" style="font-size: 20px; font-weight: bold; line-height: 56px;">
+            <div class="flex justify-between align-center text-white" style="font-size: 20px; font-weight: bold; line-height: 56px;">
                 <div>{{ t('钱包明细') }}</div>
-                <div>
+                <!-- <div>
                     <el-button round class="ex-button" @click="refreshData" :loading="pageData.loading">
                         {{ t('刷新') }}
                     </el-button>         
-                </div>
+                </div> -->
             </div>
 
             <div class="flex flex-direction align-center"

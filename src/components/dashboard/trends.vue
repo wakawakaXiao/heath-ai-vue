@@ -53,17 +53,17 @@
 
 
         <div v-else style="width: 100%; display: flex; flex-direction: column; ">
-            <div class="text-white" style="font-size: 20px; font-weight: bold; line-height: 56px;">Symptom Trends Over Time</div>
+            
 
             <div class="flex flex-direction"
-                style="height: 560px; background-color: #111120; border-radius: 15px;  box-sizing: border-box; border: 1px solid #555;">
+                style="height: 560px; background-color: #111120; border-radius: 15px;  box-sizing: border-box; ">
 
 
                 <div style="padding: 20px;">
                     <div class="flex" style="width: 100%; font-size: 14px;">
                         <div v-for="(item, i) in computedTrends" :key="i" class="flex-sub flex flex-direction justify-between" style="height: 88px; border-radius: 15px; border: 1px solid #555; padding: 15px; box-sizing: border-box;">
                     
-                            <div class="flex align-center justify-center">
+                            <div class="flex align-center justify-center text-white">
                                 <img :src="item.icon" :width="32" alt="">
                                 <div style="font-size: 16px;">{{ item.title }}</div>
                             </div>
@@ -74,7 +74,7 @@
                         </div>
                     </div>
                 </div>
-
+				<div class="text-white" style="font-size: 20px; font-weight: bold; line-height: 56px; margin-left: 50px;">Symptom Trends Over Time</div>
 
                 <div class="flex-sub flex">
                     <div ref="echartRef" class="flex-sub"></div>
@@ -102,6 +102,8 @@ import img03 from '@/assets/images/dashboard/img03.png'
 import img04 from '@/assets/images/dashboard/img04.png'
 import img05 from '@/assets/images/dashboard/img05.png'
 import img06 from '@/assets/images/dashboard/img06.png'
+import img22 from '@/assets/images/dashboard/img22.png'
+import img23 from '@/assets/images/dashboard/img23.png'
 
 import * as echarts from 'echarts'
 import { getHealthRecords } from '../../api/medical.js'
@@ -161,12 +163,12 @@ const baseTrends = [
         key: 'digestive'
     }, {
         title: 'Respiratory',
-        icon: img02,
+        icon: img22,
         color: '#007AFF',
         key: 'respiratory'
     }, {
         title: 'Mental/Emotional',
-        icon: img02,
+        icon: img23,
         color: '#34C759',
         key: 'mental'
     }, {

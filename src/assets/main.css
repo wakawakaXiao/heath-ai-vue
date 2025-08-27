@@ -36,9 +36,10 @@ body {
 .pointer{
 	cursor: pointer;
 }
-div{
-	word-break: break-all;
+.bg-red-500{
+	background-color: red;
 }
+
 
 
 

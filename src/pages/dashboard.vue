@@ -13,14 +13,15 @@
 		<div class="bg1" style="padding-top: 100px;">
 			<div class="user-box">
 				<div class="left">
-					<div>
+					<div class="">
 						<div class="img-box flex justify-center align-center pointer"
 							@click="handleChangeNav(item.code)" :class="[isActiveCode==item.code?'active':'']"
 							v-for="item in navList" :key="item.code">
 							<img :src="item.icon" alt="" :height="27" class="">
+							<span v-text="item.title"></span>
 						</div>
 					</div>
-					<img :src="userVip" alt="" :height="72" class="pointer" style="margin-bottom: 50px;"
+					<img :src="userVip" alt="" :height="72" class="userVip pointer" style="margin-bottom: 50px;"
 						@click="openVipModal">
 
 				</div>
@@ -81,15 +82,15 @@
 
 	const navList = ref([
 		{
-			title: '钱包明细',
+			title: '概况',
 			code: 'user',
 			icon: icon_user
 		}, {
-			title: '健康档案管理',
+			title: '健康档案',
 			code: 'archive',
 			icon: icon_archive
 		}, {
-			title: '历史AI对话记录',
+			title: '对话记录',
 			code: 'record',
 			icon: icon_record
 		}, {
@@ -124,23 +125,65 @@
 		height: 100%;
 	}
 
-	.user-box {
-		margin-bottom: 50px;
-
-		.left {
-			display: none;
-		}
-
-		.right {
-			flex: 1;
-
-			.item-box {
-				margin-bottom: 20px;
+	@media screen and (max-width:678px) {
+		.user-box {
+			width: 100%;
+			display: flex;
+			flex-direction: column;
+			margin-bottom: 50px;
+			.left {
+				> div{
+					display: flex;
+					flex-direction: row;
+					align-items: center;
+					justify-content: space-between;
+					background-color: #152144;
+					color: white;
+					margin: auto 20px;
+					border-radius: 8px;
+				}
+				.img-box {
+					flex: 1;
+					height: 48px;
+					margin: 10px;
+					padding: 0 20px;
+					border-radius: 8px;
+					background-color: #0d3987;
+					font-size: 18px;
+					img{
+						margin-right: 10px;
+					}
+					span{
+						flex: 1;
+						text-align: center;
+					}
+				}
+		
+				.active {
+					background-color: #0064FF;
+				}
+				.userVip{
+					display: none;
+				}
+			}
+		
+			.right {
+				flex: 1;
+				padding: 20px 0;
+				overflow: auto;
+				background-color: #171726;
+				.item-box {
+		
+					display: none;
+				}
+				.active {
+					display: block;
+				}
 			}
 		}
 	}
 
-	@media screen and (min-width:678px) {
+	@media screen and (min-width:679px) {
 		.user-box {
 			width: 1200px;
 			height: 1031px;
@@ -165,7 +208,9 @@
 					border-radius: 99px;
 					background-color: #0d3987;
 					margin-bottom: 30px;
-
+					span{
+						display: none;
+					}
 				}
 
 				.active {
@@ -181,7 +226,6 @@
 				background-color: #171726;
 
 				.item-box {
-
 					display: none;
 				}
 
@@ -189,9 +233,6 @@
 					display: block;
 				}
 			}
-
-
-
 		}
 	}
 </style>

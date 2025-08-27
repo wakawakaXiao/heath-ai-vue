@@ -11,7 +11,7 @@
     <div>
 
         <div v-if="isMobile" style="width: 90%; margin: auto; display: flex; flex-direction: column; ">
-            <div style="font-size: 28px; font-weight: bold; line-height: 56px;">Symptom Trends Over Time</div>
+            <div class="text-white" style="font-size: 28px; font-weight: bold; line-height: 56px;margin: 20px 0;">Symptom Trends Over Time</div>
 
             <div class="flex flex-direction"
                 style="height: auto; background-color: #111120; border-radius: 15px;  box-sizing: border-box; border: 1px solid #555;">
@@ -53,7 +53,7 @@
 
 
         <div v-else style="width: 100%; display: flex; flex-direction: column; ">
-            <div style="font-size: 20px; font-weight: bold; line-height: 56px;">Symptom Trends Over Time</div>
+            <div class="text-white" style="font-size: 20px; font-weight: bold; line-height: 56px;">Symptom Trends Over Time</div>
 
             <div class="flex flex-direction"
                 style="height: 560px; background-color: #111120; border-radius: 15px;  box-sizing: border-box; border: 1px solid #555;">

@@ -8,153 +8,156 @@
  *
 -->
 <template>
-    <div>
+	<div>
+		<div v-if="isMobile" style="width: 90%; margin: 0 auto; display: flex; flex-direction: column; margin: 10px auto">
+			<div class="flex justify-between align-center text-white"
+				style="font-size: 28px; font-weight: bold; line-height: 56px;margin-bottom: 10px;">
+				<div>{{ t('会员健康日历') }}</div>
+				<div>
+					<el-button round class="ex-button" style=" height: 40px; font-size: 20px;"
+						@click="openVipModal">{{ t('开通会员') }}</el-button>
+				</div>
+			</div>
 
-        <div v-if="isMobile" style="width: 90%; margin: 0 auto; display: flex; flex-direction: column; ">
-            <div class="flex justify-between align-center"
-                style="font-size: 28px; font-weight: bold; line-height: 56px;">
-                <div>{{ t('会员健康日历') }}</div>
-                <div>
-                    <el-button round class="ex-button" style="width: 108px; height: 40px; font-size: 20px;" @click="openVipModal">{{ t('开通会员') }}</el-button>
-                </div>
-            </div>
-
-            <div class="ctx flex flex-direction align-center"
-                style="height: auto; background-color: #111120; border-radius: 15px; padding: 40px 50px; box-sizing: border-box;
+			<div class="ctx flex flex-direction align-center" style="height: auto; background-color: #111120; border-radius: 15px; padding: 40px 50px; box-sizing: border-box;
                 border: 1px solid #555; width: 100%;">
 
-                <div style="flex: 1; display: flex; width: 100%;">
-                    <VCalendar isDark transparent expanded borderless :attributes="attrs" style="flex: 1;" />
-                </div>
+				<div style="flex: 1; display: flex; width: 100%;">
+					<VCalendar isDark transparent expanded borderless :attributes="attrs" style="flex: 1;" />
+				</div>
 
-                <div class="flex flex-direction" style="height: auto; ">
-                    <div >
-                        <div class="flex align-center" style="margin-bottom: 20px;">
-                            <img src="@/assets/images/dashboard/img11.png" :width="30" alt="" style="margin-right: 4px;">
-                            <div style="font-size: 24px;">{{ t('AI健康建议') }}</div>
-                            <div style="font-size: 14px; color: #999; background-color: rgba(255, 255, 255, 0.1); padding: 5px 15px; border-radius: 8px; margin-left: 20px;">{{ t('定时推送当天身体保养方式及膳食') }}</div>
-                        </div>
+			</div>
+			<div class="ctx flex flex-direction" style="margin-top: 20px;  border-radius: 15px; padding: 40px 0px; box-sizing: border-box;               ">
+				<div>
+					<div class="flex align-center" style="margin-bottom: 20px;">
+						<img src="@/assets/images/dashboard/img11.png" :width="30" alt="" style="margin-right: 4px;">
+						<div class="text-white" style="font-size: 24px;">{{ t('AI健康建议') }}</div>
+					</div>
+					<div
+						style="font-size: 14px; color: #999; background-color: rgba(255, 255, 255, 0.1); padding: 10px 15px; border-radius: 8px; margin-bottom: 20px;">
+						{{ t('定时推送当天身体保养方式及膳食') }}</div>
 
-                        <div style="font-size: 16px; color: #999; text-align: justify;line-height: 32px;">
-                            {{ t('补充钙和维生素D（如牛奶、豆制品、鱼类），适量晒太阳，进行负重运动（如步行、跳绳），避免吸烟和过量饮酒。') }} {{ t('补充钙和维生素D（如牛奶、豆制品、鱼类），适量晒太阳，进行负重运动（如步行、跳绳），避免吸烟和过量饮酒。') }} {{ t('补充钙和维生素D（如牛奶、豆制品、鱼类），适量晒太阳，进行负重运动（如步行、跳绳），避免吸烟和过量饮酒。') }}
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-
-        <div v-else style="width: 100%; display: flex; flex-direction: column; ">
-            <div class="flex justify-between align-center"
-                style="font-size: 20px; font-weight: bold; line-height: 56px;">
-                <div>{{ t('会员健康日历') }}</div>
-                <div>
-                    <el-button round class="ex-button" @click="openVipModal">{{ t('开通会员') }}</el-button>
-                </div>
-            </div>
-
-            <div class="ctx flex align-center"
-                style="height: 320px; background-color: #111120; border-radius: 15px; padding: 40px 50px; box-sizing: border-box;
-                border: 1px solid #555; ">
-
-                <div style="flex: 1; display: flex;">
-                    <VCalendar isDark transparent borderless :attributes="attrs" style="flex: 1;" />
-                </div>
-
-                <div class="flex flex-direction" style="flex: 2; height: 100%; ">
-                    <div style="padding-left: 70px;">
-                        <div class="flex align-center" style="margin-bottom: 20px;">
-                            <img src="@/assets/images/dashboard/img11.png" :width="30" alt="" style="margin-right: 4px;">
-                            <div style="font-size: 20px;">{{ t('AI健康建议') }}</div>
-                            <div style="font-size: 14px; color: #999; background-color: rgba(255, 255, 255, 0.1); padding: 5px 15px; border-radius: 8px; margin-left: 20px;">{{ t('定时推送当天身体保养方式及膳食') }}</div>
-                        </div>
-
-                        <div style="font-size: 16px; color: #999; text-align: justify;line-height: 32px;">
-                            {{ t('补充钙和维生素D（如牛奶、豆制品、鱼类），适量晒太阳，进行负重运动（如步行、跳绳），避免吸烟和过量饮酒。') }} {{ t('补充钙和维生素D（如牛奶、豆制品、鱼类），适量晒太阳，进行负重运动（如步行、跳绳），避免吸烟和过量饮酒。') }} {{ t('补充钙和维生素D（如牛奶、豆制品、鱼类），适量晒太阳，进行负重运动（如步行、跳绳），避免吸烟和过量饮酒。') }}
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+					<div style="font-size: 16px; color: #999; text-align: justify;line-height: 32px;">
+						{{ t('补充钙和维生素D（如牛奶、豆制品、鱼类），适量晒太阳，进行负重运动（如步行、跳绳），避免吸烟和过量饮酒。') }}
+						{{ t('补充钙和维生素D（如牛奶、豆制品、鱼类），适量晒太阳，进行负重运动（如步行、跳绳），避免吸烟和过量饮酒。') }}
+						{{ t('补充钙和维生素D（如牛奶、豆制品、鱼类），适量晒太阳，进行负重运动（如步行、跳绳），避免吸烟和过量饮酒。') }}
+					</div>
+				</div>
+			</div>
+		</div>
 
 
-        <!-- 开通vip -->
-        <Vip-modal ref="VipModalRef" />
-    </div>
+		<div v-else style="width: 100%; display: flex; flex-direction: column; margin-top:10px">
+			<div class="flex justify-between align-center text-white "
+				style="font-size: 20px; font-weight: bold; line-height: 56px;">
+				<div>{{ t('会员健康日历') }}</div>
+				<div>
+					<el-button round class="ex-button" @click="openVipModal">{{ t('开通会员') }}</el-button>
+				</div>
+			</div>
+
+			<div class="ctx flex align-center" style="height: 320px;  border-radius: 15px; padding: 40px 50px; box-sizing: border-box;">
+
+				<div class=" text-white" style="flex: 1; display: flex;">
+					<VCalendar isDark transparent borderless :attributes="attrs" style="flex: 1;" />
+				</div>
+
+				<div class="flex flex-direction" style="flex: 2; height: 100%; ">
+					<div style="padding-left: 70px;">
+						<div class="flex align-center  text-white" style="margin-bottom: 20px;">
+							<img src="@/assets/images/dashboard/img11.png" :width="30" alt=""
+								style="margin-right: 4px;">
+							<div style="font-size: 20px;">{{ t('AI健康建议') }}</div>
+							<div
+								style="font-size: 14px; color: #999; background-color: rgba(255, 255, 255, 0.1); padding: 5px 15px; border-radius: 8px; margin-left: 20px;">
+								{{ t('定时推送当天身体保养方式及膳食') }}</div>
+						</div>
+
+						<div style="font-size: 16px; color: #999; text-align: justify;line-height: 32px;">
+							{{ t('补充钙和维生素D（如牛奶、豆制品、鱼类），适量晒太阳，进行负重运动（如步行、跳绳），避免吸烟和过量饮酒。') }}
+							{{ t('补充钙和维生素D（如牛奶、豆制品、鱼类），适量晒太阳，进行负重运动（如步行、跳绳），避免吸烟和过量饮酒。') }}
+							{{ t('补充钙和维生素D（如牛奶、豆制品、鱼类），适量晒太阳，进行负重运动（如步行、跳绳），避免吸烟和过量饮酒。') }}
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+
+		<!-- 开通vip -->
+		<Vip-modal ref="VipModalRef" />
+	</div>
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue'
-import { useI18n } from 'vue-i18n'
+	import { ref, computed } from 'vue'
+	import { useI18n } from 'vue-i18n'
 
-const { t } = useI18n()
+	const { t } = useI18n()
 
-const isMobile = computed(() => {
-    const storeage = localStorage.getItem('isMobile') as string
-    return JSON.parse(storeage)?.value
-})
+	const isMobile = computed(() => {
+		const storeage = localStorage.getItem('isMobile') as string
+		return JSON.parse(storeage)?.value
+	})
 
 
-const attrs = ref([
-    {
-        key: 'test',
-        highlight: true,
-        dates: new Date(),
-    }
-]);
+	const attrs = ref([
+		{
+			key: 'test',
+			highlight: true,
+			dates: new Date(),
+		}
+	]);
 
-// console.log(a, '2323')
+	// console.log(a, '2323')
 
-const calendarValue = ref()
-const tableData = [
-    {
-        a: '2025-12-12',
-        b: t('这里有点不舒服'),
-    },
-]
+	const calendarValue = ref()
+	const tableData = [
+		{
+			a: '2025-12-12',
+			b: t('这里有点不舒服'),
+		},
+	]
 
-for (let i = 0; i < 10; i++) {
-    tableData.push(tableData[i])
-}
+	for (let i = 0; i < 10; i++) {
+		tableData.push(tableData[i])
+	}
 
-const VipModalRef = ref()
-const openVipModal = ()=> {
-    VipModalRef.value.show()
-}
+	const VipModalRef = ref()
+	const openVipModal = () => {
+		VipModalRef.value.show()
+	}
 
-onMounted( ()=>{
+	onMounted(() => {
 
-})
-
+	})
 </script>
 
 <style lang="css" scoped>
+	.ctx {
+		background-image: url('@/assets/images/dashboard/bg001.png');
+		background-size: cover;
+		background-repeat: no-repeat;
+		background-position: center;
+	}
 
-.ctx {
-    background-image: url('@/assets/images/dashboard/bg001.png');
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center;
-}
-
-::v-deep(.ex-button) {
-    background: rgba(40, 86, 250, 1);
-    border: none;
-    color: #FFF;
-}
+	::v-deep(.ex-button) {
+		background: rgba(40, 86, 250, 1);
+		border: none;
+		color: #FFF;
+	}
 
 
-::v-deep(.vc-header) {
-    display: none !important;
-}
+	::v-deep(.vc-header) {
+		display: none !important;
+	}
 
-::v-deep(.vc-weekday) {
-    font-size: 20px;
-    margin-bottom: 20px;
-}
+	::v-deep(.vc-weekday) {
+		font-size: 20px;
+		margin-bottom: 20px;
+	}
 
-::v-deep(.vc-day-content) {
-    font-size: 18px;
-}
-
+	::v-deep(.vc-day-content) {
+		font-size: 18px;
+	}
 </style>
