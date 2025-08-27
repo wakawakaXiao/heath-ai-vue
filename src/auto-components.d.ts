@@ -8,7 +8,6 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
-    '副本': typeof import('./components/modal/record-modal - 副本.vue')['default']
     About: typeof import('./components/home/About.vue')['default']
     Ask: typeof import('./components/home/Ask.vue')['default']
     Body: typeof import('./components/home/Body.vue')['default']
@@ -26,7 +25,6 @@ declare module 'vue' {
     InviteModal: typeof import('./components/modal/invite-modal.vue')['default']
     LoginModal: typeof import('./components/modal/login-modal.vue')['default']
     Navbar: typeof import('./layouts/navbar.vue')['default']
-    NavModal: typeof import('./components/modal/nav-modal.vue')['default']
     News: typeof import('./components/home/News.vue')['default']
     NftModal: typeof import('./components/modal/nft-modal.vue')['default']
     NTF: typeof import('./components/home/NTF.vue')['default']
@@ -34,11 +32,11 @@ declare module 'vue' {
     PhysicalAssess: typeof import('./components/chinese-medicine/physical-assess.vue')['default']
     QrModal: typeof import('./components/modal/qr-modal.vue')['default']
     Record: typeof import('./components/dashboard/record.vue')['default']
-    RecordBaseModal: typeof import('./components/modal/record-base-modal.vue')['default']
     RecordModal: typeof import('./components/modal/record-modal.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
     Say: typeof import('./components/home/Say.vue')['default']
+    ShareModal: typeof import('./components/modal/share-modal.vue')['default']
     SplashModal: typeof import('./components/modal/splash-modal.vue')['default']
     SplashModalCopy: typeof import('./components/modal/splash-modal-copy.vue')['default']
     Timeline: typeof import('./components/home/Timeline.vue')['default']
