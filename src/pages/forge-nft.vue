@@ -544,6 +544,10 @@ const removeImage = () => {
 }
 
 const onSubmit = ()=>{
+    if (!userStore.userId) {
+        ElMessage.error(t('请先登录'))
+        return
+    }
     handleConfirm()
 }
 const strategy = ref<any>({})

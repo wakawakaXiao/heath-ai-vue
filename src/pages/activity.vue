@@ -853,7 +853,6 @@ const loadData = () => {
     if (!userStore.userId) {
         return
     }
-
     // 查询用户待领取的奖励
     getUserPendingReward(userStore.userId as any).then((res: any) => {
         if (res) {
@@ -866,20 +865,23 @@ const loadData = () => {
     })
     // 获取策略列表
     getAllStrategys(userStore.userId).then(res=>{
+        debugger
         strategys.value = res;
+    }).catch(err=>{
+        debugger
+        console.log(err)
     })
-
     loadInvitedUsers()
 }
 
 const getStrategy = (strategyCode) => {
     if (strategys.value && strategys.value.length > 0) {
-        strategys.value.forEach((item: any) => {
-            const code = item.strategyCode;
-            if (code === strategyCode) {
-                return item
+        for (let i = 0; i < strategys.value.length; i++) {
+            const item = strategys.value[i];
+            if (item.strategyCode == strategyCode) {
+                return item;
             }
-        })
+        }
     }
     return null;
 }
@@ -911,7 +913,11 @@ const canRegister = (id: any) => {
  * @param code []
  */
 const doRegister =async (code: any) => {
-    let strategy = getStrategy(code)
+    if (!userStore.userId) {
+        ElMessage.error(t('请先登录'))
+        return
+    }
+    let strategy = getStrategy(code) as any;
     if (!strategy) {
         ElMessage.error(t('请选择正确的策略'))
         return
