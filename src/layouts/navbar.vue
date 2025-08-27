@@ -153,10 +153,10 @@
 									<div style="display: flex; margin-top: 10px;">
 										<button
 											style="margin-right: 15px; height: 32px; line-height: 20px; background-color: #394D6D; color: #FFF; border-radius: 6px;"
-											@click="piggy = false">我知道了</button>
+											@click="onPiggy('cancel')">我知道了</button>
 										<button
 											style="flex: 1; background-color: #0064FF; color: #FFF; line-height: 20px; border-radius: 6px;"
-											@click="piggy = false">去领取</button>
+											@click="onPiggy('navigator')">去领取</button>
 									</div>
 								</div>
 							</div>
@@ -394,6 +394,24 @@
 
 	// 存钱罐开关
 	const piggy = ref(true)
+	const piggyStorage = localStorage.getItem('piggyStorage') as any
+	if(piggyStorage) {
+		piggy.value = JSON.parse(piggyStorage)?.value
+	}
+
+	const onPiggy = (type: string) => {
+		if(type == 'navigator') {
+			router.push({
+				path: '/activity'
+			})
+		}
+
+		localStorage.setItem('piggyStorage', JSON.stringify({
+			value: false
+		}))
+		piggy.value = false
+	}
+
 
 
 	// 创建一个响应式的导航状态
