@@ -9,44 +9,88 @@
 -->
 <template>
 	<div v-if="isMobile" class="mobile-bar">
-
 		<div class="flex align-center">
 			<img :src="Logo" alt="" :height="32" class="margin-right-xs">
 		</div>
-
-		<div class="flex align-center">
-			<div v-if="!userStore.isLoggedIn" class="login-btn" @click="connectWallet">{{ t('钱包登录') }}</div>
-			<div class="flex align-center" v-else>
-				<el-button round class="wallet-info-button" @click="handleShowWallet">
-					<!-- {{ t('钱包信息') }} -->
-					{{addressFormat(address)}}
-				</el-button>
-				<div class="sign-out" @click="handleSignOut">{{t('退出登录')}}</div>
-			</div>
-			<el-dropdown>
-				<el-icon :size="30" style="color: #FFF;">
-					<MoreFilled />
+		<div class="flex">
+			<div class="more flex align-center" @click="handleOpenNav('more')">
+				<span>{{t('更多')}}</span>
+				<el-icon style="margin-left: 6px;">
+					<ArrowUp v-if="navInfo.type=='more'&&navInfo.visible" />
+					<ArrowDown v-else />
 				</el-icon>
-
-				<template #dropdown>
-					<el-dropdown-menu>
-						<div v-for="(nav, i) in navList" :key="i" @click="onNav(nav, i)">
-							<div style="display: flex; flex-direction: column;" v-if="nav.childs&&nav.childs.length">
-								<el-dropdown-item v-for="(child, i) in nav.childs" :key="i" @click="onNav(child, i)">
-									<span>{{ t(child.title) }}</span>
-								</el-dropdown-item>
-							</div>
-							<el-dropdown-item v-else>
-								<span>{{ t(nav.title) }}</span>
-							</el-dropdown-item>
-						</div>
-					</el-dropdown-menu>
-				</template>
-			</el-dropdown>
+			</div>
+			<div class="navs-btn active" style="margin: auto 30px;padding: 4px 20px;">
+				{{t('存钱罐')}}
+			</div>
+			<el-icon @click="handleOpenNav('menu')" :size="42" style="color: #FFF;">
+				<Close v-if="navInfo.type=='menu'&&navInfo.visible" />
+				<MoreFilled v-else />
+			</el-icon>
 		</div>
+		<el-dialog v-model="navInfo.visible" width="100%" top="0" :show-close="false">
+			<div class="w-full " style="">
+				<el-menu v-if="navInfo.type=='menu'">
+					<template v-for="(item ,index) in navList" :key="index">
+						<el-sub-menu v-if="item.childs?.length" :index="index">
+							<template #title>
+								<span>{{t(item.title)}}</span>
+							</template>
+							<el-menu-item v-for="(child ,cindex) in item.childs" :key="cindex"
+								:index="`${index}-${cindex}`" @click="handleClickPath(child,'visible')"><span
+									:class="[{'menu__item':currentPath==item.path}]">{{t(child.title)}}</span></el-menu-item>
+						</el-sub-menu>
+						<el-menu-item v-else :index="index" @click="handleClickPath(item,'visible')">
+							<span :class="[{'menu__item':currentPath==item.path}]">{{t(item.title)}}</span>
+						</el-menu-item>
+					</template>
+				</el-menu>
+				<div class="more-menu" v-if="navInfo.type=='more'">
+					<div class="more-menu-item" v-if="!userStore.isLoggedIn" @click="hadnleMoreItem('login')">
+						<span>{{ t('钱包登录') }}</span>
+						<el-icon>
+							<ArrowDown />
+						</el-icon>
+					</div>
+					<div class="more-menu-item" v-else @click="hadnleMoreItem('sign')">
+						<span>{{ t('退出登录') }}</span>
+						<el-icon>
+							<ArrowRight />
+						</el-icon>
+					</div>
+					<div class="more-menu-item" @click="hadnleMoreItem('buy')">
+						<span>{{ t('代币购买') }}</span>
+						<el-icon>
+							<ArrowRight />
+						</el-icon>
+					</div>
+					<div class="more-menu-item" @click="hadnleMoreItem('msg')">
+						<span>{{ t('消息') }}</span>
+						<el-icon>
+							<ArrowRight />
+						</el-icon>
+					</div>
+					<div class="more-menu-item">
+						<span>{{ t('语言切换') }}</span>
+						<el-dropdown style="">
+							<div class="text-white flex align-center pointer">
+								<span style=" font-size: 26px;">{{ lang }}</span>
+								<el-icon :size="30">
+									<arrow-down />
+								</el-icon>
+							</div>
+							<template #dropdown>
+								<el-dropdown-menu>
+									<el-dropdown-item v-for="(item, i) in locales" :key="i"
+										@click="switchLanguage(item.value)">{{ item.text }}</el-dropdown-item>
+								</el-dropdown-menu>
+							</template>
+						</el-dropdown>
+					</div>
+				</div>
+			</div>
+		</el-dialog>
 	</div>
-
-
 	<div v-else class="flex align-center justify-between text-white"
 		style="height: 100%; width: 1520px; margin: 0 auto;">
 		<div class="flex align-center">
@@ -91,13 +135,15 @@
 						</div>
 					</el-popover> -->
 
-					<div v-else :class="['navs-btn',{active:nav.path=='/activity'}, currentPath==nav.path ? 'line' : '']">
+					<div v-else
+						:class="['navs-btn',{active:nav.path=='/activity'}, currentPath==nav.path ? 'line' : '']">
 
 						<div style="line-height: 40px; position: relative;">
 							<div @click.stop="handleClickPath(nav)">{{t(nav.title)}}</div>
 
 							<!-- 存钱罐弹窗 -->
-							<div v-if="nav.title == '存钱罐' && piggy" class="tips" style="position: absolute; left: -135px; top: 45px;">
+							<div v-if="nav.title == '存钱罐' && piggy" class="tips"
+								style="position: absolute; left: -135px; top: 45px;">
 								<img src="@/assets/images/nav001.png" height="80%" alt="">
 
 								<div style="flex: 1; line-height: 24px; padding-top: 10px; ">
@@ -105,8 +151,12 @@
 									<div style="">领取豪华礼包，快来试试吧</div>
 
 									<div style="display: flex; margin-top: 10px;">
-										<button style="margin-right: 15px; height: 32px; line-height: 20px; background-color: #394D6D; color: #FFF; border-radius: 6px;" @click="piggy = false">我知道了</button>
-										<button style="flex: 1; background-color: #0064FF; color: #FFF; line-height: 20px; border-radius: 6px;" @click="piggy = false">去领取</button>
+										<button
+											style="margin-right: 15px; height: 32px; line-height: 20px; background-color: #394D6D; color: #FFF; border-radius: 6px;"
+											@click="piggy = false">我知道了</button>
+										<button
+											style="flex: 1; background-color: #0064FF; color: #FFF; line-height: 20px; border-radius: 6px;"
+											@click="piggy = false">去领取</button>
 									</div>
 								</div>
 							</div>
@@ -139,13 +189,19 @@
 			<!-- <div v-if="!userStore.isLoggedIn" class="login-btn" @click="handleWalletLogin">{{ t('钱包登录') }}</div> -->
 			<div v-if="!userStore.isLoggedIn" class="login-btn" @click="connectWallet">{{ t('钱包登录') }}</div>
 			<div class="flex align-center" v-else>
-				<el-button round class="wallet-info-button" @click="handleShowWallet">
-					<!-- {{ t('钱包信息') }} -->
-					{{addressFormat(address)}}
-				</el-button>
-				<div class="sign-out" @click="handleSignOut">{{t('退出登录')}}</div>
+				<el-dropdown>
+					<!-- @click="handleShowWallet" -->
+					<el-button round size="small" class="wallet-info-button">
+						<!-- {{ t('钱包信息') }} -->
+						{{addressFormat(address)}}
+					</el-button>
+					<template #dropdown>
+						<el-dropdown-menu>
+							<el-dropdown-item @click="handleSignOut">{{t('退出登录')}}</el-dropdown-item>
+						</el-dropdown-menu>
+					</template>
+				</el-dropdown>
 			</div>
-
 		</div>
 
 		<LoginModal ref="LoginModalRef" />
@@ -204,6 +260,30 @@
 	const addressFormat = (value : String) => {
 		return value.replace(/^(.{4})(?:\w+)(.{4})$/, "$1****$2");
 	}
+	const navModalRef = ref()
+	const navInfo = ref({
+		type: 'menu',
+		visible: false
+	})
+	const handleOpenNav = (type : string) => {
+		navInfo.value.type = type
+		navInfo.value.visible = true
+	}
+	const hadnleMoreItem = (type : any) => {
+		navInfo.value.visible = false
+		switch (type) {
+			case 'login':
+				return connectWallet()
+			case 'sign':
+				return handleSignOut()
+			case 'msg':
+				return ''
+			case 'buy':
+				return ''
+			default:
+				return 'English'
+		}
+	}
 	// 中文可选项
 	const zhLocales = [
 		{ value: 'zh_CN', text: '中文' },
@@ -261,6 +341,7 @@
 		// 使用正确的i18n实例
 		locale.value = lang
 		i18nStore.setLocale(lang)
+		if (isMobile.value) navInfo.value.visible = false;
 	}
 
 
@@ -346,12 +427,13 @@
 		immediate: true,
 		deep: true,
 	})
-	const handleClickPath = (nav : any) => {
+	const handleClickPath = (nav : any, type : any = '') => {
 		if (nav.path === '/dashboard' && !userStore.isLoggedIn) {
 			ElMessage.warning(t('请先登录后再访问个人中心'));
 			return;
 		}
 		if (nav.path) {
+			if (type == 'visible') navInfo.value.visible = false;
 			router.push({
 				path: nav.path
 			})
@@ -656,6 +738,59 @@
 	}
 </style>
 <style lang="css" scoped>
+	::v-deep(.el-dialog) {
+		padding: 0 !important;
+		margin: 0 !important;
+	}
+
+	::v-deep(.el-dialog__title),
+	::v-deep(.el-dialog__header) {
+		display: none !important;
+	}
+
+	.more-menu-item {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		height: 80px;
+		border: 1px solid #565865;
+		font-size: 30px;
+		color: white !important;
+		padding: 0 30px !important;
+
+	}
+
+	::v-deep(.el-menu) {
+		background-color: rgba(7, 13, 50, 0.73);
+
+		span {
+			font-size: 28px !important;
+			color: white;
+		}
+
+		.el-sub-menu__title,
+		.el-menu-item {
+			height: 80px;
+		}
+
+		.el-sub-menu__title:hover,
+		.el-menu-item:hover {
+			background-color: transparent !important;
+		}
+
+		.el-icon {
+			font-size: 30px;
+			color: white !important;
+		}
+
+		.el-menu-item {
+			height: 80px;
+			border: 1px solid #565865;
+		}
+	}
+
+
 	.tips {
 		width: 320px;
 		height: 130px;
@@ -682,6 +817,10 @@
 		font-size: 32px;
 		align-items: center;
 		justify-content: space-between;
+
+		.more {
+			font-size: 20px;
+		}
 	}
 
 
@@ -834,7 +973,7 @@
 	}
 
 	.menu__item {
-		color: #409eff
+		color: #409eff !important;
 	}
 
 	.sign-out {
