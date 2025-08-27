@@ -865,10 +865,8 @@ const loadData = () => {
     })
     // 获取策略列表
     getAllStrategys(userStore.userId).then(res=>{
-        debugger
         strategys.value = res;
     }).catch(err=>{
-        debugger
         console.log(err)
     })
     loadInvitedUsers()
