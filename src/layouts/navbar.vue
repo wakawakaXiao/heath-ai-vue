@@ -105,8 +105,8 @@
 									<div style="">领取豪华礼包，快来试试吧</div>
 
 									<div style="display: flex; margin-top: 10px;">
-										<button style="margin-right: 15px; height: 32px; line-height: 20px; background-color: #394D6D; color: #FFF; border-radius: 6px;">我知道了</button>
-										<button style="flex: 1; background-color: #0064FF; color: #FFF; line-height: 20px; border-radius: 6px;">去领取</button>
+										<button style="margin-right: 15px; height: 32px; line-height: 20px; background-color: #394D6D; color: #FFF; border-radius: 6px;" @click="piggy = false">我知道了</button>
+										<button style="flex: 1; background-color: #0064FF; color: #FFF; line-height: 20px; border-radius: 6px;" @click="piggy = false">去领取</button>
 									</div>
 								</div>
 							</div>
