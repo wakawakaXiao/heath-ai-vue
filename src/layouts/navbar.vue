@@ -28,7 +28,7 @@
 				<MoreFilled v-else />
 			</el-icon>
 		</div>
-		<el-dialog v-model="navInfo.visible" width="100%" top="0" :show-close="false">
+		<el-dialog modal-class="navMenuDialog" v-model="navInfo.visible" width="100%" top="0" :show-close="false">
 			<div class="w-full " style="">
 				<el-menu v-if="navInfo.type=='menu'">
 					<template v-for="(item ,index) in navList" :key="index">
@@ -49,7 +49,7 @@
 					<div class="more-menu-item" v-if="!userStore.isLoggedIn" @click="hadnleMoreItem('login')">
 						<span>{{ t('钱包登录') }}</span>
 						<el-icon>
-							<ArrowDown />
+							<ArrowRight />
 						</el-icon>
 					</div>
 					<div class="more-menu-item" v-else @click="hadnleMoreItem('sign')">
@@ -738,28 +738,32 @@
 	}
 </style>
 <style lang="css" scoped>
-	::v-deep(.el-dialog) {
-		padding: 0 !important;
-		margin: 0 !important;
+	::v-deep(.navMenuDialog){
+		.el-dialog{
+			padding: 0 !important;
+			margin: 0 !important;
+		}
+		
+		.el-dialog__title,
+		.el-dialog__header {
+			display: none !important;
+		}
+		
+		.more-menu-item {
+			display: flex;
+			flex-direction: row;
+			align-items: center;
+			justify-content: space-between;
+			height: 80px;
+			border: 1px solid #565865;
+			font-size: 30px;
+			color: white !important;
+			padding: 0 30px !important;
+		
+		}
 	}
+	
 
-	::v-deep(.el-dialog__title),
-	::v-deep(.el-dialog__header) {
-		display: none !important;
-	}
-
-	.more-menu-item {
-		display: flex;
-		flex-direction: row;
-		align-items: center;
-		justify-content: space-between;
-		height: 80px;
-		border: 1px solid #565865;
-		font-size: 30px;
-		color: white !important;
-		padding: 0 30px !important;
-
-	}
 
 	::v-deep(.el-menu) {
 		background-color: rgba(7, 13, 50, 0.73);
