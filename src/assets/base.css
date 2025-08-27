@@ -2824,11 +2824,16 @@ scroll-view.cu-steps .cu-item {
 .flex-treble {
 	flex: 3;
 }
-
+.flex-row {
+	display: flex;
+	flex-direction: row;
+}
 .flex-direction {
 	flex-direction: column;
 }
-
+.flex-1{
+	flex: 1;
+}
 .flex-wrap {
 	flex-wrap: wrap;
 }
