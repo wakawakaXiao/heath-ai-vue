@@ -81,7 +81,7 @@
                         </div>
 
                         <div style="flex: 1; display: flex; justify-content: flex-end; align-items: center;">
-                            <el-button class="ex-btn btn--primary" @click="doRegister(2)"
+                            <el-button class="ex-btn btn--primary" @click="doRegister('EXPERIENCE_ACTIVITY_001')"
                                 style="width: 200px; height: 50px; font-size: 22px; border-radius: 25px;">
                                 {{ t('免费激活') }}
 
@@ -128,13 +128,13 @@
                                 </div>
 
                                 <div v-if="rewardIndex == '7'" style="margin-top: 10px;">
-                                    <el-button round class="ex-btn btn--primary" @click="doRegister(3)">确认购买
+                                    <el-button round class="ex-btn btn--primary" @click="doRegister('CHECKIN_PACKAGE_001')">确认购买
                                     </el-button>
                                 </div>
                             </div>
 
                             <div>
-                                <el-button round class="ex-btn btn--primary" style="font-size: 24px; padding: 24px 28px;" @click="doRegister(3)">确认购买</el-button>
+                                <el-button round class="ex-btn btn--primary" style="font-size: 24px; padding: 24px 28px;" @click="doRegister('CHECKIN_PACKAGE_001')">确认购买</el-button>
                             </div>
                         </div>
 
@@ -161,13 +161,13 @@
                                 </div>
 
                                 <div v-if="rewardIndex == '7'" style="margin-top: 10px;">
-                                    <el-button round class="ex-btn btn--primary" @click="doRegister(3)">确认购买
+                                    <el-button round class="ex-btn btn--primary" @click="doRegister('CHECKIN_PACKAGE_001')">确认购买
                                     </el-button>
                                 </div>
                             </div>
 
                             <div>
-                                <el-button round class="ex-btn btn--primary" style="font-size: 24px; padding: 24px 28px;" @click="doRegister(3)">确认购买</el-button>
+                                <el-button round class="ex-btn btn--primary" style="font-size: 24px; padding: 24px 28px;" @click="doRegister('CHECKIN_PACKAGE_001')">确认购买</el-button>
                             </div>
                         </div>
 
@@ -194,13 +194,13 @@
                                 </div>
 
                                 <div v-if="rewardIndex == '7'" style="margin-top: 10px;">
-                                    <el-button round class="ex-btn btn--primary" @click="doRegister(3)">确认购买
+                                    <el-button round class="ex-btn btn--primary" @click="doRegister('CHECKIN_PACKAGE_001')">确认购买
                                     </el-button>
                                 </div>
                             </div>
 
                             <div>
-                                <el-button round class="ex-btn btn--primary" style="font-size: 24px; padding: 24px 28px;" @click="doRegister(3)">确认购买</el-button>
+                                <el-button round class="ex-btn btn--primary" style="font-size: 24px; padding: 24px 28px;" @click="doRegister('CHECKIN_PACKAGE_001')">确认购买</el-button>
                             </div>
                         </div>
                     </div>
@@ -241,13 +241,11 @@
                             <VCalendar isDark transparent expanded borderless title-position="left" :attributes="attrs"
                                 @update:pages="onMonthlyChange"
                             >
-
-                                <template #day-content="{ day }">
-
-                                    <div @click="onDay(day)" style="cursor: pointer;">
+                                <template #day-content="e">
+                                    <div @click="onDay(e)" style="cursor: pointer;">
                                         <div
-                                            :class="isChecked(day)"
-                                            style="text-align: center; font-size: 20px; line-height: 40px;">{{ day.label }}</div>
+                                            :class="isChecked(e)"
+                                            style="text-align: center; font-size: 20px; line-height: 40px;">{{ e.day.label }}</div>
                                     </div>
                                 </template>
                             </VCalendar>
@@ -442,7 +440,7 @@
                         </div>
 
                         <div style="flex: 1; display: flex; justify-content: flex-end; align-items: center;">
-                            <el-button class="ex-btn btn--primary" @click="doRegister(2)"
+                            <el-button class="ex-btn btn--primary" @click="doRegister('EXPERIENCE_ACTIVITY_001')"
                                 style="width: 200px; height: 50px; font-size: 22px; border-radius: 25px; line-height:50px;">
                                 {{ t('免费激活') }}
 
@@ -512,7 +510,7 @@
                                 </div>
 
                                 <div v-if="rewardIndex == '7'" style="margin-top: 10px;">
-                                    <el-button round class="ex-btn btn--primary" @click="doRegister(3)">确认购买
+                                    <el-button round class="ex-btn btn--primary" @click="doRegister('CHECKIN_PACKAGE_001')">确认购买
                                     </el-button>
                                 </div>
                             </div>
@@ -540,7 +538,7 @@
                                 </div>
 
                                 <div v-if="rewardIndex == '21'" style="margin-top: 10px;">
-                                    <el-button round class="ex-btn btn--primary" @click="doRegister(4)">{{ t('确认购买') }}
+                                    <el-button round class="ex-btn btn--primary" @click="doRegister('CHECKIN_PACKAGE_002')">{{ t('确认购买') }}
                                     </el-button>
                                 </div>
                             </div>
@@ -568,7 +566,7 @@
                                 </div>
 
                                 <div v-if="rewardIndex == '180'" style="margin-top: 10px;">
-                                    <el-button round class="ex-btn btn--primary" @click="doRegister(5)">{{ t('确认购买') }}
+                                    <el-button round class="ex-btn btn--primary" @click="doRegister('CHECKIN_PACKAGE_003')">{{ t('确认购买') }}
                                     </el-button>
                                 </div>
                             </div>
@@ -608,12 +606,9 @@
                             <VCalendar isDark transparent expanded borderless title-position="left" :attributes="attrs"
                                 @update:pages="onMonthlyChange"
                             >
-
                                 <template #day-content="{ day }">
-
                                     <div @click="onDay(day)" style="cursor: pointer;">
-                                        <div
-                                            :class="isChecked(day)"
+                                        <div :class="isChecked(day)"
                                             style="text-align: center; font-size: 20px; line-height: 40px;">{{ day.label }}</div>
                                     </div>
                                 </template>
@@ -748,7 +743,7 @@ import { ElMessage ,ElLoading} from "element-plus";
 import {nextTick, ref} from "vue";
 import { useI18n } from 'vue-i18n'
 import { useUserStore } from "@/store/user";
-import { getUserActivityProgress, getUserPendingReward, registerActivity } from "@/api/activity";
+import {getAllStrategys, getUserActivityProgress, getUserPendingReward, registerActivity} from "@/api/activity";
 import { getInvitedUsers } from "@/api/user";
 
 
@@ -786,21 +781,23 @@ const attrs = ref([
 
 // 已打卡日期
 const checked = ref([
-    '12', '13', '14'
+    '2025-08-12', '2025-08-15', '2025-08-17'
 ])
 
 
-const isChecked = (day: any)=> {
-    return checked.value.includes(day.label) ? 'checked' : ''
+const isChecked = (e: any)=> {
+    console.log('isCheck:',e)
+    return checked.value.includes(e.day.label) ? 'checked' : ''
 }
 
 // 日历-点击日期
 const onDay = (daily: any)=> {
-    console.log(daily.day)
+    console.log(daily)
 }
 
 // 日历-点击分页-月份
 const onMonthlyChange = (monthly: any)=> {
+    console.log(monthly)
     const { id, month } = monthly[0]
     console.log(id) // 年-月
     console.log(month) // 月
@@ -838,7 +835,7 @@ const onReceive = (index: number) => {
         current.value++
     }
 }
-
+const strategys = ref<any>([])
 const invitedUsers = ref<any>([])
 
 const userPendingReward = ref({
@@ -867,14 +864,31 @@ const loadData = () => {
     getUserActivityProgress(userStore.userId as any).then((res: any) => {
 
     })
+    // 获取策略列表
+    getAllStrategys(userStore.userId).then(res=>{
+        strategys.value = res;
+    })
+
     loadInvitedUsers()
 }
+
+const getStrategy = (strategyCode) => {
+    if (strategys.value && strategys.value.length > 0) {
+        strategys.value.forEach((item: any) => {
+            const code = item.strategyCode;
+            if (code === strategyCode) {
+                return item
+            }
+        })
+    }
+    return null;
+}
+
 const loadInvitedUsers = () => {
     // 检查用户是否已登录
     if (!userStore.userId) {
         return
     }
-
     getInvitedUsers(userStore.userId as any).then((res: any) => {
         if (res) {
             invitedUsers.value = res
@@ -892,10 +906,17 @@ const canRegister = (id: any) => {
     }
     return false;
 }
-
-const doRegister =async (id: any) => {
-
-
+/**
+ * 注册活动
+ * @param code []
+ */
+const doRegister =async (code: any) => {
+    let strategy = getStrategy(code)
+    if (!strategy) {
+        ElMessage.error(t('请选择正确的策略'))
+        return
+    }
+    let id = strategy.id;
 	// 购买会员套餐用这个币mint         4fW6pwYN7KY5qst6JNjTfepo5tQMMx74S8HDemhFrmbJ
 	// 购买活动用这个币mint                5SWf8B895w5C2fDG4KXmEAE2ZZaeU6VYckWJ9BNbarBC
 	// 平台收款地址          J5mJAiDSfm5CoHbY5a6TpFQ1LxRHmDShQuzzh8iit8VQ

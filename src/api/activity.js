@@ -8,7 +8,7 @@ const ACTIVITY_BASE_URL = '/activity';
 
 /**
  * 查询用户待领取的奖励
- * 
+ *
  * @param {number} userId - 用户ID
  * @returns {Promise<object>} 用户待领取奖励信息
  * {
@@ -23,7 +23,7 @@ export function getUserPendingReward(userId) {
 
 /**
  * 查询用户参与的活动进度
- * 
+ *
  * @param {number} userId - 用户ID
  * @returns {Promise<Array>} 用户活动进度列表
  * [
@@ -45,7 +45,7 @@ export function getUserActivityProgress(userId) {
 
 /**
  * 用户报名活动
- * 
+ *
  * @param {object} request - 报名请求参数
  * @param {number} request.strategyId - 活动策略ID（必填）
  * @param {number} request.userId - 用户ID（必填）
@@ -75,4 +75,14 @@ export function getUserActivityProgress(userId) {
  */
 export function registerActivity(request) {
 	return post(`${ACTIVITY_BASE_URL}/register`, request);
+}
+
+
+/**
+ * 获取所有活动策略
+ * @param userId {string|number} 用户ID
+ * @returns {Promise}
+ */
+export function getAllStrategys(userId){
+    return get(`${ACTIVITY_BASE_URL}/strategy/list/${userId}`);
 }

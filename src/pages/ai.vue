@@ -947,7 +947,9 @@ const openHistoryChatModal = () => {
     background-repeat: no-repeat;
     background-position: top;
 } */
-
+div{
+	word-break: break-all;
+}
 .history-chat-flag {
     width: 60px;
     height: 170px;

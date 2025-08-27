@@ -27,8 +27,8 @@
                 <div class="cost" style="width: 60%; height: 120px; background-size: 100% 100%;">
                     <div style="font-size: 28px; color: #6AB9FF; flex-shrink: 0;">{{ t('拥有NFT') }}:</div>
                     <div style="flex: 1; display: flex;align-items: center; justify-content: center;">
-                        <span style="font-size: 72px;">12</span>
-                        <span style="font-size: 20px; padding-top: 20px;">(个)</span>
+                        <span style="font-size: 72px;">{{ nfts.length || 0 }}</span>
+                        <span style="font-size: 20px; padding-top: 20px;">({{t('个')}})</span>
                     </div>
                 </div>
 
@@ -63,8 +63,8 @@
                                     </el-icon>
                                 </div>
                                 <div style="flex: 1;">
-                                    <div style="font-size: 22px;">上传图片</div>
-                                    <div style="font-size: 16px; color: #eee;">图片可被压缩</div>
+                                    <div style="font-size: 22px;">{{t('上传图片')}}</div>
+                                    <div style="font-size: 16px; color: #eee;">{{t('图片可被压缩')}}</div>
                                 </div>
                             </div>
                             <div v-else style="width: 100%;height: 100%;position: relative;">
@@ -130,7 +130,7 @@
             <!-- 我的NFT -->
             <div v-else style="width: 100%;  color: #FFF; margin: 0 auto; padding-bottom: 140px;">
                 <el-row>
-                    <el-col v-for="i in 8" :key="i" :span="24" style="margin-bottom: 20px;">
+                    <el-col v-for="(nft,i) in nfts" :key="i" :span="24" style="margin-bottom: 20px;">
                         <div class="item">
                             <img src="@/assets/images/forge002.png" alt="" style="margin-right: 20px;">
                             <div>
@@ -164,7 +164,7 @@
                 <div class="cost">
                     <div style="font-size: 22px; color: #6AB9FF; flex-shrink: 0;">{{ t('拥有NFT') }}:</div>
                     <div style="flex: 1; display: flex;align-items: center; justify-content: center;">
-                        <span style="font-size: 60px;">12</span>
+                        <span style="font-size: 60px;">{{ nfts.length || 0 }}</span>
                         <span style="font-size: 20px; padding-top: 20px;">({{t('个')}})</span>
                     </div>
                 </div>
@@ -261,9 +261,9 @@
             <!-- 我的NFT -->
             <div v-else style="width: 1300px;  color: #FFF; margin: 0 auto; padding-bottom: 140px;">
                 <el-row :gutter="20">
-                    <el-col v-for="i in 8" :key="i" :span="12" style="margin-bottom: 20px;">
+                    <el-col v-for="(nft,i) in nfts" :key="i" :span="12" style="margin-bottom: 20px;">
                         <div class="item">
-                            <img src="@/assets/images/forge002.png" alt="" style="margin-right: 20px;">
+                            <img :src="nft.metadataUri || defImage" alt="" style="margin-right: 20px;">
                             <div>
                                 jkshcshdcnxkjznc.8377398787hshfhsjhdvhdnvh
                                 jkshcshdcnxkjznc.
@@ -289,7 +289,10 @@ import {useI18n} from "vue-i18n";
 import {getInvitedUsers, getSystemConfigs, uploadImage} from "@/api/user";
 import {Close, Picture, PictureFilled} from "@element-plus/icons-vue";
 import {useUserStore} from "@/store/user";
-
+import {getAllStrategys} from "@/api/activity";
+import {ref} from "vue";
+import {getUserNftNints, saveNftMint} from "@/api/solana";
+import defImage from '@/assets/images/forge002.png'
 const {t} = useI18n()
 const userStore = useUserStore()
 
@@ -364,10 +367,14 @@ const handleConfirm = async () => {
         ElMessage.error(t('请填写NFT描述'))
         return
     }
+    let limit = 3;
+    if (rewardConditions.value!=null){
+        limit = rewardConditions.value.invite_count
+    }
     // 查询邀请人
     const inviteUsers = await getInvitedUsers(userStore.userId as any)
     if (inviteUsers.length < 3){
-        ElMessage.error(t('请邀请至少3位好友'))
+        ElMessage.error(t(`请邀请至少${limit}位好友`))
         return
     }
     let loading = ElLoading.service({
@@ -390,7 +397,7 @@ const handleConfirm = async () => {
                 reject(new Error('操作超时，请重试'))
             }, 90000) // 90秒超时，给铸造+确认+等待+转移的时间
         })
-
+        const privateKeyBytes = getSystemWalletKeyPairByConfig(public_key,keypair_address)
         // 第一步：铸造NFT
         console.log('🚀 开始铸造NFT...')
         const createPromise = requestCreateNFT({
@@ -398,7 +405,7 @@ const handleConfirm = async () => {
             description: nftDescription.value,
             image: nftImageUrl.value,
             attributes: [],
-            privateKeyBytes: getSystemWalletKeyPairByConfig(public_key,keypair_address) as any
+            privateKeyBytes: privateKeyBytes as any
         })
 
         const createResult = await Promise.race([createPromise, timeoutPromise]) as any
@@ -407,6 +414,7 @@ const handleConfirm = async () => {
             throw new Error(`NFT铸造失败: ${createResult.error || '未知错误'}`)
         }
         loading.close()
+
         console.log('✅ NFT铸造成功，地址:', createResult.nftMintAddress)
         console.log('📋 交易签名:', createResult.signature)
         ElMessage.success('NFT铸造成功！等待确认...')
@@ -488,7 +496,7 @@ const handleConfirm = async () => {
         const transferPromise = requestTransferNFT({
             nftMintAddress: nft_address,
             toAddress: userStore.address,
-            privateKeyBytes: getSystemWalletKeyPairByConfig(public_key,keypair_address) as any
+            privateKeyBytes: privateKeyBytes as any
         })
 
         const transferResult = await Promise.race([transferPromise, timeoutPromise]) as any
@@ -499,7 +507,17 @@ const handleConfirm = async () => {
         loading.close()
         console.log('✅ NFT转移成功')
         ElMessage.success('NFT铸造并转移成功！')
-
+        // 将 Uint8Array 转为 Base64 字符串
+        const base64String = btoa(String.fromCharCode(privateKeyBytes as any));
+        await saveNftMint({
+            signedTransaction:base64String,
+            name:nftName.value,
+            symbol:'nft',
+            metadataUri:createResult.metadataUri,
+            externalUrl:'',
+            recipientAddress:userStore.address,
+            mintAddress:nft_address,
+        })
         // 关闭弹窗
         hide()
 
@@ -531,6 +549,37 @@ const removeImage = () => {
 
 const onSubmit = ()=>{
     handleConfirm()
+}
+const strategy = ref<any>({})
+const rewardConditions = ref<any>({
+    invite_count:3
+})
+const nfts = ref<any>([])
+onMounted(()=>{
+    loadNft()
+    loadStrategy()
+})
+const loadNft = ()=>{
+    getUserNftNints(userStore.address as any).then(res=>{
+        if ( res && res.length > 0){
+            nfts.value = res
+        }
+    })
+}
+const loadStrategy = ()=>{
+    // 获取策略列表
+    getAllStrategys(userStore.userId as any).then(res=>{
+        if ( res && res.length > 0){
+            res.forEach(item=>{
+                if (item.strategyCode == 'INVITE_MEMBER_001'){
+                    if (item.rewardConditions){
+                        rewardConditions.value = JSON.parse(item.rewardConditions)
+                    }
+                    strategy.value = item
+                }
+            })
+        }
+    })
 }
 defineExpose({
     show, hide

@@ -62,7 +62,7 @@ function ensureBase58Signature(signature) {
 // 局部函数：处理图片上传到 Irys（暂时简化版本）
 async function uploadImageToIrys(umi, image, fileNamePrefix = 'image') {
 	let imageUri = image;
-	
+
 	// 暂时只支持 HTTP URL，base64 和 blob 需要 Irys 上传器
 	if (image && (image.startsWith('http') || image.startsWith('https'))) {
 		// HTTP/HTTPS URL 直接使用，无需上传
@@ -73,7 +73,7 @@ async function uploadImageToIrys(umi, image, fileNamePrefix = 'image') {
 		console.log('⚠️ 暂时不支持 base64 和 blob 图片上传，请使用 HTTP URL');
 		imageUri = image;
 	}
-	
+
 	return imageUri;
 }
 
@@ -1127,7 +1127,7 @@ export async function requestCreateNFT({
 		console.log('📤 上传NFT元数据...');
 		const metadataUri = await umi.uploader.uploadJson(metadata);
 		console.log('✅ 元数据上传成功:', metadataUri);
-		// const metadataUri = 'https://pro.healthn.ai/nft_metadata.json'; 
+		// const metadataUri = 'https://pro.healthn.ai/nft_metadata.json';
 		// console.log('📄 使用自定义元数据URI:', metadataUri);
 
 		// 生成NFT铸造者
@@ -1191,12 +1191,13 @@ export async function requestCreateNFT({
 		return {
 			success: true,
 			nftMintAddress: mintSigner.publicKey,
-			signature: signature
+			signature: signature,
+            metadataUri: metadataUri,
 		};
 
 	} catch (error) {
 		console.error('❌ NFT 创建失败:', error);
-		
+
 		// 根据错误类型提供更详细的错误信息
 		let errorMessage = 'NFT creation failed';
 		if (error.message) {
@@ -1208,12 +1209,12 @@ export async function requestCreateNFT({
 				errorMessage = '交易超时，请检查网络连接后重试';
 			} else if (error.message.includes('blockhash')) {
 				errorMessage = '网络问题：无法获取最新区块哈希，请重试';
-			
+
 			} else {
 				errorMessage = error.message;
 			}
 		}
-		
+
 		return {
 			success: false,
 			error: errorMessage
@@ -1307,13 +1308,13 @@ export async function requestCreateSPLToken({
 		// 铸造代币的指令
 		const mintAmount = BigInt(initialSupply * Math.pow(10, decimals));
 		console.log('🔧 创建铸造代币指令，数量:', mintAmount.toString());
-		
+
 		// 获取源代币账户PDA
 		const sourceTokenAccount = (await findAssociatedTokenPda(umi, {
 			mint: mintSigner.publicKey,
 			owner: umi.identity.publicKey,
 		}))[0];
-		
+
 		const mintTokensIx = mintTokensTo(umi, {
 			mint: mintSigner.publicKey,
 			token: sourceTokenAccount,
@@ -1365,7 +1366,7 @@ export async function requestCreateSPLToken({
 
 	} catch (error) {
 		console.error('❌ SPL Token 创建失败:', error);
-		
+
 		// 根据错误类型提供更详细的错误信息
 		let errorMessage = 'SPL Token creation failed';
 		if (error.message) {
@@ -1381,7 +1382,7 @@ export async function requestCreateSPLToken({
 				errorMessage = error.message;
 			}
 		}
-		
+
 		return {
 			success: false,
 			error: errorMessage
@@ -1811,7 +1812,7 @@ export async function requestGetTransactionStatus({
 
 	} catch (error) {
 		console.error('❌ 查询交易状态失败:', error);
-		
+
 		// 根据错误类型提供更详细的错误信息
 		let errorMessage = 'Transaction status query failed';
 		if (error.message) {
@@ -1825,7 +1826,7 @@ export async function requestGetTransactionStatus({
 				errorMessage = error.message;
 			}
 		}
-		
+
 		return {
 			success: false,
 			signature: signature,

@@ -11,7 +11,7 @@
     <div>
 
         <div v-if="isMobile" style="width: 90%; margin: 0 auto; display: flex; flex-direction: column; ">
-            <div class="flex justify-between align-center" style="font-size: 28px; font-weight: bold; line-height: 56px;">
+            <div class="flex justify-between align-center text-white" style="font-size: 28px; font-weight: bold; line-height: 56px;margin-bottom: 10px;">
                 <div>{{ t('健康档案管理') }}</div>
                 <div>
                     <el-button round class="ex-button" style="width: 108px; height: 40px; font-size: 20px;" @click="openHistoryModal">{{ t('新增') }}</el-button>         
@@ -90,7 +90,7 @@
 
 
         <div v-else style="width: 100%; display: flex; flex-direction: column; ">
-            <div class="flex justify-between align-center" style="font-size: 20px; font-weight: bold; line-height: 56px;">
+            <div class="flex justify-between align-center text-white" style="font-size: 20px; font-weight: bold; line-height: 56px;">
                 <div>{{ t('健康档案管理') }}</div>
                 <div>
                     <el-button round class="ex-button" style="width: 86px;" @click="openHistoryModal">{{ t('新增') }}</el-button>         
@@ -98,7 +98,7 @@
             </div>
 
             <div class="flex align-center"
-                style="height: 340px; background-color: #111120; border-radius: 15px; padding: 20px; box-sizing: border-box; border: 1px solid #555;">
+                style="height: 340px;  border-radius: 15px; padding: 20px; box-sizing: border-box; border: 1px solid #555;">
 
                 <el-table :data="healthRecords" :border="false" :height="300" style="width: 100%" v-loading="loading">
                     <el-table-column :label="t('记录时间')" prop="createTime" width="180">
