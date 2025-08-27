@@ -10,7 +10,7 @@
 <template>
 	<div v-if="isMobile" class="mobile-bar">
 		<div class="flex align-center">
-			<img :src="Logo" alt="" :height="32" class="margin-right-xs">
+			<img :src="Logo" alt="" :height="32" class="margin-right-xs"  @click="router.push('/')">
 		</div>
 		<div class="flex">
 			<div class="more flex align-center" @click="handleOpenNav('more')">
@@ -94,7 +94,7 @@
 	<div v-else class="flex align-center justify-between text-white"
 		style="height: 100%; width: 1520px; margin: 0 auto;">
 		<div class="flex align-center">
-			<img :src="Logo" alt="" :height="32" class="margin-right-xs">
+			<img :src="Logo" alt="" :height="32" class="margin-right-xs" @click="router.push('/')">
 			<!-- <span class="text-bold">HEALTH N</span> -->
 		</div>
 
