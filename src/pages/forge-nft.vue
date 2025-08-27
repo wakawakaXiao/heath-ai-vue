@@ -49,7 +49,7 @@
 
             <div v-if="active ==1" style="width: 100%; height: auto; color: #FFF; display: flex; flex-direction: column; margin: 0 auto; padding-bottom: 140px;">
 
-                <div style="width: 100%; height: 100%; background-color: #3666C0; display: flex; align-items: center; padding: 20px; box-sizing: border-box; margin-bottom: 30px;">
+                <div style="width: 100%; height: 100%; background-color: #05194b; display: flex; align-items: center; padding: 20px; box-sizing: border-box; margin-bottom: 30px;">
                     <div style="margin-right: 30px;">
                         <div class="upload-view"
                              @click="uploadImageClick"
@@ -90,7 +90,7 @@
 
                 <div style="width: 100%;">
                     <div
-                        style="width: 100%; height: auto; background-color: #3666C0; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-around;">
+                        style="width: 100%; height: auto; background-color: #05194b; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-around;">
                         <div style="font-size: 24px; margin-bottom: 30px;">{{t('您将获得')}}</div>
 
                         <div
@@ -116,7 +116,7 @@
                     </div>
 
                     <div
-                        style="width: 100%; height: 153px; background-color: #3666C0; font-size: 20px; padding: 20px; box-sizing: border-box;">
+                        style="width: 100%; height: 153px; background-color: #05194b; font-size: 20px; padding: 20px; box-sizing: border-box;">
                         <div style="font-size: 24px;">说明</div>
                         <ol>
                             <li>说明文案说明文案说明文案说明文案说明</li>
@@ -186,7 +186,7 @@
 
             <!-- 铸造NFT -->
             <div v-if="active == 1" style="width: 1300px; height: 544px; color: #FFF; display: flex; margin: 0 auto; padding-bottom: 140px;">
-                <div style="width: 396px; height: 100%; background-color: #3666C0; display: flex; flex-direction: column; align-items: center; padding: 30px; box-sizing: border-box;">
+                <div style="width: 396px; height: 100%; background-color: #05194b; display: flex; flex-direction: column; align-items: center; padding: 30px; box-sizing: border-box;">
                     <div class="nft-input-left">
                         <span>{{t('NFT名称')}}:</span>
                         <el-input class="input-view" v-model="nftName" :placeholder="t('请填写NFT名称')"></el-input>
@@ -223,7 +223,7 @@
 
                 <div style="flex: 1; margin-left: 20px; text-align: left;">
                     <div
-                        style="width: 849px; height: 367px; background-color: #3666C0; margin-bottom: 20px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-around;">
+                        style="width: 849px; height: 367px; background-color: #05194b; margin-bottom: 20px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-around;">
                         <div style="font-size: 28px;">{{t('您将获得')}}</div>
                         <div class="nft-input">
                             <div style="font-size: 20px;">{{t('预估gas费用')}}</div>
@@ -247,7 +247,7 @@
                     </div>
 
                     <div
-                        style="width: 849px; height: 153px; background-color: #3666C0; font-size: 16px; padding: 20px; box-sizing: border-box;">
+                        style="width: 849px; height: 153px; background-color: #05194b; font-size: 16px; padding: 20px; box-sizing: border-box;">
                         <div style="font-size: 18px;">{{ t('说明') }}</div>
                         <ol>
                             <li>说明文案说明文案说明文案说明文案说明</li>
