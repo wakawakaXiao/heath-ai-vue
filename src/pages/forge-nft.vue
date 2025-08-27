@@ -132,11 +132,9 @@
                 <el-row>
                     <el-col v-for="(nft,i) in nfts" :key="i" :span="24" style="margin-bottom: 20px;">
                         <div class="item">
-                            <img src="@/assets/images/forge002.png" alt="" style="margin-right: 20px;">
-                            <div>
-                                jkshcshdcnxkjznc.8377398787hshfhsjhdvhdnvh
-                                jkshcshdcnxkjznc.
-
+                            <img :src="nft.nftImageUrl || defImage" alt="" style="flex-grow: 1;margin-right: 20px;width: 66px;height: 66px;border-radius: 8px;">
+                            <div style="overflow: hidden;">
+                                <span style="word-break: break-all;">{{nft.mintAddress}}</span>
                                 <el-button type="text">
                                     <el-icon class="el-icon--right" style="font-size: 24px;"><ArrowRight /></el-icon>
                                 </el-button>
@@ -263,11 +261,9 @@
                 <el-row :gutter="20">
                     <el-col v-for="(nft,i) in nfts" :key="i" :span="12" style="margin-bottom: 20px;">
                         <div class="item">
-                            <img :src="nft.metadataUri || defImage" alt="" style="margin-right: 20px;">
-                            <div>
-                                jkshcshdcnxkjznc.8377398787hshfhsjhdvhdnvh
-                                jkshcshdcnxkjznc.
-
+                            <img :src="nft.nftImageUrl || defImage" alt="" style="margin-right: 20px;width: 66px;height: 66px;border-radius: 8px;">
+                            <div style="overflow: hidden;">
+                                <span style="word-break: break-all;">{{nft.mintAddress}}</span>
                                 <el-button type="text">
                                     <el-icon class="el-icon--right" style="font-size: 24px;"><ArrowRight /></el-icon>
                                 </el-button>
