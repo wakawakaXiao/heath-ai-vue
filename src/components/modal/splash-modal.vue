@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-08-02 18:17:02
- * @LastEditTime: 2025-08-28 01:39:47
+ * @LastEditTime: 2025-08-28 01:43:16
  * @LastEditors: JiangYK
  * @Description: 
  * @FilePath: \ai-healthn-vue\src\components\modal\splash-modal.vue
@@ -11,7 +11,7 @@
     <section>
 
         <!-- 弹窗1 -->
-        <div :class="['cu-modal', visible[0] ? 'show' : '']" style="width: 100%; margin: 0 auto;">
+        <div :class="['cu-modal', visible[0] ? 'show' : '']" style="width: 100%; margin: 0 auto; z-index: 99999;">
             <div class="cu-dialog splash1">
                 <div style="padding: 60px; box-sizing: border-box; text-align: left;">
 
@@ -103,7 +103,7 @@
 
 
         <!-- 弹窗2 -->
-        <div :class="['cu-modal', visible[1] ? 'show' : '']" style="width: 100%; margin: 0 auto;">
+        <div :class="['cu-modal', visible[1] ? 'show' : '']" style="width: 100%; margin: 0 auto; z-index: 99999;">
             <div class="cu-dialog splash2">
                 <div style="padding-left: 10px;">
                     <div style="margin-top: 30px; display: flex; justify-content: flex-start;">
@@ -163,7 +163,7 @@
         </div>
 
         <!-- 弹窗3 -->
-        <div :class="['cu-modal', visible[2] ? 'show' : '']" style="width: 100%; margin: 0 auto;">
+        <div :class="['cu-modal', visible[2] ? 'show' : '']" style="width: 100%; margin: 0 auto; z-index: 99999;">
             <div class="cu-dialog splash2">
                 <div style="padding-left: 10px;">
                     <div style="margin-top: 30px; display: flex; justify-content: flex-start;">
