@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-08-02 18:17:02
- * @LastEditTime: 2025-08-24 15:06:48
+ * @LastEditTime: 2025-08-27 00:35:05
  * @LastEditors: JiangYK
  * @Description:
  * @FilePath: \ai-healthn-vue\src\pages\forge-nft.vue
@@ -47,7 +47,7 @@
             </div>
 
 
-            <div style="width: 100%; height: auto; color: #FFF; display: flex; flex-direction: column; margin: 0 auto; padding-bottom: 140px;">
+            <div v-if="active ==1" style="width: 100%; height: auto; color: #FFF; display: flex; flex-direction: column; margin: 0 auto; padding-bottom: 140px;">
 
                 <div style="width: 100%; height: 100%; background-color: #3666C0; display: flex; align-items: center; padding: 20px; box-sizing: border-box; margin-bottom: 30px;">
                     <div style="margin-right: 30px;">
@@ -125,6 +125,26 @@
                     </div>
                 </div>
             </div>
+
+
+            <!-- 我的NFT -->
+            <div v-else style="width: 100%;  color: #FFF; margin: 0 auto; padding-bottom: 140px;">
+                <el-row>
+                    <el-col v-for="i in 8" :key="i" :span="24" style="margin-bottom: 20px;">
+                        <div class="item">
+                            <img src="@/assets/images/forge002.png" alt="" style="margin-right: 20px;">
+                            <div>
+                                jkshcshdcnxkjznc.8377398787hshfhsjhdvhdnvh
+                                jkshcshdcnxkjznc.
+
+                                <el-button type="text">
+                                    <el-icon class="el-icon--right" style="font-size: 24px;"><ArrowRight /></el-icon>
+                                </el-button>
+                            </div>
+                        </div>
+                    </el-col>
+                </el-row>
+            </div>
         </div>
 
         <div v-else class=" flex flex-direction text-white"
@@ -163,7 +183,9 @@
                 </div>
             </div>
 
-            <div style="width: 1300px; height: 544px; color: #FFF; display: flex; margin: 0 auto; padding-bottom: 140px;">
+
+            <!-- 铸造NFT -->
+            <div v-if="active == 1" style="width: 1300px; height: 544px; color: #FFF; display: flex; margin: 0 auto; padding-bottom: 140px;">
                 <div style="width: 396px; height: 100%; background-color: #3666C0; display: flex; flex-direction: column; align-items: center; padding: 30px; box-sizing: border-box;">
                     <div class="nft-input-left">
                         <span>{{t('NFT名称')}}:</span>
@@ -187,7 +209,7 @@
                             </div>
                             <div>
                                 <div style="font-size: 22px;">{{t('上传图片')}}</div>
-                                <div style="font-size: 16px; color: #eee;">{{t('图片可被压缩Xll1128520.' +
+                                <div style="font-size: 16px; color: #eee;">{{t('图片可被压缩' +
                                     '')}}</div>
                             </div>
                         </div>
@@ -234,16 +256,35 @@
                     </div>
                 </div>
             </div>
+
+
+            <!-- 我的NFT -->
+            <div v-else style="width: 1300px;  color: #FFF; margin: 0 auto; padding-bottom: 140px;">
+                <el-row :gutter="20">
+                    <el-col v-for="i in 8" :key="i" :span="12" style="margin-bottom: 20px;">
+                        <div class="item">
+                            <img src="@/assets/images/forge002.png" alt="" style="margin-right: 20px;">
+                            <div>
+                                jkshcshdcnxkjznc.8377398787hshfhsjhdvhdnvh
+                                jkshcshdcnxkjznc.
+
+                                <el-button type="text">
+                                    <el-icon class="el-icon--right" style="font-size: 24px;"><ArrowRight /></el-icon>
+                                </el-button>
+                            </div>
+                        </div>
+                    </el-col>
+                </el-row>
+            </div>
         </div>
     </section>
-    <nft-modal ref="nftModel"></nft-modal>
 </template>
 
 <script setup lang="ts">
 
 import { requestCreateNFT, requestTransferNFT, requestGetTransactionStatus } from '@/utils/metaplex.js'
 import {getOperationalWalletAddress, getSystemWalletKeyPair, getSystemWalletKeyPairByConfig} from '@/config/metaplex.js'
-import { ElMessage } from 'element-plus'
+import {ElLoading, ElMessage} from 'element-plus'
 import {useI18n} from "vue-i18n";
 import {getInvitedUsers, getSystemConfigs, uploadImage} from "@/api/user";
 import {Close, Picture, PictureFilled} from "@element-plus/icons-vue";
@@ -251,7 +292,7 @@ import {useUserStore} from "@/store/user";
 
 const {t} = useI18n()
 const userStore = useUserStore()
-const nftModel = ref<any>(null);
+
 const isMobile = computed(() => {
     const storeage = localStorage.getItem('isMobile') as string
     return JSON.parse(storeage)?.value
@@ -329,6 +370,9 @@ const handleConfirm = async () => {
         ElMessage.error(t('请邀请至少3位好友'))
         return
     }
+    let loading = ElLoading.service({
+        background: 'rgba(0, 0, 0, 0.5)'
+    });
     // 获取系统配置
     const configs = await getSystemConfigs(['ai.blockchain.system.public.key','ai.blockchain.system.keypair.address'])
     const public_key = configs['ai.blockchain.system.public.key'];
@@ -339,6 +383,7 @@ const handleConfirm = async () => {
     let timeoutId: NodeJS.Timeout | null = null
     try {
         isLoading.value = true
+        loading.setText('🚀 开始铸造NFT...')
         // 设置超时保护
         const timeoutPromise = new Promise((_, reject) => {
             timeoutId = setTimeout(() => {
@@ -361,16 +406,20 @@ const handleConfirm = async () => {
         if (!createResult.success) {
             throw new Error(`NFT铸造失败: ${createResult.error || '未知错误'}`)
         }
-
+        loading.close()
         console.log('✅ NFT铸造成功，地址:', createResult.nftMintAddress)
         console.log('📋 交易签名:', createResult.signature)
         ElMessage.success('NFT铸造成功！等待确认...')
 
+        loading = ElLoading.service({
+            background: 'rgba(0, 0, 0, 0.5)'
+        });
         // 第二步：等待并验证NFT铸造交易最终确认
         console.log('⏳ 等待NFT铸造交易最终确认...')
-
+        loading.setText('⏳ 等待NFT铸造交易最终确认...')
         // 等待5秒钟让交易开始确认
         console.log('⏳ 等待5秒钟让NFT铸造交易开始确认...')
+        loading.setText('⏳ 等待5秒钟让NFT铸造交易开始确认...')
         await new Promise(resolve => setTimeout(resolve, 5000))
 
         // 验证交易状态，确保NFT最终确认
@@ -381,6 +430,7 @@ const handleConfirm = async () => {
         while (!isFinalized && retryCount < maxRetries) {
             try {
                 console.log(`🔍 第${retryCount + 1}次检查NFT最终确认状态...`)
+                loading.setText(`🔍 第${retryCount + 1}次检查NFT最终确认状态...`)
 
                 // 使用requestGetTransactionStatus查询交易状态
                 const statusResult = await requestGetTransactionStatus({
@@ -391,6 +441,7 @@ const handleConfirm = async () => {
                 if (statusResult.success && statusResult.finalized) {
                     isFinalized = true
                     console.log('✅ NFT铸造交易已最终确认')
+                    loading.setText('✅ NFT铸造交易已最终确认')
                     console.log('📋 最终确认详情:', {
                         slot: statusResult.slot,
                         blockTime: statusResult.blockTime,
@@ -400,6 +451,7 @@ const handleConfirm = async () => {
                     break
                 } else {
                     console.log('⏳ NFT铸造交易尚未最终确认，继续等待...')
+                    loading.setText('⏳ NFT铸造交易尚未最终确认，继续等待...')
                     if (statusResult.error) {
                         console.log('⚠️ 查询错误:', statusResult.error)
                     }
@@ -427,6 +479,7 @@ const handleConfirm = async () => {
 
         // 第三步：转移NFT到运营钱包
         console.log('🚀 开始转移NFT到运营钱包...')
+        loading.setText('🚀 开始转移NFT到运营钱包...')
         const operationalWalletAddress = getOperationalWalletAddress()
         const nft_address = createResult.nftMintAddress
         console.log('📋 新铸造的NFT地址:', createResult.nftMintAddress)
@@ -443,7 +496,7 @@ const handleConfirm = async () => {
         if (!transferResult.success) {
             throw new Error(`NFT转移失败: ${transferResult.error || '未知错误'}`)
         }
-
+        loading.close()
         console.log('✅ NFT转移成功')
         ElMessage.success('NFT铸造并转移成功！')
 
@@ -451,6 +504,7 @@ const handleConfirm = async () => {
         hide()
 
     } catch (error: any) {
+        loading.close()
         console.error('❌ NFT处理失败:', error)
 
         // 检查是否是超时错误
@@ -460,6 +514,9 @@ const handleConfirm = async () => {
             ElMessage.error(`NFT处理失败: ${error.message || '未知错误'}`)
         }
     } finally {
+        if (loading){
+            loading.close()
+        }
         // 清除超时定时器
         if (timeoutId) {
             clearTimeout(timeoutId)
@@ -473,8 +530,6 @@ const removeImage = () => {
 }
 
 const onSubmit = ()=>{
-    // debugger
-    // nftModel.value.show();
     handleConfirm()
 }
 defineExpose({
@@ -485,6 +540,22 @@ defineExpose({
 
 
 <style lang="css" scoped>
+
+.item {
+    width: 100%;
+    height: 108px;
+    background-image: url('@/assets/images/forge001.png');
+    background-repeat: no-repeat;
+    background-size: 100%;
+    display: flex;
+    padding: 20px;
+    box-sizing: border-box;
+    font-size: 24px;
+    text-align: justify;
+    line-height: 34px;
+}
+
+
 .cost {
     width: 295px;
     height: 96px;

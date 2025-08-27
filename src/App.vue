@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-26 13:31:34
- * @LastEditTime: 2025-08-24 13:40:06
+ * @LastEditTime: 2025-08-26 21:42:07
  * @LastEditors: JiangYK
  * @Description: 
  * @FilePath: \ai-healthn-vue\src\App.vue
@@ -11,6 +11,8 @@
 import { createAppKit } from "@reown/appkit/vue";
 import { solanaWeb3JsAdapter, networks, projectId } from "./config/reown";
 import { ScreenAdapter, ScreenAdapterMode } from "@jyostudio/screen-adapter";
+import { useUserStore } from '@/store/user.js'
+const userStore = useUserStore()
 import { onMounted } from "vue";
 import router from "./router";
 
@@ -113,17 +115,23 @@ router.beforeEach((to)=> {
 const isHome=computed(()=>{
 return router.currentRoute.value.path=='/'
 })
+const handleScroll=(e)=>{
+	if( router.currentRoute.value.path=='/'){
+		const scrollTop=e.target.scrollTop
+		userStore.setHomeScrollTop(scrollTop)
+	}
+}
 </script>
 
 <template>
     <div id="container">
-        <div  :class="[isHome?'w-full':'full']" style="position: absolute; background-color: #000">
-            <div  :class="[isHome?'w-full':'full']" class=" flex flex-direction">
+        <div class="full" style="position: absolute; background-color: #000">
+            <div class="full flex flex-direction">
                 <div class="header">
                     <Navbar ref="NavbarRef" />
                 </div>
 
-                <div id="main" class="main">
+                <div id="main" class="main" @click.stop="shortcuts = false" @scroll="handleScroll">
                     <router-view />
 
                     <!-- 悬浮框 -->
@@ -136,7 +144,7 @@ return router.currentRoute.value.path=='/'
                             />
                         </div>
 
-                        <div class="shortcuts-item" @click="shortcuts = true">
+                        <div class="shortcuts-item" @click.stop="shortcuts = true">
                             <img
                                 src="@/assets/images/shortcuts002.png"
                                 :width="32"
@@ -146,16 +154,16 @@ return router.currentRoute.value.path=='/'
                     </div>
 
                     <!-- 悬浮框 弹出层 -->
-                    <div v-if="shortcuts" class="shortcuts-extend">
+                    <div v-if="shortcuts" class="shortcuts-extend" @click.stop="shortcuts = true">
                         <div class="shortcuts-extend-title">
                             <span>领取任务</span>
-                            <el-icon
+                            <!-- <el-icon
                                 :size="16"
                                 style="color: #666; cursor: pointer"
                                 @click="shortcuts = false"
                             >
                                 <ArrowRightBold />
-                            </el-icon>
+                            </el-icon> -->
                         </div>
 
                         <div class="shortcuts-extend-content">
@@ -218,7 +226,7 @@ return router.currentRoute.value.path=='/'
 .shortcuts {
     position: fixed;
     left: 20px;
-    top: 70%;
+    top: 50%;
     z-index: 999;
 }
 
@@ -236,13 +244,13 @@ return router.currentRoute.value.path=='/'
 
 .shortcuts-extend {
     position: fixed;
-    right: 0;
-    top: 40%;
+    left: 0;
+    top: 50%;
     z-index: 9999;
     width: 186px;
     height: auto;
     background-color: #343a4d;
-    border-radius: 15px 0 0 15px;
+    border-radius: 0 15px 15px 0;
     color: #fff;
     max-height: 320px;
     overflow: hidden;

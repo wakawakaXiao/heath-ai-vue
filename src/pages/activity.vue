@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-31 23:07:45
- * @LastEditTime: 2025-08-24 14:52:47
+ * @LastEditTime: 2025-08-27 00:40:09
  * @LastEditors: JiangYK
  * @Description: 中医板块
  * @FilePath: \ai-healthn-vue\src\pages\activity.vue
@@ -69,8 +69,8 @@
                         <div class="flex flex-direction justify-between" style="flex: 2; height: 100%; color: #FFF;">
                             <div class="flex align-center">
                                 <div style="font-size: 24px; margin-right: 1em;">{{ t('健康奖励体验包') }}</div>
-                                <div style="font-size: 20px; " :style="{ color: isActive ? '#999' : '#ff9800' }">{{
-                                    t('未激活') }}</div>
+                                <div style="font-size: 20px; " :style="{ color: isActive ? '#999' : '#ff9800' }">
+                                    {{t('未激活') }}</div>
                             </div>
 
                             <div style="font-size: 20px;">
@@ -424,9 +424,11 @@
                     <div class="safe-health-right">
 
                         <div class="flex flex-direction justify-between" style="flex: 1; height: 100%; color: #FFF;">
-                            <div class="flex align-center">
-                                <div style="font-size: 24px; margin-right: 1em;">{{ t('健康奖励体验包') }}</div>
-                                <div style="font-size: 20px; " :style="{ color: isActive ? '#999' : '#ff9800' }">{{
+                            <div class="flex align-center" style="padding-top: 6px;">
+                                <div style="font-size: 24px; margin-right: 1em; line-height: 24px;">{{ t('健康奖励体验包') }}</div>
+                                <!-- :style="{ color: isActive ? '#999' : '#ff9800' }" -->
+
+                                <div class="ex-btn" style="font-size: 14px; padding: 3px 12px; border-radius: 25px;" >{{
                                     t('未激活') }}</div>
                             </div>
 
@@ -439,11 +441,11 @@
 
                         <div style="flex: 1; display: flex; justify-content: flex-end; align-items: center;">
                             <el-button class="ex-btn btn--primary" @click="doRegister(2)"
-                                style="width: 200px; height: 50px; font-size: 22px; border-radius: 25px;">
+                                style="width: 200px; height: 50px; font-size: 22px; border-radius: 25px; line-height:50px;">
                                 {{ t('免费激活') }}
 
 
-                                <el-popover effect="light" placement="right">
+                                <el-popover effect="light" placement="bottom" :width="400">
                                     <template #reference>
                                         <el-icon style="margin-left: 6px;">
                                             <WarningFilled />
@@ -452,7 +454,14 @@
 
                                     <!-- content -->
                                     <div>
-                                        免费激活 免费激活 免费激活
+                                        <div style="font-size: 24px; color: #0296ff; margin-bottom: 10px;">如何激活</div>
+                                        <div style="font-size: 20px; text-align: justify;">
+                                            免费激活 免费激活 免费激活
+                                            免费激活 免费激活 免费激活
+                                            免费激活 免费激活 免费激活
+                                            免费激活 免费激活 免费激活
+                                            免费激活 免费激活 免费激活
+                                        </div>
                                     </div>
                                 </el-popover>
                             </el-button>
@@ -462,7 +471,22 @@
 
                 <!-- 更多奖励 -->
                 <div style="color: #FFF; margin-top: 90px;">
-                    <div style="font-size: 26px; margin-bottom: 30px; text-align: center;">{{ t('升级更多奖励') }}</div>
+                    <!-- <div style="font-size: 26px; margin-bottom: 30px; text-align: center;">{{ t('升级更多奖励') }}</div> -->
+
+                    <div style="display: flex; align-items: center;">
+                        <img src="@/assets/images/activity/img20.png" alt="" style="margin-right: 10px;">
+                        <div style="line-height: 32px;">
+                            <div style="font-size: 24px;">升级健康存钱罐</div>
+                            <div style="font-size: 18px; color: #DFECFF;">资金在链上合约质押，完成打卡任务自动释放
+
+                                <el-button type="text" style="background-color: transparent; color: #7FB1FF;">查看智能合约
+
+                                    <el-icon class="el-icon--right" style="font-size: 16px;"><ArrowRight /></el-icon>
+                                </el-button>
+                            </div>
+                        </div>
+                    </div>
+
                     <div class="reward">
                         <!-- 7天 -->
                         <div class="reward-item reward-item--bg1" @mouseenter="rewardIndex = '7'"

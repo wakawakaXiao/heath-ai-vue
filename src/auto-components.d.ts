@@ -21,6 +21,7 @@ declare module 'vue' {
     History: typeof import('./components/dashboard/history.vue')['default']
     HistoryChatModal: typeof import('./components/modal/history-chat-modal.vue')['default']
     HistoryModal: typeof import('./components/modal/history-modal.vue')['default']
+    HistoryModalCopy: typeof import('./components/modal/history-modal-copy.vue')['default']
     InviteModal: typeof import('./components/modal/invite-modal.vue')['default']
     LoginModal: typeof import('./components/modal/login-modal.vue')['default']
     Navbar: typeof import('./layouts/navbar.vue')['default']
