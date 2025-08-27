@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-26 13:31:34
- * @LastEditTime: 2025-08-26 21:42:07
+ * @LastEditTime: 2025-08-28 00:28:59
  * @LastEditors: JiangYK
  * @Description: 
  * @FilePath: \ai-healthn-vue\src\App.vue
@@ -104,7 +104,7 @@ onMounted(() => {
 
 
     // 打开引导页
-    // SplashModalRef.value.show()
+    SplashModalRef.value.show()
 });
 
 
