@@ -835,7 +835,7 @@
 
 
 	::v-deep(.el-menu) {
-		background-color: rgba(7, 13, 50, 0.23);
+		background-color: rgba(7, 13, 50, 0.73);
 		backdrop-filter:  blur(5px);
 		span {
 			font-size: 28px !important;
