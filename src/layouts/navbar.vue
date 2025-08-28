@@ -305,13 +305,9 @@
 	}
 	const msgVisible = ref(false)
 	const handleOpenMsg = async () => {
-		if (!userStore.isLoggedIn) {
-			ElMessage.warning(t('请先登录后再查看通知消息'));
-			return;
-		}
-		if(msgVisible.value) return msgVisible.value = false
+		// if(msgVisible.value) return msgVisible.value = false
 		await fetchNotifications();
-		if (notifications.value.length) msgVisible.value = true;
+		// if (notifications.value.length) msgVisible.value = true;
 	}
 	const handleMsg = (id : string = '') => {
 		if (!userStore.isLoggedIn) {
@@ -355,6 +351,7 @@
 
 	// 当前语言
 	const lang = computed(() => {
+		console.log(global.$i18n.locale);
 		switch (global.$i18n.locale) {
 			case 'zh_CN':
 				return '中文'
@@ -765,7 +762,7 @@
 			}
 		} catch (error) {
 			console.error('获取通知消息失败:', error);
-			ElMessage.error(t('获取通知消息失败，请稍后重试'));
+			// ElMessage.error(t('获取通知消息失败，请稍后重试'));
 			notifications.value = [];
 		} finally {
 			if (notificationLoading.value) notificationLoading.value = false;
