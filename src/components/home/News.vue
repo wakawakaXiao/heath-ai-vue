@@ -26,7 +26,7 @@ const active = ref(0)
 const sections = ref<any>([])
 const newMaps = ref<any>({})
 const selectNews = ref<any>([])
-
+const newList = ref<any>([])
 const contentInfo = ref<any>({
     title: '',
     content: ''
@@ -53,8 +53,9 @@ const getContentData = (sectionId) => {
         sectionId: sectionId
     }).then(res => {
         if (res.rows.length > 0) {
-            buildData(res.rows)
-            selectNews.value = newMaps.value[sections.value[0]]
+            //buildData(res.rows)
+            //selectNews.value = newMaps.value[sections.value[0]]
+            newList.value = res.rows
         }
     })
 }
@@ -86,7 +87,7 @@ onMounted(() => {
 
 
 <template>
- 
+
     <div v-if="isMobile" class="flex flex-direction justify-between text-white"
          style="height: 100%; padding: 60px 0; box-sizing: border-box;">
 
@@ -104,13 +105,13 @@ onMounted(() => {
         <div style="flex: 1; display: flex; justify-content: center; align-items: center; width: 90%; margin: 0 auto;">
 
             <el-row :gutter="20">
-                <el-col v-for="i in 4" :span="12" class="news-item" style="margin-bottom: 20px;">
+                <el-col v-for="(item,index) in newList" :key="index" :span="12" class="news-item" style="margin-bottom: 20px;">
                     <div style="width: 100%; height: 320px; background-color: #111930; display: flex; flex-direction: column;">
-                        <img src="@/assets/images/news01.png" width="100%"  alt="">
+                        <img :src="item.imageUrl || news01" style="width: 100%; height: 180px;"  alt="">
 
                         <div style="padding: 20px 15px; flex: 1;">
-                            <div style="font-size: 20px; margin-bottom: 15px; text-overflow: ellipsis; width: 12em; overflow: hidden; white-space: nowrap;">新闻标题1新闻标题1新新闻标题1新闻标题1新</div>
-                            <div style="font-size: 16px; color: #999;">2024/09/08  12:34</div>
+                            <div style="font-size: 20px; margin-bottom: 15px; text-overflow: ellipsis; width: 12em; overflow: hidden; white-space: nowrap;">{{ item.title }}</div>
+                            <div style="font-size: 16px; color: #999;">{{item.createTime || '2025/08/08  12:34'}}</div>
                         </div>
                     </div>
                 </el-col>
@@ -160,21 +161,21 @@ onMounted(() => {
         </div>
 
 
-        
+
         <div style="flex: 1; width: 1200px; margin: 0 auto; padding-top: 80px;">
             <el-row :gutter="20">
-                <el-col v-for="i in 8" :span="6" class="news-item" style="margin-bottom: 20px;">
+                <el-col v-for="(item,index) in newList" :key="index" :span="6" class="news-item" style="margin-bottom: 20px;">
                     <div style="width: 100%; height: 300px; background-color: #111930; display: flex; flex-direction: column;">
-                        <img src="@/assets/images/news01.png" width="100%"  alt="">
-
+                        <img :src="item.imageUrl || news01" style="width: 100%; height: 180px;"  alt="">
                         <div style="padding: 20px 15px; flex: 1;">
-                            <div style="font-size: 20px; margin-bottom: 15px; text-overflow: ellipsis; width: 12em; overflow: hidden; white-space: nowrap;">新闻标题1新闻标题1新新闻标题1新闻标题1新</div>
-                            <div style="font-size: 16px; color: #999;">2024/09/08  12:34</div>
+                            <div style="font-size: 20px; margin-bottom: 15px; text-overflow: ellipsis; width: 12em; overflow: hidden; white-space: nowrap;">
+                                {{ item.title }}</div>
+                            <div style="font-size: 16px; color: #999;">{{item.createTime || '2025/08/08  12:34'}}</div>
                         </div>
                     </div>
                 </el-col>
             </el-row>
-            
+
 
             <!-- <div style="width: 1200px; display: flex;">
 
