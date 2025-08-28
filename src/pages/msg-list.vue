@@ -16,7 +16,7 @@
 						<div class="memo">{{item.content}}</div>
 					</div>
 				</div>
-				<div class="flex-row justify-center"  style="padding: 20px 10px;" v-if="pageData.total">
+				<div class="flex-row align-center justify-center"  style="padding: 20px 10px;" v-if="pageData.total">
 					<!-- hide-on-single-page -->
 					<div class="text-white" style="font-size: 14px; margin-right: 30px;">{{ t('共') }} {{ pageData.total }} {{ t('条数据') }} </div>
 					<el-pagination  background
