@@ -747,7 +747,6 @@ import {getAllStrategys, getUserActivityProgress, getUserPendingReward, register
 import { getInvitedUsers,getSystemConfigs } from "@/api/user";
 import {getUserMeasurementsDates} from "@/api/medical";
 
-
 const { t } = useI18n()
 const userStore = useUserStore()
 
@@ -1000,6 +999,7 @@ const openHistoryModal = ()=> {
     HistoryModalRef.value.show()
 }
 const fetchHealthRecords = ()=>{
+    debugger
     loadDates()
 }
 </script>

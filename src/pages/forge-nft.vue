@@ -397,8 +397,11 @@
 			limit = rewardConditions.value.invite_count
 		}
 		// 查询邀请人
-		const inviteUsers = await getInvitedUsers(userStore.userId as any)
-		if (limit > 0 && inviteUsers.length < limit) {
+		let inviteUsers = await getInvitedUsers(userStore.userId as any)
+        if (inviteUsers==null){
+            inviteUsers = []
+        }
+		if (inviteUsers.length < limit) {
 			let msg = t(`请邀请至少X位好友`)
 			msg = msg.replace('X', limit.toString())
 			ElMessage.error(msg)
