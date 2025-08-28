@@ -66,7 +66,7 @@
 	const messageType = ref('')
 	const pageData = reactive({
 		pageNum: 1,
-		pageSize: 2,
+		pageSize: 10,
 		total: 0,
 		loading: false,
 		orderByColumn: 'createTime',
