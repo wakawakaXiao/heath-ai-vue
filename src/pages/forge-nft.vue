@@ -56,8 +56,8 @@
 				<div
 					style="width: 100%; height: 100%; background-color: #05194b; display: flex; align-items: center; padding: 20px; box-sizing: border-box; margin-bottom: 30px;">
 					<div style="margin-right: 30px;">
-						<div class="upload-view" @click="uploadImageClick"
-							style="width: 210px;height: 210px;background: #5D95FF;border-radius: 10px; margin-bottom: 30px; display: flex; flex-direction: column; align-items: center;overflow: clip;">
+						<el-card class="upload-view" @click="uploadImageClick" v-loading="uploading"
+							style="width: 200px;height: 200px;background: #5D95FF;border-radius: 10px; margin-bottom: 30px; display: flex; flex-direction: column; align-items: center;overflow: clip;">
 							<input type="file" id="file" ref="inputFileRef" style="display: none;" accept="image/*"
 								@change="handleImageChange">
 							<div v-if="nftImageUrl==null||nftImageUrl==''"
@@ -78,7 +78,7 @@
 									style="position: absolute;top: 10px;right: 10px;"
 									@click.stop="removeImage"></el-button>
 							</div>
-						</div>
+						</el-card>
 					</div>
 
 
@@ -211,8 +211,8 @@
 							:placeholder="t('请填写NFT描述')" :autosize="{ minRows: 2, maxRows: 4 }"></el-input>
 					</div>
 
-					<div class="upload-view" @click="uploadImageClick"
-						style="width: 354px;height: 243px;background: #5D95FF;border-radius: 10px; display: flex; flex-direction: column; align-items: center; overflow: clip;">
+					<el-card class="upload-view" v-loading="uploading" @click="uploadImageClick" body-class="upload-view-body"
+						style="width: 354px;height: 243px;background: #5D95FF; border-radius: 10px; display: flex; flex-direction: column; align-items: center; overflow: clip;">
 						<input type="file" id="file" ref="inputFileRef" style="display: none;" accept="image/*"
 							@change="handleImageChange">
 						<div v-if="!nftImageUrl || nftImageUrl==''"
@@ -233,7 +233,7 @@
 							<el-button type="danger" :icon="Close" circle
 								style="position: absolute;top: 10px;right: 10px;" @click.stop="removeImage"></el-button>
 						</div>
-					</div>
+					</el-card>
 				</div>
 
 
@@ -324,6 +324,7 @@
 	}
 
 	const visible = ref(false)
+    const uploading = ref(false) // 是否正在上传中
 	const isLoading = ref(false)
 
 	const show = () => {
@@ -363,9 +364,17 @@
 
 	const handleImageChange = (e : any) => {
 		let img = e.target.files[0]
+        if (!img) {
+			return
+		}
+        uploading.value = true
 		uploadImage(img).then(res => {
+            uploading.value = false
 			nftImageUrl.value = res
-		})
+		}).catch(err => {
+            uploading.value = false
+            ElMessage.error(err.message)
+        })
 	}
 
 	// 处理确认按钮点击
@@ -685,7 +694,7 @@
 	}
 
 	.nft-input-left {
-		width: 100%;
+        width: 354px;
 		display: flex;
 		flex-direction: column;
 		box-sizing: border-box;
@@ -703,6 +712,12 @@
 		border-radius: 10px;
 	}
 
+    ::v-deep(.el-card__body) {
+        padding: 0 !important;
+        width: 100%;
+        height: 100%;
+        color: #fff;
+    }
 
 	::v-deep(.el-dialog) {
 		background-color: #111120;
