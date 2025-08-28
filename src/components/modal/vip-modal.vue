@@ -148,28 +148,28 @@
 			paymentMethod: "et dolore"
 		}).then(async (ress) => {
 			console.log(ress);
-			const loadingInstance = ElLoading.service({
-				lock: true,
-				text: t('支付中'),
-				background: 'rgba(0, 0, 0, 0.7)',
-			})
-			const wallet = {
-				...payInfo.value,
-				// mint: '4fW6pwYN7KY5qst6JNjTfepo5tQMMx74S8HDemhFrmbJ',
-				// to: 'J5mJAiDSfm5CoHbY5a6TpFQ1LxRHmDShQuzzh8iit8VQ',
-				amount: selectVip.value.price,
+			if(selectVip.value.price>0){
+				const loadingInstance = ElLoading.service({
+					lock: true,
+					text: t('支付中'),
+					background: 'rgba(0, 0, 0, 0.7)',
+				})
+				const wallet = {
+					...payInfo.value,
+					amount: selectVip.value.price,
+				}
+				const res = await sendTransaction(wallet);
+				console.log(res);
+				if (res.success) {
+					ElMessage.success(t('支付成功'))
+				} else {
+					ElMessage.error(t('支付失败！'))
+				}
+				nextTick(() => {
+					// Loading should be closed asynchronously
+					loadingInstance.close()
+				})
 			}
-			const res = await sendTransaction(wallet);
-			console.log(res);
-			if (res.success) {
-				ElMessage.success(t('支付成功'))
-			} else {
-				ElMessage.error(t('支付失败！'))
-			}
-			nextTick(() => {
-				// Loading should be closed asynchronously
-				loadingInstance.close()
-			})
 			hide();
 			// QrModalRef.value.show()
 		})

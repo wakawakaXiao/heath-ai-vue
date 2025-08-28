@@ -952,55 +952,36 @@ const doRegister =async (code: any) => {
         if (ress) {
 			console.log(ress);
             ElMessage.success(t('注册成功'))
-			const loadingInstance = ElLoading.service({
-					lock: true,
-					text: t('支付中'),
-					background: 'rgba(0, 0, 0, 0.7)',
+			if(ress.feeAmount>0){
+				const loadingInstance = ElLoading.service({
+						lock: true,
+						text: t('支付中'),
+						background: 'rgba(0, 0, 0, 0.7)',
+					})
+				const wallet = {
+					...payInfo.value,
+					// mint:'5SWf8B895w5C2fDG4KXmEAE2ZZaeU6VYckWJ9BNbarBC',
+					// to: 'J5mJAiDSfm5CoHbY5a6TpFQ1LxRHmDShQuzzh8iit8VQ',
+					amount: ress.feeAmount,
+				}
+				const res = await sendTransaction(wallet);
+				console.log(res);
+				if(res.success){
+					 ElMessage.success(t('支付成功'))
+				}else{
+					 ElMessage.error(t('支付失败！'))
+				}
+				nextTick(() => {
+				  // Loading should be closed asynchronously
+				  loadingInstance.close()
 				})
-			const wallet = {
-				...payInfo.value,
-				// mint:'5SWf8B895w5C2fDG4KXmEAE2ZZaeU6VYckWJ9BNbarBC',
-				// to: 'J5mJAiDSfm5CoHbY5a6TpFQ1LxRHmDShQuzzh8iit8VQ',
-				amount: ress.feeAmount,
 			}
-			const res = await sendTransaction(wallet);
-			console.log(res);
-			if(res.success){
-				 ElMessage.success(t('支付成功'))
-			}else{
-				 ElMessage.error(t('支付失败！'))
-			}
-			nextTick(() => {
-			  // Loading should be closed asynchronously
-			  loadingInstance.close()
-			})
             loadData()
         }
     }).catch(async err => {
 		// 现在接口返回错误，临时统一
-		const loadingInstance = ElLoading.service({
-				lock: true,
-				text: t('支付中'),
-				background: 'rgba(0, 0, 0, 0.7)',
-			})
-		const wallet = {
-			mint:'5SWf8B895w5C2fDG4KXmEAE2ZZaeU6VYckWJ9BNbarBC',
-			to: 'J5mJAiDSfm5CoHbY5a6TpFQ1LxRHmDShQuzzh8iit8VQ',
-			amount: 10,
-		}
-		const res = await sendTransaction(wallet);
-		console.log(res);
-		if(res.success){
-			 ElMessage.success(t('支付成功'))
-		}else{
-			 ElMessage.error(t('支付失败！'))
-		}
-		nextTick(() => {
-		  // Loading should be closed asynchronously
-		  loadingInstance.close()
-		})
-        // debugger
-        // ElMessage.error(err.message)
+        debugger
+        ElMessage.error(err.message)
     })
 }
 const HistoryModalRef = ref()
