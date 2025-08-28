@@ -32,9 +32,8 @@
                 <div style="display: flex; align-items: center;">
                     <div style="color: #6AB9FF; font-size: 22px; margin-right: 10px;">{{ t('已邀请人数') }}</div>
                     <div style="font-size: 68px; margin-right: 5px;">{{ t('78') }}</div>
-                    <div style="font-size: 22px; padding-top: 20px;">{{ t('(人)') }}</div>
+                    <div style="font-size: 22px; padding-top: 20px;">({{ t('人)') }})</div>
                 </div>
-
                 <el-button class="ex-btn btn--primary"
                     style="font-size: 22px; border-radius: 25px; line-height:50px; width: 132px; height: 50px;">
                     {{ t('去邀请') }}
@@ -47,7 +46,7 @@
                 <div style="display: flex; align-items: center;">
                     <div style="color: #6AB9FF; font-size: 22px; margin-right: 10px;">{{ t('持币数量') }}</div>
                     <div style="font-size: 68px; margin-right: 5px;"></div>
-                    <div style="font-size: 22px; padding-top: 20px;">{{ t('(个)') }}</div>
+                    <div style="font-size: 22px; padding-top: 20px;">({{ t('个') }})</div>
                 </div>
 
                 <el-button class="ex-btn btn--primary"
@@ -119,21 +118,21 @@
                 style="width: 98%; height: auto; overflow: hidden; color: #FFF; display: flex; margin: 0 auto; background-color: #031132;padding: 20px; box-sizing: border-box;">
                 <el-table v-if="active==1" :data="userInviteRankings" :border="false" :max-height="640" size="large"
                     style="width: 100%" show-overflow-tooltip>
-                    <el-table-column type="index" label="序号" width="100px" align="center" />
-                    <el-table-column label="用户" prop="username" align="center"></el-table-column>
-                    <el-table-column label="状态" prop="status" width="140px">
+                    <el-table-column type="index" :label="t('序号')" width="100px" align="center" />
+                    <el-table-column :label="t('用户')" prop="username" align="center"></el-table-column>
+                    <el-table-column :label="t('状态')" prop="status" width="140px">
                         <template #="scope">
-                            <el-tag type="success">已激活</el-tag>
+                            <el-tag type="success">{{t('已激活')}}</el-tag>
                         </template>
                     </el-table-column>
                 </el-table>
                 <el-table  v-if="active==2" :data="userTokenHoldingRankings" :border="false" :max-height="640" size="large"
                           style="width: 100%" show-overflow-tooltip>
-                    <el-table-column type="index" label="序号" width="100px" align="center" />
-                    <el-table-column label="用户" prop="username" align="center"></el-table-column>
-                    <el-table-column label="状态" prop="status" width="140px">
+                    <el-table-column type="index" :label="t('序号')" width="100px" align="center" />
+                    <el-table-column :label="t('用户')" prop="username" align="center"></el-table-column>
+                    <el-table-column :label="t('状态')" prop="status" width="140px">
                         <template #="scope">
-                            <el-tag type="success">已激活</el-tag>
+                            <el-tag type="success">{{t('已激活')}}</el-tag>
                         </template>
                     </el-table-column>
                 </el-table>
@@ -164,7 +163,7 @@
                 <div style="display: flex; align-items: center;">
                     <div style="color: #6AB9FF; font-size: 22px; margin-right: 10px;">{{ t('已邀请人数') }}</div>
                     <div style="font-size: 68px; margin-right: 5px;">{{ t('78') }}</div>
-                    <div style="font-size: 22px; padding-top: 20px;">{{ t('(人)') }}</div>
+                    <div style="font-size: 22px; padding-top: 20px;">({{ t('人') }})</div>
                 </div>
 
                 <el-button class="ex-btn btn--primary"
@@ -179,7 +178,7 @@
                 <div style="display: flex; align-items: center;">
                     <div style="color: #6AB9FF; font-size: 22px; margin-right: 10px;">{{ t('持币数量') }}</div>
                     <div style="font-size: 68px; margin-right: 5px;">{{ t('156') }}</div>
-                    <div style="font-size: 22px; padding-top: 20px;">{{ t('(个)') }}</div>
+                    <div style="font-size: 22px; padding-top: 20px;">({{ t('个') }})</div>
                 </div>
 
                 <el-button class="ex-btn btn--primary"
@@ -196,7 +195,7 @@
                         <div style="flex: 1; padding-left: 10px; line-height: 24px;">
                             <div style="font-size: 23px; margin-bottom: 20px;">{{ t('开膛手小章章') }}</div>
                             <div style="font-size: 16px;">
-                                {{ t('持币数量: 1890') }}
+                                {{ t('持币数量') }}:{{1890}}
                             </div>
                         </div>
                     </div>
@@ -208,7 +207,7 @@
                         <div style="flex: 1; padding-left: 10px; line-height: 24px;">
                             <div style="font-size: 23px; margin-bottom: 20px;">{{ t('开膛手小章章') }}</div>
                             <div style="font-size: 16px;">
-                                {{ t('持币数量: 1890') }}
+                                {{ t('持币数量') }}:{{1890}}
                             </div>
                         </div>
                     </div>
@@ -220,7 +219,7 @@
                         <div style="flex: 1; padding-left: 10px; line-height: 24px;">
                             <div style="font-size: 23px; margin-bottom: 20px;">{{ t('开膛手小章章') }}</div>
                             <div style="font-size: 16px;">
-                                {{ t('持币数量: 1890') }}
+                                {{ t('持币数量') }}:{{1890}}
                             </div>
                         </div>
                     </div>
@@ -232,21 +231,21 @@
 
                 <el-table v-if="active==1" :data="userInviteRankings" :border="false" :max-height="580" size="large"
                     style="width: 100%" show-overflow-tooltip>
-                    <el-table-column type="index" label="序号" width="100px" align="center" />
-                    <el-table-column label="用户" prop="username" align="center"></el-table-column>
-                    <el-table-column label="状态" prop="status" width="140px">
+                    <el-table-column type="index" :label="t('序号')" width="100px" align="center" />
+                    <el-table-column :label="t('用户')" prop="username" align="center"></el-table-column>
+                    <el-table-column :label="t('状态')" prop="status" width="140px">
                         <template #="scope">
-                            <el-tag type="success">已激活</el-tag>
+                            <el-tag type="success">{{t('已激活')}}</el-tag>
                         </template>
                     </el-table-column>
                 </el-table>
                 <el-table v-if="active==2" :data="userTokenHoldingRankings" :border="false" :max-height="580" size="large"
                           style="width: 100%" show-overflow-tooltip>
-                    <el-table-column type="index" label="序号" width="100px" align="center" />
-                    <el-table-column label="用户" prop="username" align="center"></el-table-column>
-                    <el-table-column label="状态" prop="status" width="140px">
+                    <el-table-column type="index" :label="t('序号')" width="100px" align="center" />
+                    <el-table-column :label="t('用户')" prop="username" align="center"></el-table-column>
+                    <el-table-column :label="t('状态')" prop="status" width="140px">
                         <template #="scope">
-                            <el-tag type="success">已激活</el-tag>
+                            <el-tag type="success">{{t('已激活')}}</el-tag>
                         </template>
                     </el-table-column>
                 </el-table>
@@ -275,33 +274,6 @@ const switchButton = (index: number) => {
 
 const userInviteRankings = ref<any>([])
 const userTokenHoldingRankings = ref<any>([])
-
-// 奖牌
-const cards = ref([
-    {
-        title: '开膛手小章章',
-        coin: 1890
-    }, {
-        title: '开膛手小章章',
-        coin: 1890
-    }, {
-        title: '开膛手小章章',
-        coin: 1890
-    },
-])
-
-
-const tableData = ref([
-    {
-        username: '开膛手小杰克xhk789',
-        status: '已激活'
-    }
-])
-
-
-for(let i = 0; i < 9; i ++) {
-    tableData.value.push(tableData.value[0])
-}
 
 const loadData = () => {
     userInviteRanking({pageNum:1, pageSize:10}).then(res=>{
