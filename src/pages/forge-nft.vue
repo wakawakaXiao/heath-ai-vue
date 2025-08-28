@@ -384,7 +384,6 @@ const handleConfirm = async () => {
     const keypair_address = configs['ai.blockchain.system.keypair.address'];
     // 获取钱包地址
     // const walletAddress = getOperationalWalletAddress()
-
     let timeoutId: NodeJS.Timeout | null = null
     try {
         isLoading.value = true
