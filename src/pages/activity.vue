@@ -242,9 +242,9 @@
                                 @update:pages="onMonthlyChange"
                             >
                                 <template #day-content="e">
-                                    <div @click="onDay(e)" style="cursor: pointer;">
+                                    <div @click="onDay(e.day)" style="cursor: pointer;">
                                         <div
-                                            :class="isChecked(e)"
+                                            :class="isChecked(e.day)"
                                             style="text-align: center; font-size: 20px; line-height: 40px;">{{ e.day.label }}</div>
                                     </div>
                                 </template>
@@ -786,7 +786,7 @@ const checked = ref([])
 
 const isChecked = (e: any)=> {
     console.log('isCheck:',e)
-    const id = e.id
+    const id = e.id as any
     return checked.value.includes(id) ? 'checked' : ''
 }
 
