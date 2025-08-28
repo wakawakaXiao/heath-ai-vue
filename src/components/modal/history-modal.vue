@@ -112,19 +112,13 @@
 								</el-input>
 							</el-form-item>
 						</el-col>
-						<el-col :span="isMobile||!isReplace?24:12">
+						<el-col :span="24">
 							<el-form-item :label="t('性生活情况')" required prop="sexActivityDesc">
 								<el-select v-model="formData.sexActivityDesc" :placeholder="t('请选择')"
 									style="width: 100%">
 									<el-option v-for="item in sexOptions" :key="item.value" :label="item.label"
 										:value="item.value" />
 								</el-select>
-							</el-form-item>
-						</el-col>
-						<el-col :span="12" v-if="isReplace">
-							<el-form-item :label="t('时间')" prop="recordTime">
-								<el-date-picker v-model="formData.recordTime" type="datetime" :placeholder="t('请选择时间')"
-									format="YYYY-MM-DD HH:mm:ss" style="width: 100%" />
 							</el-form-item>
 						</el-col>
 					</el-row>
@@ -239,7 +233,6 @@
 		mentalHealth: '', // 心理健康
 		respirationStatus: '', // 呼吸情况
 		sexActivityDesc: '', // 性生活情况描述
-		recordTime: '',// 记录时间
 	})
 
 	// 表单验证规则
@@ -388,7 +381,7 @@
 
 	// 提交表单
 	const submitForm = async () => {
-		
+
 		try {
 			// 检查用户是否已登录
 			if (!userStore.isLoggedIn || !userStore.userId) {
@@ -415,11 +408,13 @@
 				mentalHealth: formData.mentalHealth || null,
 				respirationStatus: formData.respirationStatus || null,
 				sexActivityDesc: formData.sexActivityDesc || null,
-				extra: null // 额外字段
+				extra: null, // 额外字段
+                isRecheckin: false //是否为补卡：true-补卡，false-正常打卡
 			}
 			if (props.isReplace) {
-				submitData.recordTime = formData.recordTime
-				debugger
+                // 如果是补卡，则设置isRecheckin为true recordTime 为前一天
+				submitData.isRecheckin = true
+                submitData.recordTime = getYesterdayDate()
 			}
 			console.log('原始表单数据:', formData)
 			console.log('转换后的提交数据:', submitData)
@@ -444,7 +439,14 @@
 		}
 
 	}
-
+    const getYesterdayDate = () => {
+        const now = new Date();
+        const yesterday = new Date(now.getTime() - 24 * 60 * 60 * 1000);
+        const year = yesterday.getFullYear();
+        const month = String(yesterday.getMonth() + 1).padStart(2, '0');
+        const day = String(yesterday.getDate()).padStart(2, '0');
+        return `${year}-${month}-${day} 00:00:00`;
+    }
 	// 定义事件
 	const emit = defineEmits(['success'])
 

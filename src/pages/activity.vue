@@ -999,6 +999,7 @@ const openHistoryModal = ()=> {
     HistoryModalRef.value.show()
 }
 const fetchHealthRecords = ()=>{
+    debugger
     loadDates()
 }
 </script>
