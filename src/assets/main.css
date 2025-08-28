@@ -39,7 +39,9 @@ body {
 .bg-red-500{
 	background-color: red;
 }
-
+div{
+	word-break: break-all;
+}
 
 
 
