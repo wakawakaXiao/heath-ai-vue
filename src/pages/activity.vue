@@ -744,7 +744,7 @@ import {nextTick, ref} from "vue";
 import { useI18n } from 'vue-i18n'
 import { useUserStore } from "@/store/user";
 import {getAllStrategys, getUserActivityProgress, getUserPendingReward, registerActivity} from "@/api/activity";
-import { getInvitedUsers } from "@/api/user";
+import { getInvitedUsers,getSystemConfigs } from "@/api/user";
 
 
 const { t } = useI18n()
@@ -822,9 +822,9 @@ const steps = ref([
 // 格式化显示文本
 const stepText = (item, i) => {
     if (current.value == i) {
-        return '领取奖励'
+        return t('领取奖励')
     } else if (current.value > i) {
-        return '已领取'
+        return t('已领取')
     } else {
         return item.value + 'HAN'
     }
@@ -843,7 +843,10 @@ const userPendingReward = ref({
     claimableTokens: [],//可以领取的Token数量列表
     availableActivities: []//可以参与的活动列表
 })
-
+const payInfo = ref<any>({
+	mint: '',
+	to: '',
+})
 onMounted(() => {
     loadData()
 })
@@ -853,7 +856,6 @@ const loadData = () => {
     if (!userStore.userId) {
         return
     }
-
     // 查询用户待领取的奖励
     getUserPendingReward(userStore.userId as any).then((res: any) => {
         if (res) {
@@ -867,19 +869,27 @@ const loadData = () => {
     // 获取策略列表
     getAllStrategys(userStore.userId).then(res=>{
         strategys.value = res;
+    }).catch(err=>{
+        console.log(err)
     })
-
+	// 获取支付钱包信息
+	getSystemConfigs(['ai.blockchain.usdt.mint','ai.blockchain.operation.public.key']).then(res => {
+		if(res){
+			payInfo.value.mint=res['ai.blockchain.usdt.mint']
+			payInfo.value.to=res['ai.blockchain.operation.public.key']
+		}
+	})
     loadInvitedUsers()
 }
 
 const getStrategy = (strategyCode) => {
     if (strategys.value && strategys.value.length > 0) {
-        strategys.value.forEach((item: any) => {
-            const code = item.strategyCode;
-            if (code === strategyCode) {
-                return item
+        for (let i = 0; i < strategys.value.length; i++) {
+            const item = strategys.value[i];
+            if (item.strategyCode == strategyCode) {
+                return item;
             }
-        })
+        }
     }
     return null;
 }
@@ -911,7 +921,11 @@ const canRegister = (id: any) => {
  * @param code []
  */
 const doRegister =async (code: any) => {
-    let strategy = getStrategy(code)
+    if (!userStore.userId) {
+        ElMessage.error(t('请先登录'))
+        return
+    }
+    let strategy = getStrategy(code) as any;
     if (!strategy) {
         ElMessage.error(t('请选择正确的策略'))
         return
@@ -944,9 +958,10 @@ const doRegister =async (code: any) => {
 					background: 'rgba(0, 0, 0, 0.7)',
 				})
 			const wallet = {
-				mint:'5SWf8B895w5C2fDG4KXmEAE2ZZaeU6VYckWJ9BNbarBC',
-				to: 'J5mJAiDSfm5CoHbY5a6TpFQ1LxRHmDShQuzzh8iit8VQ',
-				amount: 10,
+				...payInfo.value,
+				// mint:'5SWf8B895w5C2fDG4KXmEAE2ZZaeU6VYckWJ9BNbarBC',
+				// to: 'J5mJAiDSfm5CoHbY5a6TpFQ1LxRHmDShQuzzh8iit8VQ',
+				amount: ress.feeAmount,
 			}
 			const res = await sendTransaction(wallet);
 			console.log(res);
@@ -963,7 +978,6 @@ const doRegister =async (code: any) => {
         }
     }).catch(async err => {
 		// 现在接口返回错误，临时统一
-
 		const loadingInstance = ElLoading.service({
 				lock: true,
 				text: t('支付中'),

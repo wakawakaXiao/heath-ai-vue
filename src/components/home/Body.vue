@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-27 08:54:30
- * @LastEditTime: 2025-08-26 23:23:49
+ * @LastEditTime: 2025-08-28 00:27:22
  * @LastEditors: JiangYK
  * @Description:
  * @FilePath: \ai-healthn-vue\src\components\home\Body.vue
@@ -399,7 +399,7 @@ const onInviteModal = ()=> {
                         <img src="@/assets/images/body16.png" :height="15" alt="" srcset="" style="margin-right: 4px;">
                         <span>{{ t('我是女生') }}</span>
                     </div>
-                    <div :class="['btn-item', genderIndex == 2 ? 'btn-active' : '']" @click="onSwitchGender(2)">{{ t('经络视频') }}
+                    <div :class="['btn-item', genderIndex == 2 ? 'btn-active' : '']" @click="onSwitchGender(2)">{{ t('人体经络') }}
                     </div>
                 </div>
             </div>
@@ -475,7 +475,7 @@ const onInviteModal = ()=> {
                         <span>{{ t('我是女生') }}</span>
                     </div>
                     <div :class="['btn-item', genderIndex == 2 ? 'btn-active' : '']" @click="onSwitchGender(2)">
-                        {{ t('经络视频')}}
+                        {{ t('人体经络')}}
                     </div>
                 </div>
             </div>

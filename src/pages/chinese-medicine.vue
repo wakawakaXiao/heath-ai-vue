@@ -70,21 +70,13 @@
                         @click="onSector(sector, i)">{{ sector.title }}</el-button>
                 </div>
             </div>
-
             <div style="margin: 30px 0;">
-
                 <div class="bg2">
                     <HealthRecord v-if="active == 0" class="animation-ee" style="opacity: 0;" />
-
-
                     <BodyEncyc v-if="active == 1" class="animation-ee" style="opacity: 0;" />
-
-
                     <PhysicalAssess v-if="active == 2" class="animation-ee" style="opacity: 0;" />
-
                 </div>
             </div>
-
             <div :style="{ height: isMobile ? '560px' : '360px' }">
                 <Footer />
             </div>
