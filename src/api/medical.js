@@ -43,6 +43,8 @@ export function createHealthRecord(measurementDto) {
  * @param {Object} pageQuery - 分页查询参数
  * @param {number} pageQuery.pageNum - 页码，默认1
  * @param {number} pageQuery.pageSize - 每页大小，默认10
+ * @param {string} pageQuery.orderByColumn - 排序列
+ * @param {string} pageQuery.isAsc - 排序顺序，默认降序
  * @returns {Promise<Object>} 分页结果 (TableDataInfo<HealthMeasurementResultDto>)
  */
 export function getHealthRecords(queryDto = {}, pageQuery = {}) {
@@ -54,10 +56,7 @@ export function getHealthRecords(queryDto = {}, pageQuery = {}) {
 	};
 
 	// 将分页参数作为查询参数传递
-	const params = {
-		pageNum: defaultPageQuery.pageNum,
-		pageSize: defaultPageQuery.pageSize
-	};
+	const params = defaultPageQuery;
 
 	return post(`${MEDICAL_BASE_URL}/health/measurements`, queryDto, { params });
 }

@@ -224,10 +224,10 @@
                         </div>
 
                         <div>
-                            <el-button class="ex-btn"
-                                style="border-radius: 25px; font-size: 24px; padding: 24px 28px;"
-                            >
-                                {{ t('去补卡') }}
+                            <el-button class="ex-btn" style="border-radius: 25px; font-size: 24px; padding: 24px 28px;"
+                                       @click="openHistoryModal"
+                                       :disabled="signType===0">
+                                {{  signType==1? t('去签到') : t('去补卡') }}
                             </el-button>
                         </div>
                     </div>
@@ -585,9 +585,10 @@
 
                         <div>
                             <el-button class="ex-btn"
+                                       :disabled="signType===0"
                                        @click="openHistoryModal"
                                 style="width: 142px; height: 42px; border-radius: 25px; font-size: 20px;">
-                                {{ t('去补卡') }}
+                                {{ signType==1? t('去签到') : t('去补卡') }}
                             </el-button>
                         </div>
                     </div>
@@ -726,7 +727,7 @@
         </div>
     </section>
     <!-- 新增 -->
-    <HistoryModal ref="HistoryModalRef" @success="fetchHealthRecords" :is-replace="true" />
+    <HistoryModal ref="HistoryModalRef" @success="fetchHealthRecords" :is-replace="signType===1?false:true" />
 </template>
 
 
@@ -741,6 +742,7 @@ import { useUserStore } from "@/store/user";
 import {getAllStrategys, getUserActivityProgress, getUserPendingReward, registerActivity} from "@/api/activity";
 import { getInvitedUsers,getSystemConfigs } from "@/api/user";
 import {getUserMeasurementsDates} from "@/api/medical";
+import {getTodayDate, getYesterdayDate} from "@/utils/dateUtils";
 
 const { t } = useI18n()
 const userStore = useUserStore()
@@ -841,6 +843,10 @@ const payInfo = ref<any>({
 	mint: '',
 	to: '',
 })
+
+// 签到类型【0不用签到1今日签到2补卡】
+const signType = ref(0)
+
 onMounted(() => {
     loadData()
 })
@@ -881,8 +887,29 @@ const loadDates = () => {
     getUserMeasurementsDates(userStore.userId).then(res=>{
         if(res){
             checked.value = res
+            let today = getTodayDate()
+            let yesterday = getYesterdayDate()
+            let isToday = false;
+            let isYesterday = false;
+            for (let i = 0; i < res.length; i++) {
+                const element = res[i];
+                if(element == today){
+                    isToday = true
+                }
+                if(element == yesterday){
+                    isYesterday = true
+                }
+            }
+            if (!isToday){
+                signType.value = 1;
+            }else if(isToday && !isYesterday){
+                signType.value = 2;
+            }else {
+                signType.value = 0;
+            }
         }else{
             checked.value = []
+            signType.value = 0
         }
     })
 }

@@ -3,9 +3,9 @@
  * @Date: 2025-08-02 10:15:27
  * @LastEditTime: 2025-08-20 22:25:38
  * @LastEditors: JiangYK
- * @Description: 
+ * @Description:
  * @FilePath: \ai-healthn-vue\src\components\dashboard\trends.vue
- * 
+ *
 -->
 <template>
     <div>
@@ -21,13 +21,13 @@
                     <div class="flex" style="width: 100%; font-size: 14px; flex-wrap: wrap;">
                         <div v-for="(item, i) in computedTrends" :key="i" style="padding: 5px; box-sizing: border-box; width: 50%;;">
                             <div class="flex flex-direction justify-around" style="height: 108px; border-radius: 15px; border: 1px solid #555; padding: 15px 20px; box-sizing: border-box;">
-                        
+
                                 <div class="flex align-center justify-center">
                                     <img :src="item.icon" :width="36" alt="">
                                     <div style="font-size: 22px;">{{ item.title }}</div>
                                 </div>
 
-                                <div> 
+                                <div>
                                     <el-progress :percentage="item.percentage" :color="item.color" :stroke-width="8" :show-text="false"  />
                                 </div>
                             </div>
@@ -53,7 +53,7 @@
 
 
         <div v-else style="width: 100%; display: flex; flex-direction: column; ">
-            
+
 
             <div class="flex flex-direction"
                 style="height: 560px; background-color: #111120; border-radius: 15px;  box-sizing: border-box; ">
@@ -62,13 +62,13 @@
                 <div style="padding: 20px;">
                     <div class="flex" style="width: 100%; font-size: 14px;">
                         <div v-for="(item, i) in computedTrends" :key="i" class="flex-sub flex flex-direction justify-between" style="height: 88px; border-radius: 15px; border: 1px solid #555; padding: 15px; box-sizing: border-box;">
-                    
+
                             <div class="flex align-center justify-center text-white">
                                 <img :src="item.icon" :width="32" alt="">
                                 <div style="font-size: 16px;">{{ item.title }}</div>
                             </div>
 
-                            <div> 
+                            <div>
                                 <el-progress :percentage="item.percentage" :color="item.color" :stroke-width="8" :show-text="false"  />
                             </div>
                         </div>
@@ -186,7 +186,7 @@ const baseTrends = [
         icon: img06,
         color: '#00C7BE',
         key: 'sixLife'
-    }, 
+    },
 ]
 
 // 计算趋势数据
@@ -200,7 +200,7 @@ const computedTrends = computed(() => {
 
     return baseTrends.map(trend => {
         let percentage = 0
-        
+
         switch (trend.key) {
             case 'physical':
                 // 基于身高体重、体温、血压、心率等计算身体状态
@@ -231,7 +231,7 @@ const computedTrends = computed(() => {
                 percentage = calculateSixLifeHealth()
                 break
         }
-        
+
         return {
             ...trend,
             percentage: Math.min(100, Math.max(0, percentage))
@@ -242,11 +242,11 @@ const computedTrends = computed(() => {
 // 计算身体健康指数
 const calculatePhysicalHealth = () => {
     if (!healthRecords.value || healthRecords.value.length === 0) return 0
-    
+
     const latest = healthRecords.value[0] // 最新记录
     let score = 0
     let count = 0
-    
+
     // BMI计算
     if (latest.heightCm && latest.weightKg) {
         const heightM = latest.heightCm / 100
@@ -260,7 +260,7 @@ const calculatePhysicalHealth = () => {
         }
         count++
     }
-    
+
     // 体温
     if (latest.bodyTempC) {
         if (latest.bodyTempC >= 36.0 && latest.bodyTempC <= 37.5) {
@@ -272,7 +272,7 @@ const calculatePhysicalHealth = () => {
         }
         count++
     }
-    
+
     // 血压
     if (latest.bpSystolic && latest.bpDiastolic) {
         if (latest.bpSystolic < 140 && latest.bpDiastolic < 90) {
@@ -284,7 +284,7 @@ const calculatePhysicalHealth = () => {
         }
         count++
     }
-    
+
     // 心率
     if (latest.heartRateBpm) {
         if (latest.heartRateBpm >= 60 && latest.heartRateBpm <= 100) {
@@ -296,17 +296,17 @@ const calculatePhysicalHealth = () => {
         }
         count++
     }
-    
+
     return count > 0 ? Math.round(score / count) : 0
 }
 
 // 计算肠胃健康指数
 const calculateDigestiveHealth = () => {
     if (!healthRecords.value || healthRecords.value.length === 0) return 0
-    
+
     const latest = healthRecords.value[0]
     if (!latest.giStatus) return 0
-    
+
     const status = latest.giStatus.toLowerCase()
     if (status.includes('良好') || status.includes('正常') || status.includes('good')) {
         return 90
@@ -315,17 +315,17 @@ const calculateDigestiveHealth = () => {
     } else if (status.includes('差') || status.includes('不好') || status.includes('poor')) {
         return 30
     }
-    
+
     return 50
 }
 
 // 计算呼吸健康指数
 const calculateRespiratoryHealth = () => {
     if (!healthRecords.value || healthRecords.value.length === 0) return 0
-    
+
     const latest = healthRecords.value[0]
     if (!latest.respirationStatus) return 0
-    
+
     const status = latest.respirationStatus.toLowerCase()
     if (status.includes('良好') || status.includes('正常') || status.includes('good')) {
         return 90
@@ -334,17 +334,17 @@ const calculateRespiratoryHealth = () => {
     } else if (status.includes('差') || status.includes('不好') || status.includes('poor')) {
         return 30
     }
-    
+
     return 50
 }
 
 // 计算心理健康指数
 const calculateMentalHealth = () => {
     if (!healthRecords.value || healthRecords.value.length === 0) return 0
-    
+
     const latest = healthRecords.value[0]
     if (!latest.mentalHealth) return 0
-    
+
     const status = latest.mentalHealth.toLowerCase()
     if (status.includes('良好') || status.includes('正常') || status.includes('good')) {
         return 90
@@ -353,17 +353,17 @@ const calculateMentalHealth = () => {
     } else if (status.includes('差') || status.includes('不好') || status.includes('poor')) {
         return 30
     }
-    
+
     return 50
 }
 
 // 计算睡眠健康指数
 const calculateSleepHealth = () => {
     if (!healthRecords.value || healthRecords.value.length === 0) return 0
-    
+
     const latest = healthRecords.value[0]
     if (!latest.sleepMinutes) return 0
-    
+
     const sleepHours = latest.sleepMinutes / 60
     if (sleepHours >= 7 && sleepHours <= 9) {
         return 90
@@ -379,10 +379,10 @@ const calculateSleepHealth = () => {
 // 计算皮肤健康指数
 const calculateSkinHealth = () => {
     if (!healthRecords.value || healthRecords.value.length === 0) return 0
-    
+
     const latest = healthRecords.value[0]
     if (!latest.skinStatus) return 0
-    
+
     const status = latest.skinStatus.toLowerCase()
     if (status.includes('良好') || status.includes('正常') || status.includes('good')) {
         return 90
@@ -391,17 +391,17 @@ const calculateSkinHealth = () => {
     } else if (status.includes('差') || status.includes('不好') || status.includes('poor')) {
         return 30
     }
-    
+
     return 50
 }
 
 // 计算性生活健康指数
 const calculateSixLifeHealth = () => {
     if (!healthRecords.value || healthRecords.value.length === 0) return 0
-    
+
     const latest = healthRecords.value[0]
     if (!latest.sexActivityDesc) return 0
-    
+
     const status = latest.sexActivityDesc.toLowerCase()
     if (status.includes('良好') || status.includes('正常') || status.includes('good')) {
         return 90
@@ -410,7 +410,7 @@ const calculateSixLifeHealth = () => {
     } else if (status.includes('差') || status.includes('不好') || status.includes('poor')) {
         return 30
     }
-    
+
     return 50
 }
 
@@ -419,12 +419,12 @@ const healthSummary = computed(() => {
     if (!healthRecords.value || healthRecords.value.length === 0) {
         return t('暂无健康数据，请先添加健康记录。')
     }
-    
+
     const trends = computedTrends.value
     const goodCount = trends.filter(t => t.percentage >= 70).length
     const moderateCount = trends.filter(t => t.percentage >= 40 && t.percentage < 70).length
     const poorCount = trends.filter(t => t.percentage < 40).length
-    
+
     if (goodCount >= 5) {
         return t('本时间段用户整体健康状况良好，各项指标表现优异。')
     } else if (goodCount >= 3 && moderateCount >= 2) {
@@ -448,11 +448,11 @@ const fetchHealthRecords = async () => {
     try {
         loading.value = true
         // 使用当前登录用户的ID查询健康记录
-        const result = await getHealthRecords({ 
-            patientId: String(userStore.userId), 
-            userId: String(userStore.userId) 
-        }, { pageNum: 1, pageSize: 10 })
-        
+        const result = await getHealthRecords({
+            patientId: String(userStore.userId),
+            userId: String(userStore.userId)
+        }, { pageNum: 1, pageSize: 10,orderByColumn: 'createTime', isAsc: "desc" })
+
         if (result && result.rows) {
             healthRecords.value = result.rows
         } else {
@@ -573,7 +573,7 @@ const chartOption = computed(() => {
                         color: '#0D7553',
                         width: 2
                     },
-                }, 
+                },
             ],
         }
     }
@@ -587,7 +587,7 @@ const chartOption = computed(() => {
 
     // 取最近7条记录
     const recentRecords = sortedRecords.slice(0, 7).reverse()
-    
+
     // 生成时间标签
     const timeLabels = recentRecords.map(record => {
         const time = record.createTime || record.recordTime || ''
@@ -602,7 +602,7 @@ const chartOption = computed(() => {
     const overallData = recentRecords.map(record => {
         let score = 0
         let count = 0
-        
+
         // 计算综合健康分数
         if (record.heightCm && record.weightKg) {
             const heightM = record.heightCm / 100
@@ -612,14 +612,14 @@ const chartOption = computed(() => {
             else score += 5
             count++
         }
-        
+
         if (record.bodyTempC) {
             if (record.bodyTempC >= 36.0 && record.bodyTempC <= 37.5) score += 25
             else if (record.bodyTempC >= 35.5 && record.bodyTempC <= 38.0) score += 15
             else score += 5
             count++
         }
-        
+
         if (record.sleepMinutes) {
             const sleepHours = record.sleepMinutes / 60
             if (sleepHours >= 7 && sleepHours <= 9) score += 25
@@ -627,7 +627,7 @@ const chartOption = computed(() => {
             else score += 5
             count++
         }
-        
+
         return count > 0 ? Math.round(score / count) : 0
     })
 
@@ -643,7 +643,7 @@ const chartOption = computed(() => {
     const physicalData = recentRecords.map(record => {
         let score = 0
         let count = 0
-        
+
         if (record.heightCm && record.weightKg) {
             const heightM = record.heightCm / 100
             const bmi = record.weightKg / (heightM * heightM)
@@ -652,28 +652,28 @@ const chartOption = computed(() => {
             else score += 5
             count++
         }
-        
+
         if (record.bodyTempC) {
             if (record.bodyTempC >= 36.0 && record.bodyTempC <= 37.5) score += 25
             else if (record.bodyTempC >= 35.5 && record.bodyTempC <= 38.0) score += 15
             else score += 5
             count++
         }
-        
+
         if (record.bpSystolic && record.bpDiastolic) {
             if (record.bpSystolic < 140 && record.bpDiastolic < 90) score += 25
             else if (record.bpSystolic < 160 && record.bpDiastolic < 100) score += 15
             else score += 5
             count++
         }
-        
+
         if (record.heartRateBpm) {
             if (record.heartRateBpm >= 60 && record.heartRateBpm <= 100) score += 25
             else if (record.heartRateBpm >= 50 && record.heartRateBpm <= 110) score += 15
             else score += 5
             count++
         }
-        
+
         return count > 0 ? Math.round(score / count) : 0
     })
 
@@ -743,14 +743,14 @@ const chartOption = computed(() => {
                     color: '#0D7553',
                     width: 2
                 },
-            }, 
+            },
         ],
     }
 })
 
 onMounted(()=> {
     const echart = echarts.init(echartRef.value)
-    
+
     // 监听图表数据变化，更新图表
     watch(chartOption, (newOption) => {
         echart.setOption(newOption, true)
