@@ -148,7 +148,7 @@
 			paymentMethod: "et dolore"
 		}).then(async (ress) => {
 			console.log(ress);
-			if(selectVip.value.price>0){
+			if(ress.feeAmount>0){
 				const loadingInstance = ElLoading.service({
 					lock: true,
 					text: t('支付中'),
@@ -156,7 +156,7 @@
 				})
 				const wallet = {
 					...payInfo.value,
-					amount: selectVip.value.price,
+					amount: ress.feeAmount,
 				}
 				const res = await sendTransaction(wallet);
 				console.log(res);
