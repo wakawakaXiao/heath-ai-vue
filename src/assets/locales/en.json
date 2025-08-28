@@ -358,6 +358,7 @@
     "nft铸造将在Health N 用于我们官方获得一些权益并为您带来更多价值": "NFT casting will be used by Health N for official benefits and bring you more value",
 	"拥有NFT": "Own NFT",
     "个": "a",
+    "人": "people",
     "NFT名称": "NFT Name",
     "NFT描述(30字以内)": "NFT Description (30 characters or less)",
     "请上传NFT图片": "Please upload NFT image",
@@ -454,6 +455,15 @@
 	"全部":"All",
 	"系统":"System",
 	"购买":"Buy",
-	"提醒":"Reminder"
-	
+	"提醒":"Reminder",
+    "邀请人数": "Invite number",
+    "已邀请人数": "Invited number",
+    "去邀请": "Invite",
+    "持币数量": "Holding amount",
+    "去买币": "Buy Coin",
+    "开膛手小章章": "Open the lock",
+    "已激活": "Activated",
+    "序号": "No.",
+    "用户": "User",
+    "状态": "Status"
 }
