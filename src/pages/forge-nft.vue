@@ -198,22 +198,26 @@
 
                     <div class="upload-view"
                          @click="uploadImageClick"
-                         style="width: 354px;height: 243px;background: #5D95FF;border-radius: 10px; display: flex; flex-direction: column; align-items: center; overflow: clip;">
+                         style="margin-top: 10px;background: #5D95FF;border-radius: 10px; display: flex; flex-direction: column; align-items: center; overflow: clip;">
+
                         <input type="file" id="file" ref="inputFileRef" style="display: none;" accept="image/*"
                                @change="handleImageChange">
-                        <div v-if="!nftImageUrl || nftImageUrl==''" style="width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; flex-direction: row;">
-                            <div style="display: flex; align-items: center;margin-right: 20px;">
-                                <el-icon :size="68">
-                                    <Picture />
-                                </el-icon>
+
+                        <el-card v-if="!nftImageUrl || nftImageUrl==''">
+                            <div style="width: 300px;height: 220px; display: flex; justify-content: center; align-items: center; flex-direction: row; color: #fff;">
+                                <div style="display: flex; align-items: center;margin-right: 20px;">
+                                    <el-icon :size="68">
+                                        <Picture />
+                                    </el-icon>
+                                </div>
+                                <div>
+                                    <div style="font-size: 22px;">{{t('上传图片')}}</div>
+                                    <div style="font-size: 16px; color: #eee;">{{t('图片可被压缩' +
+                                        '')}}</div>
+                                </div>
                             </div>
-                            <div>
-                                <div style="font-size: 22px;">{{t('上传图片')}}</div>
-                                <div style="font-size: 16px; color: #eee;">{{t('图片可被压缩' +
-                                    '')}}</div>
-                            </div>
-                        </div>
-                        <div v-else style="width: 100%;height: 100%;position: relative;">
+                        </el-card>
+                        <div v-else style="width: 300px;height: 220px; position: relative;">
                             <img :src="nftImageUrl" width="100%" height="100%">
                             <el-button type="danger" :icon="Close" circle style="position: absolute;top: 10px;right: 10px;" @click.stop="removeImage"></el-button>
                         </div>
