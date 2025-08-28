@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-26 13:31:34
- * @LastEditTime: 2025-08-26 21:42:07
+ * @LastEditTime: 2025-08-28 02:05:47
  * @LastEditors: JiangYK
  * @Description: 
  * @FilePath: \ai-healthn-vue\src\App.vue
@@ -104,7 +104,15 @@ onMounted(() => {
 
 
     // 打开引导页
-    // SplashModalRef.value.show()
+    SplashModalRef.value.show()
+
+
+    setTimeout(() => {
+        const bg3 = document.querySelector('.bg3')
+        bg3?.addEventListener('click', ()=> {
+            shortcuts.value = false
+        }) 
+    }, 1000);
 });
 
 
@@ -131,7 +139,7 @@ const handleScroll=(e)=>{
                     <Navbar ref="NavbarRef" />
                 </div>
 
-                <div id="main" class="main" @click.stop="shortcuts = false" @scroll="handleScroll">
+                <div id="main" class="main" @scroll="handleScroll">
                     <router-view />
 
                     <!-- 悬浮框 -->
@@ -139,15 +147,17 @@ const handleScroll=(e)=>{
                         <div class="shortcuts-item" @click="router.push('/ai')">
                             <img
                                 src="@/assets/images/shortcuts001.png"
-                                :width="32"
+                                width="100%"
                                 alt=""
+                                style="margin-left: -14px;"
                             />
                         </div>
 
                         <div class="shortcuts-item" @click.stop="shortcuts = true">
                             <img
                                 src="@/assets/images/shortcuts002.png"
-                                :width="32"
+                                :width="64"
+                                :height="64"
                                 alt=""
                             />
                         </div>
@@ -231,13 +241,13 @@ const handleScroll=(e)=>{
 }
 
 .shortcuts-item {
-    width: 50px;
-    height: 50px;
-    border-radius: 100%;
-    background-image: linear-gradient(#2e59ed, #1d255b);
+    width: 86px;
+    height: 86px;
+    /* border-radius: 100%; */
+    /* background-image: linear-gradient(#2e59ed, #1d255b); */
     display: flex;
-    align-items: center;
-    justify-content: center;
+    /* align-items: center; */
+    /* justify-content: center; */
     margin-bottom: 15px;
     cursor: pointer;
 }

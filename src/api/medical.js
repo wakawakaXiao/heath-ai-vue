@@ -9,7 +9,7 @@ const MEDICAL_BASE_URL = '/medical';
 
 /**
  * 录入身体健康数据
- * 
+ *
  * @param {Object} measurementDto - 健康测量数据 (HealthMeasurementDto)
  * @param {string} measurementDto.patientId - 患者ID
  * @param {string} measurementDto.userId - 记录人ID
@@ -36,7 +36,7 @@ export function createHealthRecord(measurementDto) {
 
 /**
  * 分页查询健康记录
- * 
+ *
  * @param {Object} queryDto - 查询条件参数 (HealthMeasurementQueryDto)
  * @param {string} queryDto.patientId - 患者ID
  * @param {string} queryDto.userId - 记录人ID
@@ -52,19 +52,19 @@ export function getHealthRecords(queryDto = {}, pageQuery = {}) {
 		pageSize: 10,
 		...pageQuery
 	};
-	
+
 	// 将分页参数作为查询参数传递
 	const params = {
 		pageNum: defaultPageQuery.pageNum,
 		pageSize: defaultPageQuery.pageSize
 	};
-	
+
 	return post(`${MEDICAL_BASE_URL}/health/measurements`, queryDto, { params });
 }
 
 /**
  * 根据用户ID查询患者档案
- * 
+ *
  * @param {number} userId - 用户ID
  * @returns {Promise<Object>} 患者档案信息 (PatientProfileDto)
  */
@@ -74,7 +74,7 @@ export function getPatientProfile(userId) {
 
 /**
  * 更新患者档案
- * 
+ *
  * @param {Object} patientProfileDto - 患者档案数据 (PatientProfileDto)
  * @param {number} patientProfileDto.id - 患者档案ID (必填)
  * @param {number} patientProfileDto.userId - 用户ID (必填)
@@ -100,4 +100,8 @@ export function getPatientProfile(userId) {
  */
 export function updatePatientProfile(patientProfileDto) {
 	return post(`${MEDICAL_BASE_URL}/patient/profile`, patientProfileDto);
+}
+
+export function getUserMeasurementsDates(userId){
+    return get(`${MEDICAL_BASE_URL}/health/measurements/dates`,{userId})
 }

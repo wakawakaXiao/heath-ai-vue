@@ -26,7 +26,7 @@ const active = ref(0)
 const sections = ref<any>([])
 const newMaps = ref<any>({})
 const selectNews = ref<any>([])
-
+const newList = ref<any>([])
 const contentInfo = ref<any>({
     title: '',
     content: ''
@@ -53,8 +53,9 @@ const getContentData = (sectionId) => {
         sectionId: sectionId
     }).then(res => {
         if (res.rows.length > 0) {
-            buildData(res.rows)
-            selectNews.value = newMaps.value[sections.value[0]]
+            //buildData(res.rows)
+            //selectNews.value = newMaps.value[sections.value[0]]
+            newList.value = res.rows
         }
     })
 }
@@ -86,44 +87,6 @@ onMounted(() => {
 
 
 <template>
-    <!-- <div v-if="isMobile" class="flex flex-direction justify-between text-white"
-        style="height: 100%; padding: 60px 0; box-sizing: border-box;">
-
-        <div class="flex flex-direction align-center" style="font-size: 72px; font-weight: bold;">
-            <div class="flex">
-                <div>新闻</div>
-                <div style="color: rgba(40, 86, 250, 1);">资讯</div>
-            </div>
-
-            <div style="color: rgba(152, 154, 169, 1); font-size: 32px; font-weight: normal; line-height: 64px;">
-                NEWS AND INFORMATION
-            </div>
-        </div>
-
-        <div style="flex: 1; display: flex; justify-content: center; align-items: center;">
-
-            <div style="width: 1200px; display: flex; flex-direction: column;">
-                <el-row :gutter="20">
-                    <el-col v-for="(item, i) in list" :key="i" :span="6" @click="onNewsItem(i)">
-                        <div :class="['news-item', active == i ? 'news-item--active' : '']" style="width: 280px; height: 108px; padding: 0; border-radius: 50px;">
-                            <div style="font-size: 42px; text-align: center; width: 100%;">{{ item.title }}</div>
-                        </div>
-                    </el-col>
-                </el-row>
-
-                <div style="flex: 1; margin-top: 60px;">
-                    <div style="font-size: 48px; margin-bottom: 30px;">新闻标题1</div>
-
-                    <div style="font-size: 32px; line-height: 64px; color: rgba(152, 154, 169, 1); margin-bottom: 60px; text-align: justify;">
-                        这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容这是内容
-                    </div>
-
-                    <img :src="news01" :width="1200" :height="600" alt="">
-                </div>
-            </div>
-        </div>
-    </div> -->
-
 
     <div v-if="isMobile" class="flex flex-direction justify-between text-white"
          style="height: 100%; padding: 60px 0; box-sizing: border-box;">
@@ -139,9 +102,23 @@ onMounted(() => {
             </div>
         </div>
 
-        <div style="flex: 1; display: flex; justify-content: center; align-items: center;">
+        <div style="flex: 1; display: flex; justify-content: center; align-items: center; width: 90%; margin: 0 auto;">
 
-            <div style="width: 90%; display: flex; flex-direction: column;">
+            <el-row :gutter="20">
+                <el-col v-for="(item,index) in newList" :key="index" :span="12" class="news-item" style="margin-bottom: 20px;">
+                    <div style="width: 100%; height: 320px; background-color: #111930; display: flex; flex-direction: column;">
+                        <img :src="item.imageUrl || news01" style="width: 100%; height: 180px;"  alt="">
+
+                        <div style="padding: 20px 15px; flex: 1;">
+                            <div style="font-size: 20px; margin-bottom: 15px; text-overflow: ellipsis; width: 12em; overflow: hidden; white-space: nowrap;">{{ item.title }}</div>
+                            <div style="font-size: 16px; color: #999;">{{item.createTime || '2025/08/08  12:34'}}</div>
+                        </div>
+                    </div>
+                </el-col>
+            </el-row>
+
+
+            <!-- <div style="width: 90%; display: flex; flex-direction: column;">
 
                 <div style="flex: 1;">
                     <el-row :gutter="30" style="margin-bottom: 30px;">
@@ -165,7 +142,7 @@ onMounted(() => {
 
                     <img :src="news.imageUrl || news01" width="100%" alt="">
                 </div>
-            </div>
+            </div> -->
         </div>
     </div>
 
@@ -183,10 +160,24 @@ onMounted(() => {
             </div>
         </div>
 
-        <div style="flex: 1; display: flex; justify-content: center; align-items: center;">
 
 
-            <div style="width: 1200px; display: flex;">
+        <div style="flex: 1; width: 1200px; margin: 0 auto; padding-top: 80px;">
+            <el-row :gutter="20">
+                <el-col v-for="(item,index) in newList" :key="index" :span="6" class="news-item" style="margin-bottom: 20px;">
+                    <div style="width: 100%; height: 300px; background-color: #111930; display: flex; flex-direction: column;">
+                        <img :src="item.imageUrl || news01" style="width: 100%; height: 180px;"  alt="">
+                        <div style="padding: 20px 15px; flex: 1;">
+                            <div style="font-size: 20px; margin-bottom: 15px; text-overflow: ellipsis; width: 12em; overflow: hidden; white-space: nowrap;">
+                                {{ item.title }}</div>
+                            <div style="font-size: 16px; color: #999;">{{item.createTime || '2025/08/08  12:34'}}</div>
+                        </div>
+                    </div>
+                </el-col>
+            </el-row>
+
+
+            <!-- <div style="width: 1200px; display: flex;">
 
                 <div style="flex: 1;">
                     <div class="news-list">
@@ -212,7 +203,7 @@ onMounted(() => {
 
                     <img :src="item.imageUrl || news01" :width="630" :height="417" alt="">
                 </div>
-            </div>
+            </div> -->
         </div>
     </div>
 </template>
@@ -220,7 +211,15 @@ onMounted(() => {
 
 <style lang="css" scoped>
 
-.news-item {
+
+.news-item:hover {
+    margin-top: -40px;
+    transition: 0.4s;
+    cursor: pointer;
+}
+
+
+/* .news-item {
     width: 508px;
     height: 80px;
     border-radius: 15px;
@@ -238,6 +237,6 @@ onMounted(() => {
 .news-item--active {
     background-image: linear-gradient(180deg, #2856fa 0%, #173294 100%);
     box-shadow: 0rem 0.25rem 0.7rem rgba(77, 116, 255, 0.8) inset;
-}
+} */
 
 </style>

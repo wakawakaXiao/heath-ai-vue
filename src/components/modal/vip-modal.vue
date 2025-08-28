@@ -104,7 +104,7 @@
 	} from '@/utils/solanaService';
 	import { ElMessage, ElLoading } from "element-plus";
 	import { openWalletPay } from '@/utils/reown.js'
-	import { getMembershipPackages, purchaseMembership } from "@/api/user";
+	import { getMembershipPackages, purchaseMembership, getSystemConfigs} from "@/api/user";
 	import { useUserStore } from "@/store/user";
 	import { useI18nStore } from "@/store/i18n";
 	import { useI18n } from "vue-i18n";
@@ -148,27 +148,28 @@
 			paymentMethod: "et dolore"
 		}).then(async (ress) => {
 			console.log(ress);
-			const loadingInstance = ElLoading.service({
-				lock: true,
-				text: t('支付中'),
-				background: 'rgba(0, 0, 0, 0.7)',
-			})
-			const wallet = {
-				mint: '4fW6pwYN7KY5qst6JNjTfepo5tQMMx74S8HDemhFrmbJ',
-				to: 'J5mJAiDSfm5CoHbY5a6TpFQ1LxRHmDShQuzzh8iit8VQ',
-				amount: selectVip.value.price,
+			if(ress.feeAmount>0){
+				const loadingInstance = ElLoading.service({
+					lock: true,
+					text: t('支付中'),
+					background: 'rgba(0, 0, 0, 0.7)',
+				})
+				const wallet = {
+					...payInfo.value,
+					amount: ress.feeAmount,
+				}
+				const res = await sendTransaction(wallet);
+				console.log(res);
+				if (res.success) {
+					ElMessage.success(t('支付成功'))
+				} else {
+					ElMessage.error(t('支付失败！'))
+				}
+				nextTick(() => {
+					// Loading should be closed asynchronously
+					loadingInstance.close()
+				})
 			}
-			const res = await sendTransaction(wallet);
-			console.log(res);
-			if (res.success) {
-				ElMessage.success(t('支付成功'))
-			} else {
-				ElMessage.error(t('支付失败！'))
-			}
-			nextTick(() => {
-				// Loading should be closed asynchronously
-				loadingInstance.close()
-			})
 			hide();
 			// QrModalRef.value.show()
 		})
@@ -195,7 +196,18 @@
 				selectVip.value = datas[0]
 			}
 		})
+		getSystemConfigs(['ai.blockchain.spl.mint','ai.blockchain.operation.public.key']).then(res => {
+			if(res){
+				payInfo.value.mint=res['ai.blockchain.spl.mint']
+				payInfo.value.to=res['ai.blockchain.operation.public.key']
+			}
+		})
 	}
+	
+	const payInfo = ref<any>({
+		mint: '',
+		to: '',
+	})
 	const selectVip = ref<any>({})
 	const selectPackage = (item : any) => {
 		selectVip.value = item

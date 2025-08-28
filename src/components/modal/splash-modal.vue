@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-08-02 18:17:02
- * @LastEditTime: 2025-08-22 00:18:41
+ * @LastEditTime: 2025-08-28 01:43:16
  * @LastEditors: JiangYK
  * @Description: 
  * @FilePath: \ai-healthn-vue\src\components\modal\splash-modal.vue
@@ -11,9 +11,48 @@
     <section>
 
         <!-- 弹窗1 -->
-        <div :class="['cu-modal', visible[0] ? 'show' : '']" style="width: 100%; margin: 0 auto;">
-            <div class="cu-dialog content">
-                <div style="padding-left: 10px;">
+        <div :class="['cu-modal', visible[0] ? 'show' : '']" style="width: 100%; margin: 0 auto; z-index: 99999;">
+            <div class="cu-dialog splash1">
+                <div style="padding: 60px; box-sizing: border-box; text-align: left;">
+
+                    <div style="margin: 40px 0; display: flex; justify-content: flex-start;">
+                        <img src="@/assets/images/splash/img006.png" alt="">
+                    </div>
+
+
+                    <div style="height: 80px; width: 360px; padding: 0 20px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between;">
+                        <img src="@/assets/images/splash/img007.png" :width="54" alt="">
+
+                        <div style="flex: 1; padding-left: 5px;">
+                            <div style="font-size: 22px; font-weight: bold;">Health N NFT</div>
+                        </div>
+                        
+
+                        <img src="@/assets/images/splash/img008.png" :width="32" alt="">
+                    </div>
+
+
+                    <div style="height: 80px; width: 360px; padding: 0 20px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between;">
+                        <img src="@/assets/images/splash/img009.png" :width="54" alt="">
+
+                        <div style="flex: 1;">
+                            <div style="font-size: 22px; font-weight: bold;">健康奖励包</div>
+                        </div>
+
+                        <img src="@/assets/images/splash/img008.png" :width="32" alt="">
+                    </div>
+
+
+                    <div style="display: flex; margin-top: 30px;">
+                        <el-button
+                            style="width: 360px; height: 42px; background: linear-gradient(141deg, #2E6AFF 0%, #113BFD 100%); border-radius: 25px; color: #FFFFFF; border: none;"
+                            @click="nextStep(1)">立即领取</el-button>
+                    </div>
+                </div>
+
+
+
+                <!-- <div style="padding-left: 10px;">
                     <div style="margin-top: 50px; display: flex; justify-content: flex-start;">
                         <img src="@/assets/images/splash/img005.png" alt="">
                     </div>
@@ -39,7 +78,7 @@
                         </el-col>
                     </el-row>
 
-                    <!-- 进度条 -->
+    
                     <div class="progress" style="margin-top: 50px;">
                         <div class="progress-bar" style="margin-right: 10px;">
                             <div class="progress-inner-bar" :style="{ width: currentPercent + '%' }">
@@ -58,34 +97,36 @@
                             style="flex: 1; height: 42px; background: linear-gradient( 141deg, #2E6AFF 0%, #113BFD 100%); border-radius: 25px; color: #FFFFFF; border: none;"
                             @click="nextStep(1)">立即领取</el-button>
                     </div>
-                </div>
+                </div> -->
             </div>
         </div>
 
 
         <!-- 弹窗2 -->
-        <div :class="['cu-modal', visible[1] ? 'show' : '']" style="width: 100%; margin: 0 auto;">
-            <div class="cu-dialog content">
+        <div :class="['cu-modal', visible[1] ? 'show' : '']" style="width: 100%; margin: 0 auto; z-index: 99999;">
+            <div class="cu-dialog splash2">
                 <div style="padding-left: 10px;">
-                    <div style="margin-top: 50px; display: flex; justify-content: flex-start;">
+                    <div style="margin-top: 30px; display: flex; justify-content: flex-start;">
                         <img src="@/assets/images/splash/img001.png" alt="">
                     </div>
 
-                    <el-row :gutter="20" style="margin-top: 30px;">
-                        <el-col v-for="(item, i) in rewardList" :key="i" :span="8">
+                    <el-row :gutter="20" style="margin-top: 10px;">
+                        <el-col v-for="(item, i) in rewardList" :key="i" :span="24">
                             <div class="reward-item">
                                 <div class="reward-item-content">
-                                    <img v-if="i == 0" src="@/assets/images/splash/img002.png" :width="72" alt="">
-                                    <img v-else-if="i == 1" src="@/assets/images/splash/img003.png" :width="72" alt="">
-                                    <img v-else src="@/assets/images/splash/img004.png" :width="72" alt="">
+                                    <img v-if="i == 0" src="@/assets/images/splash/img002.png" :width="65" alt="">
+                                    <img v-else-if="i == 1" src="@/assets/images/splash/img003.png" :width="65" alt="">
+                                    <img v-else src="@/assets/images/nav001.png" :width="65" alt="">
 
-                                    <div style="font-size: 16px;">
-                                        {{ item.label }}
+                                    <div style="width: 130px; text-align: left; padding-left: 10px;">
+                                        <div style="font-size: 14px; color: #324A7C;">{{ item.label }}</div>
+                                        <div style="font-size: 18px; font-weight: bold;">
+                                            {{ item.subText }}
+                                        </div>
                                     </div>
-
-                                    <div style="font-size: 18px; font-weight: bold;">
-                                        <span style="color: #1542FD;">{{ item.value }}</span>
-                                        {{ item.subText }}
+                                        
+                                    <div style="flex: 1; font-size: 11px; color: #324A7C; text-align: left; line-height: 18px;">
+                                        <div v-for="(cld, idx) in item.children">{{ idx + 1 }}. {{ cld }}</div>
                                     </div>
                                 </div>
                             </div>
@@ -93,7 +134,7 @@
                     </el-row>
 
                     <!-- 进度条 -->
-                    <div class="progress" style="margin-top: 50px;">
+                    <div class="progress" style="margin-top: 40px;">
                         <div class="progress-bar" style="margin-right: 10px;">
                             <div class="progress-inner-bar" :style="{ width: currentPercent + '%' }">
 
@@ -110,38 +151,42 @@
                         <div style="font-size: 16px;font-weight: bold; color: #424242;">即将获得大礼包</div>
                     </div>
 
-                    <div style="display: flex; margin-top: 40px;">
-                        <el-button
-                            style="width: 162px; height: 42px; background-color: #FFF; border-radius: 25px; color: #143FFD; border: none;" @click="prevStep(0)">上一步</el-button>
+                    <div style="display: flex; margin-top: 20px;">
+                        <!-- <el-button
+                            style="width: 162px; height: 42px; background-color: #FFF; border-radius: 25px; color: #143FFD; border: none;" @click="prevStep(0)">上一步</el-button> -->
 
                         <el-button
-                            style="flex: 1; height: 42px; background: linear-gradient( 141deg, #2E6AFF 0%, #113BFD 100%); border-radius: 25px; color: #FFFFFF; border: none;" @click="nextStep(2)">稍后免费领取</el-button>
+                            style="flex: 1; height: 42px; background: linear-gradient( 141deg, #2E6AFF 0%, #113BFD 100%); border-radius: 25px; color: #FFFFFF; border: none;" @click="nextStep(2)">去领取</el-button>
                     </div>
                 </div>
             </div>
         </div>
 
         <!-- 弹窗3 -->
-        <div :class="['cu-modal', visible[2] ? 'show' : '']" style="width: 100%; margin: 0 auto;">
-            <div class="cu-dialog content">
+        <div :class="['cu-modal', visible[2] ? 'show' : '']" style="width: 100%; margin: 0 auto; z-index: 99999;">
+            <div class="cu-dialog splash2">
                 <div style="padding-left: 10px;">
-                    <div style="margin-top: 50px; display: flex; justify-content: flex-start;">
-                        <img src="@/assets/images/splash/img001.png" alt="">
+                    <div style="margin-top: 30px; display: flex; justify-content: flex-start;">
+                        <img src="@/assets/images/splash/img010.png" :height="88" alt="">
                     </div>
 
-                    <el-row :gutter="20" style="margin-top: 30px;">
-                        <el-col v-for="(item, i) in rewardList" :key="i" :span="8">
+                    <el-row :gutter="20" style="margin-top: 10px;">
+                        <el-col v-for="(item, i) in rewardList" :key="i" :span="24">
                             <div class="reward-item">
                                 <div class="reward-item-content">
-                                    <img src="@/assets/images/splash/img002.png" :width="72" alt="">
+                                    <img v-if="i == 0" src="@/assets/images/splash/img002.png" :width="65" alt="">
+                                    <img v-else-if="i == 1" src="@/assets/images/splash/img003.png" :width="65" alt="">
+                                    <img v-else src="@/assets/images/nav001.png" :width="65" alt="">
 
-                                    <div style="font-size: 16px;">
-                                        {{ item.label }}
+                                    <div style="width: 130px; text-align: left; padding-left: 10px;">
+                                        <div style="font-size: 14px; color: #324A7C;">{{ item.label }}</div>
+                                        <div style="font-size: 18px; font-weight: bold;">
+                                            {{ item.subText }}
+                                        </div>
                                     </div>
-
-                                    <div style="font-size: 18px; font-weight: bold;">
-                                        <span style="color: #1542FD;">{{ item.value }}</span>
-                                        {{ item.subText }}
+                                        
+                                    <div style="flex: 1; font-size: 11px; color: #324A7C; text-align: left; line-height: 18px;">
+                                        <div v-for="(cld, idx) in item.children">{{ idx + 1 }}. {{ cld }}</div>
                                     </div>
                                 </div>
                             </div>
@@ -149,7 +194,7 @@
                     </el-row>
 
                     <!-- 进度条 -->
-                    <div class="progress" style="margin-top: 50px;">
+                    <div class="progress" style="margin-top: 40px;">
                         <div class="progress-bar" style="margin-right: 10px;">
                             <div class="progress-inner-bar" :style="{ width: currentPercent + '%' }">
 
@@ -166,13 +211,12 @@
                         <div style="font-size: 16px;font-weight: bold; color: #424242;">即将获得大礼包</div>
                     </div>
 
-                    <div style="display: flex; margin-top: 40px;">
+                    <div style="display: flex; margin-top: 20px;">
                         <el-button
                             style="width: 162px; height: 42px; background-color: #FFF; border-radius: 25px; color: #143FFD; border: none;" @click="prevStep(1)">上一步</el-button>
 
                         <el-button
-                            style="flex: 1; height: 42px; background: linear-gradient( 141deg, #2E6AFF 0%, #113BFD 100%); border-radius: 25px; color: #FFFFFF; border: none;"
-                            @click="finishStep">稍后免费领取</el-button>
+                            style="flex: 1; height: 42px; background: linear-gradient( 141deg, #2E6AFF 0%, #113BFD 100%); border-radius: 25px; color: #FFFFFF; border: none;" @click="nextStep(3)">免费领取</el-button>
                     </div>
                 </div>
             </div>
@@ -191,21 +235,31 @@
 const currentPercent = ref(75)
 const rewardList = ref([
     {
-        icon: '',
         label: '免费获得',
         subText: 'Health N会员',
+        children: [
+            '有效期21天（激活健康存钱罐后自动生效）',
+            '会员可以无限次使用医疗AI大模型',
+            '会员可以获得私人定制每日健康日历和提醒',
+        ]
     }, {
-        icon: '',
-        label: '免费获得',
+        label: '免费铸造',
         subText: 'Health N NET',
+        children: [
+            'NFT与地址绑定',
+            'NFT记录数据会用于DAO身份判断',
+            '健康大使身份绑定',
+        ]
     }, {
-        icon: '',
         label: '免费获得',
-        subText: '奖励',
-        value: '1000美元'
+        subText: '健康存钱罐',
+        children: [
+            '每天健康打卡领取$HAN代币',
+            '21天打卡结束获得XX $HAN',
+            '邀请一个用户加入即可免费获得',
+        ]
     },
 ])
-
 
 // const visible1 = ref(false)
 // const visible2= ref(false)
@@ -224,6 +278,12 @@ const nextStep = (index: number) => {
     nextTick(()=> {
         visible.value[index] = true
     })
+
+    if(index == 3) {
+        localStorage.setItem('splashValue', JSON.stringify({
+            value: false
+        }))
+    }
 }
 
 const prevStep = (index: number) => {
@@ -236,13 +296,12 @@ const prevStep = (index: number) => {
     })
 }
 
-const finishStep = ()=> {
-    hide()
-}
-
 
 const show = () => {
-    visible.value[0] = true
+    const splashStoragee = localStorage.getItem('splashValue')
+    if(!splashStoragee) {
+        visible.value[0] = true
+    }
 }
 
 const hide = () => {
@@ -260,12 +319,31 @@ defineExpose({
 
 
 <style lang="css" scoped>
+
+.splash1 {
+    width: 560px;
+    height: 500px;
+    background-image: url('@/assets/images/splash/bg003.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-color: transparent;
+}
+
+.splash2 {
+    width: 530px;
+    height: 580px;
+    background-image: url('@/assets/images/splash/bg001.png');
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-color: transparent;
+    padding: 30px;
+    box-sizing: border-box;
+}
+
+
 .content {
     width: 560px;
     height: 500px;
-    background-image: url('@/assets/images/splash/bg001.png');
-    background-size: contain;
-    background-repeat: no-repeat;
     background-color: transparent;
     padding: 30px;
     box-sizing: border-box;
@@ -273,18 +351,23 @@ defineExpose({
 
 .reward-item {
     width: 100%;
-    height: 100px;
+    height: 80px;
     background: linear-gradient(180deg, #A6E1FF 0%, #EBF8FF 100%);
     border-radius: 15px;
     border: 1px solid #FFFFFF;
-    position: relative;
     color: #3A3A3A;
+    /* padding: 0 20px; */
+    
+    margin-bottom: 10px;
+    padding: 0 10px;
+    box-sizing: border-box;
 }
 
 .reward-item-content {
-    position: absolute;
-    top: -24px;
+    height: 100%;
     width: 100%;
+    display: flex;
+    align-items: center;
 }
 
 .progress {
@@ -303,10 +386,10 @@ defineExpose({
 
 .progress .progress-inner-bar {
     /* width: 75%; */
-    height: 100%;
+    height: 14px;
     background: linear-gradient(270deg, #2EE3FF 0%, #0D57FF 100%);
     border-radius: 8px;
-    border: 1px solid;
+    /* border: 1px solid; */
     border-image: linear-gradient(270deg, rgba(255, 255, 255, 1), rgba(6, 49, 154, 0)) 1 1;
     position: relative;
 }

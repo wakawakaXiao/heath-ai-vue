@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-26 14:07:16
- * @LastEditTime: 2025-08-27 00:15:17
+ * @LastEditTime: 2025-08-27 22:40:44
  * @LastEditors: JiangYK
  * @Description:
  * @FilePath: \ai-healthn-vue\src\layouts\navbar.vue
@@ -164,11 +164,12 @@
 					</div>
 				</div>
 				<div style="margin-right: 20px;">
-					<el-popover :visible="msgVisible" placement="bottom" :width="300">
+					<img v-if="!notifications.length" :src="Icon02" :width="24" alt="" @click="handleMsg()" style="cursor: pointer;">
+					<el-popover v-else placement="bottom" :width="300">
 						<div class="flex-direction">
 							<div style="padding: 6px 0;" v-for="item in notifications" :key="item.id"
-								@click="handleMsg(item.id)">
-								<div class="truncate-1 pointer">
+								@click="handleMsg()">
+								<div class="truncate-1 pointer msg-item">
 									<span v-text="item.title"></span>/
 									<span v-text="item.content"></span>
 								</div>
@@ -179,7 +180,7 @@
 							</div>
 						</div>
 						<template #reference>
-							<img :src="Icon02" :width="24" alt="" @click="handleOpenMsg" style="cursor: pointer;">
+							<img :src="Icon02" :width="24" alt="" @click="handleMsg()" style="cursor: pointer;">
 						</template>
 					</el-popover>
 					<!-- <img :src="Icon02" :width="24" alt="" @click="showNotificationDialog" style="cursor: pointer;"> -->
@@ -304,12 +305,9 @@
 	}
 	const msgVisible = ref(false)
 	const handleOpenMsg = async () => {
-		if (!userStore.isLoggedIn) {
-			ElMessage.warning(t('请先登录后再查看通知消息'));
-			return;
-		}
+		// if(msgVisible.value) return msgVisible.value = false
 		await fetchNotifications();
-		if (notifications.value.length) msgVisible.value = true;
+		// if (notifications.value.length) msgVisible.value = true;
 	}
 	const handleMsg = (id : string = '') => {
 		if (!userStore.isLoggedIn) {
@@ -353,6 +351,7 @@
 
 	// 当前语言
 	const lang = computed(() => {
+		console.log(global.$i18n.locale);
 		switch (global.$i18n.locale) {
 			case 'zh_CN':
 				return '中文'
@@ -464,7 +463,7 @@
 				path: '/forge-nft',
 			}, {
 				title: '排行榜',
-				path: '/',
+				path: '/rankings',
 			},]
 		}, {
 			title: '仪表盘',
@@ -477,6 +476,7 @@
 	const currentPath = ref()
 	watch(() => router.currentRoute.value, (to) => {
 		if (router.currentRoute.value) {
+			
 			const data = router.currentRoute.value;
 			currentPath.value = router.currentRoute.value.path
 			if (data.path == '/chinese-medicine') active.value = 2;
@@ -486,6 +486,7 @@
 				})
 				if (index != -1) active.value = index;
 			}
+			handleOpenMsg();
 		}
 	}, {
 		immediate: true,
@@ -761,7 +762,7 @@
 			}
 		} catch (error) {
 			console.error('获取通知消息失败:', error);
-			ElMessage.error(t('获取通知消息失败，请稍后重试'));
+			// ElMessage.error(t('获取通知消息失败，请稍后重试'));
 			notifications.value = [];
 		} finally {
 			if (notificationLoading.value) notificationLoading.value = false;
@@ -813,15 +814,19 @@
 		.el-dialog__header {
 			display: none !important;
 		}
-
+		.more-menu{
+			background-color: rgba(7, 13, 50, 0.73);
+			backdrop-filter:  blur(5px);
+		}
+		
 		.more-menu-item {
 			display: flex;
 			flex-direction: row;
 			align-items: center;
 			justify-content: space-between;
-			height: 80px;
+			height: 100px;
 			border: 1px solid #565865;
-			font-size: 30px;
+			font-size: 28px;
 			color: white !important;
 			padding: 0 30px !important;
 
@@ -832,7 +837,7 @@
 
 	::v-deep(.el-menu) {
 		background-color: rgba(7, 13, 50, 0.73);
-
+		backdrop-filter:  blur(5px);
 		span {
 			font-size: 28px !important;
 			color: white;
@@ -840,7 +845,10 @@
 
 		.el-sub-menu__title,
 		.el-menu-item {
-			height: 80px;
+			height: 100px;
+		}
+		.el-menu-item {
+			border: 1px solid #565865;
 		}
 
 		.el-sub-menu__title:hover,
@@ -853,10 +861,6 @@
 			color: white !important;
 		}
 
-		.el-menu-item {
-			height: 80px;
-			border: 1px solid #565865;
-		}
 	}
 
 
@@ -1017,7 +1021,10 @@
 	::v-deep(.el-tooltip__trigger) {
 		outline: none !important;
 	}
-
+	.msg-item:hover{
+		color: #60BEFF;
+		cursor: pointer;
+	}
 	.navs-btn {
 		font-size: 16px;
 		line-height: 20px;

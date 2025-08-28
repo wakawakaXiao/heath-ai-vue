@@ -242,9 +242,9 @@
                                 @update:pages="onMonthlyChange"
                             >
                                 <template #day-content="e">
-                                    <div @click="onDay(e)" style="cursor: pointer;">
+                                    <div @click="onDay(e.day)" style="cursor: pointer;">
                                         <div
-                                            :class="isChecked(e)"
+                                            :class="isChecked(e.day)"
                                             style="text-align: center; font-size: 20px; line-height: 40px;">{{ e.day.label }}</div>
                                     </div>
                                 </template>
@@ -601,10 +601,10 @@
                             <VCalendar isDark transparent expanded borderless title-position="left" :attributes="attrs"
                                 @update:pages="onMonthlyChange"
                             >
-                                <template #day-content="{ day }">
-                                    <div @click="onDay(day)" style="cursor: pointer;">
-                                        <div :class="isChecked(day)"
-                                            style="text-align: center; font-size: 20px; line-height: 40px;">{{ day.label }}</div>
+                                <template #day-content="e">
+                                    <div @click="onDay(e.day)" style="cursor: pointer;">
+                                        <div :class="isChecked(e.day)"
+                                            style="text-align: center; font-size: 20px; line-height: 40px;">{{ e.day.label }}</div>
                                     </div>
                                 </template>
                             </VCalendar>
@@ -739,8 +739,8 @@ import {nextTick, ref} from "vue";
 import { useI18n } from 'vue-i18n'
 import { useUserStore } from "@/store/user";
 import {getAllStrategys, getUserActivityProgress, getUserPendingReward, registerActivity} from "@/api/activity";
-import { getInvitedUsers } from "@/api/user";
-
+import { getInvitedUsers,getSystemConfigs } from "@/api/user";
+import {getUserMeasurementsDates} from "@/api/medical";
 
 const { t } = useI18n()
 const userStore = useUserStore()
@@ -775,14 +775,13 @@ const attrs = ref([
 
 
 // 已打卡日期
-const checked = ref([
-    '2025-08-12', '2025-08-15', '2025-08-17'
-])
+const checked = ref<any>([])
 
 
 const isChecked = (e: any)=> {
     console.log('isCheck:',e)
-    return checked.value.includes(e.day.label) ? 'checked' : ''
+    const id = e.id as any
+    return checked.value.includes(id) ? 'checked' : ''
 }
 
 // 日历-点击日期
@@ -838,7 +837,10 @@ const userPendingReward = ref({
     claimableTokens: [],//可以领取的Token数量列表
     availableActivities: []//可以参与的活动列表
 })
-
+const payInfo = ref<any>({
+	mint: '',
+	to: '',
+})
 onMounted(() => {
     loadData()
 })
@@ -864,7 +866,25 @@ const loadData = () => {
     }).catch(err=>{
         console.log(err)
     })
+	// 获取支付钱包信息
+	getSystemConfigs(['ai.blockchain.usdt.mint','ai.blockchain.operation.public.key']).then(res => {
+		if(res){
+			payInfo.value.mint=res['ai.blockchain.usdt.mint']
+			payInfo.value.to=res['ai.blockchain.operation.public.key']
+		}
+	})
     loadInvitedUsers()
+    loadDates()
+}
+
+const loadDates = () => {
+    getUserMeasurementsDates(userStore.userId).then(res=>{
+        if(res){
+            checked.value = res
+        }else{
+            checked.value = []
+        }
+    })
 }
 
 const getStrategy = (strategyCode) => {
@@ -937,54 +957,36 @@ const doRegister =async (code: any) => {
         if (ress) {
 			console.log(ress);
             ElMessage.success(t('注册成功'))
-			const loadingInstance = ElLoading.service({
-					lock: true,
-					text: t('支付中'),
-					background: 'rgba(0, 0, 0, 0.7)',
+			if(ress.feeAmount>0){
+				const loadingInstance = ElLoading.service({
+						lock: true,
+						text: t('支付中'),
+						background: 'rgba(0, 0, 0, 0.7)',
+					})
+				const wallet = {
+					...payInfo.value,
+					// mint:'5SWf8B895w5C2fDG4KXmEAE2ZZaeU6VYckWJ9BNbarBC',
+					// to: 'J5mJAiDSfm5CoHbY5a6TpFQ1LxRHmDShQuzzh8iit8VQ',
+					amount: ress.feeAmount,
+				}
+				const res = await sendTransaction(wallet);
+				console.log(res);
+				if(res.success){
+					 ElMessage.success(t('支付成功'))
+				}else{
+					 ElMessage.error(t('支付失败！'))
+				}
+				nextTick(() => {
+				  // Loading should be closed asynchronously
+				  loadingInstance.close()
 				})
-			const wallet = {
-				mint:'5SWf8B895w5C2fDG4KXmEAE2ZZaeU6VYckWJ9BNbarBC',
-				to: 'J5mJAiDSfm5CoHbY5a6TpFQ1LxRHmDShQuzzh8iit8VQ',
-				amount: 10,
 			}
-			const res = await sendTransaction(wallet);
-			console.log(res);
-			if(res.success){
-				 ElMessage.success(t('支付成功'))
-			}else{
-				 ElMessage.error(t('支付失败！'))
-			}
-			nextTick(() => {
-			  // Loading should be closed asynchronously
-			  loadingInstance.close()
-			})
             loadData()
         }
     }).catch(async err => {
 		// 现在接口返回错误，临时统一
-		const loadingInstance = ElLoading.service({
-				lock: true,
-				text: t('支付中'),
-				background: 'rgba(0, 0, 0, 0.7)',
-			})
-		const wallet = {
-			mint:'5SWf8B895w5C2fDG4KXmEAE2ZZaeU6VYckWJ9BNbarBC',
-			to: 'J5mJAiDSfm5CoHbY5a6TpFQ1LxRHmDShQuzzh8iit8VQ',
-			amount: 10,
-		}
-		const res = await sendTransaction(wallet);
-		console.log(res);
-		if(res.success){
-			 ElMessage.success(t('支付成功'))
-		}else{
-			 ElMessage.error(t('支付失败！'))
-		}
-		nextTick(() => {
-		  // Loading should be closed asynchronously
-		  loadingInstance.close()
-		})
-        // debugger
-        // ElMessage.error(err.message)
+        debugger
+        ElMessage.error(err.message)
     })
 }
 const HistoryModalRef = ref()
@@ -992,7 +994,8 @@ const openHistoryModal = ()=> {
     HistoryModalRef.value.show()
 }
 const fetchHealthRecords = ()=>{
-
+    debugger
+    loadDates()
 }
 </script>
 
