@@ -606,10 +606,10 @@
                             <VCalendar isDark transparent expanded borderless title-position="left" :attributes="attrs"
                                 @update:pages="onMonthlyChange"
                             >
-                                <template #day-content="{ day }">
-                                    <div @click="onDay(day)" style="cursor: pointer;">
-                                        <div :class="isChecked(day)"
-                                            style="text-align: center; font-size: 20px; line-height: 40px;">{{ day.label }}</div>
+                                <template #day-content="e">
+                                    <div @click="onDay(e.day)" style="cursor: pointer;">
+                                        <div :class="isChecked(e.day)"
+                                            style="text-align: center; font-size: 20px; line-height: 40px;">{{ e.day.label }}</div>
                                     </div>
                                 </template>
                             </VCalendar>
@@ -745,6 +745,7 @@ import { useI18n } from 'vue-i18n'
 import { useUserStore } from "@/store/user";
 import {getAllStrategys, getUserActivityProgress, getUserPendingReward, registerActivity} from "@/api/activity";
 import { getInvitedUsers,getSystemConfigs } from "@/api/user";
+import {getUserMeasurementsDates} from "@/api/medical";
 
 
 const { t } = useI18n()
@@ -780,14 +781,13 @@ const attrs = ref([
 
 
 // 已打卡日期
-const checked = ref([
-    '2025-08-12', '2025-08-15', '2025-08-17'
-])
+const checked = ref([])
 
 
 const isChecked = (e: any)=> {
     console.log('isCheck:',e)
-    return checked.value.includes(e.day.label) ? 'checked' : ''
+    const id = e.id
+    return checked.value.includes(id) ? 'checked' : ''
 }
 
 // 日历-点击日期
@@ -880,6 +880,17 @@ const loadData = () => {
 		}
 	})
     loadInvitedUsers()
+    loadDates()
+}
+
+const loadDates = () => {
+    getUserMeasurementsDates(userStore.userId).then(res=>{
+        if(res){
+            checked.value = res
+        }else{
+            checked.value = []
+        }
+    })
 }
 
 const getStrategy = (strategyCode) => {
@@ -989,7 +1000,7 @@ const openHistoryModal = ()=> {
     HistoryModalRef.value.show()
 }
 const fetchHealthRecords = ()=>{
-
+    loadDates()
 }
 </script>
 
