@@ -312,13 +312,13 @@
 
                     <el-table :data="invitedUsers" :border="false" :max-height="240" size="large"
                         style="width: 100%" show-overflow-tooltip>
-                        <el-table-column type="index" label="序号" width="100px" align="center" />
-                        <el-table-column label="地址" prop="walletAddress" align="center">
+                        <el-table-column type="index" :label="t('序号')" width="100px" align="center" />
+                        <el-table-column :label="t('地址')" prop="walletAddress" align="center">
                             <template #default="scope">
                                 <div>{{ scope.row.walletAddress || '--' }}</div>
                             </template>
                         </el-table-column>
-                        <el-table-column label="状态" prop="isMember" width="140px">
+                        <el-table-column :label="t('状态')" prop="isMember" width="140px">
                             <template #default="scope">
                                 <div>{{ scope.row.isMember ? t('已加入') : t('未加入') }}</div>
                             </template>
@@ -385,26 +385,21 @@
 
                 </div>
             </div>
-
             <!-- content -->
             <div style="width: 1300px; margin: 30px auto;">
-
                 <!-- 守护健康 -->
                 <div class="safe-health">
                     <div class="safe-health-left">
-
                         <div class="flex flex-direction align-center justify-center"
                             style="flex: 1.5; font-size: 20px; ">
                             <div style="color: #FFF; line-height: 60px;">
                                 <span style="font-size: 60px; font-family: JCHEadA;">12</span>
                                 <span>({{ t('天') }})</span>
                             </div>
-
                             <div style="color: #B3A2FF;">
                                 {{ t('已坚持守护您的健康') }}
                             </div>
                         </div>
-
                         <div class="flex flex-direction justify-around" style=" width: 220px;">
                             <div class="flex">
                                 <div style="font-size: 18px; color: #B3A2FF; width: 6em;">{{ t('总奖励') }}</div>
@@ -674,13 +669,13 @@
 
                         <el-table :data="invitedUsers" :border="false" :max-height="240" size="large"
                             style="width: 100%" show-overflow-tooltip>
-                            <el-table-column type="index" label="序号" width="100px" align="center" />
-                            <el-table-column label="地址" prop="walletAddress" align="center">
+                            <el-table-column type="index" :label="t('序号')" width="100px" align="center" />
+                            <el-table-column :label="t('地址')" prop="walletAddress" align="center">
                                 <template #default="scope">
                                     <div>{{ scope.row.walletAddress || '--' }}</div>
                                 </template>
                             </el-table-column>
-                            <el-table-column label="状态" prop="isMember" width="140px">
+                            <el-table-column :label="t('状态')" prop="isMember" width="140px">
                                 <template #default="scope">
                                     <div>{{ scope.row.isMember ? t('已加入') : t('未加入') }}</div>
                                 </template>
