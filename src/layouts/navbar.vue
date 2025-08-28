@@ -351,7 +351,6 @@
 
 	// 当前语言
 	const lang = computed(() => {
-		console.log(global.$i18n.locale);
 		switch (global.$i18n.locale) {
 			case 'zh_CN':
 				return '中文'
