@@ -16,10 +16,14 @@
 						<div class="memo">{{item.content}}</div>
 					</div>
 				</div>
-				<!-- <el-pagination v-if="pageData.total > pageData.pageSize" background
-					layout="total, sizes, prev, pager, next" :total="pageData.total" :current-page="pageData.pageNum"
-					:page-size="pageData.pageSize" :page-sizes="[10, 20, 50]" @current-change="handlePageChange"
-					@size-change="handleSizeChange" :disabled="pageData.loading" /> -->
+				<div class="flex-row justify-center"  style="padding: 20px 10px;" v-if="pageData.total">
+					<!-- hide-on-single-page -->
+					<div class="text-white" style="font-size: 14px; margin-right: 30px;">{{ t('共') }} {{ pageData.total }} {{ t('条数据') }} </div>
+					<el-pagination  background
+						layout=" prev, pager, next,sizes," :total="pageData.total" :current-page="pageData.pageNum"
+						:page-size="pageData.pageSize" :page-sizes="[10, 20, 50]" @current-change="handlePageChange"
+						@size-change="handleSizeChange" :disabled="pageData.loading" />
+				</div>
 			</div>
 		</div>
 	</section>
@@ -105,7 +109,7 @@
 			};
 			console.log(messageType.value);
 			const response = await queryUserNotificationList(messageType.value==''?queryDto:queryDto1);
-
+			 pageData.total = response.total || 0
 			if (response && response.rows) {
 				notifications.value = response.rows;
 			} else {
