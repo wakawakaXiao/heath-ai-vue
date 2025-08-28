@@ -781,7 +781,7 @@ const attrs = ref([
 
 
 // 已打卡日期
-const checked = ref([])
+const checked = ref<any>([])
 
 
 const isChecked = (e: any)=> {
