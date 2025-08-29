@@ -86,3 +86,12 @@ export function registerActivity(request) {
 export function getAllStrategys(userId){
     return get(`${ACTIVITY_BASE_URL}/strategy/list/${userId}`);
 }
+
+/**
+ * 获取活动奖励
+ * @param userId {string|number} 用户ID
+ * @returns {Promise}
+ */
+export function getUserReward(userId){
+    return get(`${ACTIVITY_BASE_URL}/pending-reward/${userId}`);
+}
