@@ -18,7 +18,7 @@
 							@click="handleChangeNav(item.code)" :class="[isActiveCode==item.code?'active':'']"
 							v-for="item in navList" :key="item.code">
 							<img :src="item.icon" alt="" :height="27" class="">
-							<span v-text="item.title"></span>
+							<span> {{t(item.title)}}</span>
 						</div>
 					</div>
 					<img :src="userVip" alt="" :height="72" class="userVip pointer" style="margin-bottom: 50px;"

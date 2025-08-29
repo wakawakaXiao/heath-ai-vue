@@ -9,87 +9,69 @@
 -->
 <template>
 	<section>
-		<div v-if="isMobile" :class="['cu-modal', visible ? 'show' : '' ]" style="width: 90%; margin: 0 auto;">
-			<div class="cu-dialog" style="background-color: #111120;">
-
-				<div style="text-align: right; padding: 20px;" @click="hide">
-					<el-icon :size="32">
-						<Close />
-					</el-icon>
-				</div>
-
-				<div class="" style="padding: 0 50px 0 50px;">
-					<div class="b-title b-title--style" style="margin-bottom: 30px;">
-						{{ t('开通会员解锁，更多功能') }}
-					</div>
-
-					<el-row style="margin-bottom: 50px;">
-						<el-col v-for="i in 3" :span="24" style="margin-bottom: 20px;">
-							<div class="b-card" style="">
-								<div class="b-title--style" style="font-size: 24px;">{{t('特色')}}</div>
-
-								<div style="font-size: 28px; color: #FFF;">每日站内健康保养推送</div>
-
-								<div style="font-size: 18px; color: #989AA9;">一点详细描述一行或者两行一点详细描述一行或者两行，</div>
-							</div>
-						</el-col>
-					</el-row>
-
-					<div class="flex align-center" style="width: 100%; margin-bottom: 50px;">
-						<div style="font-size: 32px; margin-right: 20px;">{{t('开通会员')}}</div>
-
-						<div style="font-size: 60px; color: #FF9A67; font-weight: bold;">100</div>
-
-						<div style="font-size: 36px; color: #989AA9; margin-left: 8px;">HN币</div>
-					</div>
-
-
-					<div class="flex justify-center" style="width: 100%; padding-bottom: 30px;">
-						<el-button class="b-btn" size="large"
-							style="width: 75%; height: 72px; border-radius: 50px; font-size: 28px;"
-							@click="handleConfirmVip">
-							{{ t('确定开通') }}
-						</el-button>
-					</div>
-				</div>
-			</div>
-		</div>
-
-
-		<el-dialog v-else v-model="visible" :before-close="hide">
-
-			<div class="flex flex-direction align-center justify-between" style="">
-
-				<div class="b-title b-title--style" style="margin-bottom: 50px;">{{ t('开通会员解锁，更多功能') }}</div>
-
-
-				<el-row :gutter="30" style="margin-bottom: 50px;">
-					<el-col v-for="(item,index) in vipPackages" :span="8">
-						<div class="b-card" style="" @click="selectPackage(item)">
-							<div class="b-title--style" style="font-size: 14px;">{{t('特色')}}</div>
-							<div style="font-size: 18px; color: #FFF;">{{getLanguage(item.data.title)}}</div>
-							<div style="font-size: 12px; color: #989AA9;">{{getLanguage(item.data.desc)}}</div>
+		<el-dialog v-model="visible" :width="isMobile?'90%':'50%'" :before-close="hide">
+			<div class="vip-box" style="">
+				<div class="flex align-center">
+					<img :src="vip" :height="162" alt="">
+					<div class="title">
+						<div class="flex flex-wrap " :class="isMobile?'flex-direction justify-center':''">
+							<div class="open">{{t('开通会员')}}</div>
+							<div class="">{{t('解锁更多功能')}}</div>
 						</div>
-					</el-col>
-				</el-row>
-
-
-				<div class="flex align-center" style="width: 100%; margin-bottom: 50px;">
-					<div style="font-size: 16px; margin-right: 20px;">{{t('开通会员')}}</div>
-
-					<div style="font-size: 40px; color: #FF9A67; font-weight: bold;">{{ selectVip.price }}</div>
-
-					<div style="font-size: 14px; color: #989AA9; margin-left: 8px;">HN币</div>
+						<div class="desc" v-if="!isMobile">
+							<div class="flex">
+								<img :src="vipPoint" :height="20" alt="">
+								<span>{{t('无限次数使用Ai问诊，随时拥有私人医生')}}</span>
+							</div>
+							<div class="flex">
+								<img :src="vipPoint" :height="20" alt="">
+								<span>{{t('每日健康推送，让您随时监管自己的健康并提供专业的健康管理')}}</span>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="desc" v-if="isMobile">
+					<div class="flex">
+						<img :src="vipPoint" :height="20" alt="">
+						<span>{{t('无限次数使用Ai问诊，随时拥有私人医生')}}</span>
+					</div>
+					<div class="flex">
+						<img :src="vipPoint" :height="20" alt="">
+						<span>{{t('每日健康推送，让您随时监管自己的健康并提供专业的健康管理')}}</span>
+					</div>
+				</div>
+				<div style="width: 100%;overflow: auto;">
+					<div class="vip-card ">
+						<div :class="[item.id==selectVip.id?'active':'']"
+							class="pointer vip-item  flex-direction justify-center align-center relative"
+							v-for="(item,index) in vipPackages" :key="index" style="" @click="selectPackage(item)">
+							<div class="tag" v-if="item.price&&item.data.tag">
+								<span>{{getLanguage(item.data.tag)}}</span>
+							</div>
+							<div class="center flex-direction justify-center align-center">
+								<div class="flex align-end ">
+									<span class="trial">{{t('试用')}}</span>
+									<div class="date">{{item.durationDays}}</div>
+									<div class="day">{{t('天')}}</div>
+								</div>
+								<div class="price">
+									<span>{{t('费用')}}：</span>
+									<span>{{item.price}} HNA</span>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="flex justify-center">
+					<div class="btn pointer" @click="handleConfirmVip">
+						{{ selectVip.price }} HNA {{ t('确定开通') }}
+					</div>
+					<!-- <el-button class="b-btn" round size="large" style="min-width: 300px;" @click="handleConfirmVip">
+					{{ selectVip.price }} HNA {{ t('确定开通') }}
+				</el-button> -->
 				</div>
 			</div>
 
-			<template #footer>
-				<div class="flex justify-center" style="width: 100%;">
-					<el-button class="b-btn" round size="large" style="width: 300px;" @click="handleConfirmVip">
-						{{ t('确定开通') }}
-					</el-button>
-				</div>
-			</template>
 		</el-dialog>
 
 
@@ -102,9 +84,12 @@
 	import {
 		sendTransaction,
 	} from '@/utils/solanaService';
+	import vip from '@/assets/images/vip.png'
+	import vipPoint from '@/assets/images/vip-point.png'
+
 	import { ElMessage, ElLoading } from "element-plus";
 	import { openWalletPay } from '@/utils/reown.js'
-	import { getMembershipPackages, purchaseMembership, getSystemConfigs} from "@/api/user";
+	import { getMembershipPackages, purchaseMembership, getSystemConfigs } from "@/api/user";
 	import { useUserStore } from "@/store/user";
 	import { useI18nStore } from "@/store/i18n";
 	import { useI18n } from "vue-i18n";
@@ -130,7 +115,6 @@
 		})
 	})
 	const visible = ref(false)
-
 	const show = () => {
 		visible.value = true
 		loadData()
@@ -148,7 +132,7 @@
 			paymentMethod: "et dolore"
 		}).then(async (ress) => {
 			console.log(ress);
-			if(ress.feeAmount>0){
+			if (ress.feeAmount > 0) {
 				const loadingInstance = ElLoading.service({
 					lock: true,
 					text: t('支付中'),
@@ -166,28 +150,16 @@
 					ElMessage.error(t('支付失败！'))
 				}
 				nextTick(() => {
-					// Loading should be closed asynchronously
 					loadingInstance.close()
 				})
 			}
 			hide();
-			// QrModalRef.value.show()
 		})
-
-		return
-
-		// 先不打开Reown对话框
-		// try {
-		//     await openWalletPay()
-		//     hide()
-		// } catch (error) {
-		//     console.error('❌ 打开钱包支付失败:', error)
-		// }
 	}
 	const vipPackages = ref<any>([])
 	const loadData = () => {
 		getMembershipPackages(userStore.userId).then(res => {
-			let datas = res
+			let datas = res.sort((a, b) => a.durationDays - b.durationDays);
 			datas.map(item => {
 				item.data = JSON.parse(item.description)
 			})
@@ -196,30 +168,23 @@
 				selectVip.value = datas[0]
 			}
 		})
-		getSystemConfigs(['ai.blockchain.spl.mint','ai.blockchain.operation.public.key']).then(res => {
-			if(res){
-				payInfo.value.mint=res['ai.blockchain.spl.mint']
-				payInfo.value.to=res['ai.blockchain.operation.public.key']
+		getSystemConfigs(['ai.blockchain.spl.mint', 'ai.blockchain.operation.public.key']).then(res => {
+			if (res) {
+				payInfo.value.mint = res['ai.blockchain.spl.mint']
+				payInfo.value.to = res['ai.blockchain.operation.public.key']
 			}
 		})
 	}
 
-	// 装在钱包信息
 	const payInfo = ref<any>({
 		mint: '',
 		to: '',
 	})
-
 	const selectVip = ref<any>({})
 	const selectPackage = (item : any) => {
 		selectVip.value = item
 	}
-	const buyVIP = () => {
-
-	}
-	onMounted(() => {
-
-	})
+	onMounted(() => {})
 	const getLanguage = (data : any) => {
 		let v = ""
 		let lang = i18nStore.locale
@@ -245,6 +210,99 @@
 
 
 <style lang="css" scoped>
+	.vip-box {
+		.title {
+			font-size: 40px;
+			margin-left: 20px;
+
+			.open {
+				color: #3DB8FF;
+			}
+		}
+
+		.desc {
+			line-height: 20px;
+			font-size: 18px;
+
+			div {
+				margin: 20px 0;
+			}
+		}
+
+		.vip-card {
+			display: flex;
+			width: fit-content;
+
+			.vip-item {
+				height: 153px;
+				width: 200px;
+				margin: 10px;
+				background-image: url(../../assets/images/vip-card.png);
+				line-height: 35px;
+				border: 4px solid rgb(0, 160, 224, 0.2);
+				border: 1px solid transparent;
+				border-radius: 10px;
+				box-sizing: border-box;
+				position: relative;
+				.tag{
+					background-color: #0051FF;
+					border-top-right-radius: 50px;
+					border-bottom-right-radius: 50px;
+					position: absolute;
+					left: 0;
+					top: 10px;
+					height: 30px;
+					line-height: 30px;
+					font-size: 12px;
+					padding: 0 20px 0 10px;
+					
+				}
+				.center {
+					margin-top: 30px;
+				}
+
+				.trial {
+					font-size: 20px;
+				}
+
+				.date {
+					font-size: 50px;
+					line-height: 50px;
+				}
+
+				.day {
+					font-size: 14px;
+					margin-top: 2px;
+					margin-left: 5px;
+				}
+			}
+
+			.vip-item.active,
+			.vip-item:hover {
+				border: 1px solid #00A0E0;
+
+			}
+		}
+
+		.btn {
+			margin-top: 50px;
+			background: #2856FA;
+			border-radius: 100px;
+			min-width: 200px;
+			padding: 0 30px;
+			font-size: 20px;
+			height: 60px;
+			line-height: 60px;
+			text-align: center;
+			transition: transform 0.3s ease;
+		}
+
+		.btn:hover {
+			transform: scale(1.1);
+		}
+	}
+
+
 	.b-title {
 		font-size: 36px;
 		font-weight: bold;

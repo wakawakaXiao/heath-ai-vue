@@ -466,5 +466,22 @@
     "序号": "No.",
     "用户": "User",
     "状态": "Status",
-    "地址": "Address"
+    "地址": "Address",
+	"获取邀请链接失败":"Failed to obtain invitation link",
+	"下载":"Download",
+	"海报分享":"Poster sharing",
+	"费用":"cost",
+	"试用":"Trial",
+	"每日健康推送，让您随时监管自己的健康并提供专业的健康管理":"Daily health push, allowing you to monitor your health at any time and provide professional health management",
+	"无限次数使用Ai问诊，随时拥有私人医生":"Unlimited use of Ai for consultations, with a private doctor available at any time",
+	"解锁更多功能":"Unlock more features",
+	"您所喜爱的":"What you love",
+	"HealthN会员":"HealthN members",
+	"每日仅需":"Only needed daily",
+	"2.5美元":"2.5 $",
+	"保持健康和井然有序 — 免费试用我们的会员，立即开始改善您的生活":"Stay healthy and organized - Try our membership for free and start improving your life immediately",
+	"概况":"Overview",
+	"健康档案":"Health record",
+	"对话记录":"Session record",
+	"钱包明细":"Wallet Details"
 }

@@ -73,6 +73,7 @@ export const useUserStore = defineStore('user', {
 			localStorage.setItem('auth_token', token)
             localStorage.setItem('auth_user_id', userId)
             localStorage.setItem('auth_user_address', address)
+            localStorage.setItem('auth_user_invite', myInviteLink)
 
 			// 为新用户生成AI会话ID
 			this.generateAiSessionId()
@@ -129,6 +130,7 @@ export const useUserStore = defineStore('user', {
 			localStorage.removeItem('auth_token')
             localStorage.removeItem('auth_user_id')
             localStorage.removeItem('auth_user_address')
+            localStorage.removeItem('auth_user_invite')
 
 			// 清理AI会话ID
 			this.aiSessionId = ''
@@ -155,6 +157,7 @@ export const useUserStore = defineStore('user', {
             this.token = localStorage.getItem('auth_token')
             this.userId = localStorage.getItem('auth_user_id')
             this.address = localStorage.getItem('auth_user_address')
+            this.myInviteLink = localStorage.getItem('auth_user_invite')
             if (this.userId || this.token){
                 this.isLoggedIn = true
             }
