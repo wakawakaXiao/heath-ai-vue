@@ -76,10 +76,10 @@
                     <el-table-column :label="t('交易时间')" prop="c" sortable />
                     <el-table-column :label="t('货币')" prop="d" sortable /> -->
 					
-					
-					<el-table-column :label="t('货币')" prop="d" sortable />
-                    <el-table-column :label="t('货币')" prop="d" sortable />
-                    <el-table-column :label="t('货币')" prop="d" sortable />
+					<el-table-column :label="t('奖励类型')" prop="d" sortable />
+                    <el-table-column :label="t('奖励金额')" prop="d" sortable />
+                    <el-table-column :label="t('奖励币种')" prop="d" sortable />
+                    <el-table-column :label="t('奖励发放时间')" prop="d" sortable />
                     
                     <template #empty>
                         <div style="text-align: center; color: #999; padding: 20px;">
