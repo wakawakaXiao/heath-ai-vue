@@ -42,7 +42,11 @@ body {
 div{
 	word-break: break-all;
 }
-
+.bgImages{
+	background-position: center center;
+	background-size: contain;
+	background-repeat: no-repeat;
+}
 
 
 

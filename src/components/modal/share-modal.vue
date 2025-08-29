@@ -1,9 +1,9 @@
 <template>
 	<section>
-		<el-dialog modal-class="shareDialog" :width="480" v-model="visible" :show-close="false" :before-close="hide">
+		<el-dialog modal-class="shareDialog" :width="480" top="30%" v-model="visible" :show-close="false" :before-close="hide">
 			<div class="share-box" style="position: relative;">
+				<div class="flex justify-center text-white" style="font-size: 28px;position: absolute;top: 50px;">{{t('海报分享')}}</div>
 				<div class="qrcode-container" ref="shareModal">
-					<div class="flex justify-center text-white" style="font-size: 28px;position: absolute;top: 50px;">{{t('海报分享')}}</div>
 					<canvas ref="qrcodeCanvas" style="border-radius:10px;" class="canvas"></canvas>
 				</div>
 				<div class="share-btn" @click="handleDownload">{{t('下载')}}</div>
@@ -33,7 +33,7 @@
 	const generateQR = async () => {
 		try {
 			await nextTick()
-			const img = await QRCode.toCanvas(qrcodeCanvas.value, '55415', {
+			const img = await QRCode.toCanvas(qrcodeCanvas.value, props.text, {
 				width: 280,
 				margin: 2,
 				color: {

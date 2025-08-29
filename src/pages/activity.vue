@@ -286,16 +286,16 @@
                                 </div>
                             </div>
 
-                            <div class="invite-btn" style="margin-top: 40px;">
+                            <div class="invite-btn" style="margin-top: 40px;"  id="share-btn">
 
-                                <el-button type="primary" class="ex-btn"
+                                <el-button type="primary" class="ex-btn" @click="handleCopyShare"
                                     style="border-radius: 50px; font-size: 24px; padding: 32px 40px;">
                                     <img src="@/assets/images/activity/img11.png" :height="20" alt="" srcset=""
                                         style="margin-right: 15px;">
                                     {{ t('复制链接邀请好友') }}
                                 </el-button>
 
-                                <el-button type="primary" class="ex-btn--dark"
+                                <el-button type="primary" class="ex-btn--dark" @click="handleShare"
                                     style="border-radius: 50px; font-size: 24px; padding: 32px 40px;">
                                     <img src="@/assets/images/activity/img12.png" :height="18" alt="" srcset=""
                                         style="margin-right: 10px;">
@@ -438,7 +438,7 @@
                             <el-button class="ex-btn btn--primary" @click="doRegister('EXPERIENCE_ACTIVITY_001')"
                                 style="width: 200px; height: 50px; font-size: 22px; border-radius: 25px; line-height:50px;">
                                 {{ t('免费激活') }}
-
+								<!-- <a href="#share-btn">{{ t('免费激活') }}</a> -->
 
                                 <el-popover effect="light" placement="bottom" :width="400">
                                     <template #reference>
@@ -646,16 +646,16 @@
                                 </div>
                             </div>
 
-                            <div class="invite-btn">
+                            <div class="invite-btn" id="share-btn">
 
-                                <el-button type="primary" class="ex-btn"
+                                <el-button type="primary" class="ex-btn" @click="handleCopyShare"
                                     style="width: 268px; height: 42px; border-radius: 25px;">
                                     <img src="@/assets/images/activity/img11.png" :height="20" alt="" srcset=""
                                         style="margin-right: 10px;">
                                     {{ t('复制链接邀请好友') }}
                                 </el-button>
 
-                                <el-button type="primary" class="ex-btn--dark"
+                                <el-button type="primary" class="ex-btn--dark" @click="handleShare"
                                     style="width: 148px; height: 42px; border-radius: 25px;">
                                     <img src="@/assets/images/activity/img12.png" :height="18" alt="" srcset=""
                                         style="margin-right: 10px;">
@@ -726,6 +726,7 @@
             </div>
         </div>
     </section>
+	<share-modal ref="shareModalRef" :text="inviteLink"></share-modal>
     <!-- 新增 -->
     <HistoryModal ref="HistoryModalRef" @success="fetchHealthRecords" :is-replace="signType===1?false:true" />
 </template>
@@ -743,7 +744,8 @@ import {getAllStrategys, getUserActivityProgress, getUserPendingReward, register
 import { getInvitedUsers,getSystemConfigs } from "@/api/user";
 import {getUserMeasurementsDates} from "@/api/medical";
 import {getTodayDate, getYesterdayDate} from "@/utils/dateUtils";
-
+const shareModalRef=ref()
+const inviteLink=ref('http://localhost:3001/inviteCode=6598562657896546')
 const { t } = useI18n()
 const userStore = useUserStore()
 
@@ -948,6 +950,56 @@ const canRegister = (id: any) => {
     }
     return false;
 }
+const copyLoading=ref(false)
+/**
+ * 复制分享链接
+ */
+const handleCopyShare=async ()=>{
+	if (!inviteLink.value) return
+	copyLoading.value = true
+	try {
+		if (navigator.clipboard && window.isSecureContext) {
+			// 使用现代 Clipboard API
+			await navigator.clipboard.writeText(inviteLink.value)
+			ElMessage.success('邀请链接已复制到剪贴板')
+		} else {
+			// 降级到传统方法
+			const textArea = document.createElement('textarea')
+			textArea.value = inviteLink.value
+			textArea.style.position = 'fixed'
+			textArea.style.left = '-999999px'
+			textArea.style.top = '-999999px'
+			document.body.appendChild(textArea)
+			textArea.focus()
+			textArea.select()
+	
+			const result = document.execCommand('copy')
+			document.body.removeChild(textArea)
+	
+			if (result) {
+				ElMessage.success('邀请链接已复制到剪贴板')
+			} else {
+				ElMessage.error('复制失败，请手动复制')
+			}
+		}
+	} catch (error) {
+		console.error('复制邀请链接失败:', error)
+		ElMessage.error('复制失败，请手动复制')
+	} finally {
+		copyLoading.value = false
+	}
+}
+/**
+ * 分享海报 
+ */
+const handleShare=()=>{
+	if (!userStore.userId) {
+	    ElMessage.error(t('请先登录'))
+	    return
+	}
+	shareModalRef.value.show()
+}
+
 /**
  * 注册活动
  * @param code []
@@ -957,6 +1009,23 @@ const doRegister =async (code: any) => {
         ElMessage.error(t('请先登录'))
         return
     }
+	if(code=='EXPERIENCE_ACTIVITY_001'){
+		// 判断是否邀请过用户
+		let inviteUsers = await getInvitedUsers(userStore.userId as any)
+		console.log(inviteUsers);
+		if (inviteUsers==null){
+		    inviteUsers = []
+		}
+		if (!inviteUsers.length) {
+			const element = document.getElementById('share-btn');
+			if (element) {
+			// 使用 scrollIntoView 滚动到该元素
+				element.scrollIntoView({ behavior: 'smooth' });
+			}
+			return
+		}
+	}
+	
     let strategy = getStrategy(code) as any;
     if (!strategy) {
         ElMessage.error(t('请选择正确的策略'))
