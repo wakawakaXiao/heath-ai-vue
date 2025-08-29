@@ -283,7 +283,7 @@ const loadData = () => {
     userTokenHoldingRanking({pageNum:1, pageSize:10}).then(res=>{
         userTokenHoldingRankings.value = res.rows
     })
-    getUserAssets(userStore.walletAddress).then(res=>{
+    getUserAssets(userStore.address).then(res=>{
         console.log(res)
     })
 }
