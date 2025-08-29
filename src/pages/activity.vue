@@ -726,7 +726,7 @@
             </div>
         </div>
     </section>
-	<share-modal ref="shareModalRef" :text="inviteLink"></share-modal>
+	<share-modal ref="shareModalRef" ></share-modal>
     <!-- 新增 -->
     <HistoryModal ref="HistoryModalRef" @success="fetchHealthRecords" :is-replace="signType===1?false:true" />
 </template>
@@ -745,9 +745,10 @@ import { getInvitedUsers,getSystemConfigs } from "@/api/user";
 import {getUserMeasurementsDates} from "@/api/medical";
 import {getTodayDate, getYesterdayDate} from "@/utils/dateUtils";
 const shareModalRef=ref()
-const inviteLink=ref('http://localhost:3001/inviteCode=6598562657896546')
 const { t } = useI18n()
 const userStore = useUserStore()
+const inviteLink=userStore.myInviteLink||'';
+console.log(inviteLink);
 
 const isMobile = computed(() => {
     const storeage = localStorage.getItem('isMobile') as string
@@ -955,17 +956,17 @@ const copyLoading=ref(false)
  * 复制分享链接
  */
 const handleCopyShare=async ()=>{
-	if (!inviteLink.value) return
+	if (!inviteLink) return
 	copyLoading.value = true
 	try {
 		if (navigator.clipboard && window.isSecureContext) {
 			// 使用现代 Clipboard API
-			await navigator.clipboard.writeText(inviteLink.value)
+			await navigator.clipboard.writeText(inviteLink)
 			ElMessage.success('邀请链接已复制到剪贴板')
 		} else {
 			// 降级到传统方法
 			const textArea = document.createElement('textarea')
-			textArea.value = inviteLink.value
+			textArea.value = inviteLink
 			textArea.style.position = 'fixed'
 			textArea.style.left = '-999999px'
 			textArea.style.top = '-999999px'

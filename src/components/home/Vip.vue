@@ -1,10 +1,10 @@
 <template>
 	<div class="bgImages text-white" :style="{backgroundImage:`url(${isMobile?vipMoblie:vipPc})`, }">
 		<div class="content">
-			<div class="flex-row ">
-				<div class="flex-1 left">
+			<div class="flex">
+				<div class="left" :class="isMobile?'':'flex-1'">
 					<div class="flex-direction align-center justify-center ">
-						<img :src="vipH" :height="isMobile?50:100" alt="">
+						<img :src="vipH" :height="isMobile?50:80" alt="">
 						<span class="h-ai">HealthN.AI</span>
 					</div>
 				</div>
@@ -56,51 +56,54 @@
 		position: relative;
 	}
 
-	.content {
-		position: relative;
+	@media screen and(min-width:679px) {
+		.content {
+			position: relative;
 
-		.left {
-			div {
-				box-sizing: border-box;
-				padding-left: 100px;
+			.left {
+				div {
+					box-sizing: border-box;
+					padding-left: 100px;
+				}
+
+				.h-ai {
+					font-size: 40px;
+					margin-top: 20px;
+				}
 			}
 
-			.h-ai {
-				font-size: 44px;
-				margin-top: 20px;
+			.right {
+				font-size: 40px;
+
+				.nVip {
+					color: #2856FA;
+				}
+
+				.desc {
+					font-size: 18px;
+					margin-top: 10px;
+				}
+
+				.price {
+					border-bottom: 4px solid #2856FA;
+				}
 			}
-		}
 
-		.right {
-			font-size: 44px;
-
-			.nVip {
-				color: #2856FA;
+			.btn {
+				margin-top: 80px;
+				background: #2856FA;
+				border-radius: 100px;
+				min-width: 230px;
+				padding: auto 20px;
+				font-size: 28px;
+				height: 61px;
+				line-height: 61px;
+				transition: transform 0.3s ease;
 			}
 
-			.desc {
-				font-size: 18px;
-				margin-top: 10px;
+			.btn:hover {
+				transform: scale(1.1);
 			}
-			.price{
-				border-bottom: 4px solid #2856FA;
-			}
-		}
-
-		.btn {
-			margin-top: 80px;
-			background: #2856FA;
-			border-radius: 100px;
-			min-width: 230px;
-			padding: auto 20px;
-			font-size: 28px;
-			height: 61px;
-			line-height: 61px;
-			transition: transform 0.3s ease;
-		}
-
-		.btn:hover {
-			transform: scale(1.1);
 		}
 	}
 
@@ -110,6 +113,8 @@
 			height: calc(100% - 100px);
 
 			.left {
+				margin: 0 20px;
+
 				div {
 					box-sizing: border-box;
 				}
@@ -122,12 +127,13 @@
 
 			.right {
 				font-size: 34px;
-
+				line-height: 55px;
 				.nVip {
 					color: #2856FA;
 				}
-
-
+				.price {
+					border-bottom: 4px solid #2856FA;
+				}
 			}
 
 			.desc {
@@ -135,6 +141,7 @@
 				position: absolute;
 				bottom: 20px;
 				color: #A8D5FF;
+				padding: 0 20px;
 			}
 
 			.btn {

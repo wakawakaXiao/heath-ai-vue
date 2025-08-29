@@ -1,8 +1,10 @@
 <template>
 	<section>
-		<el-dialog modal-class="shareDialog" :width="480" top="30%" v-model="visible" :show-close="false" :before-close="hide">
+		<el-dialog modal-class="shareDialog" :width="480" top="30vh" v-model="visible" :show-close="false"
+			:before-close="hide">
 			<div class="share-box" style="position: relative;">
-				<div class="flex justify-center text-white" style="font-size: 28px;position: absolute;top: 50px;">{{t('海报分享')}}</div>
+				<div class="flex justify-center text-white" style="font-size: 28px;position: absolute;top: 50px;">
+					{{t('海报分享')}}</div>
 				<div class="qrcode-container" ref="shareModal">
 					<canvas ref="qrcodeCanvas" style="border-radius:10px;" class="canvas"></canvas>
 				</div>
@@ -13,27 +15,31 @@
 </template>
 
 <script setup>
-	import { useI18n } from "vue-i18n";
-	const { t } = useI18n()
+	import {
+		useI18n
+	} from "vue-i18n";
+	const {
+		t
+	} = useI18n()
 	import QRCode from 'qrcode'
 	import html2canvas from 'html2canvas';
+	import { ElMessage ,ElLoading} from "element-plus";
 	import {
 		ref,
 		nextTick
 	} from 'vue';
-	const props = defineProps({
-		text: {
-			type: String,
-			default: '我的邀请链接'
-		}
-	})
+
+	import {
+		useUserStore
+	} from "@/store/user";
+	const userStore = useUserStore()
 	const visible = ref(false)
 	const shareModal = ref(null)
 	const qrcodeCanvas = ref(null)
 	const generateQR = async () => {
 		try {
 			await nextTick()
-			const img = await QRCode.toCanvas(qrcodeCanvas.value, props.text, {
+			const img = await QRCode.toCanvas(qrcodeCanvas.value, userStore.myInviteLink, {
 				width: 280,
 				margin: 2,
 				color: {
@@ -41,26 +47,14 @@
 					light: '#fff',
 				}
 			})
-			console.log(img);
-			const qrCodeElement = img;
-
-			// html2canvas(qrCodeElement).then((canvas) => {
-			// 	console.log(canvas.toDataURL('image/png'));
-			// 	const link = document.createElement('a');
-			// 	link.href = canvas.toDataURL('image/png'); // 将canvas转换为PNG格式的图片
-			// 	link.download = 'qrcode.png'; // 设置下载文件名
-			// 	link.click(); // 自动点击链接以触发下载
-			// });
 		} catch (err) {
 			console.error('二维码生成失败:', err)
 		}
 
 	}
 	const handleDownload = () => {
-		console.log(' ');
 		// 下载
 		html2canvas(shareModal.value).then((canvas) => {
-			console.log(canvas.toDataURL('image/png'));
 			const link = document.createElement('a');
 			link.href = canvas.toDataURL('image/png'); // 将canvas转换为PNG格式的图片
 			link.download = 'qrcode.png'; // 设置下载文件名
@@ -68,10 +62,11 @@
 		});
 	}
 	const show = () => {
+		if (!userStore.myInviteLink) return  ElMessage.error(t('获取邀请链接失败'))
 		visible.value = true
-		setTimeout(()=>{
+		setTimeout(() => {
 			generateQR()
-		},100)
+		}, 100)
 	}
 
 	const hide = () => {
@@ -123,6 +118,7 @@
 			align-items: center;
 			justify-content: center;
 		}
+
 		.share-btn {
 			display: flex;
 			align-items: center;
