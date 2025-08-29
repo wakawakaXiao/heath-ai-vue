@@ -71,9 +71,14 @@
                 style="height: auto; background-color: #111120; border-radius: 15px; padding: 20px; box-sizing: border-box; border: 1px solid #555;">
 
                 <el-table :data="tableData" :border="false" :height="300" style="width: 100%" v-loading="pageData.loading">
-                    <el-table-column :label="t('交易类型')" prop="a" sortable />
+                    <!-- <el-table-column :label="t('交易类型')" prop="a" sortable />
                     <el-table-column :label="t('金额')" prop="b" sortable />
                     <el-table-column :label="t('交易时间')" prop="c" sortable />
+                    <el-table-column :label="t('货币')" prop="d" sortable /> -->
+					
+					
+					<el-table-column :label="t('货币')" prop="d" sortable />
+                    <el-table-column :label="t('货币')" prop="d" sortable />
                     <el-table-column :label="t('货币')" prop="d" sortable />
                     
                     <template #empty>
