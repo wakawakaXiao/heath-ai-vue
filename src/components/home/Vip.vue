@@ -56,7 +56,6 @@
 		position: relative;
 	}
 
-	@media screen and(min-width:679px) {
 		.content {
 			position: relative;
 
@@ -105,7 +104,6 @@
 				transform: scale(1.1);
 			}
 		}
-	}
 
 	@media screen and (max-width:678px) {
 		.content {
@@ -117,6 +115,7 @@
 
 				div {
 					box-sizing: border-box;
+					padding-left: 0px;
 				}
 
 				.h-ai {

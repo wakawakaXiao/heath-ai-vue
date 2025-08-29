@@ -94,7 +94,7 @@
 			code: 'record',
 			icon: icon_record
 		}, {
-			title: '钱包明细',
+			title: '奖励明细',
 			code: 'wallet',
 			icon: icon_wallet
 		}
