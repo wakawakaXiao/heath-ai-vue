@@ -259,6 +259,7 @@ import { useI18n } from "vue-i18n";
 import { useUserStore } from "@/store/user";
 import { ref } from "vue";
 import {userInviteRanking, userTokenHoldingRanking} from "@/api/report";
+import {getUserAssets} from "@/api/solana";
 const { t } = useI18n()
 const userStore = useUserStore()
 
@@ -281,6 +282,9 @@ const loadData = () => {
     })
     userTokenHoldingRanking({pageNum:1, pageSize:10}).then(res=>{
         userTokenHoldingRankings.value = res.rows
+    })
+    getUserAssets(userStore.walletAddress).then(res=>{
+        console.log(res)
     })
 }
 
