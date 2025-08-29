@@ -3,9 +3,9 @@
  * @Date: 2025-08-02 10:15:27
  * @LastEditTime: 2025-08-03 23:27:03
  * @LastEditors: JiangYK
- * @Description: 
+ * @Description:
  * @FilePath: \health\src\components\dashboard\history.vue
- * 
+ *
 -->
 <template>
     <div>
@@ -14,7 +14,7 @@
             <div class="flex justify-between align-center text-white" style="font-size: 28px; font-weight: bold; line-height: 56px;margin-bottom: 10px;">
                 <div>{{ t('健康档案管理') }}</div>
                 <div>
-                    <el-button round class="ex-button" style="width: 108px; height: 40px; font-size: 20px;" @click="openHistoryModal">{{ t('新增') }}</el-button>         
+                    <el-button round class="ex-button" style="width: 108px; height: 40px; font-size: 20px;" @click="openHistoryModal">{{ t('新增') }}</el-button>
                 </div>
             </div>
 
@@ -37,7 +37,7 @@
                             {{ scope.row.weightKg ? `${scope.row.weightKg} kg` : '-' }}
                         </template>
                     </el-table-column>
-                    
+
                     <!-- <el-table-column :label="t('体温')" prop="bodyTempC">
                         <template #default="scope">
                             {{ scope.row.bodyTempC ? `${scope.row.bodyTempC}°C` : '-' }}
@@ -78,7 +78,7 @@
                             <span style="margin-right: 8px; cursor: pointer;">
                                 <el-icon><EditPen /></el-icon>
                             </span>
-                            
+
                             <span style="cursor: pointer;">
                                 <el-icon><Delete /></el-icon>
                             </span>
@@ -93,7 +93,7 @@
             <div class="flex justify-between align-center text-white" style="font-size: 20px; font-weight: bold; line-height: 56px;">
                 <div>{{ t('健康档案管理') }}</div>
                 <div>
-                    <el-button round class="ex-button" style="width: 86px;" @click="openHistoryModal">{{ t('新增') }}</el-button>         
+                    <el-button round class="ex-button" style="width: 86px;" @click="openHistoryModal">{{ t('新增') }}</el-button>
                 </div>
             </div>
 
@@ -157,11 +157,11 @@
                             <span style="margin-right: 8px; cursor: pointer;">
                                 <el-icon><EditPen /></el-icon>
                             </span>
-                            
+
                             <span style="cursor: pointer;">
                                 <el-icon><Delete /></el-icon>
                             </span>
-                            
+
                             <!-- <el-button size="small" @click="handleEdit(scope.$index, scope.row)">
                                 Edit
                             </el-button>
@@ -170,7 +170,7 @@
                             </el-button> -->
                         </template>
 
-                        
+
                     </el-table-column>
                 </el-table>
             </div>
@@ -275,11 +275,10 @@ const fetchHealthRecords = async () => {
     try {
         loading.value = true
         // 使用当前登录用户的ID查询健康记录
-        const result = await getHealthRecords({ 
-            patientId: String(userStore.userId), 
-            userId: String(userStore.userId) 
-        }, { pageNum: 1, pageSize: 10 })
-        
+        const result = await getHealthRecords({
+            patientId: String(userStore.userId),
+            userId: String(userStore.userId)
+        }, { pageNum: 1, pageSize: 10 ,orderByColumn: 'createTime', isAsc: "desc"})
         if (result && result.rows) {
             healthRecords.value = result.rows
         } else {

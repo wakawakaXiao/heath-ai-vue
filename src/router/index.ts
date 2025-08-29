@@ -43,7 +43,7 @@ const routes = [
         name: '消息列表',
         component: ()=> import('@/pages/msg-list.vue')
     },  {
-        path: '/detail',
+        path: '/msg-detail',
         name: '消息详情',
         component: ()=> import('@/pages/msg-detail.vue')
     }, {

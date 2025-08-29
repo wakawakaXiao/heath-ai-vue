@@ -224,10 +224,10 @@
                         </div>
 
                         <div>
-                            <el-button class="ex-btn"
-                                style="border-radius: 25px; font-size: 24px; padding: 24px 28px;"
-                            >
-                                {{ t('去补卡') }}
+                            <el-button class="ex-btn" style="border-radius: 25px; font-size: 24px; padding: 24px 28px;"
+                                       @click="openHistoryModal"
+                                       :disabled="signType===0">
+                                {{  signType==1? t('去签到') : t('去补卡') }}
                             </el-button>
                         </div>
                     </div>
@@ -312,13 +312,13 @@
 
                     <el-table :data="invitedUsers" :border="false" :max-height="240" size="large"
                         style="width: 100%" show-overflow-tooltip>
-                        <el-table-column type="index" label="序号" width="100px" align="center" />
-                        <el-table-column label="地址" prop="walletAddress" align="center">
+                        <el-table-column type="index" :label="t('序号')" width="100px" align="center" />
+                        <el-table-column :label="t('地址')" prop="walletAddress" align="center">
                             <template #default="scope">
                                 <div>{{ scope.row.walletAddress || '--' }}</div>
                             </template>
                         </el-table-column>
-                        <el-table-column label="状态" prop="isMember" width="140px">
+                        <el-table-column :label="t('状态')" prop="isMember" width="140px">
                             <template #default="scope">
                                 <div>{{ scope.row.isMember ? t('已加入') : t('未加入') }}</div>
                             </template>
@@ -385,26 +385,21 @@
 
                 </div>
             </div>
-
             <!-- content -->
             <div style="width: 1300px; margin: 30px auto;">
-
                 <!-- 守护健康 -->
                 <div class="safe-health">
                     <div class="safe-health-left">
-
                         <div class="flex flex-direction align-center justify-center"
                             style="flex: 1.5; font-size: 20px; ">
                             <div style="color: #FFF; line-height: 60px;">
                                 <span style="font-size: 60px; font-family: JCHEadA;">12</span>
                                 <span>({{ t('天') }})</span>
                             </div>
-
                             <div style="color: #B3A2FF;">
                                 {{ t('已坚持守护您的健康') }}
                             </div>
                         </div>
-
                         <div class="flex flex-direction justify-around" style=" width: 220px;">
                             <div class="flex">
                                 <div style="font-size: 18px; color: #B3A2FF; width: 6em;">{{ t('总奖励') }}</div>
@@ -590,9 +585,10 @@
 
                         <div>
                             <el-button class="ex-btn"
+                                       :disabled="signType===0"
                                        @click="openHistoryModal"
                                 style="width: 142px; height: 42px; border-radius: 25px; font-size: 20px;">
-                                {{ t('去补卡') }}
+                                {{ signType==1? t('去签到') : t('去补卡') }}
                             </el-button>
                         </div>
                     </div>
@@ -674,13 +670,13 @@
 
                         <el-table :data="invitedUsers" :border="false" :max-height="240" size="large"
                             style="width: 100%" show-overflow-tooltip>
-                            <el-table-column type="index" label="序号" width="100px" align="center" />
-                            <el-table-column label="地址" prop="walletAddress" align="center">
+                            <el-table-column type="index" :label="t('序号')" width="100px" align="center" />
+                            <el-table-column :label="t('地址')" prop="walletAddress" align="center">
                                 <template #default="scope">
                                     <div>{{ scope.row.walletAddress || '--' }}</div>
                                 </template>
                             </el-table-column>
-                            <el-table-column label="状态" prop="isMember" width="140px">
+                            <el-table-column :label="t('状态')" prop="isMember" width="140px">
                                 <template #default="scope">
                                     <div>{{ scope.row.isMember ? t('已加入') : t('未加入') }}</div>
                                 </template>
@@ -731,7 +727,7 @@
         </div>
     </section>
     <!-- 新增 -->
-    <HistoryModal ref="HistoryModalRef" @success="fetchHealthRecords" :is-replace="true" />
+    <HistoryModal ref="HistoryModalRef" @success="fetchHealthRecords" :is-replace="signType===1?false:true" />
 </template>
 
 
@@ -746,6 +742,7 @@ import { useUserStore } from "@/store/user";
 import {getAllStrategys, getUserActivityProgress, getUserPendingReward, registerActivity} from "@/api/activity";
 import { getInvitedUsers,getSystemConfigs } from "@/api/user";
 import {getUserMeasurementsDates} from "@/api/medical";
+import {getTodayDate, getYesterdayDate} from "@/utils/dateUtils";
 
 const { t } = useI18n()
 const userStore = useUserStore()
@@ -846,6 +843,10 @@ const payInfo = ref<any>({
 	mint: '',
 	to: '',
 })
+
+// 签到类型【0不用签到1今日签到2补卡】
+const signType = ref(0)
+
 onMounted(() => {
     loadData()
 })
@@ -886,8 +887,29 @@ const loadDates = () => {
     getUserMeasurementsDates(userStore.userId).then(res=>{
         if(res){
             checked.value = res
+            let today = getTodayDate()
+            let yesterday = getYesterdayDate()
+            let isToday = false;
+            let isYesterday = false;
+            for (let i = 0; i < res.length; i++) {
+                const element = res[i];
+                if(element == today){
+                    isToday = true
+                }
+                if(element == yesterday){
+                    isYesterday = true
+                }
+            }
+            if (!isToday){
+                signType.value = 1;
+            }else if(isToday && !isYesterday){
+                signType.value = 2;
+            }else {
+                signType.value = 0;
+            }
         }else{
             checked.value = []
+            signType.value = 0
         }
     })
 }

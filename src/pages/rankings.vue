@@ -119,7 +119,7 @@
                 <el-table v-if="active==1" :data="userInviteRankings" :border="false" :max-height="640" size="large"
                     style="width: 100%" show-overflow-tooltip>
                     <el-table-column type="index" :label="t('序号')" width="100px" align="center" />
-                    <el-table-column :label="t('用户')" prop="username" align="center"></el-table-column>
+                    <el-table-column :label="t('用户')" prop="walletAddress" align="center"></el-table-column>
                     <el-table-column :label="t('状态')" prop="status" width="140px">
                         <template #="scope">
                             <el-tag type="success">{{t('已激活')}}</el-tag>
@@ -129,7 +129,7 @@
                 <el-table  v-if="active==2" :data="userTokenHoldingRankings" :border="false" :max-height="640" size="large"
                           style="width: 100%" show-overflow-tooltip>
                     <el-table-column type="index" :label="t('序号')" width="100px" align="center" />
-                    <el-table-column :label="t('用户')" prop="username" align="center"></el-table-column>
+                    <el-table-column :label="t('用户')" prop="walletAddress" align="center"></el-table-column>
                     <el-table-column :label="t('状态')" prop="status" width="140px">
                         <template #="scope">
                             <el-tag type="success">{{t('已激活')}}</el-tag>
@@ -189,41 +189,41 @@
 
             <!-- 奖牌 -->
             <el-row :gutter="20">
-                <el-col :span="8">
-                    <div class="card-item bg001" style="color: #000;">
-                        <img src="@/assets/images/rankings/img001.png" alt="">
+                <el-col v-for="(item,index) in tops" :span="8">
+                    <div :class="'card-item bg00'+(index+1)" style="color: #000;">
+                        <img :src="getRankingImage(index)" alt="">
                         <div style="flex: 1; padding-left: 10px; line-height: 24px;">
-                            <div style="font-size: 23px; margin-bottom: 20px;">{{ t('开膛手小章章') }}</div>
+                            <div style="font-size: 23px; margin-bottom: 20px;">{{ item.walletAddress }}</div>
                             <div style="font-size: 16px;">
-                                {{ t('持币数量') }}:{{1890}}
+                                {{ t('持币数量') }}:{{item.totalRewardAmount}}
                             </div>
                         </div>
                     </div>
                 </el-col>
 
-                <el-col :span="8">
-                    <div class="card-item bg002" style="color: #000;">
-                        <img src="@/assets/images/rankings/img002.png" alt="">
-                        <div style="flex: 1; padding-left: 10px; line-height: 24px;">
-                            <div style="font-size: 23px; margin-bottom: 20px;">{{ t('开膛手小章章') }}</div>
-                            <div style="font-size: 16px;">
-                                {{ t('持币数量') }}:{{1890}}
-                            </div>
-                        </div>
-                    </div>
-                </el-col>
+<!--                <el-col :span="8">-->
+<!--                    <div class="card-item bg002" style="color: #000;">-->
+<!--                        <img src="@/assets/images/rankings/img002.png" alt="">-->
+<!--                        <div style="flex: 1; padding-left: 10px; line-height: 24px;">-->
+<!--                            <div style="font-size: 23px; margin-bottom: 20px;">{{ t('开膛手小章章') }}</div>-->
+<!--                            <div style="font-size: 16px;">-->
+<!--                                {{ t('持币数量') }}:{{1890}}-->
+<!--                            </div>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </el-col>-->
 
-                <el-col :span="8">
-                    <div class="card-item bg003" style="color: #000;">
-                        <img src="@/assets/images/rankings/img003.png" alt="">
-                        <div style="flex: 1; padding-left: 10px; line-height: 24px;">
-                            <div style="font-size: 23px; margin-bottom: 20px;">{{ t('开膛手小章章') }}</div>
-                            <div style="font-size: 16px;">
-                                {{ t('持币数量') }}:{{1890}}
-                            </div>
-                        </div>
-                    </div>
-                </el-col>
+<!--                <el-col :span="8">-->
+<!--                    <div class="card-item bg003" style="color: #000;">-->
+<!--                        <img src="@/assets/images/rankings/img003.png" alt="">-->
+<!--                        <div style="flex: 1; padding-left: 10px; line-height: 24px;">-->
+<!--                            <div style="font-size: 23px; margin-bottom: 20px;">{{ t('开膛手小章章') }}</div>-->
+<!--                            <div style="font-size: 16px;">-->
+<!--                                {{ t('持币数量') }}:{{1890}}-->
+<!--                            </div>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </el-col>-->
             </el-row>
 
             <div
@@ -232,7 +232,7 @@
                 <el-table v-if="active==1" :data="userInviteRankings" :border="false" :max-height="580" size="large"
                     style="width: 100%" show-overflow-tooltip>
                     <el-table-column type="index" :label="t('序号')" width="100px" align="center" />
-                    <el-table-column :label="t('用户')" prop="username" align="center"></el-table-column>
+                    <el-table-column :label="t('用户')" prop="walletAddress" align="center"></el-table-column>
                     <el-table-column :label="t('状态')" prop="status" width="140px">
                         <template #="scope">
                             <el-tag type="success">{{t('已激活')}}</el-tag>
@@ -242,7 +242,7 @@
                 <el-table v-if="active==2" :data="userTokenHoldingRankings" :border="false" :max-height="580" size="large"
                           style="width: 100%" show-overflow-tooltip>
                     <el-table-column type="index" :label="t('序号')" width="100px" align="center" />
-                    <el-table-column :label="t('用户')" prop="username" align="center"></el-table-column>
+                    <el-table-column :label="t('用户')" prop="walletAddress" align="center"></el-table-column>
                     <el-table-column :label="t('状态')" prop="status" width="140px">
                         <template #="scope">
                             <el-tag type="success">{{t('已激活')}}</el-tag>
@@ -261,6 +261,11 @@ import { ref } from "vue";
 import {userInviteRanking, userTokenHoldingRanking} from "@/api/report";
 import {getUserAssets} from "@/api/solana";
 const { t } = useI18n()
+
+import topImage01 from '@/assets/images/rankings/img001.png'
+import topImage02 from '@/assets/images/rankings/img002.png'
+import topImage03 from '@/assets/images/rankings/img003.png'
+
 const userStore = useUserStore()
 
 const isMobile = computed(() => {
@@ -271,17 +276,58 @@ const isMobile = computed(() => {
 const active = ref(1)
 const switchButton = (index: number) => {
     active.value = index
+    if (active.value===1){
+        tops.value = top3_1.value
+    }else{
+        tops.value = top3_2.value
+    }
 }
-
+const top3_1 = ref<any>([])
+const top3_2 = ref<any>([])
+const tops = ref<any>([])
 const userInviteRankings = ref<any>([])
 const userTokenHoldingRankings = ref<any>([])
 
+const getRankingImage = (index) => {
+    if (index===1){
+        return topImage02
+    }else if (index===2){
+        return topImage03
+    }else{
+        return topImage01
+    }
+
+}
 const loadData = () => {
-    userInviteRanking({pageNum:1, pageSize:10}).then(res=>{
-        userInviteRankings.value = res.rows
+    userInviteRanking({pageNum:1, pageSize:13}).then(res=>{
+        if (res.rows!=null&&res.rows.length>0){
+            for (let i = 0; i < res.rows.length; i++) {
+                let node = res.rows[i]
+                if (i<3){
+                    top3_1.value.push(node)
+                }else {
+                    userInviteRankings.value.push(node)
+                }
+            }
+            if (active.value===1){
+                tops.value = top3_1.value
+            }
+        }
     })
-    userTokenHoldingRanking({pageNum:1, pageSize:10}).then(res=>{
-        userTokenHoldingRankings.value = res.rows
+    userTokenHoldingRanking({pageNum:1, pageSize:13}).then(res=>{
+        if (res.rows!=null&&res.rows.length>0){
+            for (let i = 0; i < res.rows.length; i++) {
+                let node = res.rows[i]
+                if (i<3){
+                    top3_2.value.push(node)
+                }else {
+                    userTokenHoldingRankings.value.push(node)
+                }
+            }
+            if (active.value===2){
+                tops.value = top3_2.value
+            }
+        }
     })
     getUserAssets(userStore.address).then(res=>{
         console.log(res)

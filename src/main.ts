@@ -37,9 +37,9 @@ const messages = {
 	'zh_CN': zh,
 	'zh_TW': zhTW,
 } as any;
-
+console.log(navigator.language);
 const i18n = createI18n({
-	locale: navigator.language, // 默认 浏览器所用语言 zh-CN
+	locale: navigator.language.replace('-','_')||'zh_CN', // 默认 浏览器所用语言 zh-CN
 	messages,
 });
 

@@ -164,7 +164,8 @@
 					</div>
 				</div>
 				<div style="margin-right: 20px;">
-					<el-popover :visible="msgVisible" placement="bottom" :width="300">
+					<img v-if="!notifications.length" :src="Icon02" :width="24" alt="" @click="handleMsg()" style="cursor: pointer;">
+					<el-popover v-else placement="bottom" :width="300">
 						<div class="flex-direction">
 							<div style="padding: 6px 0;" v-for="item in notifications" :key="item.id"
 								@click="handleMsg()">
@@ -179,7 +180,7 @@
 							</div>
 						</div>
 						<template #reference>
-							<img :src="Icon02" :width="24" alt="" @click="handleOpenMsg" style="cursor: pointer;">
+							<img :src="Icon02" :width="24" alt="" @click="handleMsg()" style="cursor: pointer;">
 						</template>
 					</el-popover>
 					<!-- <img :src="Icon02" :width="24" alt="" @click="showNotificationDialog" style="cursor: pointer;"> -->
@@ -304,12 +305,9 @@
 	}
 	const msgVisible = ref(false)
 	const handleOpenMsg = async () => {
-		if (!userStore.isLoggedIn) {
-			ElMessage.warning(t('请先登录后再查看通知消息'));
-			return;
-		}
+		// if(msgVisible.value) return msgVisible.value = false
 		await fetchNotifications();
-		if (notifications.value.length) msgVisible.value = true;
+		// if (notifications.value.length) msgVisible.value = true;
 	}
 	const handleMsg = (id : string = '') => {
 		if (!userStore.isLoggedIn) {
@@ -477,6 +475,7 @@
 	const currentPath = ref()
 	watch(() => router.currentRoute.value, (to) => {
 		if (router.currentRoute.value) {
+			
 			const data = router.currentRoute.value;
 			currentPath.value = router.currentRoute.value.path
 			if (data.path == '/chinese-medicine') active.value = 2;
@@ -486,6 +485,7 @@
 				})
 				if (index != -1) active.value = index;
 			}
+			handleOpenMsg();
 		}
 	}, {
 		immediate: true,
@@ -761,7 +761,7 @@
 			}
 		} catch (error) {
 			console.error('获取通知消息失败:', error);
-			ElMessage.error(t('获取通知消息失败，请稍后重试'));
+			// ElMessage.error(t('获取通知消息失败，请稍后重试'));
 			notifications.value = [];
 		} finally {
 			if (notificationLoading.value) notificationLoading.value = false;
