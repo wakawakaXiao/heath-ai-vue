@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-26 13:31:34
- * @LastEditTime: 2025-08-28 02:05:47
+ * @LastEditTime: 2025-08-30 00:58:10
  * @LastEditors: JiangYK
  * @Description: 
  * @FilePath: \ai-healthn-vue\src\App.vue
@@ -15,6 +15,7 @@ import { useUserStore } from '@/store/user.js'
 const userStore = useUserStore()
 import { onMounted } from "vue";
 import router from "./router";
+
 
 try {
     createAppKit({
@@ -105,14 +106,6 @@ onMounted(() => {
 
     // 打开引导页
     SplashModalRef.value.show()
-
-
-    setTimeout(() => {
-        const bg3 = document.querySelector('.bg3')
-        bg3?.addEventListener('click', ()=> {
-            shortcuts.value = false
-        }) 
-    }, 1000);
 });
 
 
@@ -120,6 +113,18 @@ const NavbarRef = ref()
 router.beforeEach((to)=> {
     NavbarRef.value.setActive(to.path)
 })
+
+router.afterEach((to)=> {
+    if(to.path == '/ai') {
+        nextTick(()=> {
+            const bg3 = document.querySelector('.bg3')
+            bg3?.addEventListener('click', ()=> {
+                shortcuts.value = false
+            }) 
+        })
+    }
+})
+
 const isHome=computed(()=>{
 return router.currentRoute.value.path=='/'
 })
@@ -133,13 +138,13 @@ const handleScroll=(e)=>{
 
 <template>
     <div id="container">
-        <div class="full" style="position: absolute; background-color: #000">
+        <div class="full" style="position: absolute; background-color: #000" @click.stop="shortcuts = false">
             <div class="full flex flex-direction">
                 <div class="header">
                     <Navbar ref="NavbarRef" />
                 </div>
 
-                <div id="main" class="main" @scroll="handleScroll">
+                <div id="main" class="main" @scroll="handleScroll" >
                     <router-view />
 
                     <!-- 悬浮框 -->
@@ -165,7 +170,7 @@ const handleScroll=(e)=>{
 
                     <!-- 悬浮框 弹出层 -->
                     <div v-if="shortcuts" class="shortcuts-extend" @click.stop="shortcuts = true">
-                        <div class="shortcuts-extend-title">
+                        <div class="shortcuts-extend-title" >
                             <span>领取任务</span>
                             <!-- <el-icon
                                 :size="16"
