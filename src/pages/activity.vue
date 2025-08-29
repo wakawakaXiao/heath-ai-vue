@@ -244,7 +244,8 @@
 					<div
 						style="flex: 1; display: flex; flex-direction: column; border-top: 1px solid #999; padding-top: 30px;">
 						<div style="color: #6DBAFF; font-size: 24px; line-height: 45px; text-align: center;">
-							{{ t('签到日历') }}</div>
+							{{ t('签到日历') }}
+						</div>
 						<div class="clock-in-calendar">
 
 							<VCalendar isDark transparent expanded borderless title-position="left" :attributes="attrs"
@@ -253,7 +254,8 @@
 									<div @click="onDay(e.day)" style="cursor: pointer;">
 										<div :class="isChecked(e.day)"
 											style="text-align: center; font-size: 20px; line-height: 40px;">
-											{{ e.day.label }}</div>
+											{{ e.day.label }}
+										</div>
 									</div>
 								</template>
 							</VCalendar>
@@ -319,7 +321,8 @@
 
 				<div class="" style="height: 400px; margin-top: 150px;">
 					<div style="color: #6DBAFF; font-size: 24px; text-align: center; margin-bottom: 30px;">
-						{{ t('已邀请好友') }}</div>
+						{{ t('已邀请好友') }}
+					</div>
 
 					<el-table :data="invitedUsers" :border="false" :max-height="240" size="large" style="width: 100%"
 						show-overflow-tooltip>
@@ -622,7 +625,8 @@
 									<div @click="onDay(e.day)" style="cursor: pointer;">
 										<div :class="isChecked(e.day)"
 											style="text-align: center; font-size: 20px; line-height: 40px;">
-											{{ e.day.label }}</div>
+											{{ e.day.label }}
+										</div>
 									</div>
 								</template>
 							</VCalendar>
@@ -809,7 +813,7 @@
 
 
 	const isChecked = (e : any) => {
-		console.log('isCheck:', e)
+		// console.log('isCheck:', e)
 		const id = e.id as any
 		return checked.value.includes(id) ? 'checked' : ''
 	}
@@ -1035,20 +1039,34 @@
 			ElMessage.error(t('请先登录'))
 			return
 		}
+		// 免费激活
 		if (code == 'EXPERIENCE_ACTIVITY_001') {
-			// 判断是否邀请过用户
-			let inviteUsers = await getInvitedUsers(userStore.userId as any)
-			console.log(inviteUsers);
-			if (inviteUsers == null) {
-				inviteUsers = []
+			// 默认需要邀请人数
+			let inviteQuantity = 1;
+			// 获取免费激活策略
+			const obj = strategys.value.find((item : { strategyCode : string; }) => {
+				return item.strategyCode == 'EXPERIENCE_ACTIVITY_001'
+			})
+			try {
+				if (obj.strategyCode) inviteQuantity = JSON.parse(obj.participationConditions).invite_count
+			} catch (error) {
+				//TODO handle the exception
+				console.log(error);
 			}
-			if (!inviteUsers.length) {
-				const element = document.getElementById('share-btn');
-				if (element) {
-					// 使用 scrollIntoView 滚动到该元素
-					element.scrollIntoView({ behavior: 'smooth' });
+			if (inviteQuantity > 0) {
+				// 获取邀请过的用户
+				let inviteUsers = await getInvitedUsers(userStore.userId as any)
+				if (inviteUsers == null) {
+					inviteUsers = []
 				}
-				return
+				if (inviteQuantity > inviteUsers.length) {
+					const element = document.getElementById('share-btn');
+					if (element) {
+						// 使用 scrollIntoView 滚动到该元素
+						element.scrollIntoView({ behavior: 'smooth' });
+					}
+					return
+				}
 			}
 		}
 
