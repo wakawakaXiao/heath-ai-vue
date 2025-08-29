@@ -203,11 +203,13 @@
 			}
 		})
 	}
-	
+
+	// 装在钱包信息
 	const payInfo = ref<any>({
 		mint: '',
 		to: '',
 	})
+
 	const selectVip = ref<any>({})
 	const selectPackage = (item : any) => {
 		selectVip.value = item
