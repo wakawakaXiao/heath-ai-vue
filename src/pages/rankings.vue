@@ -31,7 +31,7 @@
             <div v-if="active == 1" class="cost--mobile" style="height: 120px; width: 100%; display: flex; justify-content: space-between; align-items: center; ">
                 <div style="display: flex; align-items: center;">
                     <div style="color: #6AB9FF; font-size: 22px; margin-right: 10px;">{{ t('已邀请人数') }}</div>
-                    <div style="font-size: 68px; margin-right: 5px;">{{ t('78') }}</div>
+                    <div style="font-size: 68px; margin-right: 5px;">{{ inviteUsers.length }}</div>
                     <div style="font-size: 22px; padding-top: 20px;">({{ t('人)') }})</div>
                 </div>
                 <el-button class="ex-btn btn--primary"
@@ -45,7 +45,7 @@
             <div v-else class="cost--mobile" style="height: 120px; width: 100%; display: flex; justify-content: space-between; align-items: center; ">
                 <div style="display: flex; align-items: center;">
                     <div style="color: #6AB9FF; font-size: 22px; margin-right: 10px;">{{ t('持币数量') }}</div>
-                    <div style="font-size: 68px; margin-right: 5px;"></div>
+                    <div style="font-size: 68px; margin-right: 5px;">{{userAsset.tokenAmount}}</div>
                     <div style="font-size: 22px; padding-top: 20px;">({{ t('个') }})</div>
                 </div>
 
@@ -162,7 +162,7 @@
             <div v-if="active == 1"  class="cost" style="height: 96px; width: 100%; display: flex; justify-content: space-between; align-items: center;">
                 <div style="display: flex; align-items: center;">
                     <div style="color: #6AB9FF; font-size: 22px; margin-right: 10px;">{{ t('已邀请人数') }}</div>
-                    <div style="font-size: 68px; margin-right: 5px;">{{ t('78') }}</div>
+                    <div style="font-size: 68px; margin-right: 5px;">{{ inviteUsers.length }}</div>
                     <div style="font-size: 22px; padding-top: 20px;">({{ t('人') }})</div>
                 </div>
 
@@ -177,7 +177,7 @@
             <div v-else class="cost" style="height: 96px; width: 100%; display: flex; justify-content: space-between; align-items: center;">
                 <div style="display: flex; align-items: center;">
                     <div style="color: #6AB9FF; font-size: 22px; margin-right: 10px;">{{ t('持币数量') }}</div>
-                    <div style="font-size: 68px; margin-right: 5px;">{{ t('156') }}</div>
+                    <div style="font-size: 68px; margin-right: 5px;">{{ userAsset.tokenAmount }}</div>
                     <div style="font-size: 22px; padding-top: 20px;">({{ t('个') }})</div>
                 </div>
 
@@ -265,6 +265,7 @@ const { t } = useI18n()
 import topImage01 from '@/assets/images/rankings/img001.png'
 import topImage02 from '@/assets/images/rankings/img002.png'
 import topImage03 from '@/assets/images/rankings/img003.png'
+import {getInvitedUsers} from "@/api/user";
 
 const userStore = useUserStore()
 
@@ -282,6 +283,8 @@ const switchButton = (index: number) => {
         tops.value = top3_2.value
     }
 }
+const inviteUsers = ref<any>([])
+const userAsset = ref<any>({})
 const top3_1 = ref<any>([])
 const top3_2 = ref<any>([])
 const tops = ref<any>([])
@@ -329,8 +332,12 @@ const loadData = () => {
             }
         }
     })
+    getInvitedUsers(userStore.userId as any).then(res=>{
+        inviteUsers.value = res
+    })
     getUserAssets(userStore.address).then(res=>{
         console.log(res)
+        userAsset.value = res
     })
 }
 
