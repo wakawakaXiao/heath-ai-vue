@@ -50,11 +50,9 @@ export function getCMSContents(query){
         pageNum: 1,
         pageSize: 1000,
         lang: locale.locale,
-        status: 'published',
-        orderByColumn:'sortOrder',
-        isAsc:'ascending'
+        status: 'published'
     }
-    return post(`${CMS_BASE_URL}/contents?pageNum=1&pageSize=1000`,req)
+    return post(`${CMS_BASE_URL}/contents?pageNum=1&pageSize=1000&orderByColumn=sortOrder&isAsc=asc`,req)
 }
 
 /**
