@@ -323,6 +323,16 @@
 					<div style="color: #6DBAFF; font-size: 24px; text-align: center; margin-bottom: 30px;">
 						{{ t('已邀请好友') }}
 					</div>
+					<div class="flex align-center justify-between"
+						style="color: #6DBAFF; font-size: 24px; line-height: 45px;margin-bottom: 30px;">
+						<div>{{ t('已邀请好友') }}</div>
+						<div class="flex align-center pointer" @click="$router.push('/rankings')">
+							{{t('排行榜')}}
+							<el-icon>
+								<ArrowRight />
+							</el-icon>
+						</div>
+					</div>
 
 					<el-table :data="invitedUsers" :border="false" :max-height="240" size="large" style="width: 100%"
 						show-overflow-tooltip>
@@ -691,7 +701,7 @@
 							style="color: #6DBAFF; font-size: 16px; line-height: 45px;">
 							<div>{{ t('已邀请好友') }}</div>
 							<div class="flex align-center pointer" @click="$router.push('/rankings')">
-								排行榜
+								{{t('排行榜')}}
 								<el-icon>
 									<ArrowRight />
 								</el-icon>

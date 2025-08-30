@@ -36,6 +36,7 @@
 	import { useUserStore } from '../store/user.js';
 	import { useI18nStore } from "@/store/i18n";
 	import { useI18n } from "vue-i18n";
+	const i18nStore = useI18nStore()
 	const { t } = useI18n()
 	const userStore = useUserStore()
 	import router from '@/router'
@@ -100,10 +101,12 @@
 			}
 			const queryDto = {
 				userId: userStore.userId,
+				lang:i18nStore.locale,
 				...pageData
 			};
 			const queryDto1 = {
 				userId: userStore.userId,
+				lang:i18nStore.locale,
 				...pageData,
 				messageType:messageType.value
 			};
