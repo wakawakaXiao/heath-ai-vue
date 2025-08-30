@@ -744,7 +744,8 @@
 			notificationLoading.value = true;
 
 			const queryDto = {
-				userId: userStore.userId
+				userId: userStore.userId,
+				lang:i18nStore.locale
 			};
 
 			const pageQuery = {

@@ -1,10 +1,10 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-31 23:51:37
- * @LastEditTime: 2025-08-03 20:47:07
+ * @LastEditTime: 2025-08-30 20:49:24
  * @LastEditors: JiangYK
  * @Description:
- * @FilePath: \health\src\components\chinese-medicine\health-record.vue
+ * @FilePath: \ai-healthn-vue\src\components\chinese-medicine\health-record.vue
  *
 -->
 <template>
@@ -88,12 +88,12 @@
                 <el-row :gutter="20">
                     <el-col v-for="(item,index) in painSpots" :span="8" style="height: 530px;">
                         <div style="height: 100%; display: flex; flex-direction: column; background-color: #111120; border-radius: 15px; padding: 20px; box-sizing: border-box;">
-                            <img :src="item.imageUrl || defImage" width="100%" alt="" style="border-radius: 15px;">
-                            <div style="margin-bottom: 30px;"></div>
+                            <img :src="item.imageUrl || defImage" width="100%" :height="320" alt="" style="border-radius: 15px;">
+                            <div style="margin-bottom: 20px;"></div>
                             <div style="flex: 1; display: flex; flex-direction: column; justify-content: space-around;">
-                                <div style="font-size: 24px;">{{ item.title }}</div>
+                                <div style="font-size: 24px; margin-bottom: 10px;">{{ item.title }}</div>
                                 <div
-                                    style="color: rgba(152, 154, 169, 1); font-size: 16px; line-height: 36px; text-align: justify;">
+                                    style="flex: 1; color: rgba(152, 154, 169, 1); font-size: 16px; line-height: 24px; text-align: justify;">
                                     {{ item.content }}
                                 </div>
                             </div>

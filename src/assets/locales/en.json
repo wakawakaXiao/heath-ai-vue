@@ -383,7 +383,7 @@
 	"请输入舒张压(mmHg)":"Please enter diastolic blood pressure (mmHg)",
 	"请输入心率(bpm)":"Please enter heart rate (bpm)",
 	"睡眠时长":"Sleep duration",
-	"请输入睡眠时长(分钟)":"Please enter sleep duration (minutes)",
+	"请输入睡眠时长(小时)":"Please enter sleep duration (hours)",
 	"请选择":"Please select",
 	"取消":"Cancel",
 	"确定":"Confirm",
@@ -404,7 +404,7 @@
 	"请输入心率":"Please enter heart rate",
 	"心率范围40-200bpm":"Heart rate range 40-200bpm",
 	"请输入睡眠时长":"Please enter sleep duration",
-	"睡眠时长范围0-1440分钟":"Sleep duration range 0-1440 minutes",
+	"睡眠时长范围0-24小时":"Sleep duration range 0-24 hours",
 	"请选择肠胃情况":"Please select gastrointestinal condition",
 	"请选择皮肤情况":"Please select skin condition",
 	"请选择心理健康":"Please choose mental health",
@@ -478,7 +478,7 @@
 	"您所喜爱的":"What you love",
 	"HealthN会员":"HealthN members",
 	"每日仅需":"Only needed daily",
-	"2.5美元":"2.5 $",
+	"2.5 HNA":"2.5 HNA",
 	"保持健康和井然有序 — 免费试用我们的会员，立即开始改善您的生活":"Stay healthy and organized - Try our membership for free and start improving your life immediately",
 	"概况":"Overview",
 	"健康档案":"Health record",
@@ -488,6 +488,7 @@
 	"奖励类型":"Reward Type",
 	"奖励金额":"Reward amount",
 	"奖励币种":"Reward Currency",
-	"奖励发放时间":"Reward distribution time"
+	"奖励发放时间":"Reward distribution time",
+	"你已录入，请勿重复录入":"You have already entered, please do not re-enter"
 	
 }
