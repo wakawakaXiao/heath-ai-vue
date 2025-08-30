@@ -148,6 +148,19 @@
 			</div>
 		</el-dialog>
 
+		<el-dialog v-model="successVisible" :width="300" top="35vh" body-class="bodyCls" :before-close="successVisible=false">
+			<div class="flex-direction align-center">
+				<img :height="50" :src="praise" />
+				<div style="margin: 10px;">{{t('你已成功提交档案')}}</div>
+			</div>
+			<template #footer>
+				<div class="flex justify-center " style="margin-bottom: -50px;">
+					<el-button round type="primary" size="large" style="width: 96px;" @click="successVisible=false">
+						{{t('确定')}}
+					</el-button>
+				</div>
+			</template>
+		</el-dialog>
 
 		<!-- 开通vip -->
 		<Vip-modal ref="VipModalRef" />
@@ -160,6 +173,7 @@
 	import { ElMessage } from 'element-plus'
 	import { createHealthRecord } from '../../api/medical.js'
 	import { useUserStore } from '../../store/user.js'
+	import praise from '@/assets/images/dashboard/icon-praise.png'
 	import icon1 from '@/assets/images/dashboard/bq_1.png'
 	import icon2 from '@/assets/images/dashboard/bq_1.png'
 	import icon3 from '@/assets/images/dashboard/bq_1.png'
@@ -176,6 +190,8 @@
 		const storeage = localStorage.getItem('isMobile') as string
 		return JSON.parse(storeage)?.value
 	})
+	const successVisible = ref()
+
 	const formEl = ref()
 	const bqList = ref([{ label: t('正常'), icon: icon1 },
 	{ label: t('一般'), icon: icon2 },
@@ -423,10 +439,11 @@
 
 				// 调用API保存健康记录
 				const result = await createHealthRecord(submitData)
-				ElMessage.success(t('健康记录保存成功'))
+				// ElMessage.success(t('健康记录保存成功'))
 
 				// 关闭模态框
 				hide()
+				successVisible.value = true
 				// 触发父组件刷新数据
 				emit('success')
 			}

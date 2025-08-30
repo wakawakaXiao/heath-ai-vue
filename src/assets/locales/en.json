@@ -489,6 +489,7 @@
 	"奖励金额":"Reward amount",
 	"奖励币种":"Reward Currency",
 	"奖励发放时间":"Reward distribution time",
-	"你已录入，请勿重复录入":"You have already entered, please do not re-enter"
+	"你已录入，请勿重复录入":"You have already entered, please do not re-enter",
+	"你已成功提交档案":"You have successfully submitted the file"
 	
 }
