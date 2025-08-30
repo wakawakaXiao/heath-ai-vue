@@ -44,7 +44,7 @@
 					<About />
 				</div>
 				<!-- 线路图 -->
-				<div :style="{ height: isMobile ? '1580px' : '880px' }">
+				<div >
 					<Timeline />
 				</div>
 				<!-- 特色 -->
