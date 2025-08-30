@@ -18,7 +18,7 @@
 							@click="handleChangeNav(item.code)" :class="[isActiveCode==item.code?'active':'']"
 							v-for="item in navList" :key="item.code">
 							<img :src="item.icon" alt="" :height="27" class="">
-							<span v-text="item.title"></span>
+							<span> {{t(item.title)}}</span>
 						</div>
 					</div>
 					<img :src="userVip" alt="" :height="72" class="userVip pointer" style="margin-bottom: 50px;"
@@ -94,7 +94,7 @@
 			code: 'record',
 			icon: icon_record
 		}, {
-			title: '钱包明细',
+			title: '奖励明细',
 			code: 'wallet',
 			icon: icon_wallet
 		}

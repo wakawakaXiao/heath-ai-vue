@@ -306,7 +306,9 @@
 	const msgVisible = ref(false)
 	const handleOpenMsg = async () => {
 		// if(msgVisible.value) return msgVisible.value = false
-		await fetchNotifications();
+		if (userStore.isLoggedIn) {
+			await fetchNotifications();
+		}
 		// if (notifications.value.length) msgVisible.value = true;
 	}
 	const handleMsg = (id : string = '') => {

@@ -14,13 +14,13 @@ const CMS_BASE_URL = '/cms';
 export function getCMSSections(query){
     const locale = useI18nStore();
     const req = {
-        ...query,
         lang: locale.locale,
         visible: 0,
         orderByColumn:'sortOrder',
-        isAsc:'ascending'
+        isAsc:'ascending',
+        ...query,
     }
-    return post(`${CMS_BASE_URL}/sections`,req)
+    return post(`${CMS_BASE_URL}/sections?pageNum=1&pageSize=1000`,req)
 }
 
 /**
@@ -50,11 +50,9 @@ export function getCMSContents(query){
         pageNum: 1,
         pageSize: 1000,
         lang: locale.locale,
-        status: 'published',
-        orderByColumn:'sortOrder',
-        isAsc:'ascending'
+        status: 'published'
     }
-    return post(`${CMS_BASE_URL}/contents`,req)
+    return post(`${CMS_BASE_URL}/contents?pageNum=1&pageSize=1000&orderByColumn=sortOrder&isAsc=asc`,req)
 }
 
 /**

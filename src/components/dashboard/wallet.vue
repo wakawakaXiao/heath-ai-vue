@@ -12,7 +12,7 @@
 
         <div v-if="isMobile" style="width: 90%; margin: 0 auto; display: flex; flex-direction: column; ">
             <div class="flex justify-between align-center text-white" style="font-size: 28px; font-weight: bold; line-height: 56px;margin-bottom: 10px">
-                <div>{{ t('钱包明细') }}</div>
+                <div>{{ t('奖励明细') }}</div>
                 <div>
                     <el-button round class="ex-button" @click="refreshData" :loading="pageData.loading">
                         {{ t('刷新') }}
@@ -59,7 +59,7 @@
 
         <div v-else style="width: 100%; display: flex; flex-direction: column; ">
             <div class="flex justify-between align-center text-white" style="font-size: 20px; font-weight: bold; line-height: 56px;">
-                <div>{{ t('钱包明细') }}</div>
+                <div>{{ t('奖励明细') }}</div>
                 <!-- <div>
                     <el-button round class="ex-button" @click="refreshData" :loading="pageData.loading">
                         {{ t('刷新') }}
@@ -71,10 +71,15 @@
                 style="height: auto; background-color: #111120; border-radius: 15px; padding: 20px; box-sizing: border-box; border: 1px solid #555;">
 
                 <el-table :data="tableData" :border="false" :height="300" style="width: 100%" v-loading="pageData.loading">
-                    <el-table-column :label="t('交易类型')" prop="a" sortable />
+                    <!-- <el-table-column :label="t('交易类型')" prop="a" sortable />
                     <el-table-column :label="t('金额')" prop="b" sortable />
                     <el-table-column :label="t('交易时间')" prop="c" sortable />
-                    <el-table-column :label="t('货币')" prop="d" sortable />
+                    <el-table-column :label="t('货币')" prop="d" sortable /> -->
+					
+					<el-table-column :label="t('奖励类型')" prop="d" sortable />
+                    <el-table-column :label="t('奖励金额')" prop="d" sortable />
+                    <el-table-column :label="t('奖励币种')" prop="d" sortable />
+                    <el-table-column :label="t('奖励发放时间')" prop="d" sortable />
                     
                     <template #empty>
                         <div style="text-align: center; color: #999; padding: 20px;">
@@ -109,6 +114,7 @@
 import { ref, reactive, computed, onMounted, watch } from 'vue'
 import { useUserStore } from '../../store/user.js'
 import { getTransactionRecords } from '../../api/payment.js'
+import { getUserReward } from '../../api/activity.js'
 import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
@@ -159,19 +165,18 @@ const fetchTransactionRecords = async (retryCount = 0) => {
             isAsc: 'desc'                 // 默认降序，最新的在前
         }
         
-        const response = await getTransactionRecords(queryDto, pageQuery)
-        
-        if (response && response.rows) {
+        const response = await getUserReward(userStore.userId)
+        console.log(response);
+        if (response && response.availableActivities) {
             // 转换数据格式以匹配表格列
-            tableData.value = response.rows.map((record: any) => ({
-                a: record.transactionType === 'recharge' ? '充值' : 
-                   record.transactionType === 'withdraw' ? '提现' : 
-                   record.transactionType === 'INCOME' ? '收入' : '支出',
-                b: record.amount?.toFixed(2) || '0.00',
-                c: formatDate(record.transactionTime), // 使用 transactionTime 而不是 createTime
-                d: record.currency || 'CNY' // 显示货币类型而不是余额
+            tableData.value = response.availableActivities.map((record: any) => ({
+                // a: record.transactionType === 'recharge' ? '充值' : 
+                //    record.transactionType === 'withdraw' ? '提现' : 
+                //    record.transactionType === 'INCOME' ? '收入' : '支出',
+                // b: record.amount?.toFixed(2) || '0.00',
+                // c: formatDate(record.transactionTime), // 使用 transactionTime 而不是 createTime
+                // d: record.currency || 'CNY' // 显示货币类型而不是余额
             }))
-            
             pageData.total = response.total || 0
         } else {
             // 如果响应数据格式不正确，显示空数据

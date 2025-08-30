@@ -33,8 +33,11 @@
 					<Ask />
 				</div>
 				<!-- 数字健康点NTF -->
-				<div class="anchor" :style="{ height: isMobile ? '700px' : '700px' }">
+				<!-- <div class="anchor" :style="{ height: isMobile ? '700px' : '700px' }">
 					<Dig-NTF />
+				</div> -->
+				<div class="anchor " >
+					<Vip />
 				</div>
 				<!-- 关于 -->
 				<div :style="{ height: isMobile ? '840px' : '1000px' }">
