@@ -1,10 +1,10 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-31 23:07:45
- * @LastEditTime: 2025-08-03 20:50:51
+ * @LastEditTime: 2025-08-30 21:06:13
  * @LastEditors: JiangYK
  * @Description: 中医板块
- * @FilePath: \health\src\pages\chinese-medicine.vue
+ * @FilePath: \ai-healthn-vue\src\pages\chinese-medicine.vue
  *
 -->
 <template>
@@ -64,8 +64,9 @@
                 </div>
 
                 <div class="">
+                    <!-- , active == i ? 'ex-button-active' : '' -->
                     <el-button v-for="(sector, i) in sectors" :key="i"
-                        :class="['ex-button', active == i ? 'ex-button-active' : '']"
+                        :class="['ex-button']"
                         style="width: 230px; height: 74px; font-size: 28px; border-radius: 50px; margin: 0 20px;"
                         @click="onSector(sector, i)">{{ sector.title }}</el-button>
                 </div>
@@ -150,16 +151,18 @@ const onSector = (sector: any, index: number) => {
 
 
 ::v-deep(.ex-button) {
-    background: #171923;
+    /* background: #171923; */
     border: none;
     color: #FFF;
-}
-
-::v-deep(.ex-button-active) {
     background: linear-gradient(#2856FA, #183394);
 }
+
+/* ::v-deep(.ex-button-active) {
+    background: linear-gradient(#2856FA, #183394);
+} */
 
 ::v-deep(.ex-button):hover {
-    background: linear-gradient(#2856FA, #183394);
+    background: linear-gradient(#FFF, #FFF);
+    color: #2856FA;
 }
 </style>

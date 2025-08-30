@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-27 10:44:37
- * @LastEditTime: 2025-08-20 22:21:53
+ * @LastEditTime: 2025-08-30 21:01:19
  * @LastEditors: JiangYK
  * @Description:
  * @FilePath: \ai-healthn-vue\src\components\home\About.vue
@@ -11,7 +11,7 @@
 
     <div v-if="isMobile" class="flex flex-direction justify-between text-white" style="height: 100%; padding: 0px 0; box-sizing: border-box;">
 
-        <div class="flex flex-direction align-center" style="font-size: 46px; font-weight: bold;">
+        <div class="flex flex-direction align-center" style="margin-bottom: 50px;font-size: 46px; font-weight: bold;">
             <div class="flex align-center">
                 <div>{{ t('关于我们') }}</div>
                 <div style="color: rgba(40, 86, 250, 1);">{{ t('关于我们') }}</div>
@@ -44,7 +44,7 @@
 
     <div v-else class="flex flex-direction justify-between text-white" style="height: 100%; padding: 50px 0; box-sizing: border-box;">
 
-        <div class="flex flex-direction align-center" style="font-size: 46px; font-weight: bold;">
+        <div class="flex flex-direction align-center" style="margin-bottom: 50px; font-size: 46px; font-weight: bold;">
             <div class="flex align-center">
                 <div>{{t('关于我们')}}</div>
                 <div style="color: rgba(40, 86, 250, 1);">{{t('HEALTH N')}}</div>
