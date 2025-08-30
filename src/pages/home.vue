@@ -8,13 +8,13 @@
  *
 -->
 <template>
-	<section style="position: relative;">
-		<img v-if="isMobile" class="absolute" src="@/assets/images/bg01.gif" :height="500" alt="" />
-		<img v-if="!isMobile" class="absolute" src="@/assets/images/bg001.gif" :height="816" alt="" />
-		<div>
+	<section style="position: relative;padding-top: 50px;">
+	<!-- 	<img v-if="isMobile" class="absolute" src="@/assets/images/bg01.gif" :height="500" alt="" />
+		<img v-if="!isMobile" class="absolute" src="@/assets/images/bg001.gif" :height="816" alt="" /> -->
+		<div class="relative" >
 			<!-- NTF -->
-			<div class=" anchor" style="display: flex; flex-direction: column; justify-content: space-between;"
-				:style="{ height: isMobile ? '500px' : ' 960px' }">
+			<div class="NTF-wrapper anchor" style="display: flex; flex-direction: column; justify-content: space-between;"
+				:style="{ height: isMobile ? '500px' : ' 816px' }">
 				<NTF v-if="show" />
 
 				<div v-if="!isMobile" class="flex justify-center" style="width: 100%; cursor: pointer; height: 40px;">
@@ -110,7 +110,7 @@
 		const anchors = document.querySelectorAll('.anchor');
 		for (const anchor of anchors) {
 			const rect = anchor.getBoundingClientRect();
-			if (rect.top >= 0 && rect.top <= scrollTop) {
+			if (rect.top >= 0 && rect.top <= scrollTop+100) {
 				if (anchor.nextElementSibling) {
 					anchor.nextElementSibling?.scrollIntoView({ behavior: 'smooth' });
 				}
@@ -143,7 +143,6 @@
 		background-image: url('@/assets/images/bg001.gif');
 		background-size: cover;
 		background-repeat: no-repeat;
-		padding-top: 60px;
 	}
 
 	.Body-wrapper {
