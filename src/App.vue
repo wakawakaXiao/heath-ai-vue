@@ -172,14 +172,14 @@ const handleScroll=(e)=>{
                     <!-- 悬浮框 弹出层 -->
                     <div v-if="shortcuts" class="shortcuts-extend" @click.stop="shortcuts = true">
                         <div class="shortcuts-extend-title" >
-                            <span>领取任务</span>
-                            <!-- <el-icon
+                            <el-icon
                                 :size="16"
                                 style="color: #666; cursor: pointer"
-                                @click="shortcuts = false"
+                                @click.stop="shortcuts = false"
                             >
-                                <ArrowRightBold />
-                            </el-icon> -->
+                                <ArrowLeftBold />
+                            </el-icon>
+							<span>领取任务</span>
                         </div>
 
                         <div class="shortcuts-extend-content">
@@ -244,7 +244,7 @@ const handleScroll=(e)=>{
 .shortcuts {
     position: fixed;
     left: 20px;
-    top: 50%;
+    top: 60%;
     z-index: 999;
 }
 
@@ -263,7 +263,7 @@ const handleScroll=(e)=>{
 .shortcuts-extend {
     position: fixed;
     left: 0;
-    top: 50%;
+    top: 60%;
     z-index: 9999;
     width: 186px;
     height: auto;
