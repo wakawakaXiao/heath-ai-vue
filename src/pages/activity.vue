@@ -1167,9 +1167,13 @@
 		background-repeat: no-repeat;
 		background-position: center;
 		color: transparent;
+		margin-top: 2px;
 	}
 
-
+	::v-deep(.vc-highlight){
+		height: 30px !important;
+		width: 30px !important;
+	}
 	.safe-health {
 		width: 100%;
 		height: 150px;
