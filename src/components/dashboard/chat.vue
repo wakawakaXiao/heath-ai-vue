@@ -13,9 +13,9 @@
         <div v-if="isMobile" style="width: 90%; margin: 0 auto; display: flex; flex-direction: column; ">
             <div class="flex justify-between align-center text-white" style="font-size: 28px; font-weight: bold; line-height: 56px;margin-bottom: 10px;">
                 <div>{{ t('历史AI对话记录') }}</div>
-                <div>
+                <!-- <div>
                     <el-button round class="ex-button" style="width: 108px; height: 40px; font-size: 20px;">{{ t('查看更多') }}</el-button>
-                </div>
+                </div> -->
             </div>
 
             <div class="flex align-center"
@@ -39,18 +39,19 @@
         <div v-else style="width: 100%; display: flex; flex-direction: column; ">
             <div class="flex justify-between align-center text-white" style="font-size: 20px; font-weight: bold; line-height: 56px;">
                 <div>{{ t('历史AI对话记录') }}</div>
-                <div>
+                <!-- <div>
                     <el-button round class="ex-button">{{ t('查看更多') }}</el-button>
-                </div>
+                </div> -->
             </div>
 
             <div class="flex align-center"
-                style="height: 340px; background-color: #111120; border-radius: 15px; padding: 20px; box-sizing: border-box; border: 1px solid #555;">
+                style="height: 340px;border-radius: 15px;  box-sizing: border-box; ">
 
                 <el-table :data="tableData" :border="false" :height="300" style="width: 100%">
-                    <el-table-column :label="t('记录时间')" prop="date" width="140px" />
+                    <el-table-column :label="t('记录时间')" align="center" prop="date" width="240px" />
+                    <el-table-column  align="center" width="240px" />
                     <el-table-column :label="t('身体描述')" prop="content" />
-                    <el-table-column label="操作" width="120px">
+                    <el-table-column label="操作"  align="center" width="120px">
                         <template #default="scope">
                             <el-button link @click="handleContinueChat(scope.row)">
                                 {{ t('继续提问') }}

@@ -194,7 +194,7 @@
 
 	@media screen and (min-width:679px) {
 		.user-box {
-			margin: 0 auto;
+			margin: 0 20px;
 			display: flex;
 			flex-direction: row;
 			margin-bottom: 50px;

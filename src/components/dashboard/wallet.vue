@@ -68,7 +68,7 @@
             </div>
 
             <div class="flex flex-direction align-center"
-                style="height: auto; background-color: #111120; border-radius: 15px; padding: 20px; box-sizing: border-box; border: 1px solid #555;">
+                style="height: auto; border-radius: 15px; box-sizing: border-box;">
 
                 <el-table :data="tableData" :border="false" :height="300" style="width: 100%" v-loading="pageData.loading">
                     <!-- <el-table-column :label="t('交易类型')" prop="a" sortable />

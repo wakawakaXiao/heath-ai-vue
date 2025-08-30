@@ -98,7 +98,7 @@
             </div>
 
             <div class="flex align-center"
-                style="height: 340px;  border-radius: 15px; padding: 20px; box-sizing: border-box; border: 1px solid #555;">
+                style="height: 340px;  border-radius: 15px; box-sizing: border-box; ">
 
                 <el-table :data="healthRecords" :border="false" :height="300" style="width: 100%" v-loading="loading">
                     <el-table-column :label="t('记录时间')" prop="createTime" width="180">
