@@ -47,6 +47,9 @@ div{
 	background-size: contain;
 	background-repeat: no-repeat;
 }
+.overflow-auto{
+	overflow: auto;
+}
 
 
 

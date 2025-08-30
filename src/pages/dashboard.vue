@@ -20,12 +20,10 @@
 							<img :src="item.icon" alt="" :height="27" class="">
 							<span> {{t(item.title)}}</span>
 						</div>
+						<VipIcon v-if="!isMobile" class="userVip pointer" style="margin-bottom: 50px;" @click="openVipModal" />
 					</div>
-					
-					<div  class="userVip pointer" style="margin-bottom: 50px;"
-						@click="openVipModal">
-						<VipIcon/>
-					</div>
+
+
 					<!-- <img :src="userVip" alt="" :height="72" class="userVip pointer" style="margin-bottom: 50px;"
 						@click="openVipModal"> -->
 
@@ -121,14 +119,14 @@
 
 
 <style lang="css" scoped>
-	.bg1 {
+/* 	.bg1 {
 		background-image: url('@/assets/images/dashboard/img12.png');
 		background-size: cover;
 		background-position: center;
 		background-repeat: no-repeat;
 		width: 100%;
 		height: 100%;
-	}
+	} */
 
 	@media screen and (max-width:678px) {
 		.user-box {
@@ -136,17 +134,18 @@
 			display: flex;
 			flex-direction: column;
 			margin-bottom: 50px;
+
 			.left {
-				> div{
+				>div {
 					display: flex;
 					flex-direction: row;
 					align-items: center;
 					justify-content: space-between;
-					background-color: #152144;
 					color: white;
 					margin: auto 20px;
 					border-radius: 8px;
 				}
+
 				.img-box {
 					flex: 1;
 					height: 48px;
@@ -155,32 +154,37 @@
 					border-radius: 8px;
 					background-color: #0d3987;
 					font-size: 18px;
-					img{
+
+					img {
 						margin-right: 10px;
 					}
-					span{
+
+					span {
 						flex: 1;
 						text-align: center;
 					}
 				}
-		
+
 				.active {
 					background-color: #0064FF;
 				}
-				.userVip{
+
+				.userVip {
 					display: none;
 				}
 			}
-		
+
 			.right {
 				flex: 1;
 				padding: 20px 0;
 				overflow: auto;
 				background-color: #171726;
+
 				.item-box {
-		
+
 					display: none;
 				}
+
 				.active {
 					display: block;
 				}
@@ -190,12 +194,9 @@
 
 	@media screen and (min-width:679px) {
 		.user-box {
-			width: 1200px;
-			height: 1031px;
 			margin: 0 auto;
 			display: flex;
 			flex-direction: row;
-			background-color: #152144;
 			margin-bottom: 50px;
 
 			.left {
@@ -211,9 +212,9 @@
 					height: 48px;
 					margin: 10px;
 					border-radius: 99px;
-					background-color: #0d3987;
 					margin-bottom: 30px;
-					span{
+
+					span {
 						display: none;
 					}
 				}
@@ -228,7 +229,6 @@
 				flex: 1;
 				padding: 20px;
 				overflow: auto;
-				background-color: #171726;
 
 				.item-box {
 					display: none;

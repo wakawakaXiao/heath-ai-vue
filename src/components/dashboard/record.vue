@@ -24,9 +24,7 @@
 						class="arraw pointer">
 				</div>
 			</div>
-			<div class="userVip pointer" @click="openVipModal">
-				<VipIcon />
-			</div>
+			<VipIcon class="userVip pointer" v-if="isMobile" @click="openVipModal" />
 			<!-- <img v-if="isMobile" :src="userVip" alt="" :height="72" class="userVip pointer" @click="openVipModal"> -->
 		</div>
 		<el-dialog v-model="userVisible" :show-close="false" top="15vh" :width="isMobile?'90%':'50%'">

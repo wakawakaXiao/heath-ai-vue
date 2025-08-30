@@ -159,7 +159,7 @@
                     <div style="font-size: 22px; padding-top: 20px;">({{ t('人') }})</div>
                 </div>
 
-                <el-button class="ex-btn btn--primary"
+                <el-button class="ex-btn btn--primary" @click="onInviteModal"
                     style="font-size: 22px; border-radius: 25px; line-height:50px; width: 132px; height: 50px;">
                     {{ t('去邀请') }}
                 </el-button>
@@ -249,6 +249,9 @@
                 </el-table>
             </div>
         </div>
+		
+		<!-- 邀请弹窗 -->
+		<InviteModal ref="InviteModalRef" />
     </section>
 </template>
 
@@ -288,6 +291,13 @@ const top3_2 = ref<any>([])
 const tops = ref<any>([])
 const userInviteRankings = ref<any>([])
 const userTokenHoldingRankings = ref<any>([])
+
+const InviteModalRef = ref()
+const onInviteModal = ()=> {
+    InviteModalRef.value.show()
+}
+
+
 const getTopItemName = (index) => {
     let info:any = {}
     try {

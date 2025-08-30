@@ -56,13 +56,13 @@
 
 
             <div class="flex flex-direction"
-                style="height: 560px; background-color: #111120; border-radius: 15px;  box-sizing: border-box; ">
+                style="height: 560px; border-radius: 15px;  box-sizing: border-box; ">
 
 
                 <div style="padding: 20px;">
                     <div class="flex" style="width: 100%; font-size: 14px;">
-                        <div v-for="(item, i) in computedTrends" :key="i" class="flex-sub flex flex-direction justify-between" style="height: 88px; border-radius: 15px; border: 1px solid #555; padding: 15px; box-sizing: border-box;">
-
+                        <div v-for="(item, i) in computedTrends" :key="i" class="flex-sub flex flex-direction justify-between"
+						 style="height: 88px; border-radius: 15px; border: 1px solid #555; padding: 15px; box-sizing: border-box; margin: auto 10px;">
                             <div class="flex align-center justify-center text-white">
                                 <img :src="item.icon" :width="32" alt="">
                                 <div style="font-size: 16px;">{{ item.title }}</div>
