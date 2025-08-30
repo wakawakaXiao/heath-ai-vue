@@ -58,34 +58,30 @@
 
             <!-- 奖牌 -->
             <el-row :gutter="20" style="display: flex; align-items: flex-end;">
-
+                <!-- 第二名-->
                 <el-col :span="8">
                     <div class="card-item--mobile bg002" style="color: #000;  height: 240px;">
                         <img src="@/assets/images/rankings/img002.png" alt="" style="position: absolute;top: -45px;">
-
                         <div style="flex: 1; display: flex; flex-direction: column; align-items: center; padding-bottom: 20px;">
-                            <div style="font-size: 26px; flex: 1;">{{ t('开膛手小章章') }}</div>
-
+                            <div style="font-size: 26px; flex: 1;">{{ getTopItemName(1) }}</div>
                             <div style="font-size: 32px; margin-bottom: 10px; color: #748EA2; font-weight: bold;">
-                                {{ t('1890') }}
+                                {{ getTopItemValue(1) }}
                             </div>
-
                             <div style="font-size: 20px; color: #748EA2;">
                                 {{ t('持币数量') }}
                             </div>
                         </div>
                     </div>
                 </el-col>
-
-
+                <!-- 第一名-->
                 <el-col :span="8">
                     <div class="card-item--mobile bg001" style="color: #000; height: 260px;">
                         <img src="@/assets/images/rankings/img001.png" alt="" style="position: absolute;top: -45px;">
                         <div style="flex: 1; display: flex; flex-direction: column; align-items: center; padding-bottom: 20px;">
-                            <div style="font-size: 26px; flex: 1;">{{ t('开膛手小章章') }}</div>
+                            <div style="font-size: 26px; flex: 1;">{{ getTopItemName(0) }}</div>
 
                             <div style="font-size: 32px; margin-bottom: 10px; color: #748EA2; font-weight: bold;">
-                                {{ t('1890') }}
+                                {{ getTopItemValue(0) }}
                             </div>
 
                             <div style="font-size: 20px; color: #748EA2;">
@@ -94,18 +90,15 @@
                         </div>
                     </div>
                 </el-col>
-
-
+                <!-- 第三名-->
                 <el-col :span="8">
                     <div class="card-item--mobile bg003" style="color: #000;">
                         <img src="@/assets/images/rankings/img003.png" alt="" style="position: absolute;top: -45px;">
                         <div style="flex: 1; display: flex; flex-direction: column; align-items: center; padding-bottom: 20px;">
-                            <div style="font-size: 26px; flex: 1;">{{ t('开膛手小章章') }}</div>
-
+                            <div style="font-size: 26px; flex: 1;">{{ getTopItemName(2) }}</div>
                             <div style="font-size: 32px; margin-bottom: 10px; color: #748EA2; font-weight: bold;">
-                                {{ t('1890') }}
+                                {{ getTopItemValue(2) }}
                             </div>
-
                             <div style="font-size: 20px; color: #748EA2;">
                                 {{ t('持币数量') }}
                             </div>
@@ -193,9 +186,14 @@
                     <div :class="'card-item bg00'+(index+1)" style="color: #000;">
                         <img :src="getRankingImage(index)" alt="">
                         <div style="flex: 1; padding-left: 10px; line-height: 24px;">
-                            <div style="font-size: 23px; margin-bottom: 20px;">{{ item.walletAddress }}</div>
-                            <div style="font-size: 16px;">
-                                {{ t('持币数量') }}:{{item.totalRewardAmount}}
+                            <div style="font-size: 23px; margin-bottom: 20px;height: 60px;">
+                                {{ item.walletAddress }}
+                            </div>
+                            <div v-if="active==1" style="font-size: 16px;">
+                                {{ t('邀请人数') }}:{{item.inviteCount}}
+                            </div>
+                            <div v-else style="font-size: 16px;">
+                                {{ t('持币数量') }}:{{item.holdingAmount}}
                             </div>
                         </div>
                     </div>
@@ -290,7 +288,39 @@ const top3_2 = ref<any>([])
 const tops = ref<any>([])
 const userInviteRankings = ref<any>([])
 const userTokenHoldingRankings = ref<any>([])
-
+const getTopItemName = (index) => {
+    let info:any = {}
+    try {
+        info = tops.value[index]
+    }catch (error) {
+        info = {
+            walletAddress: '**',
+            amount: 0
+        }
+    }
+    if (info==undefined){
+        return '**'
+    }
+    return info.walletAddress;
+}
+const getTopItemValue = (index) => {
+    let info:any = {}
+    try {
+        info = tops.value[index]
+    }catch (error) {
+        info = {
+            walletAddress: '**',
+            amount: 0
+        }
+    }
+    if (info==undefined){
+        return '0'
+    }
+    if (active.value == 1) {
+        return info.inviteCount;
+    }
+    return info.holdingAmount;
+}
 const getRankingImage = (index) => {
     if (index===1){
         return topImage02
@@ -299,7 +329,6 @@ const getRankingImage = (index) => {
     }else{
         return topImage01
     }
-
 }
 const loadData = () => {
     userInviteRanking({pageNum:1, pageSize:13}).then(res=>{
@@ -310,6 +339,16 @@ const loadData = () => {
                     top3_1.value.push(node)
                 }else {
                     userInviteRankings.value.push(node)
+                }
+            }
+            if (top3_1.value.length<3){
+                for (let i = top3_1.value.length; i < 3; i++) {
+                    top3_1.value.push({
+                        userId: 0,
+                        walletAddress: '***',
+                        inviteCount: 0,
+                        holdingAmount:0,
+                    })
                 }
             }
             if (active.value===1){
@@ -325,6 +364,15 @@ const loadData = () => {
                     top3_2.value.push(node)
                 }else {
                     userTokenHoldingRankings.value.push(node)
+                }
+            }
+            if (top3_2.value.length < 3){
+                for (let i = top3_2.value.length; i < 3; i++) {
+                    top3_2.value.push({
+                        userId: 0,
+                        walletAddress: '***',
+                        holdingAmount: 0
+                    })
                 }
             }
             if (active.value===2){
