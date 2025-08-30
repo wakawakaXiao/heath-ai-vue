@@ -666,7 +666,7 @@ const toDashboard = ()=> {
     router.push({
 		path:'/dashboard',
 		query:{
-			type:'wallet'
+			type:'archive'
 		}
     })
 }
