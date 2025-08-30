@@ -61,9 +61,9 @@
                     <div class="card" style="overflow: clip;">
                         <img :src="card.imageUrl || about01" alt="">
 
-                        <div style="font-size: 28px; font-weight: bold;">{{ card.title }}</div>
+                        <div style="font-size: 28px; font-weight: bold;margin: 20px 0;">{{ card.title }}</div>
 
-                        <div style="color: rgba(152, 154, 169, 1); font-size: 16px; line-height: 36px;">
+                        <div class="flex-1 pointer" style="color: rgba(152, 154, 169, 1); font-size: 16px; line-height: 26px;overflow: auto;">
                             {{ card.content }}
                         </div>
                     </div>

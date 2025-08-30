@@ -21,8 +21,13 @@
 							<span> {{t(item.title)}}</span>
 						</div>
 					</div>
-					<img :src="userVip" alt="" :height="72" class="userVip pointer" style="margin-bottom: 50px;"
+					
+					<div  class="userVip pointer" style="margin-bottom: 50px;"
 						@click="openVipModal">
+						<VipIcon/>
+					</div>
+					<!-- <img :src="userVip" alt="" :height="72" class="userVip pointer" style="margin-bottom: 50px;"
+						@click="openVipModal"> -->
 
 				</div>
 				<div class="right">
