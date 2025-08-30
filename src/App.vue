@@ -115,6 +115,7 @@ router.beforeEach((to)=> {
 })
 
 router.afterEach((to)=> {
+    shortcuts.value = false
     if(to.path == '/ai') {
         nextTick(()=> {
             const bg3 = document.querySelector('.bg3')

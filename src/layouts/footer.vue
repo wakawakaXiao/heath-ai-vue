@@ -121,7 +121,7 @@ const handleClickLink=(e)=>{
 
 
             <div
-                style="border-top: 1px solid rgba(40, 86, 250, 0.2); height: 60px; text-align: center; font-size: 14px; line-height: 60px;">
+                style="border-top: 1px solid rgba(40, 86, 250, 0.2);margin: 20px; height: 60px; text-align: center; font-size: 14px; line-height: 60px;">
                 <div>
                     ©2025 HEALTH N. All rights reserved.
                 </div>
@@ -170,7 +170,7 @@ const handleClickLink=(e)=>{
 
 
             <div
-                style="border-top: 1px solid rgba(40, 86, 250, 0.2); height: 80px; display: flex; justify-content: space-between; align-items: center; font-size: 14px;">
+                style="border-top: 1px solid rgba(40, 86, 250, 0.2);margin: 20px;height: 80px; display: flex; justify-content: space-between; align-items: center; font-size: 14px;">
                 <div>
                     ©2025 HEALTH N. All rights reserved.
                 </div>
