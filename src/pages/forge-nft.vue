@@ -90,6 +90,7 @@
 						<div class="nft-input-left">
 							<span>{{t('NFT描述(30字以内):')}}</span>
 							<el-input class="input-view" type="textarea" v-model="nftDescription"
+                                      :show-word-limit="true" maxlength="30"
 								:placeholder="t('请填写NFT描述')" :autosize="{ minRows: 2, maxRows: 4 }"></el-input>
 						</div>
 					</div>
@@ -208,7 +209,7 @@
 					<div class="nft-input-left">
 						<span>{{t('NFT描述(30字以内)')}}:</span>
 						<el-input class="input-view" type="textarea" v-model="nftDescription"
-							:placeholder="t('请填写NFT描述')" :autosize="{ minRows: 2, maxRows: 4 }"></el-input>
+                                  :show-word-limit="true" maxlength="30" :placeholder="t('请填写NFT描述')"></el-input>
 					</div>
 
 					<el-card class="upload-view" v-loading="uploading" @click="uploadImageClick" body-class="upload-view-body"
@@ -542,15 +543,17 @@
 			await saveNftMint({
 				signedTransaction: base64String,
 				name: nftName.value,
+                image: nftImageUrl.value,
+                description: nftDescription.value,
 				symbol: 'nft',
 				metadataUri: createResult.metadataUri,
-				externalUrl: '',
+				externalUrl: nftImageUrl.value,
 				recipientAddress: userStore.address,
 				mintAddress: nft_address,
 			})
 			// 关闭弹窗
 			hide()
-
+            loadNft()
 		} catch (error : any) {
 			loading.close()
 			console.error('❌ NFT处理失败:', error)
@@ -713,8 +716,11 @@
 		min-height: 50px;
 		background-color: #0D3E71;
 		border-radius: 10px;
+        margin-bottom: 10px;
 	}
-
+    ::v-deep(.el-textarea__inner){
+        min-height: 120px !important;
+    }
     ::v-deep(.el-card__body) {
         padding: 0 !important;
         width: 100%;
