@@ -214,7 +214,7 @@ onMounted(() => {
 
 .news-item:hover {
     margin-top: -40px;
-    transition: 0.4s;
+    transition: 0.8s;
     cursor: pointer;
 }
 

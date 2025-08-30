@@ -9,10 +9,11 @@
 -->
 <template>
 	<section style="position: relative;">
+		<img v-if="isMobile" class="absolute" src="@/assets/images/bg01.gif" :height="500" alt="" />
+		<img v-if="!isMobile" class="absolute" src="@/assets/images/bg001.gif" :height="816" alt="" />
 		<div>
 			<!-- NTF -->
-			<div class="NTF-wrapper anchor"
-				style="display: flex; flex-direction: column; justify-content: space-between;"
+			<div class=" anchor" style="display: flex; flex-direction: column; justify-content: space-between;"
 				:style="{ height: isMobile ? '500px' : ' 960px' }">
 				<NTF v-if="show" />
 
@@ -36,7 +37,7 @@
 				<!-- <div class="anchor" :style="{ height: isMobile ? '700px' : '700px' }">
 					<Dig-NTF />
 				</div> -->
-				<div class="anchor " >
+				<div class="anchor ">
 					<Vip />
 				</div>
 				<!-- 关于 -->
@@ -44,7 +45,7 @@
 					<About />
 				</div>
 				<!-- 线路图 -->
-				<div >
+				<div>
 					<Timeline />
 				</div>
 				<!-- 特色 -->
@@ -55,8 +56,8 @@
 				<div :style="{ height: isMobile ? '850px' : '850px' }">
 					<Say />
 				</div>
-				<!-- 新闻 -->
-				<div :style="{ height: isMobile ? '990px' : '990px' }">
+				<!-- 新闻  :style="{ height: isMobile ? '990px' : '990px' }"-->
+				<div >
 					<News />
 				</div>
 				<!-- 合作 -->
@@ -76,8 +77,8 @@
 	import Icon01 from '@/assets/images/icon01.png'
 	import { handleInviteLink } from '@/utils/inviteLink.js'
 	import { useUserStore } from '@/store/user.js'
-    import {getCMSSections} from "@/api/cms";
-    import {useI18nStore} from "@/store/i18n";
+	import { getCMSSections } from "@/api/cms";
+	import { useI18nStore } from "@/store/i18n";
 	// import bg001 from '@/assets/images/bg001.gif'
 
 	const isMobile = computed(() => {
@@ -130,7 +131,7 @@
 	// }, 100000)
 
 
-    onMounted(() => {
+	onMounted(() => {
 		nextTick(() => {
 			show.value = true
 		})
