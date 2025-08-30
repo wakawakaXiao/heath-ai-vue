@@ -15,9 +15,19 @@
 				<el-form ref="formEl" :model="formData" :rules="rules" size="large"
 					:label-position="isMobile?'top':'left'" label-width="120px" style="width: 100%">
 					<el-row :gutter="30">
-						<el-col :span="isMobile?24:12">
+						<!-- <el-col :span="isMobile?24:12">
 							<el-form-item :label="t('身高')" required prop="heightCm">
 								<el-input v-model="formData.heightCm" :placeholder="t('请输入身高(cm)')" />
+							</el-form-item>
+						</el-col> -->
+						<!-- <el-col :span="isMobile?24:12">
+							<el-form-item :label="t('体重')" required prop="weightKg">
+								<el-input v-model="formData.weightKg" :placeholder="t('请输入体重(kg)')" />
+							</el-form-item>
+						</el-col> -->
+						<el-col :span="isMobile?24:12">
+							<el-form-item :label="t('体温')" required prop="bodyTempC">
+								<el-input v-model="formData.bodyTempC" :placeholder="t('请输入体温(°C)')" />
 							</el-form-item>
 						</el-col>
 						<el-col :span="isMobile?24:12">
@@ -33,8 +43,8 @@
 							</el-form-item>
 						</el-col>
 						<el-col :span="isMobile?24:12">
-							<el-form-item :label="t('体重')" required prop="weightKg">
-								<el-input v-model="formData.weightKg" :placeholder="t('请输入体重(kg)')" />
+							<el-form-item :label="t('血糖')" required prop="bloodGlucoseMmol">
+								<el-input v-model="formData.bloodGlucoseMmol" :placeholder="t('请输入血糖(mmol/L)')" />
 							</el-form-item>
 						</el-col>
 						<el-col :span="isMobile?24:12">
@@ -50,8 +60,8 @@
 							</el-form-item>
 						</el-col>
 						<el-col :span="isMobile?24:12">
-							<el-form-item :label="t('体温')" required prop="bodyTempC">
-								<el-input v-model="formData.bodyTempC" :placeholder="t('请输入体温(°C)')" />
+							<el-form-item :label="t('收缩压')" required prop="bpSystolic">
+								<el-input v-model="formData.bpSystolic" :placeholder="t('请输入收缩压(mmHg)')" />
 							</el-form-item>
 						</el-col>
 						<el-col :span="isMobile?24:12">
@@ -68,8 +78,8 @@
 							</el-form-item>
 						</el-col>
 						<el-col :span="isMobile?24:12">
-							<el-form-item :label="t('血糖')" required prop="bloodGlucoseMmol">
-								<el-input v-model="formData.bloodGlucoseMmol" :placeholder="t('请输入血糖(mmol/L)')" />
+							<el-form-item :label="t('舒张压')" required prop="bpDiastolic">
+								<el-input v-model="formData.bpDiastolic" :placeholder="t('请输入舒张压(mmHg)')" />
 							</el-form-item>
 						</el-col>
 						<el-col :span="isMobile?24:12">
@@ -86,18 +96,6 @@
 							</el-form-item>
 						</el-col>
 						<el-col :span="isMobile?24:12">
-							<el-form-item :label="t('收缩压')" required prop="bpSystolic">
-								<el-input v-model="formData.bpSystolic" :placeholder="t('请输入收缩压(mmHg)')" />
-							</el-form-item>
-						</el-col>
-
-						<el-col :span="isMobile?24:12">
-							<el-form-item :label="t('舒张压')" required prop="bpDiastolic">
-								<el-input v-model="formData.bpDiastolic" :placeholder="t('请输入舒张压(mmHg)')" />
-							</el-form-item>
-						</el-col>
-
-						<el-col :span="isMobile?24:12">
 							<el-form-item :label="t('心率')" required prop="heartRateBpm">
 								<el-input v-model="formData.heartRateBpm" :placeholder="t('请输入心率(bpm)')" />
 							</el-form-item>
@@ -105,9 +103,9 @@
 
 						<el-col :span="isMobile?24:12">
 							<el-form-item :label="t('睡眠时长')" required prop="sleepMinutes">
-								<el-input v-model="formData.sleepMinutes" :placeholder="t('请输入睡眠时长(分钟)')">
+								<el-input v-model="formData.sleepMinutes" :placeholder="t('请输入睡眠时长(小时)')">
 									<template #suffix>
-										<div style="color: #FFF;">{{t('分钟')}}</div>
+										<div style="color: #FFF;">{{t('小时')}}</div>
 									</template>
 								</el-input>
 							</el-form-item>
@@ -332,8 +330,8 @@
 			{ required: true, message: t('请输入睡眠时长'), trigger: 'blur' },
 			{
 				validator: (rule, value, callback) => {
-					if (value && (isNaN(Number(value)) || Number(value) < 0 || Number(value) > 1440)) {
-						callback(new Error(t('睡眠时长范围0-1440分钟')));
+					if (value && (isNaN(Number(value)) || Number(value) < 0 || Number(value) > 24)) {
+						callback(new Error(t('睡眠时长范围0-24小时')));
 					} else {
 						callback();
 					}
@@ -383,70 +381,75 @@
 	const submitForm = async () => {
 
 		try {
-			// 检查用户是否已登录
-			if (!userStore.isLoggedIn || !userStore.userId) {
-				ElMessage.error(t('请先登录'))
-				return
+			const valid = await formEl.value.validate((valid) => { })
+			if (valid) {
+				// 检查用户是否已登录
+				if (!userStore.isLoggedIn || !userStore.userId) {
+					ElMessage.error(t('请先登录'))
+					return
+				}
+				loading.value = true
+
+				// 构建提交数据 - 直接使用HealthMeasurementDto结构
+				let submitData = {
+					patientId: userStore.userId,
+					userId: userStore.userId,
+					recordTime: new Date().toISOString(), // 添加记录时间
+					heightCm: formData.heightCm ? Number(formData.heightCm) : null,
+					weightKg: formData.weightKg ? Number(formData.weightKg) : null,
+					bodyTempC: formData.bodyTempC ? Number(formData.bodyTempC) : null,
+					bloodGlucoseMmol: formData.bloodGlucoseMmol ? Number(formData.bloodGlucoseMmol) : null,
+					bpSystolic: formData.bpSystolic ? Number(formData.bpSystolic) : null,
+					bpDiastolic: formData.bpDiastolic ? Number(formData.bpDiastolic) : null,
+					heartRateBpm: formData.heartRateBpm ? Number(formData.heartRateBpm) : null,
+					sleepMinutes: formData.sleepMinutes ? Number(formData.sleepMinutes) : null,
+					giStatus: formData.giStatus || null,
+					skinStatus: formData.skinStatus || null,
+					mentalHealth: formData.mentalHealth || null,
+					respirationStatus: formData.respirationStatus || null,
+					sexActivityDesc: formData.sexActivityDesc || null,
+					extra: null, // 额外字段
+					isRecheckin: false //是否为补卡：true-补卡，false-正常打卡
+				}
+				if (props.isReplace) {
+					// 如果是补卡，则设置isRecheckin为true recordTime 为前一天
+					submitData.isRecheckin = true
+					submitData.recordTime = getYesterdayDate()
+				}
+				console.log('原始表单数据:', formData)
+				console.log('转换后的提交数据:', submitData)
+				console.log('用户ID:', userStore.userId)
+				console.log('用户登录状态:', userStore.isLoggedIn)
+
+				// 调用API保存健康记录
+				const result = await createHealthRecord(submitData)
+				ElMessage.success(t('健康记录保存成功'))
+
+				// 关闭模态框
+				hide()
+				// 触发父组件刷新数据
+				emit('success')
 			}
-			loading.value = true
 
-			// 构建提交数据 - 直接使用HealthMeasurementDto结构
-			let submitData = {
-				patientId: userStore.userId,
-				userId: userStore.userId,
-				recordTime: new Date().toISOString(), // 添加记录时间
-				heightCm: formData.heightCm ? Number(formData.heightCm) : null,
-				weightKg: formData.weightKg ? Number(formData.weightKg) : null,
-				bodyTempC: formData.bodyTempC ? Number(formData.bodyTempC) : null,
-				bloodGlucoseMmol: formData.bloodGlucoseMmol ? Number(formData.bloodGlucoseMmol) : null,
-				bpSystolic: formData.bpSystolic ? Number(formData.bpSystolic) : null,
-				bpDiastolic: formData.bpDiastolic ? Number(formData.bpDiastolic) : null,
-				heartRateBpm: formData.heartRateBpm ? Number(formData.heartRateBpm) : null,
-				sleepMinutes: formData.sleepMinutes ? Number(formData.sleepMinutes) : null,
-				giStatus: formData.giStatus || null,
-				skinStatus: formData.skinStatus || null,
-				mentalHealth: formData.mentalHealth || null,
-				respirationStatus: formData.respirationStatus || null,
-				sexActivityDesc: formData.sexActivityDesc || null,
-				extra: null, // 额外字段
-                isRecheckin: false //是否为补卡：true-补卡，false-正常打卡
-			}
-			if (props.isReplace) {
-                // 如果是补卡，则设置isRecheckin为true recordTime 为前一天
-				submitData.isRecheckin = true
-                submitData.recordTime = getYesterdayDate()
-			}
-			console.log('原始表单数据:', formData)
-			console.log('转换后的提交数据:', submitData)
-			console.log('用户ID:', userStore.userId)
-			console.log('用户登录状态:', userStore.isLoggedIn)
-
-			// 调用API保存健康记录
-			const result = await createHealthRecord(submitData)
-			ElMessage.success(t('健康记录保存成功'))
-
-			// 关闭模态框
-			hide()
-
-			// 触发父组件刷新数据
-			emit('success')
 
 		} catch (error) {
-			console.error('保存健康记录失败:', error)
+			if (String(error).indexOf('不允许重复录入') != -1) {
+				return ElMessage.error(t('你已录入，请勿重复录入'))
+			}
 			ElMessage.error(t('保存失败，请重试'))
 		} finally {
 			loading.value = false
 		}
 
 	}
-    const getYesterdayDate = () => {
-        const now = new Date();
-        const yesterday = new Date(now.getTime() - 24 * 60 * 60 * 1000);
-        const year = yesterday.getFullYear();
-        const month = String(yesterday.getMonth() + 1).padStart(2, '0');
-        const day = String(yesterday.getDate()).padStart(2, '0');
-        return `${year}-${month}-${day} 00:00:00`;
-    }
+	const getYesterdayDate = () => {
+		const now = new Date();
+		const yesterday = new Date(now.getTime() - 24 * 60 * 60 * 1000);
+		const year = yesterday.getFullYear();
+		const month = String(yesterday.getMonth() + 1).padStart(2, '0');
+		const day = String(yesterday.getDate()).padStart(2, '0');
+		return `${year}-${month}-${day} 00:00:00`;
+	}
 	// 定义事件
 	const emit = defineEmits(['success'])
 
