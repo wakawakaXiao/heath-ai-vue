@@ -463,21 +463,23 @@
 
 						<div style="flex: 1; display: flex; justify-content: flex-end; align-items: center;">
 							<el-button class="ex-btn btn--primary" @click="doRegister('EXPERIENCE_ACTIVITY_001')"
-								style="width: 200px; height: 50px; font-size: 22px; border-radius: 25px; line-height:50px;">
+								style="width: 180px; height: 50px; font-size: 22px; border-radius: 25px; line-height:50px;">
 								{{ t('免费激活') }}
 								<!-- <a href="#share-btn">{{ t('免费激活') }}</a> -->
 
-								<el-popover effect="light" placement="bottom" :width="400">
+								<el-popover effect="light" placement="bottom-end" :width="200">
 									<template #reference>
-										<el-icon style="margin-left: 6px;">
+										<img src="@/assets/images/icon-avtivity.png" :height="24" alt=""
+											style="margin-left: 10px;">
+										<!-- <el-icon style="margin-left: 6px;">
 											<WarningFilled />
-										</el-icon>
+										</el-icon> -->
 									</template>
 
 									<!-- content -->
 									<div>
-										<div style="font-size: 24px; color: #0296ff; margin-bottom: 10px;">如何激活</div>
-										<div style="font-size: 20px; text-align: justify;">
+										<div style="font-size: 20px; color: #0296ff; margin-bottom: 10px;">如何激活</div>
+										<div style="font-size: 14px; text-align: justify;">
 											免费激活 免费激活 免费激活
 											免费激活 免费激活 免费激活
 											免费激活 免费激活 免费激活
@@ -775,6 +777,7 @@
 	import {
 		sendTransaction,
 	} from '@/utils/solanaService';
+	
 	import { ElMessage, ElLoading } from "element-plus";
 	import { nextTick, ref } from "vue";
 	import { useI18n } from 'vue-i18n'
