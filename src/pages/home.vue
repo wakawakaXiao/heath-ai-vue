@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-26 13:54:38
- * @LastEditTime: 2025-08-22 00:10:53
+ * @LastEditTime: 2025-08-30 21:00:30
  * @LastEditors: JiangYK
  * @Description:
  * @FilePath: \ai-healthn-vue\src\pages\home.vue
@@ -41,7 +41,7 @@
 					<Vip />
 				</div>
 				<!-- 关于 -->
-				<div :style="{ height: isMobile ? '840px' : '1000px' }">
+				<div >
 					<About />
 				</div>
 				<!-- 线路图 -->

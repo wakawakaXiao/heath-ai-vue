@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-08-02 09:50:10
- * @LastEditTime: 2025-08-28 01:44:35
+ * @LastEditTime: 2025-08-30 20:54:52
  * @LastEditors: JiangYK
  * @Description:
  * @FilePath: \ai-healthn-vue\src\pages\ai.vue
@@ -156,7 +156,7 @@
         </div>
 
 
-        <div v-else style="width: 100%; height: 1100px;">
+        <div v-else style="width: 100%; height: auto;">
             <div class="bg1">
                 <div class="bg2">
                     <div class="bg3" @click.stop="HistoryChatVisbile = false">
@@ -248,7 +248,7 @@
                                             </div>
                                         </div>
 
-                                        <el-input v-model="words" type="textarea" :placeholder="t('输入您的问题，帮您深度解答')"
+                                        <el-input v-model="words" type="textarea" style="font-size: 14px;" :placeholder="t('输入您的问题，帮您深度解答')"
                                             resize="none" @keydown.enter.prevent="onSend"></el-input>
 
                                         <div class="flex justify-between" style="padding: 15px;">
@@ -1143,8 +1143,10 @@ div{
     border: none;
     box-shadow: none;
     padding: 15px;
-    font-size: 24px;
+    font-size: 14px;
 }
+
+
 
 .chat-input-mb ::v-deep(.el-textarea__inner) {
     height: 100%;

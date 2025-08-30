@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-26 13:31:34
- * @LastEditTime: 2025-08-30 00:58:10
+ * @LastEditTime: 2025-08-30 20:31:04
  * @LastEditors: JiangYK
  * @Description: 
  * @FilePath: \ai-healthn-vue\src\App.vue
@@ -193,12 +193,14 @@ const handleScroll=(e)=>{
 
                                 <div>
                                     <el-button
-                                        class="ex-button"
                                         style="
                                             width: 70px;
                                             height: 31px;
                                             font-size: 12px;
                                             border-radius: 50px;
+                                            background: rgba(40, 86, 250, 1);
+                                            border: none;
+                                            color: #FFF;
                                         "
                                         >去关注</el-button
                                     >
