@@ -8,10 +8,8 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
-    '副本': typeof import('./components/dashboard/trends - 副本.vue')['default']
     About: typeof import('./components/home/About.vue')['default']
     Ask: typeof import('./components/home/Ask.vue')['default']
-    BaseInfo: typeof import('./components/dashboard/baseInfo.vue')['default']
     Body: typeof import('./components/home/Body.vue')['default']
     BodyEncyc: typeof import('./components/chinese-medicine/body-encyc.vue')['default']
     Calendar: typeof import('./components/dashboard/calendar.vue')['default']
@@ -43,10 +41,8 @@ declare module 'vue' {
     SplashModalCopy: typeof import('./components/modal/splash-modal-copy.vue')['default']
     Timeline: typeof import('./components/home/Timeline.vue')['default']
     TimelineCopy: typeof import('./components/home/Timeline-copy.vue')['default']
-    TimelineOpy: typeof import('./components/home/Timeline-opy.vue')['default']
     TokenModal: typeof import('./components/modal/token-modal.vue')['default']
     Trends: typeof import('./components/dashboard/trends.vue')['default']
-    TrendsCopy: typeof import('./components/dashboard/trends-copy.vue')['default']
     Vip: typeof import('./components/home/Vip.vue')['default']
     VipIcon: typeof import('./components/modal/vip-icon.vue')['default']
     VipModal: typeof import('./components/modal/vip-modal.vue')['default']

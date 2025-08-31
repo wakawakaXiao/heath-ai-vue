@@ -732,12 +732,12 @@
 
 			return count > 0 ? Math.round(score / count) : 0
 		})
-		const digestiveData = recentRecords.map(item => { return item.giStatus * 18 })
-		const respiratoryData = recentRecords.map(item => { return item.respirationStatus * 22 })
-		const mentalData = recentRecords.map(item => { return item.mentalHealth * 66 })
-		const sleepData = recentRecords.map(item => { return item.sleepMinutes * 10 })
-		const skinData = recentRecords.map(item => { return item.skinStatus * 46 })
-		const sixData = recentRecords.map(item => { return item.sexActivityDesc * 10 })
+		const digestiveData = recentRecords.map(item => { return (item.giStatus as any) * 18 })
+		const respiratoryData = recentRecords.map(item => { return item.respirationStatus as any * 22 })
+		const mentalData = recentRecords.map(item  => { return item.mentalHealth as any * 66 })
+		const sleepData = recentRecords.map(item => { return item.sleepMinutes as any* 10 })
+		const skinData = recentRecords.map(item => { return item.skinStatus as any* 46 })
+		const sixData = recentRecords.map(item => { return item.sexActivityDesc as any * 10 })
 		return {
 			legend: {
 				data: ['Physical', 'Digestive', 'Respiratory', 'Mental/Emotional', 'Sleep', 'Skin', 'Six Life'],
@@ -850,19 +850,19 @@
 	})
 	const handleChangeItem = (item,i) => {
 		charChecked.value[i] = charChecked.value[i]==true?false:true
-		echart.dispatchAction({
+		echart.value.dispatchAction({
 			type: charChecked.value[i] ? 'legendSelect' : 'legendUnSelect',
 			name: item.title
 		});
 
 	}
-	let echart = {}
+	const  echart=ref()
 	onMounted(() => {
-		echart = echarts.init(echartRef.value)
+		echart.value = echarts.init(echartRef.value)
 
 		// 监听图表数据变化，更新图表
 		watch(chartOption, (newOption) => {
-			echart.setOption(newOption, true)
+			echart.value.setOption(newOption, true)
 		}, { immediate: true })
 	})
 </script>

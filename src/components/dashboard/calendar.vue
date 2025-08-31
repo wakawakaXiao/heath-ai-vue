@@ -42,9 +42,10 @@
 
 					<div
 						style="font-size: 16px; color: #999; text-align: justify;line-height: 32px;padding-right: 20px;">
+						{{calenderInfo.content}}
+						<!-- 						{{ t('补充钙和维生素D（如牛奶、豆制品、鱼类），适量晒太阳，进行负重运动（如步行、跳绳），避免吸烟和过量饮酒。') }}
 						{{ t('补充钙和维生素D（如牛奶、豆制品、鱼类），适量晒太阳，进行负重运动（如步行、跳绳），避免吸烟和过量饮酒。') }}
-						{{ t('补充钙和维生素D（如牛奶、豆制品、鱼类），适量晒太阳，进行负重运动（如步行、跳绳），避免吸烟和过量饮酒。') }}
-						{{ t('补充钙和维生素D（如牛奶、豆制品、鱼类），适量晒太阳，进行负重运动（如步行、跳绳），避免吸烟和过量饮酒。') }}
+						{{ t('补充钙和维生素D（如牛奶、豆制品、鱼类），适量晒太阳，进行负重运动（如步行、跳绳），避免吸烟和过量饮酒。') }} -->
 					</div>
 				</div>
 			</div>
@@ -78,9 +79,11 @@
 								{{ t('定时推送当天身体保养方式及膳食') }}
 							</div>
 						</div>
-						<div class="overflow-auto" style="font-size: 16px; color: #999; text-align: justify;line-height: 32px;" v-html="calenderInfo.content">
+						<div class="overflow-auto"
+							style="font-size: 16px; color: #999; text-align: justify;line-height: 32px;">
+							{{calenderInfo.content}}
 						</div>
-						<!-- <div style="font-size: 16px; color: #999; text-align: justify;line-height: 32px;" v-html="calenderInfo.caontent">
+						<!-- 
 							{{ t('补充钙和维生素D（如牛奶、豆制品、鱼类），适量晒太阳，进行负重运动（如步行、跳绳），避免吸烟和过量饮酒。') }}
 							{{ t('补充钙和维生素D（如牛奶、豆制品、鱼类），适量晒太阳，进行负重运动（如步行、跳绳），避免吸烟和过量饮酒。') }}
 							{{ t('补充钙和维生素D（如牛奶、豆制品、鱼类），适量晒太阳，进行负重运动（如步行、跳绳），避免吸烟和过量饮酒。') }}
@@ -142,14 +145,13 @@
 	onMounted(() => {
 		searchInfo()
 	})
-	const calenderInfo=ref({
-		caontent:''
+	const calenderInfo = ref({
+		content: ''
 	})
 	const searchInfo = async () => {
 		const res = await getRecommendInfo(userStore.userId)
-		if(res.length){
-			calenderInfo.value=res[0]
-			console.log("calenderInfo.value:，555555555555 " + JSON.stringify(calenderInfo.value),555555555555);
+		if (res.length) {
+			calenderInfo.value = res[0]
 		}
 	}
 </script>

@@ -34,8 +34,8 @@
 							<el-form-item :label="t('肠胃情况')" required prop="giStatus">
 								<div class="flex">
 									<div class="bg-item flex align-center justify-center"
-										:class="{active:item.value==formData.giStatus}" v-for="(item,index) in bqList"
-										:key="index" @click="formData.giStatus=item.value">
+										:class="{active:item.value==Number(formData.giStatus)}" v-for="(item,index) in bqList"
+										:key="index" @click="formData.giStatus=String(item.value)">
 										<img :src="item.icon" alt="" :height="24">
 										<span>{{t(item.label)}}</span>
 									</div>
@@ -51,8 +51,8 @@
 							<el-form-item :label="t('皮肤情况')" required prop="skinStatus">
 								<div class="flex">
 									<div class="bg-item flex align-center justify-center"
-										:class="{active:item.value==formData.skinStatus}" v-for="(item,index) in bqList"
-										:key="index" @click="formData.skinStatus=item.value">
+										:class="{active:item.value==Number(formData.skinStatus)}" v-for="(item,index) in bqList"
+										:key="index" @click="formData.skinStatus=String(item.value)">
 										<img :src="item.icon" alt="" :height="24">
 										<span>{{t(item.label)}}</span>
 									</div>
@@ -68,9 +68,9 @@
 							<el-form-item :label="t('心理健康')" required prop="mentalHealth">
 								<div class="flex">
 									<div class="bg-item flex align-center justify-center"
-										:class="{active:item.value==formData.mentalHealth}"
+										:class="{active:item.value==Number(formData.mentalHealth)}"
 										v-for="(item,index) in bqList" :key="index"
-										@click="formData.mentalHealth=item.value">
+										@click="formData.mentalHealth=String(item.value)">
 										<img :src="item.icon" alt="" :height="24">
 										<span>{{t(item.label)}}</span>
 									</div>
@@ -86,9 +86,9 @@
 							<el-form-item :label="t('呼吸情况')" required prop="respirationStatus">
 								<div class="flex">
 									<div class="bg-item flex align-center justify-center"
-										:class="{active:item.value==formData.respirationStatus}"
+										:class="{active:item.value==Number(formData.respirationStatus)}"
 										v-for="(item,index) in bqList" :key="index"
-										@click="formData.respirationStatus=item.value">
+										@click="formData.respirationStatus=String(item.value)">
 										<img :src="item.icon" alt="" :height="24">
 										<span>{{t(item.label)}}</span>
 									</div>

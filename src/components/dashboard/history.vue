@@ -271,16 +271,16 @@
 	// 格式化睡眠时间显示
 	const formatSleepTime = (minutes ?: number) => {
 		return `${minutes}${t('小时')}`
-		if (!minutes) return '-'
-		const hours = Math.floor(minutes / 60)
-		const mins = minutes % 60
-		if (hours > 0 && mins > 0) {
-			return `${hours}小时${mins}分钟`
-		} else if (hours > 0) {
-			return `${hours}小时`
-		} else {
-			return `${mins}分钟`
-		}
+		// if (!minutes) return '-'
+		// const hours = Math.floor(minutes / 60)
+		// const mins = minutes % 60
+		// if (hours > 0 && mins > 0) {
+		// 	return `${hours}小时${mins}分钟`
+		// } else if (hours > 0) {
+		// 	return `${hours}小时`
+		// } else {
+		// 	return `${mins}分钟`
+		// }
 	}
 
 	// 格式化日期时间显示
@@ -301,8 +301,7 @@
 
 	}
 	// 性生活情况选项
-	const returnSexValue = (number) => {
-		let label = '';
+	const returnSexValue = (number: number) => {
 		const obj = [
 			{ label: t('正常'), value: 1 },
 			{ label: t('一般'), value: 2 },
@@ -314,18 +313,17 @@
 		].find(item => {
 			return item.value == number
 		})
-		if (obj.label) label = obj?.label
-		return label
+		if (obj?.label) return  obj?.label
+		return ''
 	}
-	const returnValue = (number) => {
-		let label = '';
+	const returnValue = (number: number) => {
 		const obj = [{ label: t('正常'), value: 1 },
 		{ label: t('一般'), value: 2, },
 		{ label: t('较差'), value: 3, }].find(item => {
 			return item.value == number
 		})
-		if (obj.label) label = obj?.label
-		return label
+		if (obj?.label) return obj?.label
+		return 'label'
 	}
 	// 获取健康记录数据
 	const fetchHealthRecords = async () => {
