@@ -37,7 +37,7 @@
 						style="font-size: 14px; color: #999; background-color: rgba(255, 255, 255, 0.1); padding: 10px 15px; border-radius: 8px; margin-bottom: 20px;">
 						{{ t('定时推送当天身体保养方式及膳食') }}</div>
 
-					<div style="font-size: 16px; color: #999; text-align: justify;line-height: 32px;">
+					<div style="font-size: 16px; color: #999; text-align: justify;line-height: 32px;padding-right: 20px;">
 						{{ t('补充钙和维生素D（如牛奶、豆制品、鱼类），适量晒太阳，进行负重运动（如步行、跳绳），避免吸烟和过量饮酒。') }}
 						{{ t('补充钙和维生素D（如牛奶、豆制品、鱼类），适量晒太阳，进行负重运动（如步行、跳绳），避免吸烟和过量饮酒。') }}
 						{{ t('补充钙和维生素D（如牛奶、豆制品、鱼类），适量晒太阳，进行负重运动（如步行、跳绳），避免吸烟和过量饮酒。') }}
