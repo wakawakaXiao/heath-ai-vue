@@ -97,3 +97,10 @@ export function getSystemConfigs(keys){
         configKeys: keys
     });
 }
+/**
+ * 查询每日推荐信息
+ * @param {Object} userId
+ */
+export function getRecommendInfo(userId){
+    return get(`${USER_BASE_URL}/recommendations/${userId}`);
+}

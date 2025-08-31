@@ -13,10 +13,13 @@ import features03 from '@/assets/images/features03.png'
 import features04 from '@/assets/images/features04.png'
 import features05 from '@/assets/images/features05.png'
 import features07 from '@/assets/images/features07.png'
-import {ref, watch, nextTick, onMounted} from 'vue';
+import {ref, watch,computed ,nextTick, onMounted} from 'vue';
+
 import {getCMSContents, getCMSSections} from "@/api/cms";
 import {useI18nStore} from "@/store/i18n";
 import { useI18n } from 'vue-i18n';
+import { useUserStore } from '@/store/user.js'
+const userStore = useUserStore()
 const i18nStore = useI18nStore()
 const { t } = useI18n()
 
@@ -129,6 +132,26 @@ onMounted(()=>{
         }
     })
 })
+	const animateRef = ref()
+	const animateCss = computed(() => {
+		if (userStore.scrollTop) {
+			const offsetTop = animateRef.value.offsetTop;
+			const windowHeight = window.outerHeight;
+			// // 检查元素是否在视口内
+			if (userStore.scrollTop + windowHeight - 50 >= offsetTop) {
+				// 在这里可以执行你需要的操作
+				return [
+					'animate__animated animate__slideInLeft animate__delay-0.8s animate__animated ',
+					'animate__animated animate__slideInDown animate__delay-0.8s animate__animated ',
+					'animate__animated animate__slideInRight animate__delay-0.8s animate__animated ',
+					'animate__animated animate__slideInLeft animate__delay-0.8s animate__animated ',
+					'animate__animated animate__slideInUp  animate__delay-0.8s animate__animated ',
+					'animate__animated animate__slideInRight animate__delay-0.8s animate__animated ',
+				]
+			}
+		}
+		return ['','','','','','']
+	})	
 </script>
 
 
@@ -259,11 +282,11 @@ onMounted(()=>{
             </div>
         </div>
 
-        <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding-top: 80px; box-sizing: border-box;">
+        <div ref="animateRef" style="flex: 1;overflow: hidden;position: relative;; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding-top: 80px; box-sizing: border-box;">
 
             <el-row :gutter="20" style="width: 1200px;">
                 <el-col v-for="(card, i) in cards" :key="i" :span="8" style="margin-top: 20px;">
-                    <div class="card">
+                    <div class="card" :class="animateCss[i]">
 
                         <div>
                             <img :src="card.imageUrl || features02" :height="72" :width="72" alt="">
@@ -281,8 +304,6 @@ onMounted(()=>{
                     </div>
                 </el-col>
             </el-row>
-
-
             <div id="anchor01" class="bar" style="width: 1200px; height: 240px;">
                 <div class="bar-img">
                     <div class="bar-inner">
