@@ -345,6 +345,7 @@ const getRankingImage = (index) => {
 }
 const loadData = () => {
     userInviteRankNum(userStore.userId).then(res=>{
+        debugger
         rankingNum.value = res.data
     })
     userInviteRanking({pageNum:1, pageSize:13}).then(res=>{

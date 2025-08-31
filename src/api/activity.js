@@ -84,7 +84,7 @@ export function activityRewardList(query) {
 	    visible: 0,
 	    ...query,
 	}
-	return post(`${ACTIVITY_BASE_URL}/reward/list/${query.userId}`, req);
+	return get(`${ACTIVITY_BASE_URL}/reward/list/${query.userId}`, req);
 }
 
 
