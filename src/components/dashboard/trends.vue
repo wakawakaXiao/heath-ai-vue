@@ -19,7 +19,7 @@
 
                 <div style="padding: 20px;">
                     <div class="flex" style="width: 100%; font-size: 14px; flex-wrap: wrap;">
-                        <div v-for="(item, i) in computedTrends" :key="i" style="padding: 5px; box-sizing: border-box; width: 50%;;">
+                        <div v-for="(item, i) in computedTrends" :key="i" style="padding: 5px; box-sizing: border-box; width: 50%;;" @click="handleChangeItem(item)">
                             <div class="flex flex-direction justify-around" style="height: 108px; border-radius: 15px; border: 1px solid #555; padding: 15px 20px; box-sizing: border-box;">
 
                                 <div class="flex align-center justify-center">
@@ -62,7 +62,7 @@
                 <div style="padding: 20px;">
                     <div class="flex" style="width: 100%; font-size: 14px;">
                         <div v-for="(item, i) in computedTrends" :key="i" class="pointer flex-sub flex flex-direction justify-between"
-						 style="height: 88px; border-radius: 15px; border: 1px solid #555; padding: 15px; box-sizing: border-box; margin: auto 10px;">
+						 style="height: 88px; border-radius: 15px; border: 1px solid #555; padding: 15px; box-sizing: border-box; margin: auto 10px;" @click="handleChangeItem(item)">
                             <div class="flex align-center justify-center text-white">
                                 <img :src="item.icon" :width="32" alt="">
                                 <div style="font-size: 16px;">{{ item.title }}</div>
@@ -747,9 +747,17 @@ const chartOption = computed(() => {
         ],
     }
 })
+const handleChangeItem=(item)=>{
+	item.active=!item.active
+	echart.dispatchAction({
+	        type: item.active ? 'legendSelect' : 'legendUnSelect',
+	        name: item.title
+	      });
 
+}
+let echart={}
 onMounted(()=> {
-    const echart = echarts.init(echartRef.value)
+    echart = echarts.init(echartRef.value)
 
     // 监听图表数据变化，更新图表
     watch(chartOption, (newOption) => {

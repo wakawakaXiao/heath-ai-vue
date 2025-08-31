@@ -11,6 +11,7 @@ declare module 'vue' {
     '副本': typeof import('./components/home/Timeline - 副本.vue')['default']
     About: typeof import('./components/home/About.vue')['default']
     Ask: typeof import('./components/home/Ask.vue')['default']
+    BaseInfo: typeof import('./components/dashboard/baseInfo.vue')['default']
     Body: typeof import('./components/home/Body.vue')['default']
     BodyEncyc: typeof import('./components/chinese-medicine/body-encyc.vue')['default']
     Calendar: typeof import('./components/dashboard/calendar.vue')['default']
