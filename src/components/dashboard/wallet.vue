@@ -3,9 +3,9 @@
  * @Date: 2025-08-02 10:15:27
  * @LastEditTime: 2025-08-03 17:54:24
  * @LastEditors: JiangYK
- * @Description: 
+ * @Description:
  * @FilePath: \health\src\components\dashboard\wallet.vue
- * 
+ *
 -->
 <template>
     <div>
@@ -16,7 +16,7 @@
                 <div>
                     <el-button round class="ex-button" @click="refreshData" :loading="pageData.loading">
                         {{ t('刷新') }}
-                    </el-button>         
+                    </el-button>
                 </div>
             </div>
 
@@ -28,7 +28,7 @@
                     <el-table-column :label="t('金额')" prop="b" sortable />
                     <el-table-column :label="t('交易时间')" prop="c" sortable />
                     <el-table-column :label="t('货币')" prop="d" sortable />
-                    
+
                     <template #empty>
                         <div style="text-align: center; color: #999; padding: 20px;">
                             {{ pageData.loading ? t('加载中...') : t('暂无交易记录') }}
@@ -40,10 +40,10 @@
                     <div style="font-size: 14px; color: #595959; margin-right: 30px;">{{ t('共') }} {{ pageData.total }} {{ t('条数据') }} </div>
 
                     <!-- 只有当数据量大于每页大小时才显示分页组件 -->
-                    <el-pagination 
+                    <el-pagination
                         v-if="pageData.total > pageData.pageSize"
-                        background 
-                        layout="total, sizes, prev, pager, next" 
+                        background
+                        layout="total, sizes, prev, pager, next"
                         :total="pageData.total"
                         :current-page="pageData.pageNum"
                         :page-size="pageData.pageSize"
@@ -63,7 +63,7 @@
                 <!-- <div>
                     <el-button round class="ex-button" @click="refreshData" :loading="pageData.loading">
                         {{ t('刷新') }}
-                    </el-button>         
+                    </el-button>
                 </div> -->
             </div>
 
@@ -75,12 +75,12 @@
                     <el-table-column :label="t('金额')" prop="b" sortable />
                     <el-table-column :label="t('交易时间')" prop="c" sortable />
                     <el-table-column :label="t('货币')" prop="d" sortable /> -->
-					
+
 					<el-table-column :label="t('奖励类型')" prop="d" sortable />
                     <el-table-column :label="t('奖励金额')" prop="d" sortable />
                     <el-table-column :label="t('奖励币种')" prop="d" sortable />
                     <el-table-column :label="t('奖励发放时间')" prop="d" sortable />
-                    
+
                     <template #empty>
                         <div style="text-align: center; color: #999; padding: 20px;">
                             {{ pageData.loading ? t('加载中...') : t('暂无交易记录') }}
@@ -92,10 +92,10 @@
                     <div style="font-size: 14px; color: #595959; margin-right: 30px;">{{ t('共') }} {{ pageData.total }} {{ t('条数据') }} </div>
 
                     <!-- 只有当数据量大于每页大小时才显示分页组件 -->
-                    <el-pagination 
+                    <el-pagination
                         v-if="pageData.total > pageData.pageSize"
-                        background 
-                        layout="total, sizes, prev, pager, next" 
+                        background
+                        layout="total, sizes, prev, pager, next"
                         :total="pageData.total"
                         :current-page="pageData.pageNum"
                         :page-size="pageData.pageSize"
@@ -154,7 +154,7 @@ const fetchTransactionRecords = async (retryCount = 0) => {
 
     try {
         pageData.loading = true
-        
+
         const pageQuery = {
             userId: userStore.userId,
             pageNum: pageData.pageNum,
@@ -162,14 +162,15 @@ const fetchTransactionRecords = async (retryCount = 0) => {
             orderByColumn: 'createTime',  // 默认按创建时间排序
             isAsc: 'desc'                 // 默认降序，最新的在前
         }
-        
+
         const response = await activityRewardList(pageQuery)
+        debugger
         console.log(response);
         if (response && response.availableActivities) {
             // 转换数据格式以匹配表格列
             tableData.value = response.availableActivities.map((record: any) => ({
-                // a: record.transactionType === 'recharge' ? '充值' : 
-                //    record.transactionType === 'withdraw' ? '提现' : 
+                // a: record.transactionType === 'recharge' ? '充值' :
+                //    record.transactionType === 'withdraw' ? '提现' :
                 //    record.transactionType === 'INCOME' ? '收入' : '支出',
                 // b: record.amount?.toFixed(2) || '0.00',
                 // c: formatDate(record.transactionTime), // 使用 transactionTime 而不是 createTime
@@ -183,7 +184,7 @@ const fetchTransactionRecords = async (retryCount = 0) => {
         }
     } catch (error: unknown) {
         console.error('获取交易记录失败:', error)
-        
+
         // 如果是网络错误且重试次数少于3次，则重试
         if (retryCount < 3 && error instanceof Error && error.message?.includes('网络')) {
             console.log(`重试获取交易记录，第${retryCount + 1}次`)
@@ -192,11 +193,11 @@ const fetchTransactionRecords = async (retryCount = 0) => {
             }, 1000 * (retryCount + 1)) // 递增延迟
             return
         }
-        
+
         // 如果API调用失败，显示空数据
         tableData.value = []
         pageData.total = 0
-        
+
         // 可以在这里添加错误提示
         // ElMessage.error('获取交易记录失败，请稍后重试')
     } finally {
