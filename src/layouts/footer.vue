@@ -113,7 +113,7 @@ const handleClickLink=(e)=>{
                 <div style="flex: 1; display: flex; flex-wrap: wrap; text-align: justify;">
                     <div style="width: 33.33%;" v-for="(item, index) in datas" :key="index">
                         <div class="label" style="font-size: 20px;">{{ item.title }}</div>
-                        <div class="link" style="font-size: 18px; line-height: 36px;" v-for="(sub, subIndex) in item.contents" :key="subIndex" @click="handleClickLink(sub)">{{sub.title}}</div>
+                        <div class="link pointer" style="font-size: 18px; line-height: 36px;" v-for="(sub, subIndex) in item.contents" :key="subIndex" @click="handleClickLink(sub)">{{sub.title}}</div>
                     </div>
                 </div>
 
@@ -160,7 +160,7 @@ const handleClickLink=(e)=>{
                 <div style="flex: 2; display: flex; justify-content: space-around; text-align: justify;">
                     <div v-for="(item, index) in datas" :key="index">
                         <div class="label">{{ item.title }}</div>
-                        <div class="link" v-for="(sub, subIndex) in item.contents" @click="handleClickLink(sub)">
+                        <div class="link pointer" v-for="(sub, subIndex) in item.contents" @click="handleClickLink(sub)">
                             {{sub.title}}
                         </div>
                     </div>
