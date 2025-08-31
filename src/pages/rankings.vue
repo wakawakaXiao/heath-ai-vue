@@ -249,7 +249,7 @@
                 </el-table>
             </div>
         </div>
-		
+
 		<!-- 邀请弹窗 -->
 		<InviteModal ref="InviteModalRef" />
     </section>
@@ -259,7 +259,7 @@
 import { useI18n } from "vue-i18n";
 import { useUserStore } from "@/store/user";
 import { ref } from "vue";
-import {userInviteRanking, userTokenHoldingRanking} from "@/api/report";
+import {userInviteRanking, userInviteRankNum, userTokenHoldingRanking} from "@/api/report";
 import {getUserAssets} from "@/api/solana";
 const { t } = useI18n()
 
@@ -289,6 +289,9 @@ const userAsset = ref<any>({})
 const top3_1 = ref<any>([])
 const top3_2 = ref<any>([])
 const tops = ref<any>([])
+
+const rankingNum = ref<any>(0)
+
 const userInviteRankings = ref<any>([])
 const userTokenHoldingRankings = ref<any>([])
 
@@ -341,6 +344,9 @@ const getRankingImage = (index) => {
     }
 }
 const loadData = () => {
+    userInviteRankNum(userStore.userId).then(res=>{
+        rankingNum.value = res.data
+    })
     userInviteRanking({pageNum:1, pageSize:13}).then(res=>{
         if (res.rows!=null&&res.rows.length>0){
             for (let i = 0; i < res.rows.length; i++) {

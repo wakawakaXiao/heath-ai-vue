@@ -177,16 +177,12 @@ onMounted(()=>{
                 style="width: 80%;" @change="handleCarouselChanged">
                 <el-carousel-item v-for="(card, i) in cards" :key="i">
                     <div style="height: 530px; display: flex; justify-content: center;">
-
                         <div class="card-content"
                             style="width: 300px; height: 100%; position: relative; overflow: hidden; border-radius: 25px;">
                             <img :src="card.imageUrl || say01" alt="" style="width: 100%; height: 100%;">
-
                             <div :class="['inner-card', active == i ? '' : 'mask']">
-
                                 <div style="padding-right: 15px;">
-                                    <div style="font-size: 14px;">{{ card.content }}</div>
-
+                                    <div style="font-size: 14px;">{{ card.summary }}</div>
                                     <div style="display: flex; align-items: center; margin-top: 20px;">
                                         <div style="background-color: black; width: 36px; height: 36px; border-radius: 100%; display: flex; align-items: center; justify-content: center;">
                                             <img :src="logo" :width="24" :height="14" alt="">
@@ -224,24 +220,19 @@ onMounted(()=>{
             </div>
         </div>
 
-        <div
-            style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding-top: 60px; box-sizing: border-box;">
+        <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding-top: 60px; box-sizing: border-box;">
 
-
-            <el-carousel :interval="5000" :loop="false" indicator-position="none" type="card" height="530px"
+            <el-carousel :interval="5000" :loop="true" arrow="always" indicator-position="none" type="card" height="530px"
                 style="width: 1320px;" @change="handleCarouselChanged">
-                
+
                 <el-carousel-item v-for="(card, i) in cards" :key="i">
                     <div style="height: 530px; display: flex; justify-content: center;">
                         <div class="card-content"
                             style="width: 300px; height: 100%; position: relative; overflow: hidden; border-radius: 25px;">
                             <img :src="card.imageUrl || say01" alt="" style="width: 100%; height: 100%;">
-
                             <div :class="['inner-card', active == i ? '' : 'mask']">
-
                                 <div style="padding-right: 15px;">
-                                    <div style="font-size: 14px;">{{ card.content }}</div>
-
+                                    <div style="font-size: 14px;">{{ card.summary }}</div>
                                     <div style="display: flex; align-items: center; margin-top: 20px;">
                                         <div style="background-color: black; width: 36px; height: 36px; border-radius: 100%; display: flex; align-items: center; justify-content: center;">
                                             <img :src="logo" :width="24" :height="14" alt="">
@@ -333,8 +324,17 @@ onMounted(()=>{
     box-sizing: border-box;
 } */
 
-
+::v-deep(.el-carousel__arrow){
+    width: 100px;
+    height: 100px;
+    font-size: 48px;
+    background-color: #0D3E71 !important;
+}
+::v-deep(.carousel__item){
+    background-color: #1cbbb4 !important;
+}
 ::v-deep(.el-carousel__mask) {
     background-color: transparent;
 }
+
 </style>

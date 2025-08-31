@@ -11,6 +11,9 @@ const REPORT_BASE_URL = '/report'
 export function userInviteRanking(data){
     return post(`${REPORT_BASE_URL}/user-invite-ranking`, data)
 }
+export function userInviteRankNum(userId){
+    return post(`${REPORT_BASE_URL}/user-invite-ranking/${userId}`)
+}
 
 /**
  * 用户代币持仓排行
