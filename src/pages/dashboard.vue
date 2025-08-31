@@ -119,14 +119,14 @@
 
 
 <style lang="css" scoped>
-/* 	.bg1 {
-		background-image: url('@/assets/images/dashboard/img12.png');
+	.bg1 {
+		background-image: url('@/assets/images/dashboard/bg.png');
 		background-size: cover;
 		background-position: center;
 		background-repeat: no-repeat;
 		width: 100%;
 		height: 100%;
-	} */
+	}
 
 	@media screen and (max-width:678px) {
 		.user-box {

@@ -61,7 +61,6 @@
 
 		<div v-else style="width: 100%; display: flex; flex-direction: column; ">
 
-{{charChecked}}
 			<div class="flex flex-direction" style="height: 560px; border-radius: 15px;  box-sizing: border-box; ">
 
 	
