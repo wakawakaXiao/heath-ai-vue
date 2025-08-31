@@ -144,12 +144,12 @@
 		background-size: cover;
 		background-repeat: no-repeat;
 	}
-
+/* 
 	.Body-wrapper {
 		background-image: url('@/assets/images/bg02.png');
 		background-size: cover;
 		background-repeat: no-repeat;
-	}
+	} */
 
 	.More-wrapper {
 		background-image: url('@/assets/images/bg03.png');

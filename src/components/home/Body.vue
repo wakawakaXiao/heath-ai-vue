@@ -408,11 +408,15 @@ const onInviteModal = ()=> {
         <div
             style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding-top: 60px; box-sizing: border-box; position: relative;">
 
-            <div v-if="genderIndex < 2"
+            <!-- <div v-if="genderIndex < 2"
                 style="width: 178px; height: 98px; position: absolute; bottom: -15px; left: 40%; background-size: contain; background-repeat: no-repeat;box-sizing: border-box;"
                 :style="{ backgroundImage: `url(${body10})` }">
                 <img :src="body09" style="width: 100%; height: 100%; margin-top: -10px;">
-            </div>
+            </div> -->
+			<div v-if="genderIndex < 2" class="absolute flex justify-center" style="bottom: -70px;right: -15px;;height: 200px;width: 100%;">
+				<img class="absolute" src="@/assets/images/body091.png" style="width: 358px; height: 150px;">
+				<img class="absolute" src="@/assets/images/body-bg-1.png" style="width: 100%; height: 204px;">
+			</div>
 
             <div v-if="genderIndex == 1" class="body">
                 <img v-for="i in caseData.length" :src="body02" :width="32" alt="" :class="[`pos${i}`]"
@@ -481,7 +485,7 @@ const onInviteModal = ()=> {
             </div>
         </div>
 
-        <div
+        <div  class="body-bg"
             style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding-top: 120px; box-sizing: border-box; position: relative;">
 
             <div v-if="genderIndex < 2"
@@ -533,7 +537,7 @@ const onInviteModal = ()=> {
             </div>
         </div>
 
-        <div class="invite">
+        <div class="invite" style="border: 1px solid rgb(60, 89, 186,0.3); border-radius: 20px;">
             <div class="flex align-center">
                 <img src="@/assets/images/body14.png" :width="165" alt="" style="margin-right: 30px;">
 
@@ -559,6 +563,12 @@ const onInviteModal = ()=> {
 
 
 <style lang="css" scoped>
+.body-bg{
+		background-image: url('@/assets/images/bg02.png');
+		background-size: cover;
+		background-repeat: no-repeat;
+}
+	
 .invite {
     width: 1200px;
     height: 132px;

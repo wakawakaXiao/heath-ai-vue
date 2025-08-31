@@ -101,7 +101,7 @@ onMounted(()=>{
 <template>
 
     <div v-if="isMobile" class="flex flex-direction justify-between text-white"
-        style="height: 100%; padding: 60px 0; box-sizing: border-box;">
+        style="height: 100%; padding: 60px 0; box-sizing: border-box;margin-top: 30px;">
         <div class="flex flex-direction align-center" style="font-size: 46px; font-weight: bold;">
             <div class="flex">
                 <div>{{ t('你可能') }}</div>
