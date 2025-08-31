@@ -7,9 +7,9 @@
 			</div>
 		</div>
 
-		<div v-if="!isMobile" :style="{ height: isMobile ? '560px' : '360px' }">
+		<!-- <div v-if="!isMobile" :style="{ height: isMobile ? '560px' : '360px' }">
 			<Footer />
-		</div>
+		</div> -->
 	</section>
 </template>
 <script setup lang="ts">

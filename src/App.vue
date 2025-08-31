@@ -146,8 +146,12 @@ const handleScroll=(e)=>{
                 </div>
 
                 <div id="main" class="main" @scroll="handleScroll" >
-                    <router-view />
-
+                   <div class="" style="min-height: 100vh;">
+					    <router-view />
+				   </div>
+					<div :style="{ height: isMobile ? '560px' : '360px' }">
+						<Footer />
+					</div> 
                     <!-- 悬浮框 -->
                     <div v-if="!isMobile" class="shortcuts">
                         <div class="shortcuts-item" @click="router.push('/ai')">

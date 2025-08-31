@@ -54,9 +54,9 @@
 			</div>
 		</div>
 
-		<div :style="{ height: isMobile ? '560px' : '360px' }">
+		<!-- <div :style="{ height: isMobile ? '560px' : '360px' }">
 			<Footer />
-		</div>
+		</div> -->
 		<!-- 开通vip -->
 		<Vip-modal ref="VipModalRef" />
 	</section>
