@@ -54,9 +54,9 @@
 			</div>
 		</div>
 
-		<div :style="{ height: isMobile ? '560px' : '360px' }">
+		<!-- <div :style="{ height: isMobile ? '560px' : '360px' }">
 			<Footer />
-		</div>
+		</div> -->
 		<!-- 开通vip -->
 		<Vip-modal ref="VipModalRef" />
 	</section>
@@ -119,14 +119,14 @@
 
 
 <style lang="css" scoped>
-/* 	.bg1 {
-		background-image: url('@/assets/images/dashboard/img12.png');
+	.bg1 {
+		background-image: url('@/assets/images/dashboard/bg.png');
 		background-size: cover;
 		background-position: center;
 		background-repeat: no-repeat;
 		width: 100%;
 		height: 100%;
-	} */
+	}
 
 	@media screen and (max-width:678px) {
 		.user-box {
@@ -194,7 +194,7 @@
 
 	@media screen and (min-width:679px) {
 		.user-box {
-			margin: 0 auto;
+			margin: 0 20px;
 			display: flex;
 			flex-direction: row;
 			margin-bottom: 50px;

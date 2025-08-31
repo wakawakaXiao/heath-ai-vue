@@ -3,6 +3,7 @@ import {
 	get
 } from '../utils/request.js';
 
+import {useI18nStore} from "@/store/i18n.js";
 // 活动服务根路径
 const ACTIVITY_BASE_URL = '/activity';
 
@@ -76,6 +77,17 @@ export function getUserActivityProgress(userId) {
 export function registerActivity(request) {
 	return post(`${ACTIVITY_BASE_URL}/register`, request);
 }
+export function activityRewardList(query) {
+	const locale = useI18nStore();
+	const req = {
+	    lang: locale.locale,
+	    visible: 0,
+	    ...query,
+	}
+	return post(`${ACTIVITY_BASE_URL}/reward/list/${query.userId}`, req);
+}
+
+
 
 
 /**

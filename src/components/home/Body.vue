@@ -537,7 +537,7 @@ const onInviteModal = ()=> {
             <div class="flex align-center">
                 <img src="@/assets/images/body14.png" :width="165" alt="" style="margin-right: 30px;">
 
-                <div style="font-size: 26px;">{{ t('邀请好友获得$HAN代币和分润') }}
+                <div style="font-size: 26px;">{{ t('邀请好友获得HAN代币和分润') }}
                     <!-- <span style="color: rgba(40, 86, 250, 1);">{{ t('铸造NFT') }}</span> -->
                 </div>
                 <div style="font-size: 16px; color: #989AA9;"></div>

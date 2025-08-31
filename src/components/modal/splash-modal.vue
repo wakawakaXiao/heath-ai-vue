@@ -254,8 +254,8 @@ const rewardList = ref([
         label: '免费获得',
         subText: '健康存钱罐',
         children: [
-            '每天健康打卡领取$HAN代币',
-            '21天打卡结束获得XX $HAN',
+            '每天健康打卡领取HAN代币',
+            '21天打卡结束获得XX HAN',
             '邀请一个用户加入即可免费获得',
         ]
     },

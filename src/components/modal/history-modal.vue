@@ -34,8 +34,8 @@
 							<el-form-item :label="t('肠胃情况')" required prop="giStatus">
 								<div class="flex">
 									<div class="bg-item flex align-center justify-center"
-										:class="{active:item.label==formData.giStatus}" v-for="(item,index) in bqList"
-										:key="index" @click="formData.giStatus=item.label">
+										:class="{active:item.value==Number(formData.giStatus)}" v-for="(item,index) in bqList"
+										:key="index" @click="formData.giStatus=String(item.value)">
 										<img :src="item.icon" alt="" :height="24">
 										<span>{{t(item.label)}}</span>
 									</div>
@@ -51,8 +51,8 @@
 							<el-form-item :label="t('皮肤情况')" required prop="skinStatus">
 								<div class="flex">
 									<div class="bg-item flex align-center justify-center"
-										:class="{active:item.label==formData.skinStatus}" v-for="(item,index) in bqList"
-										:key="index" @click="formData.skinStatus=item.label">
+										:class="{active:item.value==Number(formData.skinStatus)}" v-for="(item,index) in bqList"
+										:key="index" @click="formData.skinStatus=String(item.value)">
 										<img :src="item.icon" alt="" :height="24">
 										<span>{{t(item.label)}}</span>
 									</div>
@@ -68,9 +68,9 @@
 							<el-form-item :label="t('心理健康')" required prop="mentalHealth">
 								<div class="flex">
 									<div class="bg-item flex align-center justify-center"
-										:class="{active:item.label==formData.mentalHealth}"
+										:class="{active:item.value==Number(formData.mentalHealth)}"
 										v-for="(item,index) in bqList" :key="index"
-										@click="formData.mentalHealth=item.label">
+										@click="formData.mentalHealth=String(item.value)">
 										<img :src="item.icon" alt="" :height="24">
 										<span>{{t(item.label)}}</span>
 									</div>
@@ -86,9 +86,9 @@
 							<el-form-item :label="t('呼吸情况')" required prop="respirationStatus">
 								<div class="flex">
 									<div class="bg-item flex align-center justify-center"
-										:class="{active:item.label==formData.respirationStatus}"
+										:class="{active:item.value==Number(formData.respirationStatus)}"
 										v-for="(item,index) in bqList" :key="index"
-										@click="formData.respirationStatus=item.label">
+										@click="formData.respirationStatus=String(item.value)">
 										<img :src="item.icon" alt="" :height="24">
 										<span>{{t(item.label)}}</span>
 									</div>
@@ -148,6 +148,19 @@
 			</div>
 		</el-dialog>
 
+		<el-dialog v-model="successVisible" :width="300" top="35vh" body-class="bodyCls" :before-close="successVisible=false">
+			<div class="flex-direction align-center">
+				<img :height="50" :src="praise" />
+				<div style="margin: 10px;">{{t('你已成功提交档案')}}</div>
+			</div>
+			<template #footer>
+				<div class="flex justify-center " style="margin-bottom: -50px;">
+					<el-button round type="primary" size="large" style="width: 96px;" @click="successVisible=false">
+						{{t('确定')}}
+					</el-button>
+				</div>
+			</template>
+		</el-dialog>
 
 		<!-- 开通vip -->
 		<Vip-modal ref="VipModalRef" />
@@ -160,6 +173,7 @@
 	import { ElMessage } from 'element-plus'
 	import { createHealthRecord } from '../../api/medical.js'
 	import { useUserStore } from '../../store/user.js'
+	import praise from '@/assets/images/dashboard/icon-praise.png'
 	import icon1 from '@/assets/images/dashboard/bq_1.png'
 	import icon2 from '@/assets/images/dashboard/bq_1.png'
 	import icon3 from '@/assets/images/dashboard/bq_1.png'
@@ -176,10 +190,10 @@
 		const storeage = localStorage.getItem('isMobile') as string
 		return JSON.parse(storeage)?.value
 	})
+	const successVisible = ref()
+
 	const formEl = ref()
-	const bqList = ref([{ label: t('正常'), icon: icon1 },
-	{ label: t('一般'), icon: icon2 },
-	{ label: t('较差'), icon: icon3 }])
+	
 	// 获取用户状态
 	const userStore = useUserStore()
 
@@ -365,16 +379,18 @@
 		{ label: '咳嗽', value: '咳嗽' },
 		{ label: '喘鸣', value: '喘鸣' }
 	]
-
+	const bqList = ref([{ label: t('正常'),value:1, icon: icon1 },
+	{ label: t('一般'),value:2, icon: icon2 },
+	{ label: t('较差'),value:3, icon: icon3 }])
 	// 性生活情况选项
 	const sexOptions = [
-		{ label: t('正常'), value: t('正常') },
-		{ label: t('一般'), value: t('一般') },
-		{ label: t('需要改善'), value: t('需要改善') },
-		{ label: t('勃起正常'), value: t('勃起正常') },
-		{ label: t('勃起不正常'), value: t('勃起不正常') },
-		{ label: t('硬度正常'), value: t('硬度正常') },
-		{ label: t('硬度不正常'), value: t('硬度不正常') }
+		{ label: t('正常'), value: 1 },
+		{ label: t('一般'), value: 2 },
+		{ label: t('需要改善'), value: 3},
+		{ label: t('勃起正常'), value: 4 },
+		{ label: t('勃起不正常'), value: 5 },
+		{ label: t('硬度正常'), value: 6 },
+		{ label: t('硬度不正常'), value: 7 }
 	]
 
 	// 提交表单
@@ -423,10 +439,11 @@
 
 				// 调用API保存健康记录
 				const result = await createHealthRecord(submitData)
-				ElMessage.success(t('健康记录保存成功'))
+				// ElMessage.success(t('健康记录保存成功'))
 
 				// 关闭模态框
 				hide()
+				successVisible.value = true
 				// 触发父组件刷新数据
 				emit('success')
 			}

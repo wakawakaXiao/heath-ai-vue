@@ -420,7 +420,7 @@
 	"消息":"Msg",
 	"语言切换":"Language switch",
     "查看全部": "View all",
-    "邀请好友获得$HAN代币和分润": "Invite friends to get $HAN tokens and profit",
+    "邀请好友获得HAN代币和分润": "Invite friends to get HAN tokens and profit",
     "百会穴": "Baihui Point",
     "头维穴": "Touwei Point",
     "四百穴": "Sibai Point",
@@ -489,6 +489,7 @@
 	"奖励金额":"Reward amount",
 	"奖励币种":"Reward Currency",
 	"奖励发放时间":"Reward distribution time",
-	"你已录入，请勿重复录入":"You have already entered, please do not re-enter"
+	"你已录入，请勿重复录入":"You have already entered, please do not re-enter",
+	"你已成功提交档案":"You have successfully submitted the file"
 	
 }

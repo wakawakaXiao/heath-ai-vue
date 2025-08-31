@@ -8,7 +8,7 @@
  *
 -->
 <template>
-    <section style="width: 100%; height: 100%;">
+    <section style="width: 100%; ">
         <div v-if="isMobile" class="flex flex-direction justify-between" style="width: 100%; height: 100%; background-image: linear-gradient(#10072C, rgba(23, 25, 35, 0.8));">
 
             <div class="content flex flex-direction justify-center align-center text-white">
@@ -334,9 +334,9 @@
                 </div>
             </div>
 
-            <div :style="{ height: isMobile ? '1080px' : '360px' }">
+            <!-- <div :style="{ height: isMobile ? '1080px' : '360px' }">
                 <Footer />
-            </div>
+            </div> -->
         </div>
 
 

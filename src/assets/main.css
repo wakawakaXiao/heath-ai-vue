@@ -51,7 +51,15 @@ div{
 	overflow: auto;
 }
 
-
+.ralative{
+	position: relative;
+}
+.fixed{
+	position: fixed;
+}
+.absolute{
+	position: absolute;
+}
 
 
 

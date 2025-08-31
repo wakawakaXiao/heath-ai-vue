@@ -386,13 +386,13 @@
 				</div>
 			</div>
 
-			<div :style="{ height: isMobile ? '560px' : '360px' }">
+			<!-- <div :style="{ height: isMobile ? '560px' : '360px' }">
 				<Footer />
-			</div>
+			</div> -->
 		</div>
 
 
-		<div v-else style="width: 100%; height: 748px;">
+		<div v-else style="width: 100%; ">
 			<div class="flex text-white"
 				style="width: 1300px; height: 100%; padding-top: 100px; box-sizing: border-box; margin: 0 auto;">
 
@@ -762,9 +762,9 @@
 				</div>
 			</div>
 
-			<div :style="{ height: isMobile ? '560px' : '360px' }">
+			<!-- <div :style="{ height: isMobile ? '560px' : '360px' }">
 				<Footer />
-			</div>
+			</div> -->
 		</div>
 	</section>
 	<share-modal ref="shareModalRef"></share-modal>

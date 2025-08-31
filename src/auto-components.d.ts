@@ -41,7 +41,6 @@ declare module 'vue' {
     SplashModalCopy: typeof import('./components/modal/splash-modal-copy.vue')['default']
     Timeline: typeof import('./components/home/Timeline.vue')['default']
     TimelineCopy: typeof import('./components/home/Timeline-copy.vue')['default']
-    TimelineOpy: typeof import('./components/home/Timeline-opy.vue')['default']
     TokenModal: typeof import('./components/modal/token-modal.vue')['default']
     Trends: typeof import('./components/dashboard/trends.vue')['default']
     Vip: typeof import('./components/home/Vip.vue')['default']
