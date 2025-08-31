@@ -227,10 +227,11 @@ onMounted(()=>{
     padding: 20px;
     box-sizing: border-box;
     cursor: pointer;
-    border: 1px solid #999;
+    border: 1px solid #D9D9D9
 }
 
 .card:hover {
-    background-image: linear-gradient(#2856FA, #183394);
+    background-image: linear-gradient(90deg,#2856FA, #183394);
+    border: 1px solid #2856FA
 }
 </style>
