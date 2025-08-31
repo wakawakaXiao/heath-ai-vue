@@ -114,7 +114,7 @@
 import { ref, reactive, computed, onMounted, watch } from 'vue'
 import { useUserStore } from '../../store/user.js'
 import { getTransactionRecords } from '../../api/payment.js'
-import { getUserReward } from '../../api/activity.js'
+import { activityRewardList } from '../../api/activity.js'
 import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
@@ -154,18 +154,16 @@ const fetchTransactionRecords = async (retryCount = 0) => {
 
     try {
         pageData.loading = true
-        const queryDto = {
-            userId: userStore.userId
-        }
         
         const pageQuery = {
+            userId: userStore.userId,
             pageNum: pageData.pageNum,
             pageSize: pageData.pageSize,
             orderByColumn: 'createTime',  // 默认按创建时间排序
             isAsc: 'desc'                 // 默认降序，最新的在前
         }
         
-        const response = await getUserReward(userStore.userId)
+        const response = await activityRewardList(pageQuery)
         console.log(response);
         if (response && response.availableActivities) {
             // 转换数据格式以匹配表格列

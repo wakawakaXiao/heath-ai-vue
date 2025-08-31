@@ -29,7 +29,7 @@
 							{{ formatDateTime(scope.row.recordTime) }}
 						</template>
 					</el-table-column>
-					<el-table-column :label="t('身高')" prop="heightCm">
+					<!-- <el-table-column :label="t('身高')" prop="heightCm">
 						<template #default="scope">
 							{{ scope.row.heightCm ? `${scope.row.heightCm} cm` : '-' }}
 						</template>
@@ -38,18 +38,18 @@
 						<template #default="scope">
 							{{ scope.row.weightKg ? `${scope.row.weightKg} kg` : '-' }}
 						</template>
+					</el-table-column> -->
+					<el-table-column :label="t('体温')" prop="bodyTempC">
+						<template #default="scope">
+							{{ scope.row.bodyTempC ? `${scope.row.bodyTempC}°C` : '-' }}
+						</template>
 					</el-table-column>
-
-					<!-- <el-table-column :label="t('体温')" prop="bodyTempC">
-                        <template #default="scope">
-                            {{ scope.row.bodyTempC ? `${scope.row.bodyTempC}°C` : '-' }}
-                        </template>
-                    </el-table-column>
-                    <el-table-column :label="t('血糖')" prop="bloodGlucoseMmol">
-                        <template #default="scope">
-                            {{ scope.row.bloodGlucoseMmol ? `${scope.row.bloodGlucoseMmol} mmol/L` : '-' }}
-                        </template>
-                    </el-table-column>
+					<el-table-column :label="t('血糖')" prop="bloodGlucoseMmol">
+						<template #default="scope">
+							{{ scope.row.bloodGlucoseMmol ? `${scope.row.bloodGlucoseMmol} mmol/L` : '-' }}
+						</template>
+					</el-table-column>
+					<!-- 
                     <el-table-column :label="t('收缩压')" prop="bpSystolic">
                         <template #default="scope">
                             {{ scope.row.bpSystolic ? `${scope.row.bpSystolic} mmHg` : '-' }}
@@ -77,13 +77,13 @@
                     <el-table-column :label="t('性生活情况')" prop="sexActivityDesc" width="180px" /> -->
 					<el-table-column :label="t('操作')" width="70px">
 						<template #default="scope">
-							<span style="margin-right: 8px; cursor: pointer;">
+							<span style="margin-right: 8px; cursor: pointer;" @click="handleEdit(scope.row)">
 								<el-icon>
 									<EditPen />
 								</el-icon>
 							</span>
 
-							<span style="cursor: pointer;">
+							<span style="cursor: pointer;" @click="handleDelete(scope.row)">
 								<el-icon>
 									<Delete />
 								</el-icon>
@@ -181,13 +181,13 @@
 					<el-table-column :label="t('操作')" width="70px">
 						<template #default="scope">
 							<!-- :size="size" :color="color" -->
-							<span style="margin-right: 8px; cursor: pointer;">
+							<span style="margin-right: 8px; cursor: pointer;" @click="handleEdit(scope.row)">
 								<el-icon>
 									<EditPen />
 								</el-icon>
 							</span>
 
-							<span style="cursor: pointer;">
+							<span style="cursor: pointer;" @click="handleDelete(scope.row)">>
 								<el-icon>
 									<Delete />
 								</el-icon>
@@ -294,10 +294,13 @@
 		const minutes = String(date.getMinutes()).padStart(2, '0')
 		return `${year}-${month}-${day} ${hours}:${minutes}`
 	}
+	const handleDelete = (e) => {
 
+	}
+	const handleEdit = (e) => {
+
+	}
 	// 性生活情况选项
-
-
 	const returnSexValue = (number) => {
 		let label = '';
 		const obj = [

@@ -537,7 +537,7 @@
 					top: 30,
 					left: 30,
 					right: 30,
-					bottom: 60,
+					bottom: isMobile?100:20,
 					containLabel: true
 				},
 				xAxis: {
@@ -755,7 +755,7 @@
 				top: 30,
 				left: 30,
 				right: 30,
-				bottom: 20,
+					bottom: isMobile?100:20,
 				containLabel: true
 			},
 			xAxis: {
