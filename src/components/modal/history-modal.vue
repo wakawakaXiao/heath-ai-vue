@@ -34,8 +34,8 @@
 							<el-form-item :label="t('肠胃情况')" required prop="giStatus">
 								<div class="flex">
 									<div class="bg-item flex align-center justify-center"
-										:class="{active:item.label==formData.giStatus}" v-for="(item,index) in bqList"
-										:key="index" @click="formData.giStatus=item.label">
+										:class="{active:item.value==formData.giStatus}" v-for="(item,index) in bqList"
+										:key="index" @click="formData.giStatus=item.value">
 										<img :src="item.icon" alt="" :height="24">
 										<span>{{t(item.label)}}</span>
 									</div>
@@ -51,8 +51,8 @@
 							<el-form-item :label="t('皮肤情况')" required prop="skinStatus">
 								<div class="flex">
 									<div class="bg-item flex align-center justify-center"
-										:class="{active:item.label==formData.skinStatus}" v-for="(item,index) in bqList"
-										:key="index" @click="formData.skinStatus=item.label">
+										:class="{active:item.value==formData.skinStatus}" v-for="(item,index) in bqList"
+										:key="index" @click="formData.skinStatus=item.value">
 										<img :src="item.icon" alt="" :height="24">
 										<span>{{t(item.label)}}</span>
 									</div>
@@ -68,9 +68,9 @@
 							<el-form-item :label="t('心理健康')" required prop="mentalHealth">
 								<div class="flex">
 									<div class="bg-item flex align-center justify-center"
-										:class="{active:item.label==formData.mentalHealth}"
+										:class="{active:item.value==formData.mentalHealth}"
 										v-for="(item,index) in bqList" :key="index"
-										@click="formData.mentalHealth=item.label">
+										@click="formData.mentalHealth=item.value">
 										<img :src="item.icon" alt="" :height="24">
 										<span>{{t(item.label)}}</span>
 									</div>
@@ -86,9 +86,9 @@
 							<el-form-item :label="t('呼吸情况')" required prop="respirationStatus">
 								<div class="flex">
 									<div class="bg-item flex align-center justify-center"
-										:class="{active:item.label==formData.respirationStatus}"
+										:class="{active:item.value==formData.respirationStatus}"
 										v-for="(item,index) in bqList" :key="index"
-										@click="formData.respirationStatus=item.label">
+										@click="formData.respirationStatus=item.value">
 										<img :src="item.icon" alt="" :height="24">
 										<span>{{t(item.label)}}</span>
 									</div>
@@ -193,9 +193,7 @@
 	const successVisible = ref()
 
 	const formEl = ref()
-	const bqList = ref([{ label: t('正常'), icon: icon1 },
-	{ label: t('一般'), icon: icon2 },
-	{ label: t('较差'), icon: icon3 }])
+	
 	// 获取用户状态
 	const userStore = useUserStore()
 
@@ -381,16 +379,18 @@
 		{ label: '咳嗽', value: '咳嗽' },
 		{ label: '喘鸣', value: '喘鸣' }
 	]
-
+	const bqList = ref([{ label: t('正常'),value:1, icon: icon1 },
+	{ label: t('一般'),value:2, icon: icon2 },
+	{ label: t('较差'),value:3, icon: icon3 }])
 	// 性生活情况选项
 	const sexOptions = [
-		{ label: t('正常'), value: t('正常') },
-		{ label: t('一般'), value: t('一般') },
-		{ label: t('需要改善'), value: t('需要改善') },
-		{ label: t('勃起正常'), value: t('勃起正常') },
-		{ label: t('勃起不正常'), value: t('勃起不正常') },
-		{ label: t('硬度正常'), value: t('硬度正常') },
-		{ label: t('硬度不正常'), value: t('硬度不正常') }
+		{ label: t('正常'), value: 1 },
+		{ label: t('一般'), value: 2 },
+		{ label: t('需要改善'), value: 3},
+		{ label: t('勃起正常'), value: 4 },
+		{ label: t('勃起不正常'), value: 5 },
+		{ label: t('硬度正常'), value: 6 },
+		{ label: t('硬度不正常'), value: 7 }
 	]
 
 	// 提交表单

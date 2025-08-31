@@ -110,7 +110,7 @@
 		</div>
 		<el-dialog v-if="isMobile" v-model="userVisible" :show-close="false" top="15vh" :width="isMobile?'90%':'50%'">
 			<div style="background-color: #111120; border-radius: 15px; padding: 20px; border: 1px solid #555;">
-				<div class="flex align-center w-full" :class="isMobile?'flex-direction':''">
+				<div class="flex align-center w-full " :class="isMobile?'flex-direction':''">
 					<!-- 数值 -->
 					<div class="flex-sub flex" style="height: 100%; padding: 20px 0; box-sizing: border-box; ">
 						<div class="flex-sub flex flex-direction align-center justify-around"
