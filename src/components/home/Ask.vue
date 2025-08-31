@@ -101,7 +101,7 @@ onMounted(()=>{
 <template>
 
     <div v-if="isMobile" class="flex flex-direction justify-between text-white"
-        style="height: 100%; padding: 60px 0; box-sizing: border-box;">
+        style="height: 100%; padding: 60px 0; box-sizing: border-box;margin-top: 30px;">
         <div class="flex flex-direction align-center" style="font-size: 46px; font-weight: bold;">
             <div class="flex">
                 <div>{{ t('你可能') }}</div>
@@ -227,10 +227,11 @@ onMounted(()=>{
     padding: 20px;
     box-sizing: border-box;
     cursor: pointer;
-    border: 1px solid #999;
+    border: 1px solid #D9D9D9
 }
 
 .card:hover {
-    background-image: linear-gradient(#2856FA, #183394);
+    background-image: linear-gradient(90deg,#2856FA, #183394);
+    border: 1px solid #2856FA
 }
 </style>

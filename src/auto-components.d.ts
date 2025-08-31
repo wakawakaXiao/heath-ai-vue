@@ -8,6 +8,7 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
+    '副本': typeof import('./components/home/Timeline - 副本.vue')['default']
     About: typeof import('./components/home/About.vue')['default']
     Ask: typeof import('./components/home/Ask.vue')['default']
     Body: typeof import('./components/home/Body.vue')['default']
@@ -49,6 +50,5 @@ declare module 'vue' {
     VipModalCopy: typeof import('./components/modal/vip-modal-copy.vue')['default']
     Wallet: typeof import('./components/dashboard/wallet.vue')['default']
     WalletCopy: typeof import('./components/dashboard/wallet-copy.vue')['default']
-    '副本': typeof import('./components/home/Timeline - 副本.vue')['default']
   }
 }
