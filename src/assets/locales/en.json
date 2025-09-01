@@ -518,5 +518,20 @@
 	"每天健康打卡领取HAN代币":"Daily health check ins to receive HAN tokens",
 	"21天打卡结束获得XX HAN":"Get XX HAN after 21 days of clocking in",
 	"邀请一个用户加入即可免费获得":"Invite a user to join and get it for free",
-	"感冒发烧吃什么药？感冒发烧吃什么药？":"What medicine should I take for a cold and fever? What medicine should I take for a cold and fever?"
+	"感冒发烧吃什么药？感冒发烧吃什么药？":"What medicine should I take for a cold and fever? What medicine should I take for a cold and fever?",
+	"当前排行":"Current ranking",
+	"邀请好友":"Invite Friends",
+	"复制失败，请手动复制":"Copy failed, please manually copy",
+	"邀请链接已复制到剪贴板":"The invitation link has been copied to the clipboard",
+	"获取被邀请用户列表失败":"Failed to retrieve the list of invited users",
+	"激活":"Activate",
+	"未知地址":"Unknown address",
+	"暂无邀请码，请联系客服获取":"No invitation code available at the moment, please contact customer service to obtain it",
+	"请先登录后查看邀请链接":"Please log in first and then check the invitation link",
+	"复制中":"Copying in progress",
+	"复制":"Copy",
+	"您的邀请链接":"Your invitation link",
+	"代币":"Token",
+	"好友可以免费铸造NFT！并获得":"Friends can mint NFTs for free! And obtain",
+	"位":"Bit"
 }

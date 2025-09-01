@@ -9,7 +9,7 @@
 -->
 <template>
 	<section>
-		<el-dialog v-model="visible" title="邀请好友" :width="880" :before-close="hide">
+		<el-dialog v-model="visible" :title="t('邀请好友')" :width="880" :before-close="hide">
 
 			<div class="flex flex-direction align-center justify-between" style="">
 
@@ -21,11 +21,11 @@
                 </div> -->
 
 				<div style="font-size: 24px; margin-bottom: 50px;">
-					邀请
-					<span style="color: #2856FA;">{{ requiredInviteCount }}位</span>
-					好友可以免费铸造NFT！并获得
+					{{t('邀请')}}
+					<span style="color: #2856FA;">{{ requiredInviteCount }}{{t('位')}}</span>
+					{{t('好友可以免费铸造NFT！并获得')}}
 					<span style="color: #2856FA;">20HN</span>
-					代币！
+					{{t('代币')}}！
 				</div>
 
 				<!-- 邀请链接部分 - 只有登录用户且有邀请码时才显示 -->
@@ -40,13 +40,15 @@
 					</div>
 
 					<div class="flex align-center" style="width: 100%; height: 50px; font-size: 14px;">
-						<span style="white-space: nowrap; margin-right: 12px; font-size: 16px; color: #FFF;">您的邀请链接：</span>
+						<span
+							style="white-space: nowrap; margin-right: 12px; font-size: 16px; color: #FFF;">{{t('您的邀请链接')}}：</span>
 						<div class="invite-link-display" :title="inviteLink">
 							{{ displayInviteLink }}
 						</div>
-						<el-button class="ex-button" style="width: 94px; height: 36px; border-radius: 50px; margin-left: 15px;"
+						<el-button class="ex-button"
+							style="width: 94px; height: 36px; border-radius: 50px; margin-left: 15px;"
 							@click="copyInviteLink" :loading="copyLoading">
-							{{ copyLoading ? '复制中' : '复制' }}
+							{{ copyLoading ? t('复制中') : t('复制') }}
 						</el-button>
 					</div>
 				</div>
@@ -54,7 +56,7 @@
 				<!-- 未登录或无邀请码时的提示 -->
 				<div v-else
 					style="width: 100%; margin-bottom: 30px; text-align: center; color: #A6AFD4; font-size: 14px;">
-					{{ userStore.isLoggedIn ? '暂无邀请码，请联系客服获取' : '请先登录后查看邀请链接' }}
+					{{ userStore.isLoggedIn ? t('暂无邀请码，请联系客服获取') : t('请先登录后查看邀请链接') }}
 				</div>
 
 
@@ -62,9 +64,9 @@
 					style="width: 100%; height: auto; background-color: rgba(255, 255, 255, 0.1); border-radius: 15px; padding: 15px; box-sizing: border-box; border: 1px solid #555;">
 
 					<el-table :data="tableData" :border="false" :max-height="300" size="large" style="width: 100%">
-						<el-table-column type="index" label="序号" width="100px" align="center" />
-						<el-table-column label="地址" prop="a" />
-						<el-table-column label="状态" prop="b" width="140px" />
+						<el-table-column type="index" :label="t('序号')" width="100px" align="center" />
+						<el-table-column :label="t('地址')" prop="a" />
+						<el-table-column :label="t('状态')" prop="b" width="140px" />
 					</el-table>
 
 				</div>
@@ -97,6 +99,8 @@
 	import { ElMessage } from 'element-plus'
 	import { getInvitedUsers } from '@/api/user.js'
 
+	import { useI18n } from "vue-i18n";
+	const { t } = useI18n()
 	const userStore = useUserStore()
 
 	// 从环境配置读取所需邀请人数
@@ -113,35 +117,35 @@
 		return Math.min(Math.round((activatedInviteCount.value / requiredInviteCount.value) * 100), 100)
 	})
 
-	const tableData = ref<Array<{a: string, b: string}>>([])
+	const tableData = ref<Array<{ a : string, b : string }>>([])
 
 	// 计算属性：用户自己的邀请码（用于分享）
 	const userInviteCode = computed(() => userStore.getMyInviteCode())
 
 	// 计算属性：用户自己的邀请链接（用于分享）
-const inviteLink = computed(() => {
-	if (!userInviteCode.value) return ''
-	// 优先使用后端返回的邀请链接
-	const backendInviteLink = userStore.getMyInviteLink()
-	if (backendInviteLink) {
-		return backendInviteLink
-	}
-	// 如果没有后端链接，生成简单格式作为备选
-	const baseUrl = window.location.origin + window.location.pathname
-	return `${baseUrl}?invite=${userInviteCode.value}`
-})
+	const inviteLink = computed(() => {
+		if (!userInviteCode.value) return ''
+		// 优先使用后端返回的邀请链接
+		const backendInviteLink = userStore.getMyInviteLink()
+		if (backendInviteLink) {
+			return backendInviteLink
+		}
+		// 如果没有后端链接，生成简单格式作为备选
+		const baseUrl = window.location.origin + window.location.pathname
+		return `${baseUrl}?invite=${userInviteCode.value}`
+	})
 
-// 计算属性：显示的邀请链接（截断版本）
-const displayInviteLink = computed(() => {
-	if (!inviteLink.value) return ''
-	
-	// 如果链接长度超过45个字符，则截断显示
-	const maxLength = 45
-	if (inviteLink.value.length > maxLength) {
-		return inviteLink.value.substring(0, maxLength) + '...'
-	}
-	return inviteLink.value
-})
+	// 计算属性：显示的邀请链接（截断版本）
+	const displayInviteLink = computed(() => {
+		if (!inviteLink.value) return ''
+
+		// 如果链接长度超过45个字符，则截断显示
+		const maxLength = 45
+		if (inviteLink.value.length > maxLength) {
+			return inviteLink.value.substring(0, maxLength) + '...'
+		}
+		return inviteLink.value
+	})
 
 	// 复制状态
 	const copyLoading = ref(false)
@@ -158,15 +162,15 @@ const displayInviteLink = computed(() => {
 			if (invitedUsers && Array.isArray(invitedUsers)) {
 				// 将后端数据转换为表格需要的格式
 				tableData.value = invitedUsers.map(user => ({
-					a: user.walletAddress || '未知地址',
-					b: user.isMember ? '激活' : '未激活'
+					a: user.walletAddress || t('未知地址'),
+					b: user.isMember ? t('激活') : t('未激活')
 				}))
 			} else {
 				tableData.value = []
 			}
 		} catch (error) {
 			console.error('获取被邀请用户列表失败:', error)
-			ElMessage.error('获取被邀请用户列表失败')
+			ElMessage.error(t('获取被邀请用户列表失败'))
 			tableData.value = []
 		}
 	}
@@ -180,7 +184,7 @@ const displayInviteLink = computed(() => {
 			if (navigator.clipboard && window.isSecureContext) {
 				// 使用现代 Clipboard API
 				await navigator.clipboard.writeText(inviteLink.value)
-				ElMessage.success('邀请链接已复制到剪贴板')
+				ElMessage.success(t('邀请链接已复制到剪贴板'))
 			} else {
 				// 降级到传统方法
 				const textArea = document.createElement('textarea')
@@ -196,14 +200,14 @@ const displayInviteLink = computed(() => {
 				document.body.removeChild(textArea)
 
 				if (result) {
-					ElMessage.success('邀请链接已复制到剪贴板')
+					ElMessage.success(t('邀请链接已复制到剪贴板'))
 				} else {
-					ElMessage.error('复制失败，请手动复制')
+					ElMessage.error(t('复制失败，请手动复制'))
 				}
 			}
 		} catch (error) {
 			console.error('复制邀请链接失败:', error)
-			ElMessage.error('复制失败，请手动复制')
+			ElMessage.error(t('复制失败，请手动复制'))
 		} finally {
 			copyLoading.value = false
 		}
@@ -279,33 +283,33 @@ const displayInviteLink = computed(() => {
 	}
 
 	::v-deep(.el-progress-bar__outer) {
-	background-color: #232331;
-}
+		background-color: #232331;
+	}
 
-.invite-link-display {
-	flex: 1;
-	overflow: hidden;
-	text-overflow: ellipsis;
-	white-space: nowrap;
-	color: #FFFFFF;
-	font-family: 'Courier New', monospace;
-	font-size: 14px;
-	font-weight: 500;
-	background-color: rgba(40, 86, 250, 0.15);
-	padding: 8px 12px;
-	border-radius: 6px;
-	border: 2px solid rgba(40, 86, 250, 0.4);
-	cursor: pointer;
-	transition: all 0.3s ease;
-	line-height: 1.2;
-	letter-spacing: 0.3px;
-	text-shadow: 0 0 8px rgba(40, 86, 250, 0.3);
-}
+	.invite-link-display {
+		flex: 1;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		color: #FFFFFF;
+		font-family: 'Courier New', monospace;
+		font-size: 14px;
+		font-weight: 500;
+		background-color: rgba(40, 86, 250, 0.15);
+		padding: 8px 12px;
+		border-radius: 6px;
+		border: 2px solid rgba(40, 86, 250, 0.4);
+		cursor: pointer;
+		transition: all 0.3s ease;
+		line-height: 1.2;
+		letter-spacing: 0.3px;
+		text-shadow: 0 0 8px rgba(40, 86, 250, 0.3);
+	}
 
-.invite-link-display:hover {
-	background-color: rgba(40, 86, 250, 0.25);
-	border-color: rgba(40, 86, 250, 0.7);
-	box-shadow: 0 0 20px rgba(40, 86, 250, 0.3);
-	transform: translateY(-1px);
-}
+	.invite-link-display:hover {
+		background-color: rgba(40, 86, 250, 0.25);
+		border-color: rgba(40, 86, 250, 0.7);
+		box-shadow: 0 0 20px rgba(40, 86, 250, 0.3);
+		transform: translateY(-1px);
+	}
 </style>
