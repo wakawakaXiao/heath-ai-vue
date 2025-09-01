@@ -37,7 +37,6 @@
 
 	const onSelected = (year : number, q : number) => {
 		const s = year + "-" + q
-		console.log(s)
 		active.value = s;
 	}
 
@@ -91,7 +90,6 @@
 				if (isMobile.value) {
 					cards.value = years;
 				} else {
-					console.log(55);
 					years.forEach(item => {
 						item.children.forEach(child => {
 							cards.value.push({
@@ -100,7 +98,6 @@
 							})
 						})
 					});
-					console.log("cards.value: " + JSON.stringify(cards.value));
 				}
 			}
 		})
