@@ -142,9 +142,9 @@
 							<div @click.stop="handleClickPath(nav)">{{t(nav.title)}}</div>
 
 							<!-- 存钱罐弹窗 -->
-							<div v-if="nav.title == t('存钱罐') && piggy" class="tips"
+							<div v-if="nav.title == '存钱罐' && piggy" class="tips"
 								style="position: absolute; left: -135px; top: 45px;">
-								<img src="@/assets/images/nav001.png" height="80%" alt="">
+								<img src="@/assets/images/nav001.png" height="70%" alt="">
 
 								<div style="flex: 1; line-height: 24px; padding-top: 10px; ">
 									<div style="">{{t('点击上方')}} <span style="color: #50A6FF;">「{{t('存钱罐')}}」</span></div>
@@ -867,8 +867,8 @@
 
 
 	.tips {
-		width: 320px;
-		height: 130px;
+		width: 350px;
+		height: 140px;
 		background-image: url('@/assets/images/nav002.png');
 		background-repeat: no-repeat;
 		background-size: contain;

@@ -163,10 +163,10 @@
                         <div class="content flex flex-direction justify-center align-center text-white">
                             <div class="flex flex-direction justify-center align-center"
                                 style="font-size: 62px; font-weight: bold; padding-top: 100px; ">
-                                <div class="flex animation-a" style="opacity: 0; margin-bottom: 50px;">
+                                <div class="flex animation-a flex-wrap" style="opacity: 0; margin-bottom: 50px;">
                                     <div>{{ t('智能') }}</div>
-                                    <div style="color: rgba(40, 86, 250, 1);">{{ t('AI问诊') }}</div>
-                                    <div>, {{ t('健康咨询触手可及') }}</div>
+                                    <div class="mx-20" style="color: rgba(40, 86, 250, 1);">{{ t('AI问诊') }}</div>, 
+                                    <div>{{ t('健康咨询触手可及') }}</div>
                                 </div>
 
                                 <div class="animation-c text-center"

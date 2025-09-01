@@ -113,11 +113,11 @@
 			<div v-else class="content flex flex-direction justify-between text-white"
 				style="height: 100%; padding: 40px 0; box-sizing: border-box;">
 
-				<div style="font-size: 62px; font-weight: bold; width: 650px; padding-top: 140px;">
+				<div style="font-size: 62px; font-weight: bold;padding-top: 140px;">
 					<div class="flex animation-a" style="opacity: 0">
 						<div>{{ t('智能') }}</div>
-						<div style="color: rgba(40, 86, 250, 1);">{{ t('AI问诊') }}</div>
-						<div>, {{ t('健康咨询') }}</div>
+						<div style="color: rgba(40, 86, 250, 1);">{{ t('AI问诊') }}</div>,
+						<div> {{ t('健康咨询') }}</div>
 					</div>
 
 					<div class="animation-b" style="margin-bottom: 20px; opacity: 0">{{ t('触手可及') }}</div>
