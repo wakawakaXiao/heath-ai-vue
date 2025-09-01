@@ -48,7 +48,6 @@
 	}
 
 	const getContentData = (sectionId) => {
-		console.log(sectionId)
 		getCMSContents({
 			sectionId: sectionId
 		}).then(res => {
