@@ -154,7 +154,6 @@
                 </div>
             </div>
         </div>
-
         <div v-else style="width: 100%; height: auto;">
             <div class="bg1">
                 <div class="bg2">
@@ -210,7 +209,6 @@
                                                     {{chat.date}}
                                                 </div>
 
-
                                                 <div v-if="chat.file.type == 'image/png'" class="text"
                                                     style="color: #FFF; font-size: 14px;">
                                                     <!-- {{ chat.content }} -->
@@ -225,15 +223,14 @@
                                                              style="border-radius: 4px;">
                                                     </div>
                                                 </div>
-
-                                                <div v-else class="text" style="color: #FFF; font-size: 14px;">
+                                                <div class="text" style="color: #FFF; font-size: 14px;">
                                                     <div v-html="buildMarkdownCode(chat.content)"></div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
 
-                                    <div class="chat-input">
+                                    <div class="chat-input" style="position: relative;">
                                         <!-- 图片预览区域 -->
                                         <div v-if="currentImages.length > 0" class="image-preview" style="padding: 10px 15px; border-bottom: 1px solid #333;">
                                             <div class="flex align-center" style="margin-bottom: 10px;">
@@ -251,9 +248,7 @@
                                         <el-input v-model="words" type="textarea" style="font-size: 14px;" :placeholder="t('输入您的问题，帮您深度解答')"
                                             resize="none" @keydown.enter.prevent="onSend"></el-input>
 
-                                        <div class="flex justify-between" style="padding: 15px;">
-
-
+                                        <div class="flex justify-between input-bts" :class="{selected:currentImages.length > 0}" style="padding: 15px;" >
                                             <el-upload action="#" :limit="999999" :auto-upload="false"
                                                 :show-file-list="false" @change="onFileChange">
                                                 <el-button size="large" type="primary" circle>
@@ -263,7 +258,6 @@
                                                     </el-icon>
                                                 </el-button>
                                             </el-upload>
-
                                             <el-button size="large" type="primary" circle @click="onSend" :loading="isLoading" :disabled="isLoading || isSending">
                                                 <el-icon :size="24" v-if="!isLoading">
                                                     <Top />
@@ -1163,7 +1157,11 @@ const openHistoryChatModal = () => {
     font-size: 14px;
 }
 
-
+.input-bts.selected{
+    position: absolute;
+    bottom: 0;
+    right: 0;
+}
 
 .chat-input-mb ::v-deep(.el-textarea__inner) {
     height: 100%;
