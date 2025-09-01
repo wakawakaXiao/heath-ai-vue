@@ -77,6 +77,12 @@ export function getUserActivityProgress(userId) {
 export function registerActivity(request) {
 	return post(`${ACTIVITY_BASE_URL}/register`, request);
 }
+
+/**
+ * 获取用户活动奖励列表
+ * @param query
+ * @returns {Promise}
+ */
 export function activityRewardList(query) {
 	const locale = useI18nStore();
 	const req = {
