@@ -17,7 +17,7 @@
 				<div style="flex: 1; text-align: center; display: flex; flex-direction: column; align-items: center;">
 					<div style="font-size: 74px; font-weight: bold;">
 						<div>{{ t('您的健康') }}</div>
-						<div><span style="color: rgba(40, 86, 250, 1);">{{ t('HealthN买单') }}</span></div>
+						<div style="color: rgba(40, 86, 250, 1);">HealthN<span style="margin-left: 20px;">{{ t('买单') }}</span> </div>
 					</div>
 
 					<div class="" style="font-size: 24px; font-weight: normal; margin-top: 20px; width: 500px; ">
@@ -309,8 +309,8 @@
 
 								<el-button type="primary" class="ex-btn--dark" @click="handleShare"
 									style="border-radius: 50px; font-size: 24px; padding: 32px 40px;">
-									<img src="@/assets/images/activity/img12.png" :height="18" :width="18" alt="" srcset=""
-										style="margin-right: 10px;">
+									<img src="@/assets/images/activity/img12.png" :height="18" :width="18" alt=""
+										srcset="" style="margin-right: 10px;">
 									{{ t('生成海报') }}
 								</el-button>
 							</div>
@@ -399,7 +399,7 @@
 				<div class="bg001" style="flex: 1; ">
 					<div style="font-size: 62px; font-weight: bold; padding-top: 140px;">
 						<div>{{ t('您的健康') }}</div>
-						<div><span style="color: rgba(40, 86, 250, 1);">{{ t('HealthN买单') }}</span></div>
+						<div style="color: rgba(40, 86, 250, 1);">HealthN<span style="margin-left: 20px;">{{ t('买单') }}</span> </div>
 					</div>
 
 					<div class=""
@@ -472,7 +472,8 @@
 											style="margin-left: 10px;">
 									</template>
 									<div>
-										<div style="font-size: 20px; color: #0296ff; margin-bottom: 10px;">{{t('如何激活')}}</div>
+										<div style="font-size: 20px; color: #0296ff; margin-bottom: 10px;">{{t('如何激活')}}
+										</div>
 										<div style="font-size: 14px; ">
 											{{ t('免费激活') }}
 										</div>
@@ -493,7 +494,8 @@
 							<div style="font-size: 24px;">{{t('升级健康存钱罐')}}</div>
 							<div style="font-size: 18px; color: #DFECFF;">
 								<span>{{t('资金在链上合约质押，完成打卡任务自动释放')}}</span>
-								<el-button type="text" class="mx-20" style="background-color: transparent; color: #7FB1FF;">
+								<el-button type="text" class="mx-20"
+									style="background-color: transparent; color: #7FB1FF;">
 									{{t('查看智能合约')}}
 									<el-icon class="el-icon--right" style="font-size: 16px;">
 										<ArrowRight />
@@ -603,7 +605,8 @@
 							{{ t('去签到') }}
 						</div>
 
-						<div class="text-center" style="font-size: 20px; color: #999; margin-bottom: 30px;padding: 0 10px;">
+						<div class="text-center"
+							style="font-size: 20px; color: #999; margin-bottom: 30px;padding: 0 10px;">
 							{{ t('填写今日身体数据完成打卡') }}
 						</div>
 
@@ -680,8 +683,8 @@
 
 								<el-button type="primary" class="ex-btn--dark" @click="handleShare"
 									style="width: 148px; height: 42px; border-radius: 25px;">
-									<img src="@/assets/images/activity/img12.png" :height="18" :width="18" alt="" srcset=""
-										style="margin-right: 10px;">
+									<img src="@/assets/images/activity/img12.png" :height="18" :width="18" alt=""
+										srcset="" style="margin-right: 10px;">
 									{{ t('生成海报') }}
 								</el-button>
 							</div>
@@ -768,7 +771,7 @@
 	import {
 		sendTransaction,
 	} from '@/utils/solanaService';
-	
+
 	import { ElMessage, ElLoading } from "element-plus";
 	import { nextTick, ref } from "vue";
 	import { useI18n } from 'vue-i18n'
@@ -1161,10 +1164,11 @@
 		margin-top: 2px;
 	}
 
-	::v-deep(.vc-highlight){
+	::v-deep(.vc-highlight) {
 		height: 30px !important;
 		width: 30px !important;
 	}
+
 	.safe-health {
 		width: 100%;
 		height: 150px;

@@ -102,10 +102,10 @@ const handleClickLink=(e)=>{
                         <!-- <div style="margin-left: 4px; font-size: 28px;">HEALTH N</div> -->
                     </div>
 
-                    <div style="display: flex; font-size: 24px;">
+                    <div class="flex-wrap" style="display: flex; font-size: 24px;">
                         <div>{{ t('智能') }}</div>
-                        <div style="color: rgba(40, 86, 250, 1);">{{t('AI问诊')}}}</div>
-                        <div>，{{t('健康咨询触手可及')}}。</div>
+                        <div style="color: rgba(40, 86, 250, 1);">{{t('AI问诊')}}}</div>，
+                        <div>{{t('健康咨询触手可及')}}。</div>
                     </div>
                 </div>
 
@@ -149,10 +149,10 @@ const handleClickLink=(e)=>{
                         <!-- <div style="margin-left: 4px;">HEALTH N</div> -->
                     </div>
 
-                    <div style="display: flex; font-size: 18px;">
+                    <div class="flex-wrap" style="display: flex; font-size: 18px;">
                         <div>{{t('智能')}}</div>
-                        <div style="color: rgba(40, 86, 250, 1);">{{t('AI问诊')}}</div>
-                        <div>，{{t('健康咨询触手可及')}}。</div>
+                        <div style="color: rgba(40, 86, 250, 1);margin-left: 10px;">{{t('AI问诊')}}</div>，
+                        <div>{{t('健康咨询触手可及')}}。</div>
                     </div>
                 </div>
 
