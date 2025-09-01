@@ -8,6 +8,7 @@
  *
 -->
 <script setup lang="ts">
+	import { Vue3Marquee } from 'vue3-marquee'
 	import { computed, ref, watch, nextTick } from 'vue';
 	import { getCMSContents, getCMSSections } from "@/api/cms";
 	import { useI18nStore } from "@/store/i18n";
@@ -87,7 +88,20 @@
 		getCMSContents({ sectionId: sectionInfo.value.id }).then(res => {
 			if (res.rows) {
 				let years = buildTree(res.rows)
-				cards.value = years;
+				if (isMobile.value) {
+					cards.value = years;
+				} else {
+					console.log(55);
+					years.forEach(item => {
+						item.children.forEach(child => {
+							cards.value.push({
+								year: item.year,
+								...child
+							})
+						})
+					});
+					console.log("cards.value: " + JSON.stringify(cards.value));
+				}
 			}
 		})
 	}
@@ -163,6 +177,18 @@
 	onMounted(() => {
 		loadData()
 	})
+	const newCcards = [1, 1, 1, 1, 1, 1, 1, 1, 1]
+
+	const pause = ref(true)
+	const onPauseMarquee = () => {
+		pause.value = true
+	}
+
+	const onPlayMarquee = () => {
+		pause.value = false
+	}
+
+
 	const TimeLineRef = ref()
 	const isLoaddCss = ref(false)
 	const animateCss = 'animate__animated animate__bounceInLeft animate__delay-0.8s';
@@ -172,12 +198,14 @@
 			const tatget = TimeLineRef.value;
 			const offsetTop = TimeLineRef.value.offsetTop;
 			const windowHeight = window.outerHeight;
-			console.log(offsetTop, userStore.scrollTop);
-			console.log(window, tatget);
 			// // 检查元素是否在视口内
-			if (userStore.scrollTop + windowHeight - 50 >= offsetTop) {
+			if (userStore.scrollTop + windowHeight - 150 >= offsetTop) {
 				// 在这里可以执行你需要的操作
-				isLoaddCss.value=true;
+				pause.value = true
+				isLoaddCss.value = true;
+				setTimeout(() => {
+					pause.value = false
+				}, 5000)
 				return animateCss
 			}
 		}
@@ -187,72 +215,6 @@
 
 
 <template>
-	<!-- <div v-if="isMobile" class="flex flex-direction justify-between text-white"
-        style="height: 100%; padding: 50px 0; box-sizing: border-box;">
-
-        <div class="flex flex-direction align-center" style="font-size: 72px; font-weight: bold;">
-            <div class="flex align-center">
-                <div>项目</div>
-                <div style="color: rgba(40, 86, 250, 1);">路线图</div>
-            </div>
-
-            <div
-                style="color: rgba(152, 154, 169, 1); font-size: 32px; font-weight: normal; width: 750px; text-align: center; line-height: 64px;">
-                PROJECT ROADMAP
-            </div>
-        </div>
-
-        <div style="flex: 1; margin-top: 140px;">
-            <div style="position: relative;">
-                <div class="line"></div>
-
-                <div style="width: 1480px; margin: 0 auto;">
-                    <el-row :gutter="40">
-                        <el-col v-for="(card, i) in cards" :key="i" :span="6"
-                            style="display: flex; flex-direction: column; align-items: center;" @click="onSelected(i)">
-                            <div class="dig">
-                                <div class="lt-dig"></div>
-                            </div>
-
-                            <div :class="['card', active == i ? 'card-active' : '']">
-
-                                <div :class="[active == i ? 'inner-card-active' : '' ]" style="display: flex; flex-direction: column; width: 100%; height: 100%;">
-                                    <div
-                                        style="font-size: 32px; text-indent: 1em; color: rgba(40, 86, 250, 1); font-weight: bold;">
-                                        {{ card.year }}
-                                    </div>
-
-                                    <div
-                                        style="flex: 1; display: flex; flex-direction: column; padding: 20px; box-sizing: border-box;">
-                                        <div
-                                            style="font-size: 24px; border-bottom: 1px solid #FFf; height: 60px; line-height: 60px;">
-                                            {{ card.title }}
-                                        </div>
-
-                                        <div style="flex: 1; display: flex; flex-direction: column; margin-top: 10px;">
-                                            <div v-for="i in 3"
-                                                style="flex: 1; display: flex; flex-direction: column; justify-content: center;">
-                                                <div style="color: #FFF; font-size: 18px; line-height: 28px;">
-                                                    <el-icon>
-                                                        <CaretRight style="color: rgba(40, 86, 250, 1);" />
-                                                    </el-icon>
-                                                    基础标题
-                                                </div>
-                                                <div
-                                                    style="font-size: 16px; padding-left: 22px;">
-                                                    描述性文字小字，大概准备这一行。</div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </el-col>
-                    </el-row>
-                </div>
-            </div>
-        </div>
-    </div> -->
-
 	<div ref="TimeLineRef">
 		<div v-if="isMobile" class="flex flex-direction justify-between text-white"
 			style="height: 100%; padding: 50px 0; box-sizing: border-box;">
@@ -299,56 +261,6 @@
 					</el-timeline-item>
 				</el-timeline>
 			</div>
-
-			<!-- <div style="flex: 1; margin-top: 80px;">
-		        <div style="position: relative;">
-		            <div class="line"></div>
-		
-		            <div style="width: 1480px; margin: 0 auto;">
-		                <el-row :gutter="40">
-		                    <el-col v-for="(card, i) in cards" :key="i" :span="6"
-		                        style="display: flex; flex-direction: column; align-items: center;" @click="onSelected(i)">
-		                        <div class="dig">
-		                            <div class="lt-dig"></div>
-		                        </div>
-		
-		                        <div :class="['card', active == i ? 'card-active' : '']">
-		
-		                            <div :class="[active == i ? 'inner-card-active' : '' ]" style="display: flex; flex-direction: column; width: 100%; height: 100%;">
-		                                <div
-		                                    style="font-size: 32px; text-indent: 1em; color: rgba(40, 86, 250, 1); font-weight: bold;">
-		                                    {{ card.year }}
-		                                </div>
-		
-		                                <div
-		                                    style="flex: 1; display: flex; flex-direction: column; padding: 20px; box-sizing: border-box;">
-		                                    <div
-		                                        style="font-size: 24px; border-bottom: 1px solid #FFf; height: 60px; line-height: 60px;">
-		                                        {{ card.title }}
-		                                    </div>
-		
-		                                    <div style="flex: 1; display: flex; flex-direction: column; margin-top: 10px;">
-		                                        <div v-for="i in 3"
-		                                            style="flex: 1; display: flex; flex-direction: column; justify-content: center;">
-		                                            <div style="color: #FFF; font-size: 18px; line-height: 28px;">
-		                                                <el-icon>
-		                                                    <CaretRight style="color: rgba(40, 86, 250, 1);" />
-		                                                </el-icon>
-		                                                基础标题
-		                                            </div>
-		                                            <div
-		                                                style="font-size: 16px; padding-left: 22px;">
-		                                                描述性文字小字，大概准备这一行。</div>
-		                                        </div>
-		                                    </div>
-		                                </div>
-		                            </div>
-		                        </div>
-		                    </el-col>
-		                </el-row>
-		            </div>
-		        </div>
-		    </div> -->
 		</div>
 
 		<div v-else class="flex flex-direction justify-between text-white"
@@ -365,43 +277,32 @@
 					PROJECT ROADMAP
 				</div>
 			</div>
-
-			<div style="flex: 1; margin-top: 80px;">
-				<div style="position: relative;">
-					<div class="line"></div>
-
-					<div style="width: 1480px; margin: 0 auto;">
-						<el-row :gutter="40">
-							<template v-for="(card, i) in cards" :key="i">
-
-								<!-- @click="onSelected(card.year,quarter.quarter)" -->
-								<el-col v-for="(quarter, qIndex) in card.children" :span="6"
-									style="display: flex; flex-direction: column; align-items: center;">
+			<div class="card-box" @mouseenter="onPauseMarquee" @mouseleave="onPlayMarquee">
+				<div class="line"></div>
+				<Vue3Marquee :duration="100" :pause="pause" v-if="isAnimateCss">
+					<div style="display: flex;">
+						<div v-for="(item, i) in cards" :key="i" style="display: flex;">
+							<div style="padding: 20px; display: flex;margin:10px">
+								<div class="display: flex; flex-direction: column;  justify-center relative"
+									:class="`animate__animated animate__bounceInLeft animate__delay-${i>5?5:1*i}s`">
 									<div class="dig">
 										<div class="lt-dig"></div>
 									</div>
-
-									<!-- :class="['card', active === (card.year+'-'+quarter.quarter) ? 'card-active' : '']" -->
-									<div :class="['card',isAnimateCss]" v-if="isAnimateCss">
-
-										<!-- :class="[active === (card.year+'-'+quarter.quarter) ? 'inner-card-active' : '']" -->
+									<div :class="['card']">
 										<div class="inner-card"
 											style="display: flex; flex-direction: column; width: 100%; height: 100%;">
 											<div
 												style="font-size: 32px; text-indent: 1em; color: rgba(40, 86, 250, 1); font-weight: bold;">
-												{{ card.year }}
+												{{ item.year }}
 											</div>
-
-											<div
-												style="flex: 1; display: flex; flex-direction: column; padding: 20px; box-sizing: border-box;">
+											<div class="flex flex-direction box-border" style="padding: 20px;">
 												<div
 													style="font-size: 24px; border-bottom: 1px solid #FFf; height: 60px; line-height: 60px;">
-													{{ quarter.quarter }} {{ t('季度') }}
+													{{ item.quarter }} {{ t('季度') }}
 												</div>
-
-												<div
-													style="flex: 1; display: flex; flex-direction: column; margin-top: 10px;">
-													<div v-for="(sub,subIndex) in quarter.children"
+												<div class="overflow-auto"
+													style="flex: 1; display: flex; flex-direction: column; margin-top: 10px;max-height: 250px;">
+													<div v-for="(sub,subIndex) in item.children" :key="subIndex"
 														style="flex: 1; display: flex; flex-direction: column; justify-content: center;">
 														<div style="color: #FFF; font-size: 18px; line-height: 28px;">
 															<el-icon>
@@ -417,11 +318,12 @@
 											</div>
 										</div>
 									</div>
-								</el-col>
-							</template>
-						</el-row>
+								</div>
+							</div>
+
+						</div>
 					</div>
-				</div>
+				</Vue3Marquee>
 			</div>
 		</div>
 	</div>
@@ -431,6 +333,16 @@
 	.timeline-wrapper {
 		padding: 0 80px;
 		box-sizing: border-box;
+	}
+
+	.card-box {
+		flex: 1;
+		min-height: 270px;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-around;
+		margin-top: 100px;
+		position: relative;
 	}
 
 	.line {
@@ -450,6 +362,9 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
+		margin-left: 50%;
+		transform: translateX(-50%);
+		margin-top: -30px;
 	}
 
 	.lt-dig {
@@ -470,14 +385,16 @@
 
 	.card:hover {
 		background-image: url('@/assets/images/timeline01.png');
-		margin-top: 40px;
+		/* margin-top: 40px; */
 		color: #bbb !important;
 		transition: .6S;
+
+		.inner-card {
+			background-image: url('@/assets/images/timeline02.png');
+		}
 	}
 
-	.inner-card:hover {
-		background-image: url('@/assets/images/timeline02.png');
-	}
+
 
 
 	/* .card-active {
@@ -496,5 +413,42 @@
 		font-size: 32px;
 		color: rgba(40, 86, 250, 1);
 		font-weight: bold;
+	}
+
+	.animation-delay-0.5s {
+		animation-delay: 0.5s;
+	}
+
+	.animation-delay-1.5s {
+		animation-delay: 1.5s;
+	}
+
+	.animation-delay-2.5s {
+		animation-delay: 2.5s;
+	}
+
+	.animation-delay-3.5s {
+		animation-delay: 3.5s;
+	}
+
+	.animation-delay-4.5s {
+		animation-delay: 4.5s;
+	}
+
+	.animation-delay-5.5s {
+		animation-delay: 5.5s;
+	}
+
+	.animation-delay-6.5s {
+		animation-delay: 6.5s;
+	}
+
+	.opacity-1 {
+		opacity: 1;
+		transition: 0.8s ease-in-out;
+	}
+
+	.opacity-0 {
+		opacity: 0;
 	}
 </style>
