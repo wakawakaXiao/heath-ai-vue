@@ -20,9 +20,12 @@
 							<img :src="item.icon" alt="" :height="27" class="">
 							<span> {{t(item.title)}}</span>
 						</div>
+						<VipIcon v-if="!isMobile" class="userVip pointer" style="margin-bottom: 50px;" @click="openVipModal" />
 					</div>
-					<img :src="userVip" alt="" :height="72" class="userVip pointer" style="margin-bottom: 50px;"
-						@click="openVipModal">
+
+
+					<!-- <img :src="userVip" alt="" :height="72" class="userVip pointer" style="margin-bottom: 50px;"
+						@click="openVipModal"> -->
 
 				</div>
 				<div class="right">
@@ -51,9 +54,9 @@
 			</div>
 		</div>
 
-		<div :style="{ height: isMobile ? '560px' : '360px' }">
+		<!-- <div :style="{ height: isMobile ? '560px' : '360px' }">
 			<Footer />
-		</div>
+		</div> -->
 		<!-- 开通vip -->
 		<Vip-modal ref="VipModalRef" />
 	</section>
@@ -94,7 +97,7 @@
 			code: 'record',
 			icon: icon_record
 		}, {
-			title: '钱包明细',
+			title: '奖励明细',
 			code: 'wallet',
 			icon: icon_wallet
 		}
@@ -117,7 +120,7 @@
 
 <style lang="css" scoped>
 	.bg1 {
-		background-image: url('@/assets/images/dashboard/img12.png');
+		background-image: url('@/assets/images/dashboard/bg.png');
 		background-size: cover;
 		background-position: center;
 		background-repeat: no-repeat;
@@ -131,17 +134,18 @@
 			display: flex;
 			flex-direction: column;
 			margin-bottom: 50px;
+
 			.left {
-				> div{
+				>div {
 					display: flex;
 					flex-direction: row;
 					align-items: center;
 					justify-content: space-between;
-					background-color: #152144;
 					color: white;
 					margin: auto 20px;
 					border-radius: 8px;
 				}
+
 				.img-box {
 					flex: 1;
 					height: 48px;
@@ -150,32 +154,37 @@
 					border-radius: 8px;
 					background-color: #0d3987;
 					font-size: 18px;
-					img{
+
+					img {
 						margin-right: 10px;
 					}
-					span{
+
+					span {
 						flex: 1;
 						text-align: center;
 					}
 				}
-		
+
 				.active {
 					background-color: #0064FF;
 				}
-				.userVip{
+
+				.userVip {
 					display: none;
 				}
 			}
-		
+
 			.right {
 				flex: 1;
 				padding: 20px 0;
 				overflow: auto;
 				background-color: #171726;
+
 				.item-box {
-		
+
 					display: none;
 				}
+
 				.active {
 					display: block;
 				}
@@ -185,12 +194,9 @@
 
 	@media screen and (min-width:679px) {
 		.user-box {
-			width: 1200px;
-			height: 1031px;
-			margin: 0 auto;
+			margin: 0 20px;
 			display: flex;
 			flex-direction: row;
-			background-color: #152144;
 			margin-bottom: 50px;
 
 			.left {
@@ -206,9 +212,9 @@
 					height: 48px;
 					margin: 10px;
 					border-radius: 99px;
-					background-color: #0d3987;
 					margin-bottom: 30px;
-					span{
+
+					span {
 						display: none;
 					}
 				}
@@ -223,7 +229,6 @@
 				flex: 1;
 				padding: 20px;
 				overflow: auto;
-				background-color: #171726;
 
 				.item-box {
 					display: none;

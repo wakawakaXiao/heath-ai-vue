@@ -1,14 +1,14 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-08-02 09:50:10
- * @LastEditTime: 2025-08-28 01:44:35
+ * @LastEditTime: 2025-08-30 20:54:52
  * @LastEditors: JiangYK
  * @Description:
  * @FilePath: \ai-healthn-vue\src\pages\ai.vue
  *
 -->
 <template>
-    <section style="width: 100%; height: 100%;">
+    <section style="width: 100%; ">
         <div v-if="isMobile" class="flex flex-direction justify-between" style="width: 100%; height: 100%; background-image: linear-gradient(#10072C, rgba(23, 25, 35, 0.8));">
 
             <div class="content flex flex-direction justify-center align-center text-white">
@@ -156,7 +156,7 @@
         </div>
 
 
-        <div v-else style="width: 100%; height: 1100px;">
+        <div v-else style="width: 100%; height: auto;">
             <div class="bg1">
                 <div class="bg2">
                     <div class="bg3" @click.stop="HistoryChatVisbile = false">
@@ -248,7 +248,7 @@
                                             </div>
                                         </div>
 
-                                        <el-input v-model="words" type="textarea" :placeholder="t('输入您的问题，帮您深度解答')"
+                                        <el-input v-model="words" type="textarea" style="font-size: 14px;" :placeholder="t('输入您的问题，帮您深度解答')"
                                             resize="none" @keydown.enter.prevent="onSend"></el-input>
 
                                         <div class="flex justify-between" style="padding: 15px;">
@@ -334,9 +334,9 @@
                 </div>
             </div>
 
-            <div :style="{ height: isMobile ? '1080px' : '360px' }">
+            <!-- <div :style="{ height: isMobile ? '1080px' : '360px' }">
                 <Footer />
-            </div>
+            </div> -->
         </div>
 
 
@@ -666,7 +666,7 @@ const toDashboard = ()=> {
     router.push({
 		path:'/dashboard',
 		query:{
-			type:'wallet'
+			type:'archive'
 		}
     })
 }
@@ -1143,8 +1143,10 @@ div{
     border: none;
     box-shadow: none;
     padding: 15px;
-    font-size: 24px;
+    font-size: 14px;
 }
+
+
 
 .chat-input-mb ::v-deep(.el-textarea__inner) {
     height: 100%;

@@ -1,19 +1,20 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-26 13:54:38
- * @LastEditTime: 2025-08-22 00:10:53
+ * @LastEditTime: 2025-08-30 21:00:30
  * @LastEditors: JiangYK
  * @Description:
  * @FilePath: \ai-healthn-vue\src\pages\home.vue
  *
 -->
 <template>
-	<section style="position: relative;">
-		<div>
+	<section style="position: relative;padding-top: 50px;">
+	<!-- 	<img v-if="isMobile" class="absolute" src="@/assets/images/bg01.gif" :height="500" alt="" />
+		<img v-if="!isMobile" class="absolute" src="@/assets/images/bg001.gif" :height="816" alt="" /> -->
+		<div class="relative" >
 			<!-- NTF -->
-			<div class="NTF-wrapper anchor"
-				style="display: flex; flex-direction: column; justify-content: space-between;"
-				:style="{ height: isMobile ? '500px' : ' 960px' }">
+			<div class="NTF-wrapper anchor" style="display: flex; flex-direction: column; justify-content: space-between;"
+				:style="{ height: isMobile ? '500px' : ' 816px' }">
 				<NTF v-if="show" />
 
 				<div v-if="!isMobile" class="flex justify-center" style="width: 100%; cursor: pointer; height: 40px;">
@@ -36,15 +37,15 @@
 				<!-- <div class="anchor" :style="{ height: isMobile ? '700px' : '700px' }">
 					<Dig-NTF />
 				</div> -->
-				<div class="anchor " >
+				<div class="anchor ">
 					<Vip />
 				</div>
 				<!-- 关于 -->
-				<div :style="{ height: isMobile ? '840px' : '1000px' }">
+				<div >
 					<About />
 				</div>
 				<!-- 线路图 -->
-				<div :style="{ height: isMobile ? '1580px' : '880px' }">
+				<div>
 					<Timeline />
 				</div>
 				<!-- 特色 -->
@@ -55,8 +56,8 @@
 				<div :style="{ height: isMobile ? '850px' : '850px' }">
 					<Say />
 				</div>
-				<!-- 新闻 -->
-				<div :style="{ height: isMobile ? '990px' : '990px' }">
+				<!-- 新闻  :style="{ height: isMobile ? '990px' : '990px' }"-->
+				<div >
 					<News />
 				</div>
 				<!-- 合作 -->
@@ -66,9 +67,9 @@
 			</div>
 		</div>
 
-		<div :style="{ height: isMobile ? '560px' : '360px' }">
+		<!-- <div :style="{ height: isMobile ? '560px' : '360px' }">
 			<Footer />
-		</div>
+		</div> -->
 	</section>
 </template>
 
@@ -76,8 +77,8 @@
 	import Icon01 from '@/assets/images/icon01.png'
 	import { handleInviteLink } from '@/utils/inviteLink.js'
 	import { useUserStore } from '@/store/user.js'
-    import {getCMSSections} from "@/api/cms";
-    import {useI18nStore} from "@/store/i18n";
+	import { getCMSSections } from "@/api/cms";
+	import { useI18nStore } from "@/store/i18n";
 	// import bg001 from '@/assets/images/bg001.gif'
 
 	const isMobile = computed(() => {
@@ -109,7 +110,7 @@
 		const anchors = document.querySelectorAll('.anchor');
 		for (const anchor of anchors) {
 			const rect = anchor.getBoundingClientRect();
-			if (rect.top >= 0 && rect.top <= scrollTop) {
+			if (rect.top >= 0 && rect.top <= scrollTop+100) {
 				if (anchor.nextElementSibling) {
 					anchor.nextElementSibling?.scrollIntoView({ behavior: 'smooth' });
 				}
@@ -130,7 +131,7 @@
 	// }, 100000)
 
 
-    onMounted(() => {
+	onMounted(() => {
 		nextTick(() => {
 			show.value = true
 		})
@@ -142,14 +143,13 @@
 		background-image: url('@/assets/images/bg001.gif');
 		background-size: cover;
 		background-repeat: no-repeat;
-		padding-top: 60px;
 	}
-
+/* 
 	.Body-wrapper {
 		background-image: url('@/assets/images/bg02.png');
 		background-size: cover;
 		background-repeat: no-repeat;
-	}
+	} */
 
 	.More-wrapper {
 		background-image: url('@/assets/images/bg03.png');

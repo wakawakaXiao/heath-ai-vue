@@ -15,52 +15,27 @@
 				<el-form ref="formEl" :model="formData" :rules="rules" size="large"
 					:label-position="isMobile?'top':'left'" label-width="120px" style="width: 100%">
 					<el-row :gutter="30">
-						<el-col :span="isMobile?24:12">
+						<!-- <el-col :span="isMobile?24:12">
 							<el-form-item :label="t('身高')" required prop="heightCm">
 								<el-input v-model="formData.heightCm" :placeholder="t('请输入身高(cm)')" />
 							</el-form-item>
-						</el-col>
-						<el-col :span="isMobile?24:12">
-							<el-form-item :label="t('肠胃情况')" required prop="giStatus">
-								<div class="flex">
-									<div class="bg-item flex align-center justify-center"
-										:class="{active:item.label==formData.giStatus}" v-for="(item,index) in bqList"
-										:key="index" @click="formData.giStatus=item.label">
-										<img :src="item.icon" alt="" :height="24">
-										<span>{{t(item.label)}}</span>
-									</div>
-								</div>
-							</el-form-item>
-						</el-col>
-						<el-col :span="isMobile?24:12">
+						</el-col> -->
+						<!-- <el-col :span="isMobile?24:12">
 							<el-form-item :label="t('体重')" required prop="weightKg">
 								<el-input v-model="formData.weightKg" :placeholder="t('请输入体重(kg)')" />
 							</el-form-item>
-						</el-col>
-						<el-col :span="isMobile?24:12">
-							<el-form-item :label="t('皮肤情况')" required prop="skinStatus">
-								<div class="flex">
-									<div class="bg-item flex align-center justify-center"
-										:class="{active:item.label==formData.skinStatus}" v-for="(item,index) in bqList"
-										:key="index" @click="formData.skinStatus=item.label">
-										<img :src="item.icon" alt="" :height="24">
-										<span>{{t(item.label)}}</span>
-									</div>
-								</div>
-							</el-form-item>
-						</el-col>
+						</el-col> -->
 						<el-col :span="isMobile?24:12">
 							<el-form-item :label="t('体温')" required prop="bodyTempC">
 								<el-input v-model="formData.bodyTempC" :placeholder="t('请输入体温(°C)')" />
 							</el-form-item>
 						</el-col>
 						<el-col :span="isMobile?24:12">
-							<el-form-item :label="t('心理健康')" required prop="mentalHealth">
+							<el-form-item :label="t('肠胃情况')" required prop="giStatus">
 								<div class="flex">
 									<div class="bg-item flex align-center justify-center"
-										:class="{active:item.label==formData.mentalHealth}"
-										v-for="(item,index) in bqList" :key="index"
-										@click="formData.mentalHealth=item.label">
+										:class="{active:item.value==Number(formData.giStatus)}" v-for="(item,index) in bqList"
+										:key="index" @click="formData.giStatus=String(item.value)">
 										<img :src="item.icon" alt="" :height="24">
 										<span>{{t(item.label)}}</span>
 									</div>
@@ -73,12 +48,11 @@
 							</el-form-item>
 						</el-col>
 						<el-col :span="isMobile?24:12">
-							<el-form-item :label="t('呼吸情况')" required prop="respirationStatus">
+							<el-form-item :label="t('皮肤情况')" required prop="skinStatus">
 								<div class="flex">
 									<div class="bg-item flex align-center justify-center"
-										:class="{active:item.label==formData.respirationStatus}"
-										v-for="(item,index) in bqList" :key="index"
-										@click="formData.respirationStatus=item.label">
+										:class="{active:item.value==Number(formData.skinStatus)}" v-for="(item,index) in bqList"
+										:key="index" @click="formData.skinStatus=String(item.value)">
 										<img :src="item.icon" alt="" :height="24">
 										<span>{{t(item.label)}}</span>
 									</div>
@@ -90,13 +64,37 @@
 								<el-input v-model="formData.bpSystolic" :placeholder="t('请输入收缩压(mmHg)')" />
 							</el-form-item>
 						</el-col>
-
+						<el-col :span="isMobile?24:12">
+							<el-form-item :label="t('心理健康')" required prop="mentalHealth">
+								<div class="flex">
+									<div class="bg-item flex align-center justify-center"
+										:class="{active:item.value==Number(formData.mentalHealth)}"
+										v-for="(item,index) in bqList" :key="index"
+										@click="formData.mentalHealth=String(item.value)">
+										<img :src="item.icon" alt="" :height="24">
+										<span>{{t(item.label)}}</span>
+									</div>
+								</div>
+							</el-form-item>
+						</el-col>
 						<el-col :span="isMobile?24:12">
 							<el-form-item :label="t('舒张压')" required prop="bpDiastolic">
 								<el-input v-model="formData.bpDiastolic" :placeholder="t('请输入舒张压(mmHg)')" />
 							</el-form-item>
 						</el-col>
-
+						<el-col :span="isMobile?24:12">
+							<el-form-item :label="t('呼吸情况')" required prop="respirationStatus">
+								<div class="flex">
+									<div class="bg-item flex align-center justify-center"
+										:class="{active:item.value==Number(formData.respirationStatus)}"
+										v-for="(item,index) in bqList" :key="index"
+										@click="formData.respirationStatus=String(item.value)">
+										<img :src="item.icon" alt="" :height="24">
+										<span>{{t(item.label)}}</span>
+									</div>
+								</div>
+							</el-form-item>
+						</el-col>
 						<el-col :span="isMobile?24:12">
 							<el-form-item :label="t('心率')" required prop="heartRateBpm">
 								<el-input v-model="formData.heartRateBpm" :placeholder="t('请输入心率(bpm)')" />
@@ -105,9 +103,9 @@
 
 						<el-col :span="isMobile?24:12">
 							<el-form-item :label="t('睡眠时长')" required prop="sleepMinutes">
-								<el-input v-model="formData.sleepMinutes" :placeholder="t('请输入睡眠时长(分钟)')">
+								<el-input v-model="formData.sleepMinutes" :placeholder="t('请输入睡眠时长(小时)')">
 									<template #suffix>
-										<div style="color: #FFF;">{{t('分钟')}}</div>
+										<div style="color: #FFF;">{{t('小时')}}</div>
 									</template>
 								</el-input>
 							</el-form-item>
@@ -150,6 +148,19 @@
 			</div>
 		</el-dialog>
 
+		<el-dialog v-model="successVisible" :width="300" top="35vh" body-class="bodyCls" :before-close="successVisible=false">
+			<div class="flex-direction align-center">
+				<img :height="50" :src="praise" />
+				<div style="margin: 10px;">{{t('你已成功提交档案')}}</div>
+			</div>
+			<template #footer>
+				<div class="flex justify-center " style="margin-bottom: -50px;">
+					<el-button round type="primary" size="large" style="width: 96px;" @click="successVisible=false">
+						{{t('确定')}}
+					</el-button>
+				</div>
+			</template>
+		</el-dialog>
 
 		<!-- 开通vip -->
 		<Vip-modal ref="VipModalRef" />
@@ -162,6 +173,7 @@
 	import { ElMessage } from 'element-plus'
 	import { createHealthRecord } from '../../api/medical.js'
 	import { useUserStore } from '../../store/user.js'
+	import praise from '@/assets/images/dashboard/icon-praise.png'
 	import icon1 from '@/assets/images/dashboard/bq_1.png'
 	import icon2 from '@/assets/images/dashboard/bq_1.png'
 	import icon3 from '@/assets/images/dashboard/bq_1.png'
@@ -178,10 +190,10 @@
 		const storeage = localStorage.getItem('isMobile') as string
 		return JSON.parse(storeage)?.value
 	})
+	const successVisible = ref()
+
 	const formEl = ref()
-	const bqList = ref([{ label: t('正常'), icon: icon1 },
-	{ label: t('一般'), icon: icon2 },
-	{ label: t('较差'), icon: icon3 }])
+	
 	// 获取用户状态
 	const userStore = useUserStore()
 
@@ -332,8 +344,8 @@
 			{ required: true, message: t('请输入睡眠时长'), trigger: 'blur' },
 			{
 				validator: (rule, value, callback) => {
-					if (value && (isNaN(Number(value)) || Number(value) < 0 || Number(value) > 1440)) {
-						callback(new Error(t('睡眠时长范围0-1440分钟')));
+					if (value && (isNaN(Number(value)) || Number(value) < 0 || Number(value) > 24)) {
+						callback(new Error(t('睡眠时长范围0-24小时')));
 					} else {
 						callback();
 					}
@@ -367,86 +379,94 @@
 		{ label: '咳嗽', value: '咳嗽' },
 		{ label: '喘鸣', value: '喘鸣' }
 	]
-
+	const bqList = ref([{ label: t('正常'),value:1, icon: icon1 },
+	{ label: t('一般'),value:2, icon: icon2 },
+	{ label: t('较差'),value:3, icon: icon3 }])
 	// 性生活情况选项
 	const sexOptions = [
-		{ label: t('正常'), value: t('正常') },
-		{ label: t('一般'), value: t('一般') },
-		{ label: t('需要改善'), value: t('需要改善') },
-		{ label: t('勃起正常'), value: t('勃起正常') },
-		{ label: t('勃起不正常'), value: t('勃起不正常') },
-		{ label: t('硬度正常'), value: t('硬度正常') },
-		{ label: t('硬度不正常'), value: t('硬度不正常') }
+		{ label: t('正常'), value: 1 },
+		{ label: t('一般'), value: 2 },
+		{ label: t('需要改善'), value: 3},
+		{ label: t('勃起正常'), value: 4 },
+		{ label: t('勃起不正常'), value: 5 },
+		{ label: t('硬度正常'), value: 6 },
+		{ label: t('硬度不正常'), value: 7 }
 	]
 
 	// 提交表单
 	const submitForm = async () => {
 
 		try {
-			// 检查用户是否已登录
-			if (!userStore.isLoggedIn || !userStore.userId) {
-				ElMessage.error(t('请先登录'))
-				return
+			const valid = await formEl.value.validate((valid) => { })
+			if (valid) {
+				// 检查用户是否已登录
+				if (!userStore.isLoggedIn || !userStore.userId) {
+					ElMessage.error(t('请先登录'))
+					return
+				}
+				loading.value = true
+
+				// 构建提交数据 - 直接使用HealthMeasurementDto结构
+				let submitData = {
+					patientId: userStore.userId,
+					userId: userStore.userId,
+					recordTime: new Date().toISOString(), // 添加记录时间
+					heightCm: formData.heightCm ? Number(formData.heightCm) : null,
+					weightKg: formData.weightKg ? Number(formData.weightKg) : null,
+					bodyTempC: formData.bodyTempC ? Number(formData.bodyTempC) : null,
+					bloodGlucoseMmol: formData.bloodGlucoseMmol ? Number(formData.bloodGlucoseMmol) : null,
+					bpSystolic: formData.bpSystolic ? Number(formData.bpSystolic) : null,
+					bpDiastolic: formData.bpDiastolic ? Number(formData.bpDiastolic) : null,
+					heartRateBpm: formData.heartRateBpm ? Number(formData.heartRateBpm) : null,
+					sleepMinutes: formData.sleepMinutes ? Number(formData.sleepMinutes) : null,
+					giStatus: formData.giStatus || null,
+					skinStatus: formData.skinStatus || null,
+					mentalHealth: formData.mentalHealth || null,
+					respirationStatus: formData.respirationStatus || null,
+					sexActivityDesc: formData.sexActivityDesc || null,
+					extra: null, // 额外字段
+					isRecheckin: false //是否为补卡：true-补卡，false-正常打卡
+				}
+				if (props.isReplace) {
+					// 如果是补卡，则设置isRecheckin为true recordTime 为前一天
+					submitData.isRecheckin = true
+					submitData.recordTime = getYesterdayDate()
+				}
+				console.log('原始表单数据:', formData)
+				console.log('转换后的提交数据:', submitData)
+				console.log('用户ID:', userStore.userId)
+				console.log('用户登录状态:', userStore.isLoggedIn)
+
+				// 调用API保存健康记录
+				const result = await createHealthRecord(submitData)
+				// ElMessage.success(t('健康记录保存成功'))
+
+				// 关闭模态框
+				hide()
+				successVisible.value = true
+				// 触发父组件刷新数据
+				emit('success')
 			}
-			loading.value = true
 
-			// 构建提交数据 - 直接使用HealthMeasurementDto结构
-			let submitData = {
-				patientId: userStore.userId,
-				userId: userStore.userId,
-				recordTime: new Date().toISOString(), // 添加记录时间
-				heightCm: formData.heightCm ? Number(formData.heightCm) : null,
-				weightKg: formData.weightKg ? Number(formData.weightKg) : null,
-				bodyTempC: formData.bodyTempC ? Number(formData.bodyTempC) : null,
-				bloodGlucoseMmol: formData.bloodGlucoseMmol ? Number(formData.bloodGlucoseMmol) : null,
-				bpSystolic: formData.bpSystolic ? Number(formData.bpSystolic) : null,
-				bpDiastolic: formData.bpDiastolic ? Number(formData.bpDiastolic) : null,
-				heartRateBpm: formData.heartRateBpm ? Number(formData.heartRateBpm) : null,
-				sleepMinutes: formData.sleepMinutes ? Number(formData.sleepMinutes) : null,
-				giStatus: formData.giStatus || null,
-				skinStatus: formData.skinStatus || null,
-				mentalHealth: formData.mentalHealth || null,
-				respirationStatus: formData.respirationStatus || null,
-				sexActivityDesc: formData.sexActivityDesc || null,
-				extra: null, // 额外字段
-                isRecheckin: false //是否为补卡：true-补卡，false-正常打卡
-			}
-			if (props.isReplace) {
-                // 如果是补卡，则设置isRecheckin为true recordTime 为前一天
-				submitData.isRecheckin = true
-                submitData.recordTime = getYesterdayDate()
-			}
-			console.log('原始表单数据:', formData)
-			console.log('转换后的提交数据:', submitData)
-			console.log('用户ID:', userStore.userId)
-			console.log('用户登录状态:', userStore.isLoggedIn)
-
-			// 调用API保存健康记录
-			const result = await createHealthRecord(submitData)
-			ElMessage.success(t('健康记录保存成功'))
-
-			// 关闭模态框
-			hide()
-
-			// 触发父组件刷新数据
-			emit('success')
 
 		} catch (error) {
-			console.error('保存健康记录失败:', error)
+			if (String(error).indexOf('不允许重复录入') != -1) {
+				return ElMessage.error(t('你已录入，请勿重复录入'))
+			}
 			ElMessage.error(t('保存失败，请重试'))
 		} finally {
 			loading.value = false
 		}
 
 	}
-    const getYesterdayDate = () => {
-        const now = new Date();
-        const yesterday = new Date(now.getTime() - 24 * 60 * 60 * 1000);
-        const year = yesterday.getFullYear();
-        const month = String(yesterday.getMonth() + 1).padStart(2, '0');
-        const day = String(yesterday.getDate()).padStart(2, '0');
-        return `${year}-${month}-${day} 00:00:00`;
-    }
+	const getYesterdayDate = () => {
+		const now = new Date();
+		const yesterday = new Date(now.getTime() - 24 * 60 * 60 * 1000);
+		const year = yesterday.getFullYear();
+		const month = String(yesterday.getMonth() + 1).padStart(2, '0');
+		const day = String(yesterday.getDate()).padStart(2, '0');
+		return `${year}-${month}-${day} 00:00:00`;
+	}
 	// 定义事件
 	const emit = defineEmits(['success'])
 

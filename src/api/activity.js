@@ -3,6 +3,7 @@ import {
 	get
 } from '../utils/request.js';
 
+import {useI18nStore} from "@/store/i18n.js";
 // 活动服务根路径
 const ACTIVITY_BASE_URL = '/activity';
 
@@ -76,6 +77,17 @@ export function getUserActivityProgress(userId) {
 export function registerActivity(request) {
 	return post(`${ACTIVITY_BASE_URL}/register`, request);
 }
+export function activityRewardList(query) {
+	const locale = useI18nStore();
+	const req = {
+	    lang: locale.locale,
+	    visible: 0,
+	    ...query,
+	}
+	return get(`${ACTIVITY_BASE_URL}/reward/list/${query.userId}`, req);
+}
+
+
 
 
 /**
@@ -85,4 +97,13 @@ export function registerActivity(request) {
  */
 export function getAllStrategys(userId){
     return get(`${ACTIVITY_BASE_URL}/strategy/list/${userId}`);
+}
+
+/**
+ * 获取活动奖励
+ * @param userId {string|number} 用户ID
+ * @returns {Promise}
+ */
+export function getUserReward(userId){
+    return get(`${ACTIVITY_BASE_URL}/pending-reward/${userId}`);
 }

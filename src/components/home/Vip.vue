@@ -15,24 +15,26 @@
 							<span class="nVip">{{t('HealthN会员')}}</span>
 						</div>
 						<span>{{t('每日仅需')}}</span>
-						<span class="price">{{t('2.5美元')}}</span>
+						<span class="price">{{t('2.5 HNA')}}</span>
 					</div>
 					<template v-if="!isMobile">
 						<div class="desc">{{t('保持健康和井然有序 — 免费试用我们的会员，立即开始改善您的生活')}}</div>
 						<div class="flex">
-							<div class="btn flex justify-center pointer" @click="router.push('/dashboard')">{{t('去开通')}}
+							<div class="btn flex justify-center pointer" @click="openVipModal">{{t('去开通')}}
 							</div>
 						</div>
 					</template>
 				</div>
 			</div>
 			<div class="flex-direction align-center" style="padding: auto 20px;" v-if="isMobile">
-				<div class="btn flex justify-center pointer" @click="router.push('/dashboard')">{{t('去开通')}}
+				<div class="btn flex justify-center pointer" @click="openVipModal">{{t('去开通')}}
 				</div>
 				<div class="desc">{{t('保持健康和井然有序 — 免费试用我们的会员，立即开始改善您的生活')}}</div>
 			</div>
 
 		</div>
+		<!-- 开通vip -->
+		<Vip-modal ref="VipModalRef" />
 	</div>
 </template>
 
@@ -48,62 +50,66 @@
 		const storeage = localStorage.getItem('isMobile') as string
 		return JSON.parse(storeage)?.value
 	})
+	const VipModalRef = ref()
+	const openVipModal = () => {
+		VipModalRef.value.show()
+	}
 </script>
 
 <style scoped lang="css">
 	.bgImages {
 		height: 531px;
 		position: relative;
+		margin-top: 50px;
 	}
 
-	@media screen and(min-width:679px) {
-		.content {
-			position: relative;
+	.content {
+		position: relative;
+		padding-top: 50px;
 
-			.left {
-				div {
-					box-sizing: border-box;
-					padding-left: 100px;
-				}
-
-				.h-ai {
-					font-size: 40px;
-					margin-top: 20px;
-				}
+		.left {
+			div {
+				box-sizing: border-box;
+				padding-left: 100px;
 			}
 
-			.right {
+			.h-ai {
 				font-size: 40px;
+				margin-top: 20px;
+			}
+		}
 
-				.nVip {
-					color: #2856FA;
-				}
+		.right {
+			font-size: 40px;
 
-				.desc {
-					font-size: 18px;
-					margin-top: 10px;
-				}
-
-				.price {
-					border-bottom: 4px solid #2856FA;
-				}
+			.nVip {
+				color: #2856FA;
 			}
 
-			.btn {
-				margin-top: 80px;
-				background: #2856FA;
-				border-radius: 100px;
-				min-width: 230px;
-				padding: auto 20px;
-				font-size: 28px;
-				height: 61px;
-				line-height: 61px;
-				transition: transform 0.3s ease;
+			.desc {
+				font-size: 18px;
+				margin-top: 10px;
 			}
 
-			.btn:hover {
-				transform: scale(1.1);
+			.price {
+				border-bottom: 4px solid #2856FA;
 			}
+		}
+
+		.btn {
+			margin-top: 80px;
+			background: #2856FA;
+			border-radius: 100px;
+			min-width: 230px;
+			padding: auto 20px;
+			font-size: 28px;
+			height: 61px;
+			line-height: 61px;
+			transition: transform 0.3s ease;
+		}
+
+		.btn:hover {
+			transform: scale(1.1);
 		}
 	}
 
@@ -117,6 +123,7 @@
 
 				div {
 					box-sizing: border-box;
+					padding-left: 0px;
 				}
 
 				.h-ai {
@@ -128,9 +135,11 @@
 			.right {
 				font-size: 34px;
 				line-height: 55px;
+
 				.nVip {
 					color: #2856FA;
 				}
+
 				.price {
 					border-bottom: 4px solid #2856FA;
 				}

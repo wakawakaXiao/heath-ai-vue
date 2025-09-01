@@ -8,7 +8,7 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
-    '副本': typeof import('./components/modal/vip-modal - 副本.vue')['default']
+    '副本': typeof import('./components/home/Timeline - 副本.vue')['default']
     About: typeof import('./components/home/About.vue')['default']
     Ask: typeof import('./components/home/Ask.vue')['default']
     Body: typeof import('./components/home/Body.vue')['default']
@@ -45,8 +45,10 @@ declare module 'vue' {
     TokenModal: typeof import('./components/modal/token-modal.vue')['default']
     Trends: typeof import('./components/dashboard/trends.vue')['default']
     Vip: typeof import('./components/home/Vip.vue')['default']
+    VipIcon: typeof import('./components/modal/vip-icon.vue')['default']
     VipModal: typeof import('./components/modal/vip-modal.vue')['default']
     VipModalCopy: typeof import('./components/modal/vip-modal-copy.vue')['default']
     Wallet: typeof import('./components/dashboard/wallet.vue')['default']
+    WalletCopy: typeof import('./components/dashboard/wallet-copy.vue')['default']
   }
 }

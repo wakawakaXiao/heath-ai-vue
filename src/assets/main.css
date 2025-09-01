@@ -47,8 +47,19 @@ div{
 	background-size: contain;
 	background-repeat: no-repeat;
 }
+.overflow-auto{
+	overflow: auto;
+}
 
-
+.ralative{
+	position: relative;
+}
+.fixed{
+	position: fixed;
+}
+.absolute{
+	position: absolute;
+}
 
 
 
