@@ -71,12 +71,12 @@
                 style="height: auto; border-radius: 15px; box-sizing: border-box;">
 
                 <el-table :data="tableData" :border="false" :height="300" style="width: 100%" v-loading="pageData.loading">
-                    <!-- <el-table-column :label="t('交易类型')" prop="a" sortable />
-                    <el-table-column :label="t('金额')" prop="b" sortable />
-                    <el-table-column :label="t('交易时间')" prop="c" sortable />
-                    <el-table-column :label="t('货币')" prop="d" sortable /> -->
-
-					<el-table-column :label="t('奖励类型')" prop="d" sortable />
+					<el-table-column :label="t('奖励类型')" prop="d" sortable >
+						<template #default="scope">
+							<span v-if="scope.row.rewardMode==1">{{t('活动奖励')}}</span>
+							<span v-else>{{t('邀请奖励')}}</span>
+						</template>
+					</el-table-column>
                     <el-table-column :label="t('奖励金额')" prop="rewardAmount" sortable />
                     <el-table-column :label="t('奖励币种')" prop="rewardUnit" sortable />
                     <el-table-column :label="t('奖励发放时间')" prop="createTime" sortable />
@@ -164,7 +164,6 @@ const fetchTransactionRecords = async (retryCount = 0) => {
         }
 
         const response = await activityRewardList(pageQuery)
-        console.log(response);
         if (response && response.rows) {
             // 转换数据格式以匹配表格列
             tableData.value = response.rows
