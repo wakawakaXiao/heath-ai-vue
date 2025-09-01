@@ -73,7 +73,7 @@
                                             </div>
                                         </div>
 
-                                        <div v-else class="text" style="color: #FFF; font-size: 20px;">
+                                        <div class="text" style="color: #FFF; font-size: 20px;">
                                             <div v-html="buildMarkdownCode(chat.content)"></div>
                                         </div>
                                     </div>
@@ -85,13 +85,24 @@
 
 
                     <div class="chat-input-mb" style="width: 100%;">
+
                         <div class="chat-input-inner">
+                            <!-- 图片预览区域 -->
+                            <div v-if="currentImages.length > 0" class="image-preview" style="padding: 10px 15px; border-bottom: 1px solid #333;">
+                                <div class="flex align-center" style="margin-bottom: 10px;">
+                                    <span style="color: #A6AFD4; font-size: 12px; margin-right: 10px;">已选择 {{ currentImages.length }} 张图片：</span>
+                                    <el-button size="small" type="danger" @click="clearImages">清空图片</el-button>
+                                </div>
+                                <div class="flex flex-wrap gap-10">
+                                    <div v-for="(img, index) in currentImages" :key="index" class="image-item" style="position: relative;">
+                                        <img :src="img.url" :alt="`图片${index + 1}`" style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px;">
+                                        <el-button size="small" type="danger" circle style="position: absolute; top: -5px; right: -5px; width: 20px; height: 20px; font-size: 10px;" @click="removeImage(index)">×</el-button>
+                                    </div>
+                                </div>
+                            </div>
                             <el-input v-model="words" type="textarea" :placeholder="t('输入您的问题，帮您深度解答')"
                                 resize="none" @keydown.enter.prevent="onSend"></el-input>
-
                             <div class="flex justify-between" style="padding: 15px;">
-
-
                                 <el-upload action="#" :limit="999999" :auto-upload="false" :show-file-list="false"
                                     @change="onFileChange">
                                     <el-button size="large" type="primary" circle style="width: 68px; height: 68px;">
