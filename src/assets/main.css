@@ -73,7 +73,9 @@ div{
 	position: absolute;
 }
 
-
+.flex-1{
+	flex: 1;
+}
 
 
 

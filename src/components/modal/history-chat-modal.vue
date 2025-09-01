@@ -9,16 +9,16 @@
 -->
 <template>
     <section>
-        <el-dialog v-model="visible" top="25vh" title="历史对话" width="90%" :before-close="hide">
+        <el-dialog v-model="visible" top="25vh" :title="t('历史对话')" width="90%" :before-close="hide">
 
 
             <div class="history-chat-window">
                 <div class="flex-sub" style="overflow: auto;">
                     <div style="padding: 20px; font-size: 20px;">
-                        <div v-for="i in 30" class="flex flex-direction align-start" style="margin-bottom: 30px;">
+                        <div v-for="i in 30" :key="i" class="flex flex-direction align-start" style="margin-bottom: 30px;">
                             <div style="color: #A6AFD4; margin-bottom: 4px;">05-04</div>
                             <div style="background-color: #2B3145; padding: 15px; border-radius: 12px;">
-                                感冒发烧吃什么药？感冒发烧吃什么药？
+                               {{t('感冒发烧吃什么药？感冒发烧吃什么药？')}}
                             </div>
                         </div>
                     </div>
@@ -30,6 +30,8 @@
 
 <script setup lang="ts">
 
+import {useI18n} from "vue-i18n";
+const {t} = useI18n()
 
 const visible = ref(false)
 
