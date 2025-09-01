@@ -40,8 +40,20 @@ body {
 	background-color: red;
 }
 div{
+	/* word-break: break-all; */
+}
+.word-break{
 	word-break: break-all;
 }
+.mx-20{
+	margin-left: 20px;
+	margin-right: 20;
+}
+.mx-10{
+	margin-left: 10px;
+	margin-right: 10;
+}
+
 .bgImages{
 	background-position: center center;
 	background-size: contain;
@@ -61,7 +73,9 @@ div{
 	position: absolute;
 }
 
-
+.flex-1{
+	flex: 1;
+}
 
 
 

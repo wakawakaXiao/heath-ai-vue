@@ -231,8 +231,8 @@
                             <div style="flex: 1; display: flex; flex-direction: column;">
                                 <div style="font-size: 24px; flex: 1; ">{{ item.title }}</div>
 
-                                <div
-                                    style="color: rgba(152, 154, 169, 1); font-size: 16px; line-height: 36px; text-align: justify;">
+                                <div class="overflow-auto"
+                                    style="color: rgba(152, 154, 169, 1); font-size: 16px; line-height: 28px; text-align: justify;">
                                     {{item.content}}
                                 </div>
                             </div>
@@ -275,7 +275,7 @@
 
                 <div style="font-size: 28px; font-weight: bold; line-height: 72px;">{{ section2.title }}</div>
                 <el-row>
-                    <el-col v-for="(item,index) in bodySystems" :key="index" :span="24" style="height: 150px; margin-bottom: 20px;">
+                    <el-col v-for="(item,index) in bodySystems" :key="index" :span="24" style="height: 180px; margin-bottom: 20px;">
                         <div
                             style="height: 100%; display: flex; align-items: center; background-color: #111120; border-radius: 15px; padding: 20px; box-sizing: border-box;">
 
@@ -286,7 +286,7 @@
 
                             <div style="flex: 1; display: flex; justify-content: center;">
                                 <el-button
-                                    style="width: 120px; height: 48px; font-size: 20px; color: #FFF; border-radius: 50px; background-color: #171923; border: 1px solid rgba(255, 255, 255, 0.1);">
+                                    style=" height: 48px; font-size: 20px; color: #FFF; border-radius: 50px; background-color: #171923; border: 1px solid rgba(255, 255, 255, 0.1);">
                                     {{ item.title }}</el-button>
                             </div>
 
@@ -298,7 +298,7 @@
                             <div style="width: 690px; height: 100%; display: flex; flex-direction: column;">
                                 <div style="flex: 1; font-size: 20px;">{{ item.summary }}</div>
 
-                                <div style="font-size: 16px; color: #989AA9; line-height: 24px;">
+                                <div class="overflow-auto" style="font-size: 16px; color: #989AA9; line-height: 28px;">
                                 {{item.content}}
                                 </div>
                             </div>

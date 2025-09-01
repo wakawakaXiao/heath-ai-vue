@@ -81,8 +81,8 @@
                     <div style="display: flex; flex-direction: column; justify-content: space-around;">
                         <div style="font-size: 28px;">{{ t("中医介绍") }}</div>
 
-                        <div
-                            style="color: rgba(152, 154, 169, 1); font-size: 18px; line-height: 36px; text-align: justify;">
+                        <div class="overflow-auto"
+                            style="color: rgba(152, 154, 169, 1); font-size: 18px; line-height: 28px; text-align: justify;">
                             {{ t('physical-assess.description' )}}
                         </div>
                     </div>
@@ -95,7 +95,7 @@
                 <div style="font-size: 28px; font-weight: bold; line-height: 72px;">{{ section2.title }}</div>
 
                 <el-row :gutter="20">
-                    <el-col v-for="(item,index) in abouts" :span="8" style="height: 530px;">
+                    <el-col v-for="(item,index) in abouts" :span="8" style=" margin-bottom: 20px;padding-bottom: 10px;">
                         <div
                             style="height: 100%; display: flex; flex-direction: column; background-color: #111120; border-radius: 15px; padding: 20px; box-sizing: border-box;">
 
@@ -103,11 +103,11 @@
 
                             <div style="margin-bottom: 30px;"></div>
 
-                            <div style="flex: 1; display: flex; flex-direction: column; justify-content: space-around;">
+                            <div style="flex: 1; display: flex; flex-direction: column; justify-content: space-around;" class="overflow-auto">
                                 <div style="font-size: 24px;">{{ item.title }}</div>
 
-                                <div
-                                    style="color: rgba(152, 154, 169, 1); font-size: 16px; line-height: 36px; text-align: justify;">
+                                <div 
+                                    style="color: rgba(152, 154, 169, 1); font-size: 16px; line-height: 28px; text-align: justify; ">
                                     {{
                                         item.content
                                     }}

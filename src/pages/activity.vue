@@ -42,21 +42,21 @@
 								<span>({{ t('天') }})</span>
 							</div>
 
-							<div style="color: #B3A2FF;">
+							<div class="text-center" style="color: #B3A2FF;padding: 10px;">
 								{{ t('已坚持守护您的健康') }}
 							</div>
 						</div>
 
-						<div class="flex flex-direction justify-around" style=" width: 280px;">
-							<div class="flex">
+						<div class="flex flex-direction justify-around" style=" width: 260px;padding-right: 20px;">
+							<div class="flex justify-between">
 								<div style="font-size: 20px; color: #B3A2FF; width: 6em;">{{ t('总奖励') }}</div>
 								<div style="font-size: 24px; color: #FFF;">10HAN</div>
 							</div>
-							<div class="flex">
+							<div class="flex justify-between">
 								<div style="font-size: 20px; color: #B3A2FF; width: 6em;">{{ t('已领取') }}</div>
 								<div style="font-size: 24px; color: #FFF;">10HAN</div>
 							</div>
-							<div class="flex">
+							<div class="flex justify-between">
 								<div style="font-size: 20px; color: #B3A2FF; width: 6em;">{{ t('剩余可领') }}</div>
 								<div style="font-size: 24px; color: #FFF;">10HAN</div>
 							</div>
@@ -107,7 +107,7 @@
 					<div style="font-size: 26px; margin-bottom: 30px; text-align: center;">{{ t('升级更多奖励') }}</div>
 					<div class="reward" style="height: auto; display: flex; flex-direction: column;">
 						<!-- 7天 -->
-						<div class="reward reward-item--bg1"
+						<div class="reward reward-item--bg1 flex-wrap"
 							style="width: 100%; background-size: 100% 100%; align-items: center; padding: 0 30px; box-sizing: border-box; margin-bottom: 30px;">
 							<div class="flex">
 								<img src="@/assets/images/activity/img02.png" :height="88" alt="">
@@ -129,7 +129,7 @@
 
 								<div v-if="rewardIndex == '7'" style="margin-top: 10px;">
 									<el-button round class="ex-btn btn--primary"
-										@click="doRegister('CHECKIN_PACKAGE_001')">确认购买
+										@click="doRegister('CHECKIN_PACKAGE_001')">{{t('确认购买')}}
 									</el-button>
 								</div>
 							</div>
@@ -137,12 +137,12 @@
 							<div>
 								<el-button round class="ex-btn btn--primary"
 									style="font-size: 24px; padding: 24px 28px;"
-									@click="doRegister('CHECKIN_PACKAGE_001')">确认购买</el-button>
+									@click="doRegister('CHECKIN_PACKAGE_001')">{{t('确认购买')}}</el-button>
 							</div>
 						</div>
 
 						<!-- 21天 -->
-						<div class="reward reward-item--bg2"
+						<div class="reward reward-item--bg2 flex-wrap"
 							style="width: 100%; background-size: 100% 100%; align-items: center; padding: 0 30px; box-sizing: border-box; margin-bottom: 30px;">
 							<div class="flex">
 								<img src="@/assets/images/activity/img03.png" :height="88" alt="">
@@ -164,7 +164,7 @@
 
 								<div v-if="rewardIndex == '7'" style="margin-top: 10px;">
 									<el-button round class="ex-btn btn--primary"
-										@click="doRegister('CHECKIN_PACKAGE_001')">确认购买
+										@click="doRegister('CHECKIN_PACKAGE_001')">{{t('确认购买')}}
 									</el-button>
 								</div>
 							</div>
@@ -172,12 +172,12 @@
 							<div>
 								<el-button round class="ex-btn btn--primary"
 									style="font-size: 24px; padding: 24px 28px;"
-									@click="doRegister('CHECKIN_PACKAGE_001')">确认购买</el-button>
+									@click="doRegister('CHECKIN_PACKAGE_001')">{{t('确认购买')}}</el-button>
 							</div>
 						</div>
 
 						<!-- 180天 -->
-						<div class="reward reward-item--bg3" @mouseenter="rewardIndex = '7'"
+						<div class="reward reward-item--bg3 flex-wrap" @mouseenter="rewardIndex = '7'"
 							style="width: 100%; background-size: 100% 100%; align-items: center; padding: 0 30px; box-sizing: border-box;"
 							@mouseleave="rewardIndex = ''">
 							<div class="flex">
@@ -187,7 +187,7 @@
                                     }})</span>
 							</div>
 
-							<div style="flex: 1; margin: 0 30px;">
+							<div style="flex: 1; margin: 0 20px;">
 								<div>
 									<img src="@/assets/images/activity/img01.png" :width="240" alt="">
 								</div>
@@ -200,7 +200,7 @@
 
 								<div v-if="rewardIndex == '7'" style="margin-top: 10px;">
 									<el-button round class="ex-btn btn--primary"
-										@click="doRegister('CHECKIN_PACKAGE_001')">确认购买
+										@click="doRegister('CHECKIN_PACKAGE_001')">{{t('确认购买')}}
 									</el-button>
 								</div>
 							</div>
@@ -208,7 +208,7 @@
 							<div>
 								<el-button round class="ex-btn btn--primary"
 									style="font-size: 24px; padding: 24px 28px;"
-									@click="doRegister('CHECKIN_PACKAGE_001')">确认购买</el-button>
+									@click="doRegister('CHECKIN_PACKAGE_001')">{{t('确认购买')}}</el-button>
 							</div>
 						</div>
 					</div>
@@ -298,7 +298,7 @@
 								</div>
 							</div>
 
-							<div class="invite-btn" style="margin-top: 40px;" id="share-btn">
+							<div class="invite-btn flex " style="margin-top: 40px;" id="share-btn">
 
 								<el-button type="primary" class="ex-btn" @click="handleCopyShare"
 									style="border-radius: 50px; font-size: 24px; padding: 32px 40px;">
@@ -309,7 +309,7 @@
 
 								<el-button type="primary" class="ex-btn--dark" @click="handleShare"
 									style="border-radius: 50px; font-size: 24px; padding: 32px 40px;">
-									<img src="@/assets/images/activity/img12.png" :height="18" alt="" srcset=""
+									<img src="@/assets/images/activity/img12.png" :height="18" :width="18" alt="" srcset=""
 										style="margin-right: 10px;">
 									{{ t('生成海报') }}
 								</el-button>
@@ -353,9 +353,9 @@
 				<!-- 关注 -->
 				<div class="attention"
 					style="width: 100%; height: auto; flex-direction: column; align-items: flex-start; padding: 20px;">
-
-					<div>
-						<img src="@/assets/images/activity/img13.png" :height="30" alt="" style="margin-bottom: 20px;">
+					<div class="" style="font-size: 20px;font-weight: bold;">
+						<!-- <img src="@/assets/images/activity/img13.png" :height="30" alt="" style="margin-bottom: 20px;"> -->
+						{{t('关注官方账号 获得更多奖励')}}
 					</div>
 
 					<div style="width: 100%; display: flex; justify-content: space-between;">
@@ -366,7 +366,7 @@
 								<div>09548709234840238.com</div>
 
 								<div>
-									<el-button type="text" style="font-size: 18px;">去关注推特账号 ></el-button>
+									<el-button type="text" style="font-size: 18px;">{{t('去关注推特账号')}} ></el-button>
 								</div>
 							</div>
 						</div>
@@ -378,7 +378,7 @@
 								<div>09548709234840238.com</div>
 
 								<div>
-									<el-button type="text" style="font-size: 18px;">去关注YouaTube账号 ></el-button>
+									<el-button type="text" style="font-size: 18px;">{{t('去关注YouaTube账号')}} ></el-button>
 								</div>
 							</div>
 						</div>
@@ -422,20 +422,20 @@
 								<span style="font-size: 60px; font-family: JCHEadA;">12</span>
 								<span>({{ t('天') }})</span>
 							</div>
-							<div style="color: #B3A2FF;">
+							<div class="text-center" style="color: #B3A2FF;padding:0 10px;">
 								{{ t('已坚持守护您的健康') }}
 							</div>
 						</div>
-						<div class="flex flex-direction justify-around" style=" width: 220px;">
-							<div class="flex">
+						<div class="flex flex-direction justify-around" style=" width: 200px;padding-right: 20px;">
+							<div class="flex justify-between">
 								<div style="font-size: 18px; color: #B3A2FF; width: 6em;">{{ t('总奖励') }}</div>
 								<div style="font-size: 20px; color: #FFF;">10HAN</div>
 							</div>
-							<div class="flex">
+							<div class="flex justify-between">
 								<div style="font-size: 18px; color: #B3A2FF; width: 6em;">{{ t('已领取') }}</div>
 								<div style="font-size: 20px; color: #FFF;">10HAN</div>
 							</div>
-							<div class="flex">
+							<div class="flex justify-between">
 								<div style="font-size: 18px; color: #B3A2FF; width: 6em;">{{ t('剩余可领') }}</div>
 								<div style="font-size: 20px; color: #FFF;">10HAN</div>
 							</div>
@@ -463,28 +463,18 @@
 
 						<div style="flex: 1; display: flex; justify-content: flex-end; align-items: center;">
 							<el-button class="ex-btn btn--primary" @click="doRegister('EXPERIENCE_ACTIVITY_001')"
-								style="width: 180px; height: 50px; font-size: 22px; border-radius: 25px; line-height:50px;">
+								style=" height: 50px; font-size: 22px; border-radius: 25px; line-height:50px;">
 								{{ t('免费激活') }}
 								<!-- <a href="#share-btn">{{ t('免费激活') }}</a> -->
-
 								<el-popover effect="light" placement="bottom-end" :width="200">
 									<template #reference>
 										<img src="@/assets/images/icon-avtivity.png" :height="24" alt=""
 											style="margin-left: 10px;">
-										<!-- <el-icon style="margin-left: 6px;">
-											<WarningFilled />
-										</el-icon> -->
 									</template>
-
-									<!-- content -->
 									<div>
-										<div style="font-size: 20px; color: #0296ff; margin-bottom: 10px;">如何激活</div>
-										<div style="font-size: 14px; text-align: justify;">
-											免费激活 免费激活 免费激活
-											免费激活 免费激活 免费激活
-											免费激活 免费激活 免费激活
-											免费激活 免费激活 免费激活
-											免费激活 免费激活 免费激活
+										<div style="font-size: 20px; color: #0296ff; margin-bottom: 10px;">{{t('如何激活')}}</div>
+										<div style="font-size: 14px; ">
+											{{ t('免费激活') }}
 										</div>
 									</div>
 								</el-popover>
@@ -500,11 +490,11 @@
 					<div style="display: flex; align-items: center;">
 						<img src="@/assets/images/activity/img20.png" alt="" style="margin-right: 10px;">
 						<div style="line-height: 32px;">
-							<div style="font-size: 24px;">升级健康存钱罐</div>
-							<div style="font-size: 18px; color: #DFECFF;">资金在链上合约质押，完成打卡任务自动释放
-
-								<el-button type="text" style="background-color: transparent; color: #7FB1FF;">查看智能合约
-
+							<div style="font-size: 24px;">{{t('升级健康存钱罐')}}</div>
+							<div style="font-size: 18px; color: #DFECFF;">
+								<span>{{t('资金在链上合约质押，完成打卡任务自动释放')}}</span>
+								<el-button type="text" class="mx-20" style="background-color: transparent; color: #7FB1FF;">
+									{{t('查看智能合约')}}
 									<el-icon class="el-icon--right" style="font-size: 16px;">
 										<ArrowRight />
 									</el-icon>
@@ -537,7 +527,7 @@
 
 								<div v-if="rewardIndex == '7'" style="margin-top: 10px;">
 									<el-button round class="ex-btn btn--primary"
-										@click="doRegister('CHECKIN_PACKAGE_001')">确认购买
+										@click="doRegister('CHECKIN_PACKAGE_001')">{{t('确认购买')}}
 									</el-button>
 								</div>
 							</div>
@@ -613,7 +603,7 @@
 							{{ t('去签到') }}
 						</div>
 
-						<div style="font-size: 20px; color: #999; margin-bottom: 30px;">
+						<div class="text-center" style="font-size: 20px; color: #999; margin-bottom: 30px;padding: 0 10px;">
 							{{ t('填写今日身体数据完成打卡') }}
 						</div>
 
@@ -690,7 +680,7 @@
 
 								<el-button type="primary" class="ex-btn--dark" @click="handleShare"
 									style="width: 148px; height: 42px; border-radius: 25px;">
-									<img src="@/assets/images/activity/img12.png" :height="18" alt="" srcset=""
+									<img src="@/assets/images/activity/img12.png" :height="18" :width="18" alt="" srcset=""
 										style="margin-right: 10px;">
 									{{ t('生成海报') }}
 								</el-button>
@@ -729,8 +719,9 @@
 				<!-- 关注 -->
 				<div class="attention">
 
-					<div>
-						<img src="@/assets/images/activity/img13.png" alt="">
+					<div class="" style="font-size: 20px;font-weight: bold;">
+						<!-- <img src="@/assets/images/activity/img13.png" alt=""> -->
+						{{t('关注官方账号 获得更多奖励')}}
 					</div>
 
 					<div>
@@ -744,7 +735,7 @@
 							<div>09548709234840238.com</div>
 
 							<div>
-								<el-button type="text">去关注推特账号 ></el-button>
+								<el-button type="text">{{t('去关注推特账号')}} ></el-button>
 							</div>
 						</div>
 					</div>
@@ -755,7 +746,7 @@
 							<div>09548709234840238.com</div>
 
 							<div>
-								<el-button type="text">去关注YouaTube账号 ></el-button>
+								<el-button type="text">{{t('去关注YouaTube账号')}} ></el-button>
 							</div>
 						</div>
 					</div>

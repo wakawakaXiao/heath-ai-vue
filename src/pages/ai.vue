@@ -35,7 +35,7 @@
                     <div class="chat-wrapper-mb" style="flex: 1; width: 100%; padding: 0px; display: flex; align-items: flex-end;">
 
 
-                        <div class="flex" style="width: 100%; height: 65%; overflow: hidden;">
+                        <div class="flex" style="width: 100%; height: 65%; overflow: hidden;min-height: 330px;">
                             <div class="" style="width: 35%; position: relative;">
                                 <img src="@/assets/images/ai/ai001.png" alt="" style="position: absolute; bottom: -400px; left: -10px;">
                             </div>
@@ -112,12 +112,12 @@
                     </div>
 
                     <div style="padding: 20px 30px;">
-                        <el-button v-for="i in 3" round style="background-color: rgba(255, 255, 255, 0.1); font-size: 24px; height: 48px;"
+                        <el-button v-for="i in 3" round style="background-color: rgba(255, 255, 255, 0.1); font-size: 24px; height: 48px;margin: 10px;"
                             @click="onSend(t('如何缓解头疼？'))" :disabled="isLoading || isSending">{{ t('如何缓解头疼？') }}</el-button>
 
                     </div>
 
-                    <div v-if="!HistoryChatVisbile" class="history-chat-flag" style="top: 55%;" @click="openHistoryChatModal">{{ t('历史对话') }}</div>
+                    <div v-if="!HistoryChatVisbile" class="history-chat-flag" :class="[locale!='zh-CN'?'history-chat-vertical':'']" style="top: 55%;" @click="openHistoryChatModal">{{ t('历史对话') }}</div>
 
                     <!-- <div v-else class="history-chat-window" style="top: 68%;">
                         <div class="flex align-center justify-between"
@@ -141,10 +141,10 @@
                         </div>
                     </div> -->
 
-                    <div class="flex align-center justify-center" style="width: 100%; height: 100px; font-size: 20px; ">
+                    <div class="flex align-center justify-center mx-20" style="width: 100%; height: 100px; font-size: 20px; ">
                         <div style="line-height: 30px; margin-right: 8px; color: rgba(255, 255, 255, 0.5);">
                             {{ t('您可以完善您的健康档案，让AI为你创建独立健康数据库！') }}</div>
-                        <el-button link>
+                        <el-button style="min-width: 220px;" link>
                             <span style="font-size: 20px;">{{ t('去完善') }}</span>
                             <el-icon>
                                 <ArrowRightBold />
@@ -163,10 +163,10 @@
                         <div class="content flex flex-direction justify-center align-center text-white">
                             <div class="flex flex-direction justify-center align-center"
                                 style="font-size: 62px; font-weight: bold; padding-top: 100px; ">
-                                <div class="flex animation-a" style="opacity: 0; margin-bottom: 50px;">
+                                <div class="flex animation-a flex-wrap" style="opacity: 0; margin-bottom: 50px;">
                                     <div>{{ t('智能') }}</div>
-                                    <div style="color: rgba(40, 86, 250, 1);">{{ t('AI问诊') }}</div>
-                                    <div>, {{ t('健康咨询触手可及') }}</div>
+                                    <div class="mx-20" style="color: rgba(40, 86, 250, 1);">{{ t('AI问诊') }}</div>,
+                                    <div>{{ t('健康咨询触手可及') }}</div>
                                 </div>
 
                                 <div class="animation-c text-center"
@@ -282,7 +282,7 @@
 
 
                             <!-- 历史 -->
-                            <div v-if="!HistoryChatVisbile" class="history-chat-flag" @click.stop="HistoryChatVisbile = true">{{ t('历史对话') }}</div>
+                            <div v-if="!HistoryChatVisbile" class="history-chat-flag" :class="[locale!='zh-CN'?'history-chat-vertical':'']" @click.stop="HistoryChatVisbile = true">{{ t('历史对话') }}</div>
 
                             <div v-else class="history-chat-window" @click.stop="HistoryChatVisbile = true">
                                 <div class="flex align-center justify-between"
@@ -365,7 +365,7 @@ import {Marked} from 'marked';
 import { markedHighlight } from "marked-highlight"
 import hljs from 'highlight.js'
 
-const {t} = useI18n()
+const {t,locale} = useI18n()
 const route = useRoute()
 // 会话ID管理 - 直接使用store中的状态
 const userStore = useUserStore()
@@ -963,9 +963,6 @@ const openHistoryChatModal = () => {
     background-repeat: no-repeat;
     background-position: top;
 } */
-div{
-	word-break: break-all;
-}
 .history-chat-flag {
     width: 60px;
     height: 170px;
@@ -982,6 +979,10 @@ div{
     border: 1px solid #999;
 }
 
+.history-chat-vertical{
+  writing-mode: vertical-rl; /* 竖直显示，从右到左 */
+  text-align: center; /* 如果需要，文本居中对齐 */
+}
 
 .history-chat-window {
     width: 300px;

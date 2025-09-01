@@ -153,13 +153,12 @@
 
             <!-- 邀请人数 -->
             <div v-if="active == 1"  class="cost" style="height: 96px; width: 100%; display: flex; justify-content: space-between; align-items: center;">
-                <div style="display: flex; align-items: center;">
-                    <div style="color: #6AB9FF; font-size: 22px; margin-right: 10px;">{{ t('已邀请人数') }}</div>
+                <div style="display: flex; align-items: center;font-size: 22px; " >
+                    <div style="color: #6AB9FF; margin-right: 10px;">{{ t('已邀请人数') }}</div>
                     <div style="font-size: 68px; margin-right: 5px;">{{ inviteUsers.length }}</div>
-                    <div style="font-size: 22px; padding-top: 20px;">({{ t('人') }})</div>
-
-                    <div style="font-size: 22px; padding-top: 20px;">{{ t('当前排行') }}</div>
-                    <div style="font-size: 22px; padding-top: 20px;">({{ 0 }})</div>
+                    <div style=" padding-top: 20px;">({{ t('人') }})</div>
+                    <div style="color: #6AB9FF; margin-left: 50px;">{{ t('当前排行') }}</div>
+					 <div style="font-size: 68px; margin-left: 20px;">{{ 0 }}</div>
                 </div>
 
                 <el-button class="ex-btn btn--primary" @click="onInviteModal"
@@ -230,7 +229,7 @@
             <div
                 style="width: 1300px; height: 640px; color: #FFF; display: flex; margin: 0 auto; background-color: #031132;padding: 20px; box-sizing: border-box;">
 
-                <el-table v-if="active==1" :data="userInviteRankings" :border="false" :max-height="580" size="large"
+                <el-table class="rank-table" v-if="active==1" :data="userInviteRankings" :border="false" :max-height="580" size="large"
                     style="width: 100%" show-overflow-tooltip>
                     <el-table-column type="index" :label="t('序号')" width="100px" align="center" />
                     <el-table-column :label="t('用户')" prop="walletAddress" align="center"></el-table-column>
@@ -518,9 +517,14 @@ onMounted(() => {
     border: none;
     color: #FFF;
 }
-
-::v-deep(.el-table) .el-table__header {
+::v-deep(.rank-table){
+	.el-table__header {
+	    background-color: #111e5b;
+	    border-radius: 8px;
+	}
+}
+/* ::v-deep(.el-table) .el-table__header {
     background-color: #111e5b;
     border-radius: 8px;
-}
+} */
 </style>

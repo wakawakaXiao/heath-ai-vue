@@ -89,9 +89,8 @@
 							</div>
 						</div>
 						<div class="flex justify-center">
-							<!-- <div class="btn-use" @cl>编辑资料</div> -->
 							<el-button style="border:1px solid #0090FF;color: #0090FF;" round size="large" type="plain"
-								@click="openRecordModal">编辑资料</el-button>
+								@click="openRecordModal">{{t('编辑资料')}}</el-button>
 						</div>
 					</div>
 					<template #reference>
@@ -173,9 +172,8 @@
 					</div>
 				</div>
 				<div class="flex justify-center">
-					<!-- <div class="btn-use" @cl>编辑资料</div> -->
 					<el-button style="border:1px solid #0090FF;color: #0090FF;" round size="large" type="plain"
-						@click="openRecordModal">编辑资料</el-button>
+						@click="openRecordModal">{{t('编辑资料')}}</el-button>
 				</div>
 			</div>
 		</el-dialog>

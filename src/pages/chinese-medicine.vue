@@ -67,7 +67,7 @@
 				    <div class="">
 				        <!-- , active == i ? 'ex-button-active' : '' -->
 				        <el-button v-for="(sector, i) in sectors" :key="i"
-				            :class="['ex-button']"
+				            :class="['ex-button' ,active == i ? 'ex-button-active' : '']"
 				            style="width: 230px; height: 74px; font-size: 28px; border-radius: 50px; margin: 0 20px;"
 				            @click="onSector(sector, i)">{{ sector.title }}</el-button>
 				    </div>
@@ -158,14 +158,24 @@ const onSector = (sector: any, index: number) => {
     border: none;
     color: #FFF;
     background: linear-gradient(#2856FA, #183394);
+	
+	background: #171923;
+	color: #ABAFBC;
+	transition: 0.8s;
 }
 
-/* ::v-deep(.ex-button-active) {
+::v-deep(.ex-button-active) {
     background: linear-gradient(#2856FA, #183394);
-} */
+	background: #183394;
+	color: #fff;
+	transition: 0.8s;
+}
 
 ::v-deep(.ex-button):hover {
     background: linear-gradient(#FFF, #FFF);
     color: #2856FA;
+	background: #183394;
+	color: #fff;
+	transition: 0.8s;
 }
 </style>
