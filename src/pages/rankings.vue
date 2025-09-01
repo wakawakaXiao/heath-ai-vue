@@ -164,6 +164,9 @@
                     <div style="color: #6AB9FF; font-size: 22px; margin-right: 10px;">{{ t('已邀请人数') }}</div>
                     <div style="font-size: 68px; margin-right: 5px;">{{ inviteUsers.length }}</div>
                     <div style="font-size: 22px; padding-top: 20px;">({{ t('人') }})</div>
+
+                    <div style="font-size: 22px; padding-top: 20px;">{{ t('当前排行') }}</div>
+                    <div style="font-size: 22px; padding-top: 20px;">({{ 0 }})</div>
                 </div>
 
                 <el-button class="ex-btn btn--primary"
