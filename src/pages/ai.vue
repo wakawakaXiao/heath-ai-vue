@@ -58,7 +58,7 @@
 
                                     <div v-else class="ask">
                                         <div class="date" style="color: #A6AFD4; font-size: 18px; line-height: 36px;">
-                                            <div v-html="buildMarkdownCode(chat.content)"></div>
+                                            {{chat.date}}
                                         </div>
 
                                         <div v-if="chat.file.type == 'image/png'" >
@@ -207,7 +207,7 @@
                                             <div v-else class="ask">
                                                 <div class="date"
                                                     style="color: #A6AFD4; font-size: 16px; line-height: 28px;">
-                                                    <div v-html="buildMarkdownCode(chat.content)"></div>
+                                                    {{chat.date}}
                                                 </div>
 
 
