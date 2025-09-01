@@ -80,18 +80,8 @@ export function registerActivity(request) {
 
 /**
  * 获取用户活动奖励列表
- *
- * @param {object} query - 查询参数
- * @param {number} query.userId - 用户ID
- * @param {number} query.page - 页码
- * @param {number} query.pageSize - 每页数量
- * @returns {Promise<object>} 奖励列表
- * {
- *   total: number,                   // 总数
- *   page: number,                    // 页码
- *   pageSize: number,                // 每页数量
- *   list: Array<ActivityReward>      // 奖励列表
- }
+ * @param query
+ * @returns {Promise}
  */
 export function activityRewardList(query) {
 	const locale = useI18nStore();

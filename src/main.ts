@@ -40,6 +40,7 @@ const messages = {
 console.log(navigator.language);
 const i18n = createI18n({
 	locale: navigator.language.replace('-','_')||'zh_CN', // 默认 浏览器所用语言 zh-CN
+	// locale: 'en_US', // 默认 浏览器所用语言 zh-CN
 	messages,
 });
 

@@ -13,7 +13,7 @@
 							<span class="ttitle">「{{item.title}}」</span>
 							<span>{{dayjs(item.sendTime).format('YYYY/MM/DD HH:mm:ss')}}</span>
 						</div>
-						<div class="memo">{{item.content}}</div>
+						<div class="memo word-break">{{item.content}}</div>
 					</div>
 				</div>
 				<div class="flex-row align-center justify-center"  style="padding: 20px 10px;" v-if="pageData.total">

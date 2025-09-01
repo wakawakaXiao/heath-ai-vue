@@ -89,9 +89,8 @@
 							</div>
 						</div>
 						<div class="flex justify-center">
-							<!-- <div class="btn-use" @cl>编辑资料</div> -->
 							<el-button style="border:1px solid #0090FF;color: #0090FF;" round size="large" type="plain"
-								@click="openRecordModal">编辑资料</el-button>
+								@click="openRecordModal">{{t('编辑资料')}}</el-button>
 						</div>
 					</div>
 					<template #reference>
@@ -173,9 +172,8 @@
 					</div>
 				</div>
 				<div class="flex justify-center">
-					<!-- <div class="btn-use" @cl>编辑资料</div> -->
 					<el-button style="border:1px solid #0090FF;color: #0090FF;" round size="large" type="plain"
-						@click="openRecordModal">编辑资料</el-button>
+						@click="openRecordModal">{{t('编辑资料')}}</el-button>
 				</div>
 			</div>
 		</el-dialog>
@@ -223,17 +221,17 @@
 
 		try {
 			loading.value = true
-			console.log('开始获取患者档案，用户ID:', userStore.userId)
+			// console.log('开始获取患者档案，用户ID:', userStore.userId)
 
 			const data = await getPatientProfile(userStore.userId)
-			console.log('API返回的原始数据:', data)
+			// console.log('API返回的原始数据:', data)
 
 			// 检查数据是否为空或undefined
 			if (data && Object.keys(data).length > 0) {
 				patientProfile.value = data
-				console.log('设置患者档案数据成功:', patientProfile.value)
+				// console.log('设置患者档案数据成功:', patientProfile.value)
 			} else {
-				console.log('API返回空数据，设置为null')
+				// console.log('API返回空数据，设置为null')
 				patientProfile.value = null
 			}
 		} catch (error) {

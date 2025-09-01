@@ -36,7 +36,7 @@
                         <img src="@/assets/images/splash/img009.png" :width="54" alt="">
 
                         <div style="flex: 1;">
-                            <div style="font-size: 22px; font-weight: bold;">健康奖励包</div>
+                            <div style="font-size: 22px; font-weight: bold;">{{t('健康奖励包')}}</div>
                         </div>
 
                         <img src="@/assets/images/splash/img008.png" :width="32" alt="">
@@ -46,7 +46,7 @@
                     <div style="display: flex; margin-top: 30px;">
                         <el-button
                             style="width: 360px; height: 42px; background: linear-gradient(141deg, #2E6AFF 0%, #113BFD 100%); border-radius: 25px; color: #FFFFFF; border: none;"
-                            @click="nextStep(1)">立即领取</el-button>
+                            @click="nextStep(1)">{{t('立即领取')}}</el-button>
                     </div>
                 </div>
 
@@ -125,7 +125,7 @@
                                         </div>
                                     </div>
                                         
-                                    <div style="flex: 1; font-size: 11px; color: #324A7C; text-align: left; line-height: 18px;">
+                                    <div class="overflow-auto " style="flex: 1; font-size: 11px; color: #324A7C; text-align: left; line-height: 18px; max-height: 80px;">
                                         <div v-for="(cld, idx) in item.children">{{ idx + 1 }}. {{ cld }}</div>
                                     </div>
                                 </div>
@@ -134,8 +134,8 @@
                     </el-row>
 
                     <!-- 进度条 -->
-                    <div class="progress" style="margin-top: 40px;">
-                        <div class="progress-bar" style="margin-right: 10px;">
+                    <div class="progress flex-wrap" style="margin-top: 40px;">
+                        <div class="progress-bar" style="margin-right: 10px;min-width: 200px;">
                             <div class="progress-inner-bar" :style="{ width: currentPercent + '%' }">
 
                                 <div class="progress-inner-bar-cur">{{ currentPercent }}%</div>
@@ -146,9 +146,9 @@
                             <img src="@/assets/images/activity/img09.png" :height="36" alt="">
                         </div> -->
 
-                        <div class="progress-remaining" style="margin-right: 10px;">剩余{{ 100 - currentPercent }}%</div>
+                        <div class="progress-remaining" style="margin-right: 10px;">{{t('剩余')}}{{ 100 - currentPercent }}%</div>
 
-                        <div style="font-size: 16px;font-weight: bold; color: #424242;">即将获得大礼包</div>
+                        <div style="font-size: 16px;font-weight: bold; color: #424242;">{{t('即将获得大礼包')}}</div>
                     </div>
 
                     <div style="display: flex; margin-top: 20px;">
@@ -156,7 +156,7 @@
                             style="width: 162px; height: 42px; background-color: #FFF; border-radius: 25px; color: #143FFD; border: none;" @click="prevStep(0)">上一步</el-button> -->
 
                         <el-button
-                            style="flex: 1; height: 42px; background: linear-gradient( 141deg, #2E6AFF 0%, #113BFD 100%); border-radius: 25px; color: #FFFFFF; border: none;" @click="nextStep(2)">去领取</el-button>
+                            style="flex: 1; height: 42px; background: linear-gradient( 141deg, #2E6AFF 0%, #113BFD 100%); border-radius: 25px; color: #FFFFFF; border: none;" @click="nextStep(2)">{{t('去领取')}}</el-button>
                     </div>
                 </div>
             </div>
@@ -185,7 +185,7 @@
                                         </div>
                                     </div>
                                         
-                                    <div style="flex: 1; font-size: 11px; color: #324A7C; text-align: left; line-height: 18px;">
+                                    <div class="overflow-auto" style="flex: 1; font-size: 11px; color: #324A7C; text-align: left; line-height: 18px;max-height: 80px;">
                                         <div v-for="(cld, idx) in item.children">{{ idx + 1 }}. {{ cld }}</div>
                                     </div>
                                 </div>
@@ -194,8 +194,8 @@
                     </el-row>
 
                     <!-- 进度条 -->
-                    <div class="progress" style="margin-top: 40px;">
-                        <div class="progress-bar" style="margin-right: 10px;">
+                    <div class="progress flex-wrap" style="margin-top: 40px;">
+                        <div class="progress-bar" style="margin-right: 10px;min-width: 200px;">
                             <div class="progress-inner-bar" :style="{ width: currentPercent + '%' }">
 
                                 <div class="progress-inner-bar-cur">{{ currentPercent }}%</div>
@@ -206,17 +206,17 @@
                             <img src="@/assets/images/activity/img09.png" :height="36" alt="">
                         </div> -->
 
-                        <div class="progress-remaining" style="margin-right: 10px;">剩余{{ 100 - currentPercent }}%</div>
+                        <div class="progress-remaining" style="margin-right: 10px;">{{t('剩余')}}{{ 100 - currentPercent }}%</div>
 
-                        <div style="font-size: 16px;font-weight: bold; color: #424242;">即将获得大礼包</div>
+                        <div style="font-size: 16px;font-weight: bold; color: #424242;">{{t('即将获得大礼包')}}</div>
                     </div>
 
                     <div style="display: flex; margin-top: 20px;">
                         <el-button
-                            style="width: 162px; height: 42px; background-color: #FFF; border-radius: 25px; color: #143FFD; border: none;" @click="prevStep(1)">上一步</el-button>
+                            style="width: 162px; height: 42px; background-color: #FFF; border-radius: 25px; color: #143FFD; border: none;" @click="prevStep(1)">{{t('上一步')}}</el-button>
 
                         <el-button
-                            style="flex: 1; height: 42px; background: linear-gradient( 141deg, #2E6AFF 0%, #113BFD 100%); border-radius: 25px; color: #FFFFFF; border: none;" @click="nextStep(3)">免费领取</el-button>
+                            style="flex: 1; height: 42px; background: linear-gradient( 141deg, #2E6AFF 0%, #113BFD 100%); border-radius: 25px; color: #FFFFFF; border: none;" @click="nextStep(3)">{{t('免费领取')}}</el-button>
                     </div>
                 </div>
             </div>
@@ -229,34 +229,35 @@
 
 // const step = ref(1)
 
-
+	import { useI18n } from 'vue-i18n';
+	const { t, locale } = useI18n()
 
 
 const currentPercent = ref(75)
 const rewardList = ref([
     {
-        label: '免费获得',
-        subText: 'Health N会员',
+        label: t('免费获得'),
+        subText:t( 'Health N会员'),
         children: [
-            '有效期21天（激活健康存钱罐后自动生效）',
-            '会员可以无限次使用医疗AI大模型',
-            '会员可以获得私人定制每日健康日历和提醒',
+            t('有效期21天（激活健康存钱罐后自动生效）'),
+            t('会员可以无限次使用医疗AI大模型'),
+            t('会员可以获得私人定制每日健康日历和提醒'),
         ]
     }, {
-        label: '免费铸造',
+        label: t('免费铸造'),
         subText: 'Health N NET',
         children: [
-            'NFT与地址绑定',
-            'NFT记录数据会用于DAO身份判断',
-            '健康大使身份绑定',
+            t('NFT与地址绑定'),
+            t('NFT记录数据会用于DAO身份判断'),
+            t('健康大使身份绑定'),
         ]
     }, {
-        label: '免费获得',
-        subText: '健康存钱罐',
+        label: t('免费获得'),
+        subText: t('健康存钱罐'),
         children: [
-            '每天健康打卡领取HAN代币',
-            '21天打卡结束获得XX HAN',
-            '邀请一个用户加入即可免费获得',
+           t('每天健康打卡领取HAN代币'),
+            t('21天打卡结束获得XX HAN'),
+            t('邀请一个用户加入即可免费获得'),
         ]
     },
 ])
@@ -411,8 +412,9 @@ defineExpose({
 }
 
 .progress .progress-remaining {
-    width: 64px;
+    min-width: 64px;
     height: 24px;
+	padding: 0 10px;
     background: #697291;
     border-radius: 26px;
     font-size: 12px;

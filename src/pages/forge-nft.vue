@@ -28,7 +28,7 @@
 				<div class="cost" style="width: 60%; height: 120px; background-size: 100% 100%;">
 					<div style="font-size: 28px; color: #6AB9FF; flex-shrink: 0;">{{ t('拥有NFT') }}:</div>
 					<div style="flex: 1; display: flex;align-items: center; justify-content: center;">
-						<span style="font-size: 72px;">{{ nfts.length || 0 }}</span>
+						<span class="font-headlineA" style="font-size: 72px;">{{ nfts.length || 0 }}</span>
 						<span style="font-size: 20px; padding-top: 20px;">({{t('个')}})</span>
 					</div>
 				</div>
@@ -90,8 +90,8 @@
 						<div class="nft-input-left">
 							<span>{{t('NFT描述(30字以内):')}}</span>
 							<el-input class="input-view" type="textarea" v-model="nftDescription"
-                                      :show-word-limit="true" maxlength="30"
-								:placeholder="t('请填写NFT描述')" :autosize="{ minRows: 2, maxRows: 4 }"></el-input>
+								:show-word-limit="true" maxlength="30" :placeholder="t('请填写NFT描述')"
+								:autosize="{ minRows: 2, maxRows: 4 }"></el-input>
 						</div>
 					</div>
 				</div>
@@ -174,7 +174,8 @@
 				<div class="cost">
 					<div style="font-size: 22px; color: #6AB9FF; flex-shrink: 0;">{{ t('拥有NFT') }}:</div>
 					<div style="flex: 1; display: flex;align-items: center; justify-content: center;">
-						<span style="font-size: 60px;">{{ nfts.length || 0 }}</span>
+						<span class="font-headlineA"
+							style="font-size: 60px; margin-right: 10px;">{{ nfts.length || 0 }}</span>
 						<span style="font-size: 20px; padding-top: 20px;">({{t('个')}})</span>
 					</div>
 				</div>
@@ -208,11 +209,12 @@
 					</div>
 					<div class="nft-input-left">
 						<span>{{t('NFT描述(30字以内)')}}:</span>
-						<el-input class="input-view" type="textarea" v-model="nftDescription"
-                                  :show-word-limit="true" maxlength="30" :placeholder="t('请填写NFT描述')"></el-input>
+						<el-input class="input-view" type="textarea" v-model="nftDescription" :show-word-limit="true"
+							maxlength="30" :placeholder="t('请填写NFT描述')"></el-input>
 					</div>
 
-					<el-card class="upload-view" v-loading="uploading" @click="uploadImageClick" body-class="upload-view-body"
+					<el-card class="upload-view" v-loading="uploading" @click="uploadImageClick"
+						body-class="upload-view-body"
 						style="width: 354px;height: 243px;background: #5D95FF; border-radius: 10px; display: flex; flex-direction: column; align-items: center; overflow: clip;">
 						<input type="file" id="file" ref="inputFileRef" style="display: none;" accept="image/*"
 							@change="handleImageChange">
@@ -248,7 +250,7 @@
 								<span style="font-size: 14px;">scl</span>
 							</div>
 
-							<el-button
+							<el-button @click="handleWalletPay"
 								style="width: 168px; height: 40px; background-color: #5D95FF; color: #FFF; font-size: 18px; border: none;">
 								{{t('减免gas费用')}}
 							</el-button>
@@ -299,6 +301,9 @@
 </template>
 
 <script setup lang="ts">
+	import {
+		sendTransaction,
+	} from '@/utils/solanaService';
 	import { requestCreateNFT, requestTransferNFT, requestGetTransactionStatus } from '@/utils/metaplex.js'
 	import { getOperationalWalletAddress, getSystemWalletKeyPair, getSystemWalletKeyPairByConfig } from '@/config/metaplex.js'
 	import { ElLoading, ElMessage } from 'element-plus'
@@ -325,7 +330,7 @@
 	}
 
 	const visible = ref(false)
-    const uploading = ref(false) // 是否正在上传中
+	const uploading = ref(false) // 是否正在上传中
 	const isLoading = ref(false)
 
 	const show = () => {
@@ -365,21 +370,21 @@
 
 	const handleImageChange = (e : any) => {
 		let img = e.target.files[0]
-        if (!img) {
+		if (!img) {
 			return
 		}
-        uploading.value = true
+		uploading.value = true
 		uploadImage(img).then(res => {
-            uploading.value = false
+			uploading.value = false
 			nftImageUrl.value = res
 		}).catch(err => {
-            uploading.value = false
-            ElMessage.error(err.message)
-        })
+			uploading.value = false
+			ElMessage.error(err.message)
+		})
 	}
 
 	// 处理确认按钮点击
-	const handleConfirm = async () => {
+	const handleConfirm = async (_type='') => {
 
 		if (!nftImageUrl.value || nftImageUrl.value === '') {
 			ElMessage.error(t('请上传NFT图片'))
@@ -393,21 +398,24 @@
 			ElMessage.error(t('请填写NFT描述'))
 			return
 		}
-		let limit = 3;
-		if (rewardConditions.value != null) {
-			limit = rewardConditions.value.invite_count
+		if(_type!='pay'){
+			let limit = 3;
+			if (rewardConditions.value != null) {
+				limit = rewardConditions.value.invite_count
+			}
+			// 查询邀请人
+			let inviteUsers = await getInvitedUsers(userStore.userId as any)
+			if (inviteUsers == null) {
+				inviteUsers = []
+			}
+			if (inviteUsers.length < limit) {
+				let msg = t(`请邀请至少X位好友`)
+				msg = msg.replace('X', limit.toString())
+				ElMessage.error(msg)
+				return
+			}
 		}
-		// 查询邀请人
-		let inviteUsers = await getInvitedUsers(userStore.userId as any)
-        if (inviteUsers==null){
-            inviteUsers = []
-        }
-		if (inviteUsers.length < limit) {
-			let msg = t(`请邀请至少X位好友`)
-			msg = msg.replace('X', limit.toString())
-			ElMessage.error(msg)
-			return
-		}
+		
 		let loading = ElLoading.service({
 			background: 'rgba(0, 0, 0, 0.5)'
 		});
@@ -541,10 +549,11 @@
 			// 将 Uint8Array 转为 Base64 字符串
 			const base64String = btoa(String.fromCharCode(privateKeyBytes as any));
 			await saveNftMint({
+				solAmount:_type=='pay'?payInfo.value.amount:"",
 				signedTransaction: base64String,
 				name: nftName.value,
-                image: nftImageUrl.value,
-                description: nftDescription.value,
+				image: nftImageUrl.value,
+				description: nftDescription.value,
 				symbol: 'nft',
 				metadataUri: createResult.metadataUri,
 				externalUrl: nftImageUrl.value,
@@ -553,7 +562,7 @@
 			})
 			// 关闭弹窗
 			hide()
-            loadNft()
+			loadNft()
 		} catch (error : any) {
 			loading.close()
 			console.error('❌ NFT处理失败:', error)
@@ -587,14 +596,61 @@
 		}
 		handleConfirm()
 	}
+	const handleWalletPay = async () => {
+		
+		// if (!nftImageUrl.value || nftImageUrl.value === '') {
+		// 	ElMessage.error(t('请上传NFT图片'))
+		// 	return
+		// }
+		// if (!nftName.value || nftName.value === '') {
+		// 	ElMessage.error(t('请填写NFT名称'))
+		// 	return
+		// }
+		// if (!nftDescription.value || nftDescription.value === '') {
+		// 	ElMessage.error(t('请填写NFT描述'))
+		// 	return
+		// }
+		console.log(Number(payInfo.value.amount));
+		if(Number(payInfo.value.amount)<=0) return ElMessage.success(t('支付金额错误'))
+		const loadingInstance = ElLoading.service({
+			lock: true,
+			text: t('支付中'),
+			background: 'rgba(0, 0, 0, 0.7)',
+		})
+		const wallet = {
+			...payInfo.value,
+		}
+		const res = await sendTransaction(wallet);
+		nextTick(() => {
+			loadingInstance.close()
+		})
+		if (res.success) {
+			ElMessage.success(t('支付成功'))
+			handleConfirm('pay')
+		} else {
+			ElMessage.error(t('支付失败！'))
+		}
+	}
 	const strategy = ref<any>({})
 	const rewardConditions = ref<any>({
 		invite_count: 3
 	})
 	const nfts = ref<any>([])
+	const payInfo = ref({
+		mint: "",
+		to: "",
+		amount: ""
+	})
 	onMounted(() => {
 		loadNft()
 		loadStrategy()
+		// 获取支付钱包信息
+		getSystemConfigs(['ai.blockchain.usdt.mint', 'ai.blockchain.operation.public.key']).then(res => {
+			if (res) {
+				payInfo.value.mint = res['ai.blockchain.usdt.mint']
+				payInfo.value.to = res['ai.blockchain.operation.public.key']
+			}
+		})
 	})
 	const loadNft = () => {
 		getUserNftNints(userStore.address as any).then(res => {
@@ -607,7 +663,11 @@
 		// 获取策略列表
 		getAllStrategys(userStore.userId as any).then(res => {
 			if (res && res.length > 0) {
-				res.forEach(item => {
+				res.forEach((item : { strategyCode : string; rewardContent : string; rewardConditions : string; }) => {
+					if (item.strategyCode == '001NFT') {
+						console.log(item.strategyCode);
+						payInfo.value.amount = JSON.parse(item.rewardContent).amount
+					}
 					if (item.strategyCode == 'INVITE_MEMBER_001') {
 						if (item.rewardConditions) {
 							rewardConditions.value = JSON.parse(item.rewardConditions)
@@ -700,7 +760,7 @@
 	}
 
 	.nft-input-left {
-        width: 354px;
+		width: 354px;
 		display: flex;
 		flex-direction: column;
 		box-sizing: border-box;
@@ -716,17 +776,19 @@
 		min-height: 50px;
 		background-color: #0D3E71;
 		border-radius: 10px;
-        margin-bottom: 10px;
+		margin-bottom: 10px;
 	}
-    ::v-deep(.el-textarea__inner){
-        min-height: 120px !important;
-    }
-    ::v-deep(.el-card__body) {
-        padding: 0 !important;
-        width: 100%;
-        height: 100%;
-        color: #fff;
-    }
+
+	::v-deep(.el-textarea__inner) {
+		min-height: 120px !important;
+	}
+
+	::v-deep(.el-card__body) {
+		padding: 0 !important;
+		width: 100%;
+		height: 100%;
+		color: #fff;
+	}
 
 	::v-deep(.el-dialog) {
 		background-color: #111120;

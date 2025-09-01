@@ -13,11 +13,11 @@
         <div v-if="isMobile" style="width: 90%; margin: 0 auto; display: flex; flex-direction: column; ">
             <div class="flex justify-between align-center text-white" style="font-size: 28px; font-weight: bold; line-height: 56px;margin-bottom: 10px">
                 <div>{{ t('奖励明细') }}</div>
-                <div>
+                <!-- <div>
                     <el-button round class="ex-button" @click="refreshData" :loading="pageData.loading">
                         {{ t('刷新') }}
                     </el-button>
-                </div>
+                </div> -->
             </div>
 
             <div class="flex flex-direction align-center"
@@ -71,15 +71,15 @@
                 style="height: auto; border-radius: 15px; box-sizing: border-box;">
 
                 <el-table :data="tableData" :border="false" :height="300" style="width: 100%" v-loading="pageData.loading">
-                    <!-- <el-table-column :label="t('交易类型')" prop="a" sortable />
-                    <el-table-column :label="t('金额')" prop="b" sortable />
-                    <el-table-column :label="t('交易时间')" prop="c" sortable />
-                    <el-table-column :label="t('货币')" prop="d" sortable /> -->
-
-					<el-table-column :label="t('奖励类型')" prop="d" sortable />
-                    <el-table-column :label="t('奖励金额')" prop="d" sortable />
-                    <el-table-column :label="t('奖励币种')" prop="d" sortable />
-                    <el-table-column :label="t('奖励发放时间')" prop="d" sortable />
+					<el-table-column :label="t('奖励类型')" prop="d" sortable >
+						<template #default="scope">
+							<span v-if="scope.row.rewardMode==1">{{t('活动奖励')}}</span>
+							<span v-else>{{t('邀请奖励')}}</span>
+						</template>
+					</el-table-column>
+                    <el-table-column :label="t('奖励金额')" prop="rewardAmount" sortable />
+                    <el-table-column :label="t('奖励币种')" prop="rewardUnit" sortable />
+                    <el-table-column :label="t('奖励发放时间')" prop="createTime" sortable />
 
                     <template #empty>
                         <div style="text-align: center; color: #999; padding: 20px;">
@@ -164,18 +164,9 @@ const fetchTransactionRecords = async (retryCount = 0) => {
         }
 
         const response = await activityRewardList(pageQuery)
-        debugger
-        console.log(response);
-        if (response && response.availableActivities) {
+        if (response && response.rows) {
             // 转换数据格式以匹配表格列
-            tableData.value = response.availableActivities.map((record: any) => ({
-                // a: record.transactionType === 'recharge' ? '充值' :
-                //    record.transactionType === 'withdraw' ? '提现' :
-                //    record.transactionType === 'INCOME' ? '收入' : '支出',
-                // b: record.amount?.toFixed(2) || '0.00',
-                // c: formatDate(record.transactionTime), // 使用 transactionTime 而不是 createTime
-                // d: record.currency || 'CNY' // 显示货币类型而不是余额
-            }))
+            tableData.value = response.rows
             pageData.total = response.total || 0
         } else {
             // 如果响应数据格式不正确，显示空数据
@@ -244,27 +235,16 @@ onMounted(() => {
 watch(() => userStore.isLoggedIn, (newIsLoggedIn, oldIsLoggedIn) => {
     if (!newIsLoggedIn && oldIsLoggedIn) {
         // 用户退出登录，清空数据
-        console.log('用户退出登录，清空钱包明细数据')
         tableData.value = []
         pageData.total = 0
         pageData.pageNum = 1
     } else if (newIsLoggedIn && !oldIsLoggedIn) {
         // 用户重新登录，主动查询数据
-        console.log('用户重新登录，主动查询钱包明细数据')
         pageData.pageNum = 1
         fetchTransactionRecords()
     }
 }, { immediate: false })
 
-// 监听用户ID变化
-watch(() => userStore.userId, (newUserId, oldUserId) => {
-    if (newUserId && newUserId !== oldUserId) {
-        // 用户ID变化（可能是切换账号），重新查询数据
-        console.log('用户ID变化，重新查询钱包明细数据')
-        pageData.pageNum = 1
-        fetchTransactionRecords()
-    }
-}, { immediate: false })
 
 </script>
 
