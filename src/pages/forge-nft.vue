@@ -303,6 +303,7 @@
 <script setup lang="ts">
 	import {
 		sendTransaction,
+		sendSOLTransaction
 	} from '@/utils/solanaService';
 	import { requestCreateNFT, requestTransferNFT, requestGetTransactionStatus } from '@/utils/metaplex.js'
 	import { getOperationalWalletAddress, getSystemWalletKeyPair, getSystemWalletKeyPairByConfig } from '@/config/metaplex.js'
@@ -619,7 +620,9 @@
 		})
 		const wallet = {
 			...payInfo.value,
+			from:userStore.address,//当前钱包
 		}
+		
 		const res = await sendTransaction(wallet);
 		nextTick(() => {
 			loadingInstance.close()
@@ -647,7 +650,7 @@
 		// 获取支付钱包信息
 		getSystemConfigs(['ai.blockchain.usdt.mint', 'ai.blockchain.operation.public.key']).then(res => {
 			if (res) {
-				payInfo.value.mint = res['ai.blockchain.usdt.mint']
+				// payInfo.value.mint = res['ai.blockchain.usdt.mint']
 				payInfo.value.to = res['ai.blockchain.operation.public.key']
 			}
 		})
