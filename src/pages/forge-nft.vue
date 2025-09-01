@@ -28,7 +28,7 @@
 				<div class="cost" style="width: 60%; height: 120px; background-size: 100% 100%;">
 					<div style="font-size: 28px; color: #6AB9FF; flex-shrink: 0;">{{ t('拥有NFT') }}:</div>
 					<div style="flex: 1; display: flex;align-items: center; justify-content: center;">
-						<span style="font-size: 72px;">{{ nfts.length || 0 }}</span>
+						<span  class="font-headlineA" style="font-size: 72px;">{{ nfts.length || 0 }}</span>
 						<span style="font-size: 20px; padding-top: 20px;">({{t('个')}})</span>
 					</div>
 				</div>
@@ -174,7 +174,7 @@
 				<div class="cost">
 					<div style="font-size: 22px; color: #6AB9FF; flex-shrink: 0;">{{ t('拥有NFT') }}:</div>
 					<div style="flex: 1; display: flex;align-items: center; justify-content: center;">
-						<span style="font-size: 60px;">{{ nfts.length || 0 }}</span>
+						<span class="font-headlineA" style="font-size: 60px; margin-right: 10px;">{{ nfts.length || 0 }}</span>
 						<span style="font-size: 20px; padding-top: 20px;">({{t('个')}})</span>
 					</div>
 				</div>

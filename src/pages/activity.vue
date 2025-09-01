@@ -38,7 +38,7 @@
 						<div class="flex flex-direction align-center justify-center"
 							style="flex: 1.5; font-size: 20px; ">
 							<div style="color: #FFF; line-height: 60px;">
-								<span style="font-size: 60px; font-family: JCHEadA;">12</span>
+								<span class="font-headlineA"  style="font-size: 60px; font-family: JCHEadA;">12</span>
 								<span>({{ t('天') }})</span>
 							</div>
 
@@ -419,7 +419,7 @@
 						<div class="flex flex-direction align-center justify-center"
 							style="flex: 1.5; font-size: 20px; ">
 							<div style="color: #FFF; line-height: 60px;">
-								<span style="font-size: 60px; font-family: JCHEadA;">12</span>
+								<span class="font-headlineA" style="font-size: 60px; ">12</span>
 								<span>({{ t('天') }})</span>
 							</div>
 							<div class="text-center" style="color: #B3A2FF;padding:0 10px;">
