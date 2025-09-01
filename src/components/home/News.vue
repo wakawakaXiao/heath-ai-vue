@@ -220,6 +220,7 @@
 <style lang="css" scoped>
 	.news-item {
 		border-radius: 10px;
+		transition: 0.5s ease-in-out;
 	}
 
 	.new-box {
@@ -228,12 +229,13 @@
 
 	.news-item:hover {
 		margin-top: -40px;
-		transition: 1s;
+		transition: 0.5s ease-in-out;
 		cursor: pointer;
+
 		.new-box {
 			background: linear-gradient(90deg, #2856FA, #183394);
 			-webkit-transition: background-image 0.8s ease-in-out;
-			transition: 0.8s ease-in-out;
+
 
 		}
 	}
