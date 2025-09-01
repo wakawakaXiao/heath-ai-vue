@@ -21,6 +21,7 @@ import {getCMSContents, getCMSSections} from "@/api/cms";
 import features02 from "@/assets/images/features02.png";
 import {useI18nStore} from "@/store/i18n";
 import { useI18n } from 'vue-i18n';
+import {VideoPause, VideoPlay} from "@element-plus/icons-vue";
 
 const i18nStore = useI18nStore()
 const { t } = useI18n()
@@ -32,6 +33,9 @@ watch(() => i18nStore.locale, (newValue) => {
         loadData()
     })
 })
+// 创建一个数组来存储所有 video 元素的引用
+const videoRefs = ref([]);
+const isPlaying = ref(false)
 
 const isMobile = computed(()=> {
     const storeage = localStorage.getItem('isMobile') as string
@@ -70,6 +74,39 @@ const cards = ref<any>([])
 
 const handleCarouselChanged = (index: number) => {
     active.value = index
+    onPause()
+}
+const onPlayClick = (index: number)=>{
+    if (!isPlaying.value&&index==active.value){
+        onPlay()
+    }else{
+        onPause()
+    }
+}
+const onPlay = ()=>{
+    isPlaying.value = true;
+    // 播放当前激活的视频
+    const currentVideo = videoRefs.value[active.value] as any;
+    if (currentVideo) {
+        currentVideo.play().catch((error) => {
+            console.log('自动播放被阻止:', error);
+            // 处理自动播放被浏览器阻止的情况（例如静音后重试）
+            currentVideo.muted = true; // 静音后尝试再次播放
+            currentVideo.play().catch((err) => {
+                console.error('即使静音也无法播放:', err);
+            });
+        });
+    }
+}
+const onPause = ()=>{
+    isPlaying.value = false;
+    // 暂停所有视频
+    videoRefs.value.forEach((video:any) => {
+        if (video) {
+            video.pause();
+            video.currentTime = 0; // 可选：重置播放时间为0
+        }
+    });
 }
 
 const loadData = () => {
@@ -180,6 +217,11 @@ onMounted(()=>{
                         <div class="card-content"
                             style="width: 300px; height: 100%; position: relative; overflow: hidden; border-radius: 25px;">
                             <img :src="card.imageUrl || say01" alt="" style="width: 100%; height: 100%;">
+                            <video v-if="card.content && card.content!=''"  ref="videoRefs"
+                                   autoplay
+                                   style="width: 300px; height: 100%;position: absolute;top:0;left: 0;">
+                                <source :src="card.content" type="video/mp4"></source>
+                            </video>
                             <div :class="['inner-card', active == i ? '' : 'mask']">
                                 <div style="padding-right: 15px;">
                                     <div style="font-size: 14px;">{{ card.summary }}</div>
@@ -197,6 +239,12 @@ onMounted(()=>{
                                 <div>
                                     <img :src="say06" :width="32" alt="">
                                 </div>
+                            </div>
+
+                            <div class="play-mark"  v-if="card.content && card.content!=''" @click.stop="onPlayClick(i)">
+                                <el-icon v-if="active != i || isPlaying==false" size="64">
+                                    <video-play />
+                                </el-icon>
                             </div>
                         </div>
                     </div>
@@ -222,7 +270,7 @@ onMounted(()=>{
 
         <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding-top: 60px; box-sizing: border-box;">
 
-            <el-carousel :interval="5000" :loop="true" arrow="always" indicator-position="none" type="card" height="530px"
+            <el-carousel :interval="500000" :loop="true" arrow="always" indicator-position="none" type="card" height="530px"
                 style="width: 1320px;" @change="handleCarouselChanged">
 
                 <el-carousel-item v-for="(card, i) in cards" :key="i">
@@ -230,6 +278,11 @@ onMounted(()=>{
                         <div class="card-content"
                             style="width: 300px; height: 100%; position: relative; overflow: hidden; border-radius: 25px;">
                             <img :src="card.imageUrl || say01" alt="" style="width: 100%; height: 100%;">
+                            <video v-if="card.content && card.content!=''"  ref="videoRefs"
+                                   autoplay
+                                   style="width: 300px; height: 100%;position: absolute;top:0;left: 0;">
+                                <source :src="card.content" type="video/mp4"></source>
+                            </video>
                             <div :class="['inner-card', active == i ? '' : 'mask']">
                                 <div style="padding-right: 15px;">
                                     <div style="font-size: 14px;">{{ card.summary }}</div>
@@ -243,10 +296,14 @@ onMounted(()=>{
                                         <el-button size="small" style="margin-left: 15px;">{{ t('订阅') }}</el-button>
                                     </div>
                                 </div>
-
                                 <div>
                                     <img :src="say06" :width="32" alt="">
                                 </div>
+                            </div>
+                            <div class="play-mark"  v-if="card.content && card.content!=''" @click.stop="onPlayClick(i)">
+                                <el-icon v-if="active != i || isPlaying==false" size="64">
+                                    <video-play />
+                                </el-icon>
                             </div>
                         </div>
                     </div>
@@ -273,7 +330,23 @@ onMounted(()=>{
 .mask {
     background-color: rgba(40, 86, 250, 0.6509803922);
 }
-
+.play-mark{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.play-btn{
+    width: 120px;
+    height: 120px;
+    color: white;
+    font-size: 72px;
+    border: none;
+}
 /* rgba(40, 86, 250, 0.6509803922) */
 
 /* .card {
