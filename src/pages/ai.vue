@@ -47,7 +47,7 @@
                                         <div class="date" style="color: #A6AFD4; font-size: 18px; line-height: 36px;">
                                             {{ chat.date }}</div>
                                         <div class="text" style="color: #FFF; font-size: 20px;">
-                                            {{ chat.content }}
+                                            <div v-html="buildMarkdownCode(chat.content)"></div>
                                             <span v-if="isLoading && chat.content === '' && i === chatList.length - 1" class="typing-indicator">
                                                 <span></span>
                                                 <span></span>
@@ -58,8 +58,8 @@
 
                                     <div v-else class="ask">
                                         <div class="date" style="color: #A6AFD4; font-size: 18px; line-height: 36px;">
-                                            {{ chat.date }}</div>
-
+                                            <div v-html="buildMarkdownCode(chat.content)"></div>
+                                        </div>
 
                                         <div v-if="chat.file.type == 'image/png'" >
                                             <img :src="chat.file.url" :height="60" alt="">
@@ -74,7 +74,7 @@
                                         </div>
 
                                         <div v-else class="text" style="color: #FFF; font-size: 20px;">
-                                            {{ chat.content }}
+                                            <div v-html="buildMarkdownCode(chat.content)"></div>
                                         </div>
                                     </div>
                                 </div>
@@ -155,7 +155,6 @@
             </div>
         </div>
 
-
         <div v-else style="width: 100%; height: auto;">
             <div class="bg1">
                 <div class="bg2">
@@ -195,7 +194,7 @@
                                                 <div class="text" style="color: #FFF; font-size: 14px;">
 
                                                     <!-- 换行标签 -->
-                                                    <pre style="white-space: pre-wrap;">{{ chat.content }}</pre>
+                                                    <div v-html="buildMarkdownCode(chat.content)"></div>
 
                                                     <span v-if="isLoading && chat.content === '' && i === chatList.length - 1" class="typing-indicator">
                                                         <span></span>
@@ -208,7 +207,8 @@
                                             <div v-else class="ask">
                                                 <div class="date"
                                                     style="color: #A6AFD4; font-size: 16px; line-height: 28px;">
-                                                    {{ chat.date }}</div>
+                                                    <div v-html="buildMarkdownCode(chat.content)"></div>
+                                                </div>
 
 
                                                 <div v-if="chat.file.type == 'image/png'" class="text"
@@ -227,7 +227,7 @@
                                                 </div>
 
                                                 <div v-else class="text" style="color: #FFF; font-size: 14px;">
-                                                    {{ chat.content }}
+                                                    <div v-html="buildMarkdownCode(chat.content)"></div>
                                                 </div>
                                             </div>
                                         </div>
@@ -347,7 +347,9 @@
 
 <script setup lang="ts">
 import ai001 from '@/assets/images/ai/ai001.png'
-	import { ElMessage } from 'element-plus'
+//引入markdown样式
+import 'highlight.js/styles/atom-one-dark.css'
+import { ElMessage } from 'element-plus'
 // @ts-ignore
 import { chatStream, multimodalChatStream, queryUserChatSessions, queryUserChatMessageList } from '@/api/llm.js'
 import { uploadImage } from '@/api/user.js'
@@ -359,11 +361,23 @@ import { computed, ref, watch, onMounted, nextTick } from 'vue'
 import HistoryChatModal from '@/components/modal/history-chat-modal.vue'
 import { Top, ArrowRightBold } from '@element-plus/icons-vue'
 
+import {Marked} from 'marked';
+import { markedHighlight } from "marked-highlight"
+import hljs from 'highlight.js'
+
 const {t} = useI18n()
 const route = useRoute()
 // 会话ID管理 - 直接使用store中的状态
 const userStore = useUserStore()
-
+const marked=new Marked(
+    markedHighlight({
+        langPrefix: 'hljs language-',
+        highlight(code, lang) {
+            const language = hljs.getLanguage(lang) ? lang : 'shell'
+            return hljs.highlight(code, { language }).value
+        }
+    })
+)
 const isMobile = computed(() => {
     const storeage = localStorage.getItem('isMobile') as string
     return JSON.parse(storeage)?.value
@@ -671,10 +685,10 @@ const toDashboard = ()=> {
     })
 }
 
-
-
-
-
+const buildMarkdownCode = (code: string) => {
+    console.log('markdown code:', code)
+    return  marked.parse(code);
+}
 // 定义聊天消息的类型
 interface ChatMessage {
     date: string;
@@ -793,12 +807,14 @@ const onSend = async (keywords?: string) => {
         await chatFunction(
             request,
             (data: any) => {
+                console.log('接收到流式数据:', data)
                 // 处理流式消息 - 后端直接发送文本内容
                 if (typeof data === 'string') {
                     // 去掉data:前缀
                     let content = data;
-                    if (data.startsWith('data:')) {
-                        content = data.substring(5);
+                    if (data.startsWith('{')) {
+                        let msgBody = JSON.parse(data);
+                        content = msgBody.msg;
                     }
                     // 实时更新AI回复内容
                     chatList.value[aiMessageIndex].content += content;
