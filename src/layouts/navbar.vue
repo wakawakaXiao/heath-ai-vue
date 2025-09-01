@@ -142,21 +142,21 @@
 							<div @click.stop="handleClickPath(nav)">{{t(nav.title)}}</div>
 
 							<!-- 存钱罐弹窗 -->
-							<div v-if="nav.title == '存钱罐' && piggy" class="tips"
+							<div v-if="nav.title == t('存钱罐') && piggy" class="tips"
 								style="position: absolute; left: -135px; top: 45px;">
 								<img src="@/assets/images/nav001.png" height="80%" alt="">
 
 								<div style="flex: 1; line-height: 24px; padding-top: 10px; ">
-									<div style="">点击上方 <span style="color: #50A6FF;">「存钱罐」</span></div>
-									<div style="">领取豪华礼包，快来试试吧</div>
+									<div style="">{{t('点击上方')}} <span style="color: #50A6FF;">「{{t('存钱罐')}}」</span></div>
+									<div style="">{{t('领取豪华礼包，快来试试吧')}}</div>
 
 									<div style="display: flex; margin-top: 10px;">
 										<button
 											style="margin-right: 15px; height: 32px; line-height: 20px; background-color: #394D6D; color: #FFF; border-radius: 6px;"
-											@click="onPiggy('cancel')">我知道了</button>
+											@click="onPiggy('cancel')">{{t('我知道了')}}</button>
 										<button
 											style="flex: 1; background-color: #0064FF; color: #FFF; line-height: 20px; border-radius: 6px;"
-											@click="onPiggy('navigator')">去领取</button>
+											@click="onPiggy('navigator')">{{t('去领取')}}</button>
 									</div>
 								</div>
 							</div>

@@ -15,7 +15,9 @@ import { useUserStore } from '@/store/user.js'
 const userStore = useUserStore()
 import { onMounted } from "vue";
 import router from "./router";
+import {useI18n} from "vue-i18n";
 
+const { t } = useI18n()
 
 try {
     createAppKit({
@@ -183,7 +185,7 @@ const handleScroll=(e)=>{
                             >
                                 <ArrowLeftBold />
                             </el-icon>
-							<span>领取任务</span>
+							<span>{{t('领取任务')}}</span>
                         </div>
 
                         <div class="shortcuts-extend-content">
@@ -192,7 +194,7 @@ const handleScroll=(e)=>{
                                     <div class="shortcuts-extend-dot">
                                         {{ i }}
                                     </div>
-                                    <div>关注X</div>
+                                    <div>{{t('关注X')}}</div>
                                 </div>
 
                                 <div>
@@ -206,7 +208,7 @@ const handleScroll=(e)=>{
                                             border: none;
                                             color: #FFF;
                                         "
-                                        >去关注</el-button
+                                        >{{t('去关注')}}</el-button
                                     >
                                 </div>
                             </div>

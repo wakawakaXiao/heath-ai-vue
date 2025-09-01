@@ -384,8 +384,8 @@ const onInviteModal = ()=> {
     <div v-if="isMobile" class="flex flex-direction justify-between text-white"
         style="height: 100%; padding: 60px 0; box-sizing: border-box;">
 
-        <div class="flex flex-direction align-center" style="font-size: 30px; font-weight: bold;">
-            <div class="flex">
+        <div class="flex flex-direction align-center mx-20" style="font-size: 30px; font-weight: bold;">
+            <div class="flex text-center">
                 <div>{{ t('哪里不舒服？点击身体部位，常见问题解答！') }}</div>
             </div>
 
@@ -468,7 +468,7 @@ const onInviteModal = ()=> {
                 <div>{{ t('哪里不舒服？点击身体部位，常见问题解答！') }}</div>
             </div>
 
-            <div style="color: rgba(152, 154, 169, 1); font-weight: normal; line-height: 32px; margin-top: 20px;">
+            <div style="color: rgba(152, 154, 169, 1); font-weight: normal; line-height: 20px; margin-top: 20px;">
                 <div class="btn-wrapper">
                     <div :class="['btn-item', genderIndex == 1 ? 'btn-active' : '']" @click="onSwitchGender(1, '男生')">
                         <img src="@/assets/images/body15.png" :height="15" alt="" srcset="" style="margin-right: 4px;">
@@ -611,6 +611,8 @@ const onInviteModal = ()=> {
     display: flex;
     align-items: center;
     justify-content: center;
+	height: 40px;
+	line-height: 20px;
 }
 
 .btn-item:hover {
