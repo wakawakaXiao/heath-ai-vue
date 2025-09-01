@@ -623,7 +623,7 @@
 			from:userStore.address,//当前钱包
 		}
 		
-		const res = await sendTransaction(wallet);
+		const res = await sendSOLTransaction(wallet);
 		nextTick(() => {
 			loadingInstance.close()
 		})
