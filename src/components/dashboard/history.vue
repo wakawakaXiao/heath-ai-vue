@@ -75,7 +75,7 @@
                     <el-table-column :label="t('心理健康')" prop="mentalHealth" />
                     <el-table-column :label="t('呼吸情况')" prop="respirationStatus" />
                     <el-table-column :label="t('性生活情况')" prop="sexActivityDesc" width="180px" /> -->
-					<el-table-column :label="t('操作1')" width="70px">
+					<el-table-column :label="t('操作')" width="70px">
 						<template #default="scope">
 							<span style="margin-right: 8px; cursor: pointer;" @click="handleEdit(scope.row)">
 								<el-icon>
