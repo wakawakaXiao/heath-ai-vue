@@ -113,3 +113,7 @@ export function getAllStrategys(userId){
 export function getUserReward(userId){
     return get(`${ACTIVITY_BASE_URL}/pending-reward/${userId}`);
 }
+
+export function nftRegistration(data){
+    return post(`${ACTIVITY_BASE_URL}/nft/registration`, data);
+}
