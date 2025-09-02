@@ -94,10 +94,16 @@ export const sendSOLTransaction = async (wallet, transaction) => {
 		const res = await connection.confirmTransaction(signature);
 		console.log(res, 5);
 		console.log('Transaction confirmed:', signature);
-		return signature;
+		return {
+			sig: signature,
+			success: true
+		};
 	} catch (error) {
 		console.error('Error sending transaction:', error);
-		return null;
+		return {
+			error,
+			success: false
+		};
 	}
 };
 // 发送交易

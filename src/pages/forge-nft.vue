@@ -250,7 +250,7 @@
 								<span style="font-size: 14px;">scl</span>
 							</div>
 
-							<el-button @click="handleWalletPay"
+							<el-button  @click="handleWalletPay"
 								style="width: 168px; height: 40px; background-color: #5D95FF; color: #FFF; font-size: 18px; border: none;">
 								{{t('减免gas费用')}}
 							</el-button>
@@ -598,7 +598,6 @@
 		handleConfirm()
 	}
 	const handleWalletPay = async () => {
-		
 		// if (!nftImageUrl.value || nftImageUrl.value === '') {
 		// 	ElMessage.error(t('请上传NFT图片'))
 		// 	return
@@ -611,7 +610,6 @@
 		// 	ElMessage.error(t('请填写NFT描述'))
 		// 	return
 		// }
-		console.log(Number(payInfo.value.amount));
 		if(Number(payInfo.value.amount)<=0) return ElMessage.success(t('支付金额错误'))
 		const loadingInstance = ElLoading.service({
 			lock: true,
@@ -648,9 +646,8 @@
 		loadNft()
 		loadStrategy()
 		// 获取支付钱包信息
-		getSystemConfigs(['ai.blockchain.usdt.mint', 'ai.blockchain.operation.public.key']).then(res => {
+		getSystemConfigs([ 'ai.blockchain.operation.public.key']).then(res => {
 			if (res) {
-				// payInfo.value.mint = res['ai.blockchain.usdt.mint']
 				payInfo.value.to = res['ai.blockchain.operation.public.key']
 			}
 		})
@@ -666,10 +663,9 @@
 		// 获取策略列表
 		getAllStrategys(userStore.userId as any).then(res => {
 			if (res && res.length > 0) {
-				res.forEach((item : { strategyCode : string; rewardContent : string; rewardConditions : string; }) => {
-					if (item.strategyCode == '001NFT') {
-						console.log(item.strategyCode);
-						payInfo.value.amount = JSON.parse(item.rewardContent).amount
+				res.forEach((item: { strategyCode: string; feeAmount: string; rewardConditions: string; } ) => {
+					if (item.strategyCode == 'CREATE_NFT') {
+						payInfo.value.amount = item.feeAmount
 					}
 					if (item.strategyCode == 'INVITE_MEMBER_001') {
 						if (item.rewardConditions) {
