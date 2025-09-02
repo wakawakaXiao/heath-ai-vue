@@ -279,7 +279,6 @@ onMounted(()=>{
                             style="width: 300px; height: 100%; position: relative; overflow: hidden; border-radius: 25px;">
                             <img :src="card.imageUrl || say01" alt="" style="width: 100%; height: 100%;">
                             <video v-if="card.content && card.content!=''"  ref="videoRefs"
-                                   autoplay
                                    style="width: 300px; height: 100%;position: absolute;top:0;left: 0;">
                                 <source :src="card.content" type="video/mp4"></source>
                             </video>
