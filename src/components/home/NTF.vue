@@ -5,21 +5,12 @@
 	import { useI18n } from 'vue-i18n'
 	const { t } = useI18n()
 
-
 	const isMobile = computed(() => {
 		const storeage = localStorage.getItem('isMobile') as string
 		return JSON.parse(storeage)?.value
 	})
 	// 是否显示
 	const show = ref(true)
-	// 轮播
-	// setInterval(() => {
-	//     show.value = false
-	//     nextTick(() => {
-	//         show.value = true
-	//     })
-	// }, 10000)
-
 
 	const NftModalRef = ref()
 	const TokenModalRef = ref()
