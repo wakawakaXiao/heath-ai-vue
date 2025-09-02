@@ -364,10 +364,10 @@
 	const uploadImageClick = () => {
 		inputFileRef.value?.click()
 	}
-	const nftName = ref<any>('test测试')
-	const nftImageUrl = ref<any>('https://pro.healthn.ai/ruoyi/2025/08/25/044cd1e7393a463f9ccf816f08b93ac2.png')
+	const nftName = ref<any>('')
+	const nftImageUrl = ref<any>('')
 	// const nftName = ref('')
-	const nftDescription = ref<any>('红红火火恍恍惚惚')
+	const nftDescription = ref<any>('')
 
 	const handleImageChange = (e : any) => {
 		let img = e.target.files[0]
