@@ -92,6 +92,15 @@
 					</el-table-column>
 				</el-table>
 			</div>
+			<div class="flex-row align-center justify-center" style="padding: 20px 10px;" v-if="pageData.total">
+				<!-- hide-on-single-page -->
+				<!-- <div class="text-white" style="font-size: 14px; margin-right: 30px;">{{ t('共') }}
+					{{ pageData.total }} {{ t('条数据') }} </div> -->
+				<el-pagination hide-on-single-page background layout=" prev, pager, next,sizes," :total="pageData.total"
+					:current-page="pageData.pageNum" :page-size="pageData.pageSize" :page-sizes="[10, 20, 50]"
+					@current-change="handlePageChange" @size-change="handleSizeChange"
+					:disabled="pageData.loading" />
+			</div>
 		</div>
 
 
@@ -187,7 +196,7 @@
 								</el-icon>
 							</span>
 
-							<span style="cursor: pointer;" @click="handleDelete(scope.row)">>
+							<span style="cursor: pointer;" @click="handleDelete(scope.row)">
 								<el-icon>
 									<Delete />
 								</el-icon>
@@ -204,19 +213,47 @@
 
 					</el-table-column>
 				</el-table>
+				
+			</div>
+			<div class="flex-row align-center justify-center" style="padding: 20px 10px;" v-if="pageData.total">
+				<!-- hide-on-single-page -->
+				<!-- <div class="text-white" style="font-size: 14px; margin-right: 30px;">{{ t('共') }}
+					{{ pageData.total }} {{ t('条数据') }} </div> -->
+				<el-pagination hide-on-single-page background layout=" prev, pager, next,sizes," :total="pageData.total"
+					:current-page="pageData.pageNum" :page-size="pageData.pageSize" :page-sizes="[10, 20, 50]"
+					@current-change="handlePageChange" @size-change="handleSizeChange"
+					:disabled="pageData.loading" />
 			</div>
 		</div>
-
+		<el-dialog v-model="delVisible" :width="400" :show-close="false">
+			<div class=""
+				style="border-radius: 15px; padding: 20px; border: 1px solid #2D6C9D;background-color: rgba(7, 13, 50, 0.33);backdrop-filter:  blur(5px);">
+				<div class="text-center" style="padding: 20px;font-size: 20px">
+					{{t('您确定要删除这条记录？')}}
+				</div>
+				<div class="flex justify-center align-center " style="margin-top: 20px;">
+					<el-button round type="" style="padding: 0 30px;background: #c5c5c5;color: #111120;"
+						@click="delVisible=false">
+						{{t('取消')}}
+					</el-button>
+					<el-button round type="primary" class="ex-button" style="padding: 0 30px;margin-left: 30px;"
+						@click="handleConfirmDel">
+						{{t('确定')}}
+					</el-button>
+				</div>
+			</div>
+		</el-dialog>
 		<!-- 新增 -->
-		<HistoryModal ref="HistoryModalRef" @success="fetchHealthRecords" />
+		<HistoryModal ref="HistoryModalRef" @success="searchHealthRecords" />
 	</div>
 </template>
 
 <script setup lang="ts">
 	import { ref, onMounted, watch } from 'vue'
-	import { getHealthRecords } from '../../api/medical.js'
+	import { getHealthRecords, delHealthRecords } from '../../api/medical.js'
 	import { useUserStore } from '../../store/user.js'
 	import { useI18n } from 'vue-i18n'
+	import { ElMessage, ElMessageBox } from 'element-plus'
 
 	const { t } = useI18n()
 
@@ -224,6 +261,7 @@
 	localStorage.setItem('isMobile', JSON.stringify({
 		value: isMobile
 	}))
+	const delVisible = ref(false)
 
 	// 获取用户状态
 	const userStore = useUserStore()
@@ -294,14 +332,53 @@
 		const minutes = String(date.getMinutes()).padStart(2, '0')
 		return `${year}-${month}-${day} ${hours}:${minutes}`
 	}
+	const delInfo = ref({
+		id: ""
+	})
+	const pageData = reactive({
+		pageNum: 1,
+		pageSize: 10,
+		total: 0,
+		loading: false,
+		orderByColumn: 'createTime',
+		isAsc: 'desc'
+	})
 	const handleDelete = (e) => {
-
+		delInfo.value = e;
+		delVisible.value = true;
+	}
+	const handleConfirmDel = async () => {
+		const res = await delHealthRecords(delInfo.value.id)
+		console.log(res);
+		if (res) {
+			pageData.pageNum = 1;
+			fetchHealthRecords()
+			ElMessage.error(t('删除成功'))
+		} else {
+			ElMessage.error(t('删除失败'))
+		}
 	}
 	const handleEdit = (e) => {
+		HistoryModalRef.value.show(e)
+	}
+	// 处理分页变化
+	const handlePageChange = (page : number) : void => {
+		pageData.pageNum = page
+		fetchHealthRecords()
+	}
 
+	// 处理每页大小变化
+	const handleSizeChange = (size : number) : void => {
+		pageData.pageSize = size
+		pageData.pageNum = 1 // 重置到第一页
+		fetchHealthRecords()
+	}
+	const searchHealthRecords=()=>{
+		pageData.pageNum = 1 // 重置到第一页
+		fetchHealthRecords()
 	}
 	// 性生活情况选项
-	const returnSexValue = (number: number) => {
+	const returnSexValue = (number : number) => {
 		const obj = [
 			{ label: t('正常'), value: 1 },
 			{ label: t('一般'), value: 2 },
@@ -313,10 +390,10 @@
 		].find(item => {
 			return item.value == number
 		})
-		if (obj?.label) return  obj?.label
+		if (obj?.label) return obj?.label
 		return ''
 	}
-	const returnValue = (number: number) => {
+	const returnValue = (number : number) => {
 		const obj = [{ label: t('正常'), value: 1 },
 		{ label: t('一般'), value: 2, },
 		{ label: t('较差'), value: 3, }].find(item => {
@@ -340,7 +417,8 @@
 			const result = await getHealthRecords({
 				patientId: String(userStore.userId),
 				userId: String(userStore.userId)
-			}, { pageNum: 1, pageSize: 10, orderByColumn: 'createTime', isAsc: "desc" })
+			}, pageData)
+			 pageData.total = result.total || 0
 			if (result && result.rows) {
 				healthRecords.value = result.rows
 			} else {
@@ -420,5 +498,9 @@
 		background: rgba(40, 86, 250, 1);
 		border: none;
 		color: #FFF;
+	}
+
+	::v-deep(.el-message-box) {
+		border: 1px solid red !important;
 	}
 </style>
