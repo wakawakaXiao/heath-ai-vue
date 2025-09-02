@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-27 08:54:30
- * @LastEditTime: 2025-08-28 00:27:22
+ * @LastEditTime: 2025-09-02 00:01:14
  * @LastEditors: JiangYK
  * @Description:
  * @FilePath: \ai-healthn-vue\src\components\home\Body.vue
@@ -508,7 +508,10 @@ const onInviteModal = ()=> {
             <div v-else="genderIndex == 2" :class="['body2', genderText == '男生' ? 'body-a1' : 'body-a0']">
 
                 <div v-for="i in acupoint.length" :key="i"
-                    :class="[`point${i}`]" style="position: absolute;"  @mouseenter="onCase($event, i)"></div>
+                    :class="[`point${i}`, 'party3', 'animation']" style="position: absolute;"  @mouseenter="onCase($event, i)">
+                
+                    <img :src="body02" :width="32" alt="" />
+                </div>
 
                 <!-- <video src="@/assets/v001.mp4" autoplay loop style="width: 100%; height: 100%;"></video> -->
             </div>
@@ -870,6 +873,12 @@ const onInviteModal = ()=> {
     animation: scale infinite 2s;
 }
 
+.party3 {
+    color: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
 
 @keyframes scale {
     0% {

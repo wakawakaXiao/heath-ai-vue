@@ -310,11 +310,11 @@ onMounted(()=>{
                         <div class="bar-content">
                             <div>
                                 <div style="font-size: 24px; margin-bottom: 15px;">{{ t('累积注册量') }}</div>
-                                <div style="font-size: 68px;">{{ acc }}</div>
+                                <div class="font-headlineA" style="font-size: 68px;">{{ acc }}</div>
                             </div>
                             <div>
                                 <div style="font-size: 24px; margin-bottom: 15px;">{{ t('当月注册量') }}</div>
-                                <div style="font-size: 68px;">{{ cur }}</div>
+                                <div class="font-headlineA" style="font-size: 68px;">{{ cur }}</div>
                             </div>
                         </div>
                     </div>

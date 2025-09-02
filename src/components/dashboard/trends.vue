@@ -695,7 +695,6 @@
 			return 50
 		})
 		// ===============
-		console.log("recentRecords: " + JSON.stringify(recentRecords));
 		const physicalData = recentRecords.map(record => {
 			let score = 0
 			let count = 0

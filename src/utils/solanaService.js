@@ -63,6 +63,43 @@ export const connectWallet = async () => {
 		signTransaction: provider.signTransaction.bind(provider),
 	};
 }
+
+
+// 发送SOL交易
+export const sendSOLTransaction = async (wallet, transaction) => {
+	try {
+		// 转账数量（单位 	转账数量（单位是 lamports，1 SOL = 10^9 lamports）
+		const amount = Number(wallet.amount) * 1000000000; // 例如，1 SOL
+		const fromPublicKey = new PublicKey(wallet.from)
+		const toPublicKey = new PublicKey(wallet.to)
+		// 获取最近的区块哈希
+		const {
+			blockhash
+		} = await connection.getLatestBlockhash();
+		// 创建交易
+		const transaction = new Transaction({
+			'recentBlockhash': blockhash,
+			feePayer: fromPublicKey,
+		}).add(
+			SystemProgram.transfer({
+				fromPubkey: fromPublicKey, // 发送者的公钥
+				toPubkey: toPublicKey, // 接收者的公钥
+				lamports: amount, // 转账数量
+			})
+		);
+		console.log(transaction);
+		// 签名交易
+		const signature = await window.solana.signAndSendTransaction(transaction);
+		console.log(signature);
+		const res = await connection.confirmTransaction(signature);
+		console.log(res, 5);
+		console.log('Transaction confirmed:', signature);
+		return signature;
+	} catch (error) {
+		console.error('Error sending transaction:', error);
+		return null;
+	}
+};
 // 发送交易
 export const sendTransaction = async (wallet) => {
 	try {

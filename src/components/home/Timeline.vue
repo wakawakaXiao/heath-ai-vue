@@ -37,7 +37,6 @@
 
 	const onSelected = (year : number, q : number) => {
 		const s = year + "-" + q
-		console.log(s)
 		active.value = s;
 	}
 
@@ -91,7 +90,6 @@
 				if (isMobile.value) {
 					cards.value = years;
 				} else {
-					console.log(55);
 					years.forEach(item => {
 						item.children.forEach(child => {
 							cards.value.push({
@@ -100,7 +98,6 @@
 							})
 						})
 					});
-					console.log("cards.value: " + JSON.stringify(cards.value));
 				}
 			}
 		})
@@ -291,14 +288,14 @@
 									<div :class="['card']">
 										<div class="inner-card"
 											style="display: flex; flex-direction: column; width: 100%; height: 100%;">
-											<div
+											<div class="font-headlineA"
 												style="font-size: 32px; text-indent: 1em; color: rgba(40, 86, 250, 1); font-weight: bold;">
 												{{ item.year }}
 											</div>
 											<div class="flex flex-direction box-border" style="padding: 20px;">
 												<div
 													style="font-size: 24px; border-bottom: 1px solid #FFf; height: 60px; line-height: 60px;">
-													{{ item.quarter }} {{ t('季度') }}
+													<span >{{ item.quarter }} </span>{{ t('季度') }}
 												</div>
 												<div class="overflow-auto"
 													style="flex: 1; display: flex; flex-direction: column; margin-top: 10px;max-height: 250px;">
