@@ -250,7 +250,7 @@
 								<span style="font-size: 14px;">scl</span>
 							</div>
 
-							<el-button  
+							<el-button
 								style="width: 168px; height: 40px; background-color: #5D95FF; color: #FFF; font-size: 18px; border: none;">
 								{{t('减免gas费用')}}
 							</el-button>
@@ -312,7 +312,7 @@
 	import { getInvitedUsers, getSystemConfigs, uploadImage } from "@/api/user";
 	import { Close, Picture, PictureFilled } from "@element-plus/icons-vue";
 	import { useUserStore } from "@/store/user";
-	import { getAllStrategys } from "@/api/activity";
+    import {getAllStrategys, nftRegistration, registerActivity} from "@/api/activity";
 	import { ref } from "vue";
 	import { getUserNftNints, saveNftMint } from "@/api/solana";
 	import defImage from '@/assets/images/forge002.png'
@@ -364,10 +364,10 @@
 	const uploadImageClick = () => {
 		inputFileRef.value?.click()
 	}
-	const nftImageUrl = ref('')
-	// const nftImageUrl = ref('https://pro.healthn.ai/ruoyi/2025/08/25/044cd1e7393a463f9ccf816f08b93ac2.png')
-	const nftName = ref('')
-	const nftDescription = ref('')
+	const nftName = ref<any>('test测试')
+	const nftImageUrl = ref<any>('https://pro.healthn.ai/ruoyi/2025/08/25/044cd1e7393a463f9ccf816f08b93ac2.png')
+	// const nftName = ref('')
+	const nftDescription = ref<any>('红红火火恍恍惚惚')
 
 	const handleImageChange = (e : any) => {
 		let img = e.target.files[0]
@@ -383,40 +383,58 @@
 			ElMessage.error(err.message)
 		})
 	}
+    const checkCreateNFT = () => {
+        if (!nftImageUrl.value || nftImageUrl.value === '') {
+            ElMessage.error(t('请上传NFT图片'))
+            return false
+        }
+        if (!nftName.value || nftName.value === '') {
+            ElMessage.error(t('请填写NFT名称'))
+            return false
+        }
+        if (!nftDescription.value || nftDescription.value === '') {
+            ElMessage.error(t('请填写NFT描述'))
+            return false
+        }
+        return  true
+	}
+    const checkCreateNFTInvite =  async () => {
+        let limit = 3;
+        if (rewardConditions.value != null) {
+            limit = rewardConditions.value.invite_count
+        }
+        // 查询邀请人
+        let inviteUsers = await getInvitedUsers(userStore.userId as any)
+        if (inviteUsers == null) {
+            inviteUsers = []
+        }
+        if (inviteUsers.length < limit) {
+            let msg = t(`请邀请至少X位好友`)
+            msg = msg.replace('X', limit.toString())
+            ElMessage.error(msg)
+            return false
+        }
+        return  true
+    }
 
 	// 处理确认按钮点击
 	const handleConfirm = async (_type='') => {
-
-		if (!nftImageUrl.value || nftImageUrl.value === '') {
-			ElMessage.error(t('请上传NFT图片'))
+        if (!checkCreateNFT()) {
 			return
 		}
-		if (!nftName.value || nftName.value === '') {
-			ElMessage.error(t('请填写NFT名称'))
+        let nftReg = await nftRegistration({userId:userStore.userId})
+        if (nftReg == null) {
+			ElMessage.error(t('失败'))
 			return
 		}
-		if (!nftDescription.value || nftDescription.value === '') {
-			ElMessage.error(t('请填写NFT描述'))
-			return
-		}
-		if(_type!='pay'){
-			let limit = 3;
-			if (rewardConditions.value != null) {
-				limit = rewardConditions.value.invite_count
-			}
-			// 查询邀请人
-			let inviteUsers = await getInvitedUsers(userStore.userId as any)
-			if (inviteUsers == null) {
-				inviteUsers = []
-			}
-			if (inviteUsers.length < limit) {
-				let msg = t(`请邀请至少X位好友`)
-				msg = msg.replace('X', limit.toString())
-				ElMessage.error(msg)
+        debugger
+		if(_type!='pay' && nftReg.type == 0){
+			let inviteResult = await checkCreateNFTInvite()
+            if (!inviteResult) {
 				return
 			}
 		}
-		
+        debugger
 		let loading = ElLoading.service({
 			background: 'rgba(0, 0, 0, 0.5)'
 		});
@@ -620,7 +638,7 @@
 			...payInfo.value,
 			from:userStore.address,//当前钱包
 		}
-		
+
 		const res = await sendSOLTransaction(wallet);
 		nextTick(() => {
 			loadingInstance.close()
