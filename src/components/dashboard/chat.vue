@@ -24,7 +24,7 @@
                 <el-table :data="tableData" :border="false" :height="300" style="width: 100%">
                     <el-table-column :label="t('记录时间')" prop="date" width="140px" />
                     <el-table-column :label="t('身体描述')" prop="content" />
-                    <el-table-column label="操作" width="120px">
+                    <el-table-column :label="t('操作')" width="120px">
                         <template #default="scope">
                             <el-button link @click="handleContinueChat(scope.row)">
                                 {{ t('继续提问') }}
@@ -51,7 +51,7 @@
                     <el-table-column :label="t('记录时间')" align="center" prop="date" width="240px" />
                     <el-table-column  align="center" width="240px" />
                     <el-table-column :label="t('身体描述')" prop="content" />
-                    <el-table-column label="操作"  align="center" width="120px">
+                    <el-table-column :label="t('操作')"  align="center" width="120px">
                         <template #default="scope">
                             <el-button link @click="handleContinueChat(scope.row)">
                                 {{ t('继续提问') }}

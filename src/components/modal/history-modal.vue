@@ -34,8 +34,9 @@
 							<el-form-item :label="t('肠胃情况')" required prop="giStatus">
 								<div class="flex">
 									<div class="bg-item flex align-center justify-center"
-										:class="{active:item.value==Number(formData.giStatus)}" v-for="(item,index) in bqList"
-										:key="index" @click="formData.giStatus=String(item.value)">
+										:class="{active:item.value==Number(formData.giStatus)}"
+										v-for="(item,index) in bqList" :key="index"
+										@click="formData.giStatus=String(item.value)">
 										<img :src="item.icon" alt="" :height="24">
 										<span>{{t(item.label)}}</span>
 									</div>
@@ -51,8 +52,9 @@
 							<el-form-item :label="t('皮肤情况')" required prop="skinStatus">
 								<div class="flex">
 									<div class="bg-item flex align-center justify-center"
-										:class="{active:item.value==Number(formData.skinStatus)}" v-for="(item,index) in bqList"
-										:key="index" @click="formData.skinStatus=String(item.value)">
+										:class="{active:item.value==Number(formData.skinStatus)}"
+										v-for="(item,index) in bqList" :key="index"
+										@click="formData.skinStatus=String(item.value)">
 										<img :src="item.icon" alt="" :height="24">
 										<span>{{t(item.label)}}</span>
 									</div>
@@ -148,7 +150,8 @@
 			</div>
 		</el-dialog>
 
-		<el-dialog v-model="successVisible" :width="300" top="35vh" body-class="bodyCls" :before-close="successVisible=false">
+		<el-dialog v-model="successVisible" :width="300" top="35vh" body-class="bodyCls"
+			:before-close="successVisible=false">
 			<div class="flex-direction align-center">
 				<img :height="50" :src="praise" />
 				<div style="margin: 10px;">{{t('你已成功提交档案')}}</div>
@@ -177,7 +180,9 @@
 	import icon1 from '@/assets/images/dashboard/bq_1.png'
 	import icon2 from '@/assets/images/dashboard/bq_1.png'
 	import icon3 from '@/assets/images/dashboard/bq_1.png'
+	import { useI18nStore } from "@/store/i18n";
 	import { useI18n } from "vue-i18n";
+	const i18nStore = useI18nStore()
 	const { t } = useI18n()
 	const props = defineProps({
 		isReplace: {
@@ -193,7 +198,7 @@
 	const successVisible = ref()
 
 	const formEl = ref()
-	
+
 	// 获取用户状态
 	const userStore = useUserStore()
 
@@ -379,19 +384,37 @@
 		{ label: '咳嗽', value: '咳嗽' },
 		{ label: '喘鸣', value: '喘鸣' }
 	]
-	const bqList = ref([{ label: t('正常'),value:1, icon: icon1 },
-	{ label: t('一般'),value:2, icon: icon2 },
-	{ label: t('较差'),value:3, icon: icon3 }])
+	const bqList = ref([{ label: t('正常'), value: 1, icon: icon1 },
+	{ label: t('一般'), value: 2, icon: icon2 },
+	{ label: t('较差'), value: 3, icon: icon3 }])
 	// 性生活情况选项
-	const sexOptions = [
+	const sexOptions = ref([
 		{ label: t('正常'), value: 1 },
 		{ label: t('一般'), value: 2 },
-		{ label: t('需要改善'), value: 3},
+		{ label: t('需要改善'), value: 3 },
 		{ label: t('勃起正常'), value: 4 },
 		{ label: t('勃起不正常'), value: 5 },
 		{ label: t('硬度正常'), value: 6 },
 		{ label: t('硬度不正常'), value: 7 }
-	]
+	])
+	// 监听语言切换
+	watch(() => i18nStore.locale, (newValue) => {
+		//刷新组件
+		nextTick(() => {
+			bqList.value = [{ label: t('正常'), value: 1, icon: icon1 },
+			{ label: t('一般'), value: 2, icon: icon2 },
+			{ label: t('较差'), value: 3, icon: icon3 }]
+			sexOptions.value = [
+				{ label: t('正常'), value: 1 },
+				{ label: t('一般'), value: 2 },
+				{ label: t('需要改善'), value: 3 },
+				{ label: t('勃起正常'), value: 4 },
+				{ label: t('勃起不正常'), value: 5 },
+				{ label: t('硬度正常'), value: 6 },
+				{ label: t('硬度不正常'), value: 7 }
+			]
+		})
+	})
 
 	// 提交表单
 	const submitForm = async () => {
