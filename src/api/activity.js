@@ -113,3 +113,24 @@ export function getAllStrategys(userId){
 export function getUserReward(userId){
     return get(`${ACTIVITY_BASE_URL}/pending-reward/${userId}`);
 }
+
+/**
+ * 参加铸造NFT活动
+ * @param data
+ * @returns {Promise<object>} 报名响应结果
+ * {
+ *   freeCount: number,                    // 报名记录ID
+ *   freeStrategyId: number,            // 活动策略ID
+ *   amount: number,                // 用户ID
+ *   unit: string,        // 报名编号
+ *   strategyId: number,      // 报名时间
+ *   rewardId: number,    // 报名来源
+ * }
+ */
+export function nftRegistration(data){
+    return post(`${ACTIVITY_BASE_URL}/nft/registration`, data);
+}
+
+export function nftRegistrationFinish(data){
+    return post(`${ACTIVITY_BASE_URL}/nft/registration/finish`, data);
+}

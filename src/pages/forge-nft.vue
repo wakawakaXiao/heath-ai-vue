@@ -57,29 +57,27 @@
 					style="width: 100%; height: 100%; background-color: #05194b; display: flex; align-items: center; padding: 20px; box-sizing: border-box; margin-bottom: 30px;">
 					<div style="margin-right: 30px;">
 						<el-card class="upload-view" @click="uploadImageClick" v-loading="uploading"
-							style="background: #5D95FF;border-radius: 10px; margin-bottom: 30px; display: flex; flex-direction: column; align-items: center;overflow: clip;">
-                            <div style="width: 210px;height: 210px;">
-                                <input type="file" id="file" ref="inputFileRef" style="display: none;" accept="image/*"
-                                    @change="handleImageChange">
-                                <div v-if="nftImageUrl==null||nftImageUrl==''"
-                                    style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; flex-direction: column; box-sizing: border-box; padding: 20px; box-sizing: border-box;">
-                                    <div style="flex: 1.5; display: flex; align-items: center;">
-                                        <el-icon :size="68">
-                                            <Picture />
-                                        </el-icon>
-                                    </div>
-                                    <div style="flex: 1;">
-                                        <div style="font-size: 22px;">{{t('上传图片')}}</div>
-                                        <div style="font-size: 16px; color: #eee;">{{t('图片可被压缩')}}</div>
-                                    </div>
-                                </div>
-                                <div v-else style="width: 100%;height: 100%;position: relative;">
-                                    <img :src="nftImageUrl" width="100%" height="100%">
-                                    <el-button type="danger" :icon="Close" circle
-                                        style="position: absolute;top: 10px;right: 10px;"
-                                        @click.stop="removeImage"></el-button>
-                                </div>
-                            </div>
+							style="width: 200px;height: 200px;background: #5D95FF;border-radius: 10px; margin-bottom: 30px; display: flex; flex-direction: column; align-items: center;overflow: clip;">
+							<input type="file" id="file" ref="inputFileRef" style="display: none;" accept="image/*"
+								@change="handleImageChange">
+							<div v-if="nftImageUrl==null||nftImageUrl==''"
+								style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; flex-direction: column; box-sizing: border-box; padding: 20px; box-sizing: border-box;">
+								<div style="flex: 1.5; display: flex; align-items: center;">
+									<el-icon :size="68">
+										<Picture />
+									</el-icon>
+								</div>
+								<div style="flex: 1;">
+									<div style="font-size: 22px;">{{t('上传图片')}}</div>
+									<div style="font-size: 16px; color: #eee;">{{t('图片可被压缩')}}</div>
+								</div>
+							</div>
+							<div v-else style="width: 100%;height: 100%;position: relative;">
+								<img :src="nftImageUrl" width="100%" height="100%">
+								<el-button type="danger" :icon="Close" circle
+									style="position: absolute;top: 10px;right: 10px;"
+									@click.stop="removeImage"></el-button>
+							</div>
 						</el-card>
 					</div>
 
@@ -91,7 +89,7 @@
 						</div>
 						<div class="nft-input-left">
 							<span>{{t('NFT描述(30字以内):')}}</span>
-							<el-input class="input-view phone" type="textarea" v-model="nftDescription"
+							<el-input class="input-view" type="textarea" v-model="nftDescription"
 								:show-word-limit="true" maxlength="30" :placeholder="t('请填写NFT描述')"
 								:autosize="{ minRows: 2, maxRows: 4 }"></el-input>
 						</div>
@@ -217,30 +215,27 @@
 
 					<el-card class="upload-view" v-loading="uploading" @click="uploadImageClick"
 						body-class="upload-view-body"
-						style="background: #5D95FF; border-radius: 10px; display: flex; flex-direction: column; align-items: center; overflow: clip;">
-						<div style="width: 354px;height: 223px;">
-                            <input type="file" id="file" ref="inputFileRef" style="display: none;" accept="image/*"
-                                   @change="handleImageChange">
-                            <div v-if="!nftImageUrl || nftImageUrl==''"
-                                 style="width: 100%;height: 100%; display: flex; justify-content: center; align-items: center; flex-direction: row;">
-                                <div style="display: flex; align-items: center;margin-right: 20px;">
-                                    <el-icon :size="68">
-                                        <Picture />
-                                    </el-icon>
-                                </div>
-                                <div>
-                                    <div style="font-size: 22px;">{{t('上传图片')}}</div>
-                                    <div style="font-size: 16px; color: #eee;">{{t('图片可被压缩' +
-                                        '')}}</div>
-                                </div>
-                            </div>
-                            <div v-else style="width: 100%;height:100%;background-color: #0B3CFF;position: relative;overflow: clip;">
-                                <img :src="nftImageUrl" style="width: 100%;height: 100%;object-fit: cover;">
-                                <el-button type="danger" :icon="Close" circle
-                                           style="position: absolute;top: 10px;right: 10px;" @click.stop="removeImage">
-                                </el-button>
-                            </div>
-                        </div>
+						style="width: 354px;height: 243px;background: #5D95FF; border-radius: 10px; display: flex; flex-direction: column; align-items: center; overflow: clip;">
+						<input type="file" id="file" ref="inputFileRef" style="display: none;" accept="image/*"
+							@change="handleImageChange">
+						<div v-if="!nftImageUrl || nftImageUrl==''"
+							style="width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; flex-direction: row;">
+							<div style="display: flex; align-items: center;margin-right: 20px;">
+								<el-icon :size="68">
+									<Picture />
+								</el-icon>
+							</div>
+							<div>
+								<div style="font-size: 22px;">{{t('上传图片')}}</div>
+								<div style="font-size: 16px; color: #eee;">{{t('图片可被压缩' +
+                                    '')}}</div>
+							</div>
+						</div>
+						<div v-else style="width: 100%;height: 100%;position: relative;">
+							<img :src="nftImageUrl" width="100%" height="100%">
+							<el-button type="danger" :icon="Close" circle
+								style="position: absolute;top: 10px;right: 10px;" @click.stop="removeImage"></el-button>
+						</div>
 					</el-card>
 				</div>
 
@@ -255,7 +250,7 @@
 								<span style="font-size: 14px;">scl</span>
 							</div>
 
-							<el-button @click="handleWalletPay"
+							<el-button
 								style="width: 168px; height: 40px; background-color: #5D95FF; color: #FFF; font-size: 18px; border: none;">
 								{{t('减免gas费用')}}
 							</el-button>
@@ -317,7 +312,7 @@
 	import { getInvitedUsers, getSystemConfigs, uploadImage } from "@/api/user";
 	import { Close, Picture, PictureFilled } from "@element-plus/icons-vue";
 	import { useUserStore } from "@/store/user";
-	import { getAllStrategys } from "@/api/activity";
+    import {getAllStrategys, nftRegistration, nftRegistrationFinish, registerActivity} from "@/api/activity";
 	import { ref } from "vue";
 	import { getUserNftNints, saveNftMint } from "@/api/solana";
 	import defImage from '@/assets/images/forge002.png'
@@ -369,10 +364,10 @@
 	const uploadImageClick = () => {
 		inputFileRef.value?.click()
 	}
-    const nftName = ref('')
-	const nftImageUrl = ref('')
-	// const nftImageUrl = ref('https://pro.healthn.ai/ruoyi/2025/08/25/044cd1e7393a463f9ccf816f08b93ac2.png')
-	const nftDescription = ref('')
+	const nftName = ref<any>('')
+	const nftImageUrl = ref<any>('')
+	// const nftName = ref('')
+	const nftDescription = ref<any>('')
 
 	const handleImageChange = (e : any) => {
 		let img = e.target.files[0]
@@ -388,40 +383,75 @@
 			ElMessage.error(err.message)
 		})
 	}
+    const checkCreateNFT = () => {
+        if (!nftImageUrl.value || nftImageUrl.value === '') {
+            ElMessage.error(t('请上传NFT图片'))
+            return false
+        }
+        if (!nftName.value || nftName.value === '') {
+            ElMessage.error(t('请填写NFT名称'))
+            return false
+        }
+        if (!nftDescription.value || nftDescription.value === '') {
+            ElMessage.error(t('请填写NFT描述'))
+            return false
+        }
+        return  true
+	}
+    const checkCreateNFTInvite =  async () => {
+        let limit = 3;
+        if (rewardConditions.value != null) {
+            limit = rewardConditions.value.invite_count
+        }
+        // 查询邀请人
+        let inviteUsers = await getInvitedUsers(userStore.userId as any)
+        if (inviteUsers == null) {
+            inviteUsers = []
+        }
+        if (inviteUsers.length < limit) {
+            // let msg = t(`请邀请至少X位好友`)
+            // msg = msg.replace('X', limit.toString())
+            // ElMessage.error(msg)
+            return false
+        }
+        return  true
+    }
 
 	// 处理确认按钮点击
 	const handleConfirm = async (_type='') => {
-
-		if (!nftImageUrl.value || nftImageUrl.value === '') {
-			ElMessage.error(t('请上传NFT图片'))
-			return
-		}
-		if (!nftName.value || nftName.value === '') {
-			ElMessage.error(t('请填写NFT名称'))
-			return
-		}
-		if (!nftDescription.value || nftDescription.value === '') {
-			ElMessage.error(t('请填写NFT描述'))
-			return
-		}
-		if(_type!='pay'){
-			let limit = 3;
-			if (rewardConditions.value != null) {
-				limit = rewardConditions.value.invite_count
-			}
-			// 查询邀请人
-			let inviteUsers = await getInvitedUsers(userStore.userId as any)
-			if (inviteUsers == null) {
-				inviteUsers = []
-			}
-			if (inviteUsers.length < limit) {
-				let msg = t(`请邀请至少X位好友`)
-				msg = msg.replace('X', limit.toString())
-				ElMessage.error(msg)
-				return
-			}
-		}
-
+        let useFree = false
+        if (!checkCreateNFT()) {
+            return
+        }
+        let nftReg = await nftRegistration({userId:userStore.userId})
+        if (nftReg == null) {
+            ElMessage.error(t('参加活动失败'))
+            return
+        }
+        let rewardId = nftReg.rewardId
+        if (_type==null || _type === ''){
+            if(nftReg.freeCount == 0){
+                let inviteResult = await checkCreateNFTInvite()
+                if (inviteResult) {
+                    useFree = true
+                }
+            }
+            if (useFree === false) {
+                if (rewardId == null || rewardId == 0){
+                    payInfo.value.amount = nftReg.amount
+                    handleWalletPay()
+                    return
+                }
+            }
+        }
+        if (_type!=null && _type === 'pay'){
+            let res = await nftRegistrationFinish({
+                userId:userStore.userId,
+                strategyId:nftReg.strategyId
+            })
+            debugger
+            rewardId = res;
+        }
 		let loading = ElLoading.service({
 			background: 'rgba(0, 0, 0, 0.5)'
 		});
@@ -566,6 +596,12 @@
 				recipientAddress: userStore.address,
 				mintAddress: nft_address,
 			})
+            //
+            await nftRegistrationFinish({
+                userId: userStore.userId,
+                strategyId:useFree?nftReg.freeStrategyId : nftReg.strategyId,
+                rewardId: rewardId
+            })
 			// 关闭弹窗
 			hide()
 			loadNft()
@@ -603,20 +639,6 @@
 		handleConfirm()
 	}
 	const handleWalletPay = async () => {
-
-		// if (!nftImageUrl.value || nftImageUrl.value === '') {
-		// 	ElMessage.error(t('请上传NFT图片'))
-		// 	return
-		// }
-		// if (!nftName.value || nftName.value === '') {
-		// 	ElMessage.error(t('请填写NFT名称'))
-		// 	return
-		// }
-		// if (!nftDescription.value || nftDescription.value === '') {
-		// 	ElMessage.error(t('请填写NFT描述'))
-		// 	return
-		// }
-		console.log(Number(payInfo.value.amount));
 		if(Number(payInfo.value.amount)<=0) return ElMessage.success(t('支付金额错误'))
 		const loadingInstance = ElLoading.service({
 			lock: true,
@@ -627,7 +649,6 @@
 			...payInfo.value,
 			from:userStore.address,//当前钱包
 		}
-
 		const res = await sendSOLTransaction(wallet);
 		nextTick(() => {
 			loadingInstance.close()
@@ -653,9 +674,8 @@
 		loadNft()
 		loadStrategy()
 		// 获取支付钱包信息
-		getSystemConfigs(['ai.blockchain.usdt.mint', 'ai.blockchain.operation.public.key']).then(res => {
+		getSystemConfigs([ 'ai.blockchain.operation.public.key']).then(res => {
 			if (res) {
-				// payInfo.value.mint = res['ai.blockchain.usdt.mint']
 				payInfo.value.to = res['ai.blockchain.operation.public.key']
 			}
 		})
@@ -671,10 +691,9 @@
 		// 获取策略列表
 		getAllStrategys(userStore.userId as any).then(res => {
 			if (res && res.length > 0) {
-				res.forEach((item : { strategyCode : string; rewardContent : string; rewardConditions : string; }) => {
-					if (item.strategyCode == '001NFT') {
-						console.log(item.strategyCode);
-						payInfo.value.amount = JSON.parse(item.rewardContent).amount
+				res.forEach((item: { strategyCode: string; feeAmount: string; rewardConditions: string; } ) => {
+					if (item.strategyCode == 'CREATE_NFT') {
+						payInfo.value.amount = item.feeAmount
 					}
 					if (item.strategyCode == 'INVITE_MEMBER_001') {
 						if (item.rewardConditions) {
@@ -790,9 +809,6 @@
 	::v-deep(.el-textarea__inner) {
 		min-height: 120px !important;
 	}
-    ::v-deep(.input-view.phone .el-textarea__inner){
-        min-height: 80px !important;
-    }
 
 	::v-deep(.el-card__body) {
 		padding: 0 !important;

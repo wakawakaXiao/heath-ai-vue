@@ -521,13 +521,13 @@
 									<img src="@/assets/images/activity/img01.png" alt="">
 								</div>
 
-								<div style="font-size: 15px; color: #999; margin-top: 10px; width: 90%;">
+								<div style="font-size: 15px; color: #999; width: 100%;">
 									{{ t('包含价值') }}
 									<span style="color: #40A3FF;">{{ t('100美元') }}</span>
 									{{ t('的奖励仅需保证金10USDT') }}
 								</div>
 
-								<div v-if="rewardIndex == '7'" style="margin-top: 10px;">
+								<div v-if="rewardIndex == '7'" >
 									<el-button round class="ex-btn btn--primary"
 										@click="doRegister('CHECKIN_PACKAGE_001')">{{t('确认购买')}}
 									</el-button>
@@ -550,13 +550,13 @@
 									<img src="@/assets/images/activity/img01.png" alt="">
 								</div>
 
-								<div style="font-size: 15px; color: #999; margin-top: 10px; width: 90%;">
+								<div style="font-size: 15px; color: #999; width: 100%;">
 									{{ t('包含价值') }}
 									<span style="color: #40A3FF;">{{ t('100美元') }}</span>
 									{{ t('的奖励仅需保证金10USDT') }}
 								</div>
 
-								<div v-if="rewardIndex == '21'" style="margin-top: 10px;">
+								<div v-if="rewardIndex == '21'" >
 									<el-button round class="ex-btn btn--primary"
 										@click="doRegister('CHECKIN_PACKAGE_002')">{{ t('确认购买') }}
 									</el-button>
@@ -579,13 +579,13 @@
 									<img src="@/assets/images/activity/img01.png" alt="">
 								</div>
 
-								<div style="font-size: 15px; color: #999; margin-top: 10px; width: 90%;">
+								<div style="font-size: 15px; color: #999; width: 100%;">
 									{{ t('包含价值') }}
 									<span style="color: #40A3FF;">{{ t('100美元') }}</span>
 									{{ t('的奖励仅需保证金10USDT') }}
 								</div>
 
-								<div v-if="rewardIndex == '180'" style="margin-top: 10px;">
+								<div v-if="rewardIndex == '180'" >
 									<el-button round class="ex-btn btn--primary"
 										@click="doRegister('CHECKIN_PACKAGE_003')">{{ t('确认购买') }}
 									</el-button>
