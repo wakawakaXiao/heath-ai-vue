@@ -568,5 +568,7 @@
 	"档案更新成功":"Archive updated successfully",
 	"更新档案失败":"Failed to update file",
 	"其他":"Other",
-	"您确定要删除这条记录？":"Are you sure you want to delete this record?"
+	"您确定要删除这条记录？":"Are you sure you want to delete this record?",
+	"购买失败":"Purchase failed",
+	"购买成功":"Purchase successful"
 }
