@@ -510,7 +510,7 @@ const onInviteModal = ()=> {
                 <div v-for="i in acupoint.length" :key="i"
                     :class="[`point${i}`, 'party3', 'animation']" style="position: absolute;"  @mouseenter="onCase($event, i)">
                 
-                    <img :src="body02" :width="32" alt="" />
+                    <img src="@/assets/images/body02a.png" :width="32" alt="" />
                 </div>
 
                 <!-- <video src="@/assets/v001.mp4" autoplay loop style="width: 100%; height: 100%;"></video> -->
