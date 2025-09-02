@@ -3,15 +3,13 @@
  * @Date: 2025-08-02 18:17:02
  * @LastEditTime: 2025-08-03 23:12:22
  * @LastEditors: JiangYK
- * @Description: 
+ * @Description:
  * @FilePath: \health\src\components\modal\history-chat-modal.vue
- * 
+ *
 -->
 <template>
     <section>
         <el-dialog v-model="visible" top="25vh" :title="t('历史对话')" width="90%" :before-close="hide">
-
-
             <div class="history-chat-window">
                 <div class="flex-sub" style="overflow: auto;">
                     <div style="padding: 20px; font-size: 20px;">
@@ -56,7 +54,7 @@ defineExpose({
 ::v-deep(.el-dialog) {
     background-color: #111120;
     border-radius: 25px;
-    
+
 }
 
 ::v-deep(.el-dialog__header) {
@@ -101,7 +99,7 @@ defineExpose({
 }
 
 .b-card {
-    width: 100%; 
+    width: 100%;
     height: 152px;
     border: 1px solid rgba(255, 183, 147, 0.1);
     box-shadow: 0px 1px 0px 0px rgba(255, 151, 98, 1) inset;

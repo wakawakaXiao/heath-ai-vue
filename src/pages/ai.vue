@@ -313,7 +313,9 @@
                                                 </span>
                                             </div>
                                             <div style="background-color: #2B3145; padding: 10px; border-radius: 12px; width: 100%;">
-                                                <div style="margin-bottom: 5px;">{{ item.content }}</div>
+                                                <div style="margin-bottom: 5px;">
+                                                    <span>{{ item.content.text }}</span>
+                                                </div>
                                                 <div v-if="item.firstResponseText" style="font-size: 12px; color: #A6AFD4; opacity: 0.8;">
                                                     AI: {{ item.firstResponseText.length > 50 ? item.firstResponseText.substring(0, 50) + '...' : item.firstResponseText }}
                                                 </div>
@@ -343,8 +345,6 @@
                 <Footer />
             </div> -->
         </div>
-
-
         <!--  -->
         <HistoryChatModal ref="HistoryChatModalRef" />
     </section>
@@ -392,7 +392,7 @@ const isMobile = computed(() => {
 // 历史会话列表
 const historyList = ref<Array<{
     date: string;
-    content: string;
+    content: any;
     sessionId: string;
     createTime: Date | null;
     updateTime: Date | null;
@@ -442,7 +442,7 @@ const fetchUserChatSessions = async () => {
             // 转换后端数据格式为前端需要的格式
             historyList.value = sessions.map(session => ({
                 date: session.sessionCreateTime ? new Date(session.sessionCreateTime).toLocaleDateString('zh-CN', { month: '2-digit', day: '2-digit' }) : '未知',
-                content: session.firstPromptText || '无内容',
+                content: JSON.parse(session.firstPromptText) || {text:'无内容'},
                 sessionId: session.sessionId,
                 createTime: session.sessionCreateTime,
                 updateTime: session.sessionUpdateTime,
@@ -497,16 +497,26 @@ const restoreSession = async (session: any) => {
             chatMessages.forEach((msg: any) => {
                 // 如果有用户输入，添加用户消息
                 if (msg.promptText) {
+                    let imgs:any = []
+                    let msgBody = JSON.parse(msg.promptText)
+                    if (msgBody.images && msgBody.images.length > 0){
+                        msgBody.images.forEach((img: any) => {
+                            imgs.push({
+                                type:'',
+                                url: img,
+                            })
+                        })
+                    }
                     formattedMessages.push({
                         date: new Date().toLocaleDateString('zh-CN', { month: '2-digit', day: '2-digit' }),
-                        content: msg.promptText,
+                        content: msgBody.text,
                         status: 1, // 用户消息
                         type: 1,
                         file: {
-                            type: '',
+                            type: (imgs.length > 0)?'multiple_images':'',
                             url: '',
                         },
-                        images: []
+                        images: imgs,
                     })
                 }
 
