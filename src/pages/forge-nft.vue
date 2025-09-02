@@ -312,7 +312,7 @@
 	import { getInvitedUsers, getSystemConfigs, uploadImage } from "@/api/user";
 	import { Close, Picture, PictureFilled } from "@element-plus/icons-vue";
 	import { useUserStore } from "@/store/user";
-    import {getAllStrategys, nftRegistration, registerActivity} from "@/api/activity";
+    import {getAllStrategys, nftRegistration, nftRegistrationFinish, registerActivity} from "@/api/activity";
 	import { ref } from "vue";
 	import { getUserNftNints, saveNftMint } from "@/api/solana";
 	import defImage from '@/assets/images/forge002.png'
@@ -409,9 +409,9 @@
             inviteUsers = []
         }
         if (inviteUsers.length < limit) {
-            let msg = t(`请邀请至少X位好友`)
-            msg = msg.replace('X', limit.toString())
-            ElMessage.error(msg)
+            // let msg = t(`请邀请至少X位好友`)
+            // msg = msg.replace('X', limit.toString())
+            // ElMessage.error(msg)
             return false
         }
         return  true
@@ -419,22 +419,39 @@
 
 	// 处理确认按钮点击
 	const handleConfirm = async (_type='') => {
+        let useFree = false
         if (!checkCreateNFT()) {
-			return
-		}
+            return
+        }
         let nftReg = await nftRegistration({userId:userStore.userId})
         if (nftReg == null) {
-			ElMessage.error(t('失败'))
-			return
-		}
-        debugger
-		if(_type!='pay' && nftReg.type == 0){
-			let inviteResult = await checkCreateNFTInvite()
-            if (!inviteResult) {
-				return
-			}
-		}
-        debugger
+            ElMessage.error(t('参加活动失败'))
+            return
+        }
+        let rewardId = nftReg.rewardId
+        if (_type==null || _type === ''){
+            if(nftReg.freeCount == 0){
+                let inviteResult = await checkCreateNFTInvite()
+                if (inviteResult) {
+                    useFree = true
+                }
+            }
+            if (useFree === false) {
+                if (rewardId == null || rewardId == 0){
+                    payInfo.value.amount = nftReg.amount
+                    handleWalletPay()
+                    return
+                }
+            }
+        }
+        if (_type!=null && _type === 'pay'){
+            let res = await nftRegistrationFinish({
+                userId:userStore.userId,
+                strategyId:nftReg.strategyId
+            })
+            debugger
+            rewardId = res;
+        }
 		let loading = ElLoading.service({
 			background: 'rgba(0, 0, 0, 0.5)'
 		});
@@ -579,6 +596,12 @@
 				recipientAddress: userStore.address,
 				mintAddress: nft_address,
 			})
+            //
+            await nftRegistrationFinish({
+                userId: userStore.userId,
+                strategyId:useFree?nftReg.freeStrategyId : nftReg.strategyId,
+                rewardId: rewardId
+            })
 			// 关闭弹窗
 			hide()
 			loadNft()
@@ -616,18 +639,6 @@
 		handleConfirm()
 	}
 	const handleWalletPay = async () => {
-		// if (!nftImageUrl.value || nftImageUrl.value === '') {
-		// 	ElMessage.error(t('请上传NFT图片'))
-		// 	return
-		// }
-		// if (!nftName.value || nftName.value === '') {
-		// 	ElMessage.error(t('请填写NFT名称'))
-		// 	return
-		// }
-		// if (!nftDescription.value || nftDescription.value === '') {
-		// 	ElMessage.error(t('请填写NFT描述'))
-		// 	return
-		// }
 		if(Number(payInfo.value.amount)<=0) return ElMessage.success(t('支付金额错误'))
 		const loadingInstance = ElLoading.service({
 			lock: true,
@@ -638,7 +649,6 @@
 			...payInfo.value,
 			from:userStore.address,//当前钱包
 		}
-
 		const res = await sendSOLTransaction(wallet);
 		nextTick(() => {
 			loadingInstance.close()
