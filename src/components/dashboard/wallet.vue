@@ -73,8 +73,9 @@
                 <el-table :data="tableData" :border="false" :height="300" style="width: 100%" v-loading="pageData.loading">
 					<el-table-column :label="t('奖励类型')" prop="d" sortable >
 						<template #default="scope">
-							<span v-if="scope.row.rewardMode==1">{{t('活动奖励')}}</span>
-							<span v-else>{{t('邀请奖励')}}</span>
+							<span v-if="scope.row.rewardMode==0">{{t('邀请奖励')}}</span>
+							<span v-else-if="scope.row.rewardMode==1">{{t('活动奖励')}}</span>
+							<span v-else>{{t('其他')}}</span>
 						</template>
 					</el-table-column>
                     <el-table-column :label="t('奖励金额')" prop="rewardAmount" sortable />
@@ -134,16 +135,8 @@ const pageData = reactive({
     loading: false
 })
 
-// 表格数据类型定义
-interface TableRow {
-    a: string
-    b: string
-    c: string
-    d: string
-}
-
 // 表格数据
-const tableData = ref<TableRow[]>([])
+const tableData = ref([])
 
 // 获取交易记录
 const fetchTransactionRecords = async (retryCount = 0) => {

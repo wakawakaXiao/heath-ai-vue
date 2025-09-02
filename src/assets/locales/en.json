@@ -566,5 +566,6 @@
 	"体重必须在10-500kg之间":"The weight must be between 10-500kg",
 	"年龄必须在1-150岁之间":"Age must be between 1-150 years old",
 	"档案更新成功":"Archive updated successfully",
-	"更新档案失败":"Failed to update file"
+	"更新档案失败":"Failed to update file",
+	"其他":"Other"
 }
