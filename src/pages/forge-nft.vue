@@ -250,7 +250,7 @@
 								<span style="font-size: 14px;">scl</span>
 							</div>
 
-							<el-button  @click="handleWalletPay"
+							<el-button  
 								style="width: 168px; height: 40px; background-color: #5D95FF; color: #FFF; font-size: 18px; border: none;">
 								{{t('减免gas费用')}}
 							</el-button>
