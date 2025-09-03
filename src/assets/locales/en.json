@@ -571,5 +571,15 @@
 	"您确定要删除这条记录？":"Are you sure you want to delete this record?",
 	"购买失败":"Purchase failed",
 	"购买成功":"Purchase successful",
-	"升级会员":"Upgrade membership"
+	"升级会员":"Upgrade membership",
+    "NFT铸造并转移成功": "NFT casting and transfer successful",
+    "NFT铸造成功！等待确认": "NFT casting successful! Waiting for confirmation",
+    "开始铸造NFT": "Start casting NFT",
+    "等待NFT铸造交易最终确认": "Waiting for the final confirmation of the NFT casting transaction",
+    "等待5秒钟让NFT铸造交易开始确认": "Wait for 5 seconds for the NFT casting transaction to start confirmation",
+    "第X次检查NFT最终确认状态": "Checking the final confirmation status of NFT X times",
+    "NFT铸造交易已最终确认": "The NFT casting transaction has been final confirmed",
+    "NFT铸造交易尚未最终确认": "The NFT casting transaction has not yet been final confirmed",
+    "继续等待": "Please wait",
+    "开始转移NFT到运营钱包": "Start transferring NFT to the operation wallet"
 }
