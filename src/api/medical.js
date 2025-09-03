@@ -105,6 +105,16 @@ export function updatePatientProfile(patientProfileDto) {
 export function getUserMeasurementsDates(userId){
     return get(`${MEDICAL_BASE_URL}/health/measurements/dates`,{userId})
 }
+
+/**
+ * 获取用户连续天数
+ * @param userId
+ * @returns {Promise}
+ */
+export function getUserContinuousDays(userId){
+    return get(`${MEDICAL_BASE_URL}/health/measurements/continuousDays/${userId}`)
+}
+
 // 删除健康档案记录
 export function delHealthRecords(id){
     return del(`${MEDICAL_BASE_URL}/health/measurement/${id}`)
