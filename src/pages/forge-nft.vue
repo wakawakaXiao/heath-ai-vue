@@ -674,6 +674,7 @@
 	const rewardConditions = ref<any>({
 		invite_count: 3
 	})
+    const nftInfoBaseUrl = ref('')
 	const nfts = ref<any>([])
 	const payInfo = ref({
 		mint: "",
@@ -684,8 +685,9 @@
 		loadNft()
 		loadStrategy()
 		// 获取支付钱包信息
-		getSystemConfigs([ 'ai.blockchain.operation.public.key']).then(res => {
+		getSystemConfigs([ 'nft.baseurl','ai.blockchain.operation.public.key']).then(res => {
 			if (res) {
+                nftInfoBaseUrl.value = res['nft.baseurl']
 				payInfo.value.to = res['ai.blockchain.operation.public.key']
 			}
 		})
@@ -717,8 +719,10 @@
 	}
 
     const pushNftInfoWeb = (row: any)=>{
-        let nftUrl = import.meta.env.VITE_NFT_URL + row.mintAddress + import.meta.env.VITE_NFT_ENV
-        window.open(nftUrl)
+        let address = row.mintAddress
+        let url = nftInfoBaseUrl.value;
+        url = url.replace('#{address}', address);
+        window.open(url)
     }
 
 	defineExpose({
