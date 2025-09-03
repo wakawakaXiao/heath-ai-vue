@@ -369,12 +369,39 @@ import { Top, ArrowRightBold } from '@element-plus/icons-vue'
 import {Marked} from 'marked';
 import { markedHighlight } from "marked-highlight"
 import hljs from 'highlight.js'
+import {useI18nStore} from "@/store/i18n";
 
 const {t,locale} = useI18n()
 const route = useRoute()
 // 会话ID管理 - 直接使用store中的状态
 const userStore = useUserStore()
-const marked=new Marked(
+const i18nStore = useI18nStore()
+
+// 监听语言切换
+watch(() => i18nStore.locale, (newValue) => {
+    //刷新组件
+    nextTick(() => {
+        debugger
+        if (isChat.value===false){
+            chatList.value = []
+            chatList.value = [
+                {
+                    date: new Date().toLocaleDateString('zh-CN', { month: '2-digit', day: '2-digit' }),
+                    content: t('你好，请问哪些症状呢？'),
+                    status: 0,
+                    type: 0,
+                    file: {
+                        type: '',
+                        url: '',
+                    },
+                    images: [] // 添加图片数组字段
+                }
+            ]
+        }
+    })
+})
+
+const marked = new Marked(
     markedHighlight({
         langPrefix: 'hljs language-',
         highlight(code, lang) {
@@ -535,7 +562,7 @@ const restoreSession = async (session: any) => {
                     })
                 }
             })
-
+            isChat.value = true;
             chatList.value = formattedMessages
 
             // 设置当前会话ID
@@ -636,6 +663,7 @@ const checkAndRestoreSession = () => {
 
                 if (data.chatMessages && data.chatMessages.length > 0) {
                     // 恢复聊天记录
+                    isChat.value = true;
                     chatList.value = data.chatMessages
                     console.log('恢复会话成功:', data.sessionId, '共', data.chatMessages.length, '条消息')
 
@@ -722,7 +750,7 @@ const chatList = ref<ChatMessage[]>([
     {
         date: new Date().toLocaleDateString('zh-CN', { month: '2-digit', day: '2-digit' }),
         content: t('你好，请问哪些症状呢？'),
-		status: 0,
+        status: 0,
         type: 0,
         file: {
             type: '',
@@ -731,7 +759,7 @@ const chatList = ref<ChatMessage[]>([
         images: [] // 添加图片数组字段
     }
 ])
-
+const isChat = ref( false)
 // 添加加载状态
 const isLoading = ref(false)
 const isSending = ref(false) // 防抖状态
@@ -773,6 +801,7 @@ const onSend = async (keywords?: string) => {
 
     // 添加AI回复占位
     const aiMessageIndex = chatList.value.length
+    isChat.value = true;
     chatList.value.push({
         date: new Date().toLocaleDateString('zh-CN', { month: '2-digit', day: '2-digit' }),
         content: '',
@@ -893,7 +922,6 @@ const onFileChange = async (file: any) => {
             ElMessage.warning('请选择图片文件')
             return
         }
-
         // 检查文件大小（限制为10MB）
         if (file.raw.size > 10 * 1024 * 1024) {
             ElMessage.warning('图片文件大小不能超过10MB')
