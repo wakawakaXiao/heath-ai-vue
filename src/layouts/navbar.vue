@@ -332,21 +332,21 @@
 	}
 	// 中文可选项
 	const zhLocales = [
-		{ value: 'zh_CN', text: '中文' },
+		// { value: 'zh_CN', text: '中文' },
 		{ value: 'zh_TW', text: '中文繁体' },
 		{ value: 'en_US', text: '英文' },
 	]
 
 	// 中文繁体可选项
 	const zhTWLocales = [
-		{ value: 'zh_CN', text: '中文簡體' },
+		// { value: 'zh_CN', text: '中文簡體' },
 		{ value: 'zh_TW', text: '中文繁體' },
 		{ value: 'en_US', text: '英文' },
 	]
 
 	// 英文可选项
 	const enLocales = [
-		{ value: 'zh_CN', text: 'Chinese' },
+		// { value: 'zh_CN', text: 'Chinese' },
 		{ value: 'zh_TW', text: 'Traditional Chinese' },
 		{ value: 'en_US', text: 'English' },
 	]
@@ -354,8 +354,8 @@
 	// 当前语言
 	const lang = computed(() => {
 		switch (global.$i18n.locale) {
-			case 'zh_CN':
-				return '中文'
+			// case 'zh_CN':
+			// 	return '中文'
 			case 'zh_TW':
 				return '中文繁體'
 			case 'en_US':
@@ -369,8 +369,8 @@
 	// 根据当前语言 判断可选项
 	const locales = computed(() => {
 		switch (global.$i18n.locale) {
-			case 'zh_CN':
-				return zhLocales
+			// case 'zh_CN':
+			// 	return zhLocales
 			case 'zh_TW':
 				return zhTWLocales
 			case 'en_US':

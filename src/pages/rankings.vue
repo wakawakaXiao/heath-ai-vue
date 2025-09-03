@@ -36,7 +36,7 @@
 					<div style="color: #6AB9FF; margin-left: 30px;">{{ t('当前排行') }}</div>
 					 <div  class="font-headlineA" style="font-size: 68px; margin-left: 20px;">{{ 0 }}</div>
                 </div>
-                <el-button class="ex-btn btn--primary"
+                <el-button class="ex-btn btn--primary" @click="onInviteModal"
                     style="font-size: 22px; border-radius: 25px; line-height:50px; width: 132px; height: 50px;">
                     {{ t('去邀请') }}
                 </el-button>
