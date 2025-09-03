@@ -522,7 +522,7 @@
 		if (!healthRecords.value || healthRecords.value.length === 0) {
 			return {
 				legend: {
-					data: ['Overall Severity', 'Mental/Emotional', 'Physical'],
+					data: userStore.isLoggedIn?['Overall Severity', 'Mental/Emotional', 'Physical']:[],
 					orient: 'horizontal',
 					left: 'center',
 					itemGap: 30,
@@ -558,7 +558,7 @@
 				series: [{
 					name: 'Physical',
 					type: 'line',
-					data: [],
+					data: [0],
 					symbol: 'none',
 					smooth: true,
 					lineStyle: {
@@ -569,7 +569,7 @@
 				{
 					name: 'Digestive',
 					type: 'line',
-					data: [],
+					data: [0],
 					symbol: 'none',
 					smooth: true,
 					lineStyle: {
@@ -579,7 +579,7 @@
 				}, {
 					name: 'Respiratory',
 					type: 'line',
-					data: [],
+					data: [0],
 					symbol: 'none',
 					smooth: true,
 					lineStyle: {
@@ -589,7 +589,7 @@
 				}, {
 					name: 'Mental/Emotional',
 					type: 'line',
-					data: [],
+					data: [0],
 					symbol: 'none',
 					smooth: true,
 					lineStyle: {
@@ -599,7 +599,7 @@
 				}, {
 					name: 'Sleep',
 					type: 'line',
-					data: [],
+					data: [0],
 					symbol: 'none',
 					smooth: true,
 					lineStyle: {
@@ -609,7 +609,7 @@
 				}, {
 					name: 'Skin',
 					type: 'line',
-					data: [],
+					data: [0],
 					symbol: 'none',
 					smooth: true,
 					lineStyle: {
@@ -619,7 +619,7 @@
 				}, {
 					name: 'Six Life',
 					type: 'line',
-					data: [],
+					data: [0],
 					symbol: 'none',
 					smooth: true,
 					lineStyle: {

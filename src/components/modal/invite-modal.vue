@@ -9,7 +9,7 @@
 -->
 <template>
 	<section>
-		<el-dialog v-model="visible" :title="t('邀请好友')" :width="880" :before-close="hide">
+		<el-dialog v-model="visible" :title="t('邀请好友')" :width="isMobile?'90%':880" :before-close="hide">
 
 			<div class="flex flex-direction align-center justify-between" style="">
 
@@ -102,7 +102,11 @@
 	import { useI18n } from "vue-i18n";
 	const { t } = useI18n()
 	const userStore = useUserStore()
-
+	const isMobile = computed(() => {
+	    const storeage = localStorage.getItem('isMobile') as string
+	    return JSON.parse(storeage)?.value
+	})
+	
 	// 从环境配置读取所需邀请人数
 	const requiredInviteCount = ref<number>(parseInt(import.meta.env.VITE_INVITE_REQUIRED_COUNT || '3'))
 

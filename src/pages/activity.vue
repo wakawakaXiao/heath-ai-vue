@@ -38,7 +38,7 @@
 						<div class="flex flex-direction align-center justify-center"
 							style="flex: 1.5; font-size: 20px; ">
 							<div style="color: #FFF; line-height: 60px;">
-								<span class="font-headlineA"  style="font-size: 60px; font-family: JCHEadA;">12</span>
+								<span class="font-headlineA"  style="font-size: 60px; font-family: JCHEadA;">{{ userContinuousDay }}</span>
 								<span>({{ t('天') }})</span>
 							</div>
 
@@ -419,7 +419,7 @@
 						<div class="flex flex-direction align-center justify-center"
 							style="flex: 1.5; font-size: 20px; ">
 							<div style="color: #FFF; line-height: 60px;">
-								<span class="font-headlineA" style="font-size: 60px; ">12</span>
+								<span class="font-headlineA" style="font-size: 60px; ">{{ userContinuousDay }}</span>
 								<span>({{ t('天') }})</span>
 							</div>
 							<div class="text-center" style="color: #B3A2FF;padding:0 10px;">
@@ -776,9 +776,15 @@
 	import { nextTick, ref } from "vue";
 	import { useI18n } from 'vue-i18n'
 	import { useUserStore } from "@/store/user";
-	import { getAllStrategys, getUserActivityProgress, getUserPendingReward, registerActivity } from "@/api/activity";
+    import {
+        getAllStrategys,
+        getUserActivityProgress,
+        getUserInvitationCount,
+        getUserPendingReward,
+        registerActivity
+    } from "@/api/activity";
 	import { getInvitedUsers, getSystemConfigs } from "@/api/user";
-	import { getUserMeasurementsDates } from "@/api/medical";
+    import {getUserContinuousDays, getUserMeasurementsDates} from "@/api/medical";
 	import { getTodayDate, getYesterdayDate } from "@/utils/dateUtils";
 	const shareModalRef = ref()
 	const { t } = useI18n()
@@ -885,7 +891,8 @@
 
 	// 签到类型【0不用签到1今日签到2补卡】
 	const signType = ref(0)
-
+    // 用户连续签到天数
+    const userContinuousDay = ref(0)
 	onMounted(() => {
 		loadData()
 	})
@@ -918,6 +925,9 @@
 				payInfo.value.to = res['ai.blockchain.operation.public.key']
 			}
 		})
+        getUserContinuousDays(userStore.userId).then(res=>{
+            userContinuousDay.value = res
+        })
 		loadInvitedUsers()
 		loadDates()
 	}
@@ -1027,7 +1037,7 @@
 		}
 	}
 	/**
-	 * 分享海报 
+	 * 分享海报
 	 */
 	const handleShare = () => {
 		if (!userStore.userId) {
@@ -1103,7 +1113,7 @@
 			debugger
 			if (ress) {
 				console.log(ress);
-				ElMessage.success(t('注册成功'))
+				ElMessage.success(t('报名成功'))
 				if (ress.feeAmount > 0) {
 					const loadingInstance = ElLoading.service({
 						lock: true,

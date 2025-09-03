@@ -49,6 +49,5 @@ declare module 'vue' {
     VipModalCopy: typeof import('./components/modal/vip-modal-copy.vue')['default']
     Wallet: typeof import('./components/dashboard/wallet.vue')['default']
     WalletCopy: typeof import('./components/dashboard/wallet-copy.vue')['default']
-    '副本': typeof import('./components/home/Timeline - 副本.vue')['default']
   }
 }

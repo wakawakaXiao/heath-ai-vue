@@ -81,13 +81,13 @@
     
                     <div class="progress" style="margin-top: 50px;">
                         <div class="progress-bar" style="margin-right: 10px;">
-                            <div class="progress-inner-bar" :style="{ width: currentPercent + '%' }">
+                            <div class="progress-inner-bar" :style="{ width: splash2Percent + '%' }">
 
-                                <div class="progress-inner-bar-cur">{{ currentPercent }}%</div>
+                                <div class="progress-inner-bar-cur">{{ splash2Percent }}%</div>
                             </div>
                         </div>
 
-                        <div class="progress-remaining" style="margin-right: 10px;">剩余{{ 100 - currentPercent }}%</div>
+                        <div class="progress-remaining" style="margin-right: 10px;">剩余{{ 100 - splash2Percent }}%</div>
 
                         <div style="font-size: 16px;font-weight: bold; color: #424242;">即将获得大礼包</div>
                     </div>
@@ -136,9 +136,9 @@
                     <!-- 进度条 -->
                     <div class="progress flex-wrap" style="margin-top: 40px;">
                         <div class="progress-bar" style="margin-right: 10px;min-width: 200px;">
-                            <div class="progress-inner-bar" :style="{ width: currentPercent + '%' }">
+                            <div class="progress-inner-bar" :style="{ width: splash2Percent + '%' }">
 
-                                <div class="progress-inner-bar-cur">{{ currentPercent }}%</div>
+                                <div class="progress-inner-bar-cur">{{ splash2Percent }}%</div>
                             </div>
                         </div>
 
@@ -146,7 +146,7 @@
                             <img src="@/assets/images/activity/img09.png" :height="36" alt="">
                         </div> -->
 
-                        <div class="progress-remaining" style="margin-right: 10px;">{{t('剩余')}}{{ 100 - currentPercent }}%</div>
+                        <div class="progress-remaining" style="margin-right: 10px;">{{t('剩余')}}{{ 100 - splash2Percent }}%</div>
 
                         <div style="font-size: 16px;font-weight: bold; color: #424242;">{{t('即将获得大礼包')}}</div>
                     </div>
@@ -196,9 +196,9 @@
                     <!-- 进度条 -->
                     <div class="progress flex-wrap" style="margin-top: 40px;">
                         <div class="progress-bar" style="margin-right: 10px;min-width: 200px;">
-                            <div class="progress-inner-bar" :style="{ width: currentPercent + '%' }">
+                            <div class="progress-inner-bar" :style="{ width: splash3Percent + '%' }">
 
-                                <div class="progress-inner-bar-cur">{{ currentPercent }}%</div>
+                                <div class="progress-inner-bar-cur">{{ splash3Percent }}%</div>
                             </div>
                         </div>
 
@@ -206,7 +206,7 @@
                             <img src="@/assets/images/activity/img09.png" :height="36" alt="">
                         </div> -->
 
-                        <div class="progress-remaining" style="margin-right: 10px;">{{t('剩余')}}{{ 100 - currentPercent }}%</div>
+                        <div class="progress-remaining" style="margin-right: 10px;">{{t('剩余')}}{{ 100 - splash3Percent }}%</div>
 
                         <div style="font-size: 16px;font-weight: bold; color: #424242;">{{t('即将获得大礼包')}}</div>
                     </div>
@@ -233,7 +233,10 @@
 	const { t, locale } = useI18n()
 
 
-const currentPercent = ref(75)
+const splash2Percent = ref(45) // 弹窗2 进度条
+const splash3Percent = ref(90) // 弹窗3 进度条
+
+
 const rewardList = ref([
     {
         label: t('免费获得'),

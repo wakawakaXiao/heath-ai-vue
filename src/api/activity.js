@@ -134,3 +134,13 @@ export function nftRegistration(data){
 export function nftRegistrationFinish(data){
     return post(`${ACTIVITY_BASE_URL}/nft/registration/finish`, data);
 }
+
+/**
+ * 获取用户邀请数量
+ * @param userId
+ * @param strategyCode
+ * @returns {Promise}
+ */
+export function getUserInvitationCount(userId,strategyCode){
+    return get(`${ACTIVITY_BASE_URL}/invite-count/${userId}`, strategyCode?{strategyCode} : {});
+}

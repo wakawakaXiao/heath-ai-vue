@@ -104,3 +104,10 @@ export function getSystemConfigs(keys){
 export function getRecommendInfo(userId){
     return get(`${USER_BASE_URL}/recommendations/${userId}`);
 }
+/**
+ *  获取当前会员信息
+ * @param {Object} userId
+ */
+export function getCurrentVipInfo(userId){
+    return get(`${USER_BASE_URL}/current-membership/${userId}`);
+}

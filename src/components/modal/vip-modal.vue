@@ -63,12 +63,17 @@
 					</div>
 				</div>
 				<div class="flex justify-center">
-					<div class="btn pointer" @click="handleConfirmVip">
+					<!-- <div class="btn pointer" @click="handleConfirmVip">
 						{{ selectVip.price }} HNA {{ t('确定开通') }}
-					</div>
-					<!-- <el-button class="b-btn" round size="large" style="min-width: 300px;" @click="handleConfirmVip">
-					{{ selectVip.price }} HNA {{ t('确定开通') }}
-				</el-button> -->
+					</div> -->
+					<el-button class="b-btn" disabled
+						v-if="isVip&&(selectVip.priceDifference==0||selectVip.priceDifference==null)" :loading="loading"
+						round size="large" style="min-width: 300px;">
+						{{t('升级会员')}}
+					</el-button>
+					<el-button class="b-btn" v-if="!isVip||(selectVip.priceDifference>0)" :loading="loading" round size="large" style="min-width: 300px;" @click="handleConfirmVip">
+					{{ selectVip.priceDifference }} HNA {{isVip?t('升级会员'): t('确定开通') }}
+				</el-button>
 				</div>
 			</div>
 
@@ -89,7 +94,7 @@
 
 	import { ElMessage, ElLoading } from "element-plus";
 	import { openWalletPay } from '@/utils/reown.js'
-	import { getMembershipPackages, purchaseMembership, getSystemConfigs } from "@/api/user";
+	import { getMembershipPackages, purchaseMembership, getSystemConfigs, getCurrentVipInfo } from "@/api/user";
 	import { useUserStore } from "@/store/user";
 	import { useI18nStore } from "@/store/i18n";
 	import { useI18n } from "vue-i18n";
@@ -99,6 +104,7 @@
 		const storeage = localStorage.getItem('isMobile') as string
 		return JSON.parse(storeage)?.value
 	})
+	const isVip = ref(false)
 
 	const QrModalRef = ref()
 	const openQrModal = () => {
@@ -123,38 +129,53 @@
 	const hide = () => {
 		visible.value = false
 	}
-
+	const loading = ref(false)
 	// 处理确定开通按钮点击
 	const handleConfirmVip = async () => {
-		purchaseMembership({
-			userId: userStore.userId,
-			packageId: selectVip.value.id,
-			paymentMethod: "et dolore"
-		}).then(async (ress) => {
-			console.log(ress);
-			if (ress.feeAmount > 0) {
-				const loadingInstance = ElLoading.service({
-					lock: true,
-					text: t('支付中'),
-					background: 'rgba(0, 0, 0, 0.7)',
-				})
-				const wallet = {
-					...payInfo.value,
-					amount: ress.feeAmount,
-				}
-				const res = await sendTransaction(wallet);
-				console.log(res);
-				if (res.success) {
-					ElMessage.success(t('支付成功'))
+		if (loading.value) return;
+		loading.value = true;
+		try {
+			await purchaseMembership({
+				userId: userStore.userId,
+				packageId: selectVip.value.id,
+				paymentMethod: "et dolore"
+			}).then(async (ress) => {
+				console.log(ress);
+				if (ress.feeAmount > 0) {
+					const loadingInstance = ElLoading.service({
+						lock: true,
+						text: t('支付中'),
+						background: 'rgba(0, 0, 0, 0.7)',
+					})
+					const wallet = {
+						...payInfo.value,
+						amount: ress.feeAmount,
+					}
+					const res = await sendTransaction(wallet);
+					console.log(res);
+					if (res.success) {
+						ElMessage.success(t('支付成功'))
+					} else {
+						ElMessage.error(t('支付失败！'))
+					}
+					nextTick(() => {
+						loadingInstance.close()
+					})
 				} else {
-					ElMessage.error(t('支付失败！'))
+					ElMessage.success(t('购买成功'))
 				}
-				nextTick(() => {
-					loadingInstance.close()
-				})
-			}
-			hide();
-		})
+				setTimeout(() => {
+					loading.value = false;
+				}, 500)
+				hide();
+			})
+		} catch (error) {
+			ElMessage.error(t('购买失败'))
+			//TODO handle the exception
+			setTimeout(() => {
+				loading.value = false;
+			}, 500)
+		}
 	}
 	const vipPackages = ref<any>([])
 	const loadData = () => {
@@ -174,6 +195,14 @@
 				payInfo.value.to = res['ai.blockchain.operation.public.key']
 			}
 		})
+		isVip.value=false;
+		getCurrentVipInfo(userStore.userId).then(res => {
+			if (res) {
+				isVip.value = true
+				console.log(res);
+			}
+		})
+
 	}
 
 	const payInfo = ref<any>({
@@ -184,7 +213,7 @@
 	const selectPackage = (item : any) => {
 		selectVip.value = item
 	}
-	onMounted(() => {})
+	onMounted(() => { })
 	const getLanguage = (data : any) => {
 		let v = ""
 		let lang = i18nStore.locale
@@ -244,7 +273,8 @@
 				border-radius: 10px;
 				box-sizing: border-box;
 				position: relative;
-				.tag{
+
+				.tag {
 					background-color: #0051FF;
 					border-top-right-radius: 50px;
 					border-bottom-right-radius: 50px;
@@ -255,8 +285,9 @@
 					line-height: 30px;
 					font-size: 12px;
 					padding: 0 20px 0 10px;
-					
+
 				}
+
 				.center {
 					margin-top: 30px;
 				}
@@ -334,10 +365,18 @@
 
 	.b-btn {
 		background-color: #FFB590;
-		color: #4F1E12;
-		background-image: linear-gradient(#FFD3BC, #FF9A67);
-		border-color: 1px solid #FF9A67;
-		height: 48px;
+		color: #fff;
+		background-image: linear-gradient(#2856FA, #183394);
+		border: none;
+		margin-top: 50px;
+		font-size: 20px;
+		height: 60px;
+		line-height: 60px;
+		transition: transform 0.3s ease;
+	}
+
+	.b-btn:hover {
+		transform: scale(1.05);
 	}
 
 	::v-deep(.el-dialog) {
