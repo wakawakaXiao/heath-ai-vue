@@ -142,7 +142,7 @@
 			<div v-else style="width: 100%;  color: #FFF; margin: 0 auto; padding-bottom: 140px;">
 				<el-row>
 					<el-col v-for="(nft,i) in nfts" :key="i" :span="24" style="margin-bottom: 20px;">
-						<div class="item">
+						<div class="item" @click="pushNftInfoWeb(nft)">
 							<img :src="nft.nftImageUrl || defImage" alt=""
 								style="flex-grow: 1;margin-right: 20px;width: 66px;height: 66px;border-radius: 8px;">
 							<div style="overflow: hidden;">
@@ -285,7 +285,7 @@
 			<div v-else style="width: 1300px;  color: #FFF; margin: 0 auto; padding-bottom: 140px;">
 				<el-row :gutter="20">
 					<el-col v-for="(nft,i) in nfts" :key="i" :span="12" style="margin-bottom: 20px;">
-						<div class="item">
+						<div class="item" @click="pushNftInfoWeb(nft)">
 							<img :src="nft.nftImageUrl || defImage" alt=""
 								style="margin-right: 20px;width: 66px;height: 66px;border-radius: 8px;">
 							<div style="overflow: hidden;">
@@ -369,8 +369,8 @@
 		inputFileRef.value?.click()
 	}
 	const nftName = ref<any>('')
-	// const nftImageUrl = ref<any>('')
-	const nftImageUrl = ref<any>('https://pro.healthn.ai/ruoyi/2025/09/02/772716c3437547f2b0f17aef3cb8f30f.jpeg')
+	const nftImageUrl = ref<any>('')
+	// const nftImageUrl = ref<any>('https://pro.healthn.ai/ruoyi/2025/09/02/772716c3437547f2b0f17aef3cb8f30f.jpeg')
 	const nftDescription = ref<any>('')
 
 	const handleImageChange = (e : any) => {
@@ -715,6 +715,12 @@
 			}
 		})
 	}
+
+    const pushNftInfoWeb = (row: any)=>{
+        let nftUrl = import.meta.env.VITE_NFT_URL + row.mintAddress + import.meta.env.VITE_NFT_ENV
+        window.open(nftUrl)
+    }
+
 	defineExpose({
 		show, hide
 	})
