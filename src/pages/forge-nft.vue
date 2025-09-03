@@ -585,6 +585,10 @@
 			}
 			loading.close()
 			console.log('✅ NFT转移成功')
+            //清空输入框
+            nftName.value = ''
+            nftDescription.value = ''
+            nftImageUrl.value = ''
 			ElMessage.success('NFT铸造并转移成功！')
 			// 将 Uint8Array 转为 Base64 字符串
 			const base64String = btoa(String.fromCharCode(privateKeyBytes as any));

@@ -928,7 +928,6 @@
         getUserContinuousDays(userStore.userId).then(res=>{
             userContinuousDay.value = res
         })
-
 		loadInvitedUsers()
 		loadDates()
 	}
