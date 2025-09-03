@@ -1113,7 +1113,7 @@
 			debugger
 			if (ress) {
 				console.log(ress);
-				ElMessage.success(t('注册成功'))
+				ElMessage.success(t('报名成功'))
 				if (ress.feeAmount > 0) {
 					const loadingInstance = ElLoading.service({
 						lock: true,
