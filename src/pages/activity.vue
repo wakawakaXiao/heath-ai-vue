@@ -776,7 +776,13 @@
 	import { nextTick, ref } from "vue";
 	import { useI18n } from 'vue-i18n'
 	import { useUserStore } from "@/store/user";
-	import { getAllStrategys, getUserActivityProgress, getUserPendingReward, registerActivity } from "@/api/activity";
+    import {
+        getAllStrategys,
+        getUserActivityProgress,
+        getUserInvitationCount,
+        getUserPendingReward,
+        registerActivity
+    } from "@/api/activity";
 	import { getInvitedUsers, getSystemConfigs } from "@/api/user";
     import {getUserContinuousDays, getUserMeasurementsDates} from "@/api/medical";
 	import { getTodayDate, getYesterdayDate } from "@/utils/dateUtils";
@@ -922,6 +928,7 @@
         getUserContinuousDays(userStore.userId).then(res=>{
             userContinuousDay.value = res
         })
+
 		loadInvitedUsers()
 		loadDates()
 	}
