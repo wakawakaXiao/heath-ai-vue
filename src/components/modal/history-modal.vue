@@ -172,9 +172,9 @@
 </template>
 
 <script setup lang="ts">
-	import { ref, reactive, computed } from 'vue'
+	import { ref, reactive, computed, nextTick } from 'vue'
 	import { ElMessage } from 'element-plus'
-	import { createHealthRecord } from '../../api/medical.js'
+	import { createHealthRecord ,modifyHealthRecords} from '../../api/medical.js'
 	import { useUserStore } from '../../store/user.js'
 	import praise from '@/assets/images/dashboard/icon-praise.png'
 	import icon1 from '@/assets/images/dashboard/bq_1.png'
@@ -210,8 +210,15 @@
 	const visible = ref(false)
 	const loading = ref(false)
 
-	const show = () => {
+	const show = (data) => {
 		visible.value = true
+		if (data.id) {
+			nextTick(() => {
+				Object.keys(data).forEach(key => {
+					formData[key] = data[key]
+				})
+			})
+		}
 		// 重置表单数据
 		resetForm()
 		if (formEl.value) formEl.value.resetFields()
@@ -427,43 +434,47 @@
 					ElMessage.error(t('请先登录'))
 					return
 				}
+				console.log(": " + JSON.stringify(formData));
 				loading.value = true
+				if (formData.id) {
+					console.log('修改吗');
+					const result = await modifyHealthRecords(formData)
+				} else {
+					// 构建提交数据 - 直接使用HealthMeasurementDto结构
+					let submitData = {
+						patientId: userStore.userId,
+						userId: userStore.userId,
+						recordTime: new Date().toISOString(), // 添加记录时间
+						heightCm: formData.heightCm ? Number(formData.heightCm) : null,
+						weightKg: formData.weightKg ? Number(formData.weightKg) : null,
+						bodyTempC: formData.bodyTempC ? Number(formData.bodyTempC) : null,
+						bloodGlucoseMmol: formData.bloodGlucoseMmol ? Number(formData.bloodGlucoseMmol) : null,
+						bpSystolic: formData.bpSystolic ? Number(formData.bpSystolic) : null,
+						bpDiastolic: formData.bpDiastolic ? Number(formData.bpDiastolic) : null,
+						heartRateBpm: formData.heartRateBpm ? Number(formData.heartRateBpm) : null,
+						sleepMinutes: formData.sleepMinutes ? Number(formData.sleepMinutes) : null,
+						giStatus: formData.giStatus || null,
+						skinStatus: formData.skinStatus || null,
+						mentalHealth: formData.mentalHealth || null,
+						respirationStatus: formData.respirationStatus || null,
+						sexActivityDesc: formData.sexActivityDesc || null,
+						extra: null, // 额外字段
+						isRecheckin: false //是否为补卡：true-补卡，false-正常打卡
+					}
+					if (props.isReplace) {
+						// 如果是补卡，则设置isRecheckin为true recordTime 为前一天
+						submitData.isRecheckin = true
+						submitData.recordTime = getYesterdayDate()
+					}
+					console.log('原始表单数据:', formData)
+					console.log('转换后的提交数据:', submitData)
+					console.log('用户ID:', userStore.userId)
+					console.log('用户登录状态:', userStore.isLoggedIn)
 
-				// 构建提交数据 - 直接使用HealthMeasurementDto结构
-				let submitData = {
-					patientId: userStore.userId,
-					userId: userStore.userId,
-					recordTime: new Date().toISOString(), // 添加记录时间
-					heightCm: formData.heightCm ? Number(formData.heightCm) : null,
-					weightKg: formData.weightKg ? Number(formData.weightKg) : null,
-					bodyTempC: formData.bodyTempC ? Number(formData.bodyTempC) : null,
-					bloodGlucoseMmol: formData.bloodGlucoseMmol ? Number(formData.bloodGlucoseMmol) : null,
-					bpSystolic: formData.bpSystolic ? Number(formData.bpSystolic) : null,
-					bpDiastolic: formData.bpDiastolic ? Number(formData.bpDiastolic) : null,
-					heartRateBpm: formData.heartRateBpm ? Number(formData.heartRateBpm) : null,
-					sleepMinutes: formData.sleepMinutes ? Number(formData.sleepMinutes) : null,
-					giStatus: formData.giStatus || null,
-					skinStatus: formData.skinStatus || null,
-					mentalHealth: formData.mentalHealth || null,
-					respirationStatus: formData.respirationStatus || null,
-					sexActivityDesc: formData.sexActivityDesc || null,
-					extra: null, // 额外字段
-					isRecheckin: false //是否为补卡：true-补卡，false-正常打卡
+					// 调用API保存健康记录
+					const result = await createHealthRecord(submitData)
+					// ElMessage.success(t('健康记录保存成功'))
 				}
-				if (props.isReplace) {
-					// 如果是补卡，则设置isRecheckin为true recordTime 为前一天
-					submitData.isRecheckin = true
-					submitData.recordTime = getYesterdayDate()
-				}
-				console.log('原始表单数据:', formData)
-				console.log('转换后的提交数据:', submitData)
-				console.log('用户ID:', userStore.userId)
-				console.log('用户登录状态:', userStore.isLoggedIn)
-
-				// 调用API保存健康记录
-				const result = await createHealthRecord(submitData)
-				// ElMessage.success(t('健康记录保存成功'))
-
 				// 关闭模态框
 				hide()
 				successVisible.value = true

@@ -57,27 +57,29 @@
 					style="width: 100%; height: 100%; background-color: #05194b; display: flex; align-items: center; padding: 20px; box-sizing: border-box; margin-bottom: 30px;">
 					<div style="margin-right: 30px;">
 						<el-card class="upload-view" @click="uploadImageClick" v-loading="uploading"
-							style="width: 200px;height: 200px;background: #5D95FF;border-radius: 10px; margin-bottom: 30px; display: flex; flex-direction: column; align-items: center;overflow: clip;">
-							<input type="file" id="file" ref="inputFileRef" style="display: none;" accept="image/*"
-								@change="handleImageChange">
-							<div v-if="nftImageUrl==null||nftImageUrl==''"
-								style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; flex-direction: column; box-sizing: border-box; padding: 20px; box-sizing: border-box;">
-								<div style="flex: 1.5; display: flex; align-items: center;">
-									<el-icon :size="68">
-										<Picture />
-									</el-icon>
-								</div>
-								<div style="flex: 1;">
-									<div style="font-size: 22px;">{{t('上传图片')}}</div>
-									<div style="font-size: 16px; color: #eee;">{{t('图片可被压缩')}}</div>
-								</div>
-							</div>
-							<div v-else style="width: 100%;height: 100%;position: relative;">
-								<img :src="nftImageUrl" width="100%" height="100%">
-								<el-button type="danger" :icon="Close" circle
-									style="position: absolute;top: 10px;right: 10px;"
-									@click.stop="removeImage"></el-button>
-							</div>
+							style="background: #5D95FF;border-radius: 10px; margin-bottom: 30px; display: flex; flex-direction: column; align-items: center;overflow: clip;">
+                            <div style="width: 200px;height: 260px;">
+                                <input type="file" id="file" ref="inputFileRef" style="display: none;" accept="image/*"
+                                    @change="handleImageChange">
+                                <div v-if="nftImageUrl==null||nftImageUrl==''"
+                                    style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; flex-direction: column; box-sizing: border-box; padding: 20px; box-sizing: border-box;">
+                                    <div style="flex: 1.5; display: flex; align-items: center;">
+                                        <el-icon :size="68">
+                                            <Picture />
+                                        </el-icon>
+                                    </div>
+                                    <div style="flex: 1;">
+                                        <div style="font-size: 22px;">{{t('上传图片')}}</div>
+                                        <div style="font-size: 16px; color: #eee;">{{t('图片可被压缩')}}</div>
+                                    </div>
+                                </div>
+                                <div v-else style="width: 100%;height: 100%;position: relative;">
+                                    <img :src="nftImageUrl" width="100%" height="100%">
+                                    <el-button type="danger" :icon="Close" circle
+                                        style="position: absolute;top: 10px;right: 10px;"
+                                        @click.stop="removeImage"></el-button>
+                                </div>
+                            </div>
 						</el-card>
 					</div>
 
@@ -215,27 +217,29 @@
 
 					<el-card class="upload-view" v-loading="uploading" @click="uploadImageClick"
 						body-class="upload-view-body"
-						style="width: 354px;height: 243px;background: #5D95FF; border-radius: 10px; display: flex; flex-direction: column; align-items: center; overflow: clip;">
-						<input type="file" id="file" ref="inputFileRef" style="display: none;" accept="image/*"
-							@change="handleImageChange">
-						<div v-if="!nftImageUrl || nftImageUrl==''"
-							style="width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; flex-direction: row;">
-							<div style="display: flex; align-items: center;margin-right: 20px;">
-								<el-icon :size="68">
-									<Picture />
-								</el-icon>
-							</div>
-							<div>
-								<div style="font-size: 22px;">{{t('上传图片')}}</div>
-								<div style="font-size: 16px; color: #eee;">{{t('图片可被压缩' +
-                                    '')}}</div>
-							</div>
-						</div>
-						<div v-else style="width: 100%;height: 100%;position: relative;">
-							<img :src="nftImageUrl" width="100%" height="100%">
-							<el-button type="danger" :icon="Close" circle
-								style="position: absolute;top: 10px;right: 10px;" @click.stop="removeImage"></el-button>
-						</div>
+						style="background: #5D95FF; border-radius: 10px; display: flex; flex-direction: column; align-items: center; overflow: clip;">
+						<div style="width: 354px;height: 223px;">
+                            <input type="file" id="file" ref="inputFileRef" style="display: none;" accept="image/*"
+                                   @change="handleImageChange">
+                            <div v-if="!nftImageUrl || nftImageUrl==''"
+                                 style="width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; flex-direction: row;">
+                                <div style="display: flex; align-items: center;margin-right: 20px;">
+                                    <el-icon :size="68">
+                                        <Picture />
+                                    </el-icon>
+                                </div>
+                                <div>
+                                    <div style="font-size: 22px;">{{t('上传图片')}}</div>
+                                    <div style="font-size: 16px; color: #eee;">{{t('图片可被压缩' +
+                                        '')}}</div>
+                                </div>
+                            </div>
+                            <div v-else style="width: 100%;height: 100%;position: relative;">
+                                <img :src="nftImageUrl" width="100%" height="100%">
+                                <el-button type="danger" :icon="Close" circle
+                                           style="position: absolute;top: 10px;right: 10px;" @click.stop="removeImage"></el-button>
+                            </div>
+                        </div>
 					</el-card>
 				</div>
 
@@ -364,10 +368,10 @@
 	const uploadImageClick = () => {
 		inputFileRef.value?.click()
 	}
-	const nftName = ref<any>('test测试')
-	const nftImageUrl = ref<any>('https://pro.healthn.ai/ruoyi/2025/08/25/044cd1e7393a463f9ccf816f08b93ac2.png')
-	// const nftName = ref('')
-	const nftDescription = ref<any>('红红火火恍恍惚惚')
+	const nftName = ref<any>('')
+	// const nftImageUrl = ref<any>('')
+	const nftImageUrl = ref<any>('https://pro.healthn.ai/ruoyi/2025/09/02/772716c3437547f2b0f17aef3cb8f30f.jpeg')
+	const nftDescription = ref<any>('')
 
 	const handleImageChange = (e : any) => {
 		let img = e.target.files[0]
