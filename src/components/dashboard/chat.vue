@@ -3,9 +3,9 @@
  * @Date: 2025-08-02 10:15:27
  * @LastEditTime: 2025-08-03 23:27:17
  * @LastEditors: JiangYK
- * @Description: 
+ * @Description:
  * @FilePath: \health\src\components\dashboard\chat.vue
- * 
+ *
 -->
 <template>
     <div>
@@ -23,7 +23,11 @@
 
                 <el-table :data="tableData" :border="false" :height="300" style="width: 100%">
                     <el-table-column :label="t('记录时间')" prop="date" width="140px" />
-                    <el-table-column :label="t('身体描述')" prop="content" />
+                    <el-table-column :label="t('身体描述')" prop="content" >
+                        <template #default="scope">
+                            <div v-html="scope.row.content.text"></div>
+                        </template>
+                    </el-table-column>
                     <el-table-column :label="t('操作')" width="120px">
                         <template #default="scope">
                             <el-button link @click="handleContinueChat(scope.row)">
@@ -50,7 +54,11 @@
                 <el-table :data="tableData" :border="false" :height="300" style="width: 100%">
                     <el-table-column :label="t('记录时间')" align="center" prop="date" width="240px" />
                     <el-table-column  align="center" width="240px" />
-                    <el-table-column :label="t('身体描述')" prop="content" />
+                    <el-table-column :label="t('身体描述')" prop="content" >
+                        <template #default="scope">
+                            <div v-html="scope.row.content.text"></div>
+                        </template>
+                    </el-table-column>
                     <el-table-column :label="t('操作')"  align="center" width="120px">
                         <template #default="scope">
                             <el-button link @click="handleContinueChat(scope.row)">
@@ -105,16 +113,16 @@ const fetchUserChatSessions = async () => {
         console.log('用户未登录或无用户ID，跳过会话查询')
         return
     }
-    
+
     try {
         console.log('开始查询用户会话列表，用户ID:', userStore.userId)
         const sessions = await queryUserChatSessions(userStore.userId, 10)
-        
+
         if (sessions && Array.isArray(sessions)) {
             // 转换后端数据格式为前端需要的格式
             tableData.value = sessions.map(session => ({
                 date: session.sessionCreateTime ? new Date(session.sessionCreateTime).toLocaleDateString('zh-CN', { month: '2-digit', day: '2-digit' }) : '未知',
-                content: session.firstPromptText || '无内容',
+                content: JSON.parse(session.firstPromptText) || { text: '无内容'},
                 sessionId: session.sessionId,
                 createTime: session.sessionCreateTime,
                 updateTime: session.sessionUpdateTime,
@@ -142,30 +150,30 @@ const handleContinueChat = async (session: any) => {
         ElMessage.warning('会话ID无效')
         return
     }
-    
+
     if (!userStore.userInfo.userId) {
         ElMessage.warning('用户ID无效，请重新登录')
         return
     }
-    
+
     try {
         // 显示加载状态
         ElMessage.info('正在加载历史聊天记录...')
-        
+
         // 获取该会话的历史聊天记录
         const response = await queryUserChatMessageList(
-            userStore.userInfo.userId, 
-            session.sessionId, 
+            userStore.userInfo.userId,
+            session.sessionId,
             50 // 获取最近50条消息
         )
-        
+
         // 处理服务端返回的数据结构 - 响应拦截器已经处理过R对象
         const chatMessages = response || []
-        
+
         if (chatMessages && chatMessages.length > 0) {
             // 转换聊天记录格式
             const formattedMessages: any[] = []
-            
+
             chatMessages.forEach((msg: any) => {
                 // 如果有用户输入，添加用户消息
                 if (msg.promptText) {
@@ -180,7 +188,7 @@ const handleContinueChat = async (session: any) => {
                         }
                     })
                 }
-                
+
                 // 如果有AI回复，添加AI消息
                 if (msg.responseText) {
                     formattedMessages.push({
@@ -195,10 +203,10 @@ const handleContinueChat = async (session: any) => {
                     })
                 }
             })
-            
+
             // 设置当前会话ID
             userStore.aiSessionId = session.sessionId
-            
+
             // 将聊天记录存储到 localStorage，供 AI 页面读取
             localStorage.setItem('restoreSessionData', JSON.stringify({
                 sessionId: session.sessionId,
@@ -206,59 +214,59 @@ const handleContinueChat = async (session: any) => {
                 sessionContent: session.content
             }))
 
-            
+
             // 更新导航栏激活状态为"在线问诊"（索引1）
             sessionStorage.setItem('nav', JSON.stringify({ value: 1 }))
-            
+
             // 触发全局事件，通知导航栏更新状态
             window.dispatchEvent(new CustomEvent('navStateChange', { detail: { value: 1 } }))
-            
+
             // 跳转到AI问诊页面
             router.push('/ai')
-            
+
             console.log('准备恢复会话:', session.sessionId, '共', chatMessages.length, '条消息')
         } else {
             // 如果没有历史记录，设置会话ID并准备跳转
             userStore.aiSessionId = session.sessionId
-            
+
             // 将会话信息存储到 localStorage
             localStorage.setItem('restoreSessionData', JSON.stringify({
                 sessionId: session.sessionId,
                 chatMessages: [],
                 sessionContent: session.content
             }))
-            
-            
+
+
             // 更新导航栏激活状态为"在线问诊"（索引1）
             sessionStorage.setItem('nav', JSON.stringify({ value: 1 }))
-            
+
             // 触发全局事件，通知导航栏更新状态
             window.dispatchEvent(new CustomEvent('navStateChange', { detail: { value: 1 } }))
-            
+
             // 跳转到AI问诊页面
             router.push('/ai')
         }
     } catch (error) {
         console.error('获取历史聊天记录失败:', error)
         ElMessage.error('获取历史聊天记录失败，请重试')
-        
+
         // 即使获取失败，也要设置会话ID并跳转
         userStore.aiSessionId = session.sessionId
-        
+
         // 将基本信息存储到 localStorage
         localStorage.setItem('restoreSessionData', JSON.stringify({
             sessionId: session.sessionId,
             chatMessages: [],
             sessionContent: session.content
         }))
-        
-        
+
+
         // 更新导航栏激活状态为"在线问诊"（索引1）
         sessionStorage.setItem('nav', JSON.stringify({ value: 1 }))
-        
+
         // 触发全局事件，通知导航栏更新状态
         window.dispatchEvent(new CustomEvent('navStateChange', { detail: { value: 1 } }))
-        
+
         // 跳转到AI问诊页面
         router.push('/ai')
     }
@@ -269,7 +277,7 @@ watch(
     () => userStore.isLoggedIn,
     (newLoginStatus, oldLoginStatus) => {
         console.log('用户登录状态变化:', oldLoginStatus, '->', newLoginStatus)
-        
+
         if (newLoginStatus && userStore.userId) {
             // 用户登录，获取会话数据
             console.log('用户已登录，开始获取会话数据')
