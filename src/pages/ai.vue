@@ -633,12 +633,10 @@ const checkAndRestoreSession = () => {
             if (data.sessionId && data.chatMessages) {
                 // 设置会话ID
                 userStore.aiSessionId = data.sessionId
-
                 if (data.chatMessages && data.chatMessages.length > 0) {
                     // 恢复聊天记录
                     chatList.value = data.chatMessages
                     console.log('恢复会话成功:', data.sessionId, '共', data.chatMessages.length, '条消息')
-
                 } else {
                     // 如果没有历史记录，显示默认消息
                     chatList.value = [

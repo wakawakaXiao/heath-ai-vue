@@ -177,15 +177,26 @@ const handleContinueChat = async (session: any) => {
             chatMessages.forEach((msg: any) => {
                 // 如果有用户输入，添加用户消息
                 if (msg.promptText) {
+                    let imgs:any = []
+                    let msgBody = JSON.parse(msg.promptText)
+                    if (msgBody.images && msgBody.images.length > 0) {
+                        msgBody.images.forEach((img: any) => {
+                            imgs.push({
+                                type:'',
+                                url: img,
+                            })
+                        })
+                    }
                     formattedMessages.push({
                         date: new Date().toLocaleDateString('zh-CN', { month: '2-digit', day: '2-digit' }),
-                        content: msg.promptText,
+                        content: msgBody.text,
                         status: 1, // 用户消息
                         type: 1,
                         file: {
-                            type: '',
+                            type: (imgs.length > 0)?'multiple_images':'',
                             url: '',
-                        }
+                        },
+                        images: imgs
                     })
                 }
 
