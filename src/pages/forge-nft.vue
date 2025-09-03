@@ -469,7 +469,7 @@
 		let timeoutId : NodeJS.Timeout | null = null
 		try {
 			isLoading.value = true
-			loading.setText('🚀 开始铸造NFT...')
+			loading.setText('🚀 '+t('开始铸造NFT')+'...')
 			// 设置超时保护
 			const timeoutPromise = new Promise((_, reject) => {
 				timeoutId = setTimeout(() => {
@@ -496,17 +496,17 @@
 
 			console.log('✅ NFT铸造成功，地址:', createResult.nftMintAddress)
 			console.log('📋 交易签名:', createResult.signature)
-			ElMessage.success('NFT铸造成功！等待确认...')
+			ElMessage.success(t('NFT铸造成功！等待确认')+'...')
 
 			loading = ElLoading.service({
 				background: 'rgba(0, 0, 0, 0.5)'
 			});
 			// 第二步：等待并验证NFT铸造交易最终确认
 			console.log('⏳ 等待NFT铸造交易最终确认...')
-			loading.setText('⏳ 等待NFT铸造交易最终确认...')
+			loading.setText('⏳ '+t('等待NFT铸造交易最终确认')+'...')
 			// 等待5秒钟让交易开始确认
 			console.log('⏳ 等待5秒钟让NFT铸造交易开始确认...')
-			loading.setText('⏳ 等待5秒钟让NFT铸造交易开始确认...')
+			loading.setText('⏳ '+t('等待5秒钟让NFT铸造交易开始确认')+'...')
 			await new Promise(resolve => setTimeout(resolve, 5000))
 
 			// 验证交易状态，确保NFT最终确认
@@ -516,8 +516,10 @@
 
 			while (!isFinalized && retryCount < maxRetries) {
 				try {
+                    let msg = t('第X次检查NFT最终确认状态')
+                    msg = msg.replace('X', (retryCount + 1).toString())
 					console.log(`🔍 第${retryCount + 1}次检查NFT最终确认状态...`)
-					loading.setText(`🔍 第${retryCount + 1}次检查NFT最终确认状态...`)
+					loading.setText(`🔍 ${msg}...`)
 
 					// 使用requestGetTransactionStatus查询交易状态
 					const statusResult = await requestGetTransactionStatus({
@@ -528,7 +530,7 @@
 					if (statusResult.success && statusResult.finalized) {
 						isFinalized = true
 						console.log('✅ NFT铸造交易已最终确认')
-						loading.setText('✅ NFT铸造交易已最终确认')
+						loading.setText('✅ '+t('NFT铸造交易已最终确认'))
 						console.log('📋 最终确认详情:', {
 							slot: statusResult.slot,
 							blockTime: statusResult.blockTime,
@@ -538,7 +540,7 @@
 						break
 					} else {
 						console.log('⏳ NFT铸造交易尚未最终确认，继续等待...')
-						loading.setText('⏳ NFT铸造交易尚未最终确认，继续等待...')
+						loading.setText(`⏳ ${t('NFT铸造交易尚未最终确认')}，${t('继续等待')}...`)
 						if (statusResult.error) {
 							console.log('⚠️ 查询错误:', statusResult.error)
 						}
@@ -566,7 +568,7 @@
 
 			// 第三步：转移NFT到运营钱包
 			console.log('🚀 开始转移NFT到运营钱包...')
-			loading.setText('🚀 开始转移NFT到运营钱包...')
+			loading.setText('🚀 '+t('开始转移NFT到运营钱包')+'...')
 			const operationalWalletAddress = getOperationalWalletAddress()
 			const nft_address = createResult.nftMintAddress
 			console.log('📋 新铸造的NFT地址:', createResult.nftMintAddress)
@@ -589,7 +591,7 @@
             nftName.value = ''
             nftDescription.value = ''
             nftImageUrl.value = ''
-			ElMessage.success('NFT铸造并转移成功！')
+			ElMessage.success(t('NFT铸造并转移成功')+'！')
 			// 将 Uint8Array 转为 Base64 字符串
 			const base64String = btoa(String.fromCharCode(privateKeyBytes as any));
 			await saveNftMint({
