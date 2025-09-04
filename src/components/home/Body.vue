@@ -383,7 +383,6 @@ const onInviteModal = ()=> {
 <template>
     <div v-if="isMobile" class="flex flex-direction justify-between text-white"
         style="height: 100%; padding: 60px 0; box-sizing: border-box;">
-
         <div class="flex flex-direction align-center mx-20" style="font-size: 30px; font-weight: bold;">
             <div class="flex text-center">
                 <div>{{ t('哪里不舒服？点击身体部位，常见问题解答！') }}</div>
@@ -458,6 +457,24 @@ const onInviteModal = ()=> {
                 </div>
             </div>
         </div>
+		<div class="invite" style="border: 1px solid rgb(60, 89, 186,0.3); border-radius: 20px;width: auto;height: auto;">
+		    <div class="flex align-center">
+		        <img src="@/assets/images/body14.png" :width="165" alt="" style="margin-right: 30px;">
+		
+		        <div style="font-size: 26px;">{{ t('邀请好友获得HAN代币和分润') }}
+		            <!-- <span style="color: rgba(40, 86, 250, 1);">{{ t('铸造NFT') }}</span> -->
+		        </div>
+		        <div style="font-size: 16px; color: #989AA9;"></div>
+		    </div>
+		
+		    <!-- @click="onNftModal" -->
+		
+		    <!-- ex-button animation-dd -->
+		
+		    <!-- border-radius: 50px; opacity: 0; -->
+		    <el-button class="ex-button"
+		        style="width: 230px; height: 62px; font-size: 22px; border-radius: 50px;" @click="onInviteModal">{{ t('去邀请好友') }}</el-button>
+		</div>
     </div>
 
     <div v-else class="flex flex-direction justify-between text-white"

@@ -25,7 +25,7 @@
 			</div>
 
 			<!-- Body -->
-			<div class="Body-wrapper anchor" :style="{ height: isMobile ? '1000px' : '1400px' }">
+			<div class="Body-wrapper anchor" :style="{ height: isMobile ? '' : '1400px' }">
 				<Body />
 			</div>
 			<!-- More -->
