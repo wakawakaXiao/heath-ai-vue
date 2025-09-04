@@ -582,7 +582,7 @@
     "NFT铸造交易已最终确认": "The NFT casting transaction has been final confirmed",
     "NFT铸造交易尚未最终确认": "The NFT casting transaction has not yet been final confirmed",
     "继续等待": "Please wait",
-    "开始转移NFT到运营钱包": "Start transferring NFT to the operation wallet",
+    "开始转移NFT到用户钱包": "Start transferring NFT to user wallet",
 	"报名成功":"Registration successful",
 	"升级活动":"Upgrade Activity",
 	"升级打卡权益包":"Upgrade check-in benefits package"

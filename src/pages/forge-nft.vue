@@ -627,6 +627,7 @@
 				ElMessage.error(`NFT处理失败: ${error.message || '未知错误'}`)
 			}
 		} finally {
+            // 关闭加载框
 			if (loading) {
 				loading.close()
 			}
