@@ -21,8 +21,10 @@
 				<div style="padding: 20px;">
 					<div class="flex" style="width: 100%; font-size: 14px; flex-wrap: wrap;">
 						<div v-for="(item, i) in computedTrends" :key="i"
-							style="padding: 5px; box-sizing: border-box; width: 50%;;" @click="handleChangeItem(item,i)">
-							<div class="flex flex-direction justify-around line-box text-white" :class="[charChecked[i]?'active':'']"
+							style="padding: 5px; box-sizing: border-box; width: 50%;;"
+							@click="handleChangeItem(item,i)">
+							<div class="flex flex-direction justify-around line-box text-white"
+								:class="[charChecked[i]?'active':'']"
 								style="height: 108px; border-radius: 15px; border: 1px solid #555; padding: 15px 20px; box-sizing: border-box;">
 
 								<div class="flex align-center justify-center">
@@ -63,7 +65,7 @@
 
 			<div class="flex flex-direction" style="height: 560px; border-radius: 15px;  box-sizing: border-box; ">
 
-	
+
 				<div style="padding: 20px;">
 					<div class="flex" style="width: 100%; font-size: 14px;">
 						<div v-for="(item, i) in computedTrends" :key="i"
@@ -522,7 +524,7 @@
 		if (!healthRecords.value || healthRecords.value.length === 0) {
 			return {
 				legend: {
-					data: userStore.isLoggedIn?['Overall Severity', 'Mental/Emotional', 'Physical']:[],
+					data: userStore.isLoggedIn ? ['Overall Severity', 'Mental/Emotional', 'Physical'] : [],
 					orient: 'horizontal',
 					left: 'center',
 					itemGap: 30,
@@ -537,7 +539,7 @@
 					top: 30,
 					left: 30,
 					right: 30,
-					bottom: isMobile?100:20,
+					bottom: isMobile ? 100 : 50,
 					containLabel: true
 				},
 				xAxis: {
@@ -733,9 +735,9 @@
 		})
 		const digestiveData = recentRecords.map(item => { return (item.giStatus as any) * 18 })
 		const respiratoryData = recentRecords.map(item => { return item.respirationStatus as any * 22 })
-		const mentalData = recentRecords.map(item  => { return item.mentalHealth as any * 66 })
-		const sleepData = recentRecords.map(item => { return item.sleepMinutes as any* 10 })
-		const skinData = recentRecords.map(item => { return item.skinStatus as any* 46 })
+		const mentalData = recentRecords.map(item => { return item.mentalHealth as any * 66 })
+		const sleepData = recentRecords.map(item => { return item.sleepMinutes as any * 10 })
+		const skinData = recentRecords.map(item => { return item.skinStatus as any * 46 })
 		const sixData = recentRecords.map(item => { return item.sexActivityDesc as any * 10 })
 		return {
 			legend: {
@@ -754,7 +756,7 @@
 				top: 30,
 				left: 30,
 				right: 30,
-					bottom: isMobile?100:20,
+				bottom: isMobile ? 100 : 50,
 				containLabel: true
 			},
 			xAxis: {
@@ -847,15 +849,15 @@
 			}],
 		}
 	})
-	const handleChangeItem = (item,i) => {
-		charChecked.value[i] = charChecked.value[i]==true?false:true
+	const handleChangeItem = (item, i) => {
+		charChecked.value[i] = charChecked.value[i] == true ? false : true
 		echart.value.dispatchAction({
 			type: charChecked.value[i] ? 'legendSelect' : 'legendUnSelect',
 			name: item.title
 		});
 
 	}
-	const  echart=ref()
+	const echart = ref()
 	onMounted(() => {
 		echart.value = echarts.init(echartRef.value)
 

@@ -232,7 +232,7 @@
                                 <div style="font-size: 24px; flex: 1; ">{{ item.title }}</div>
 
                                 <div class="overflow-auto"
-                                    style="color: rgba(152, 154, 169, 1); font-size: 16px; line-height: 28px; text-align: justify;">
+                                    style="color: rgba(152, 154, 169, 1); font-size: 16px; line-height: 1.4; text-align: justify;">
                                     {{item.content}}
                                 </div>
                             </div>
@@ -298,7 +298,7 @@
                             <div style="width: 690px; height: 100%; display: flex; flex-direction: column;">
                                 <div style="flex: 1; font-size: 20px;">{{ item.summary }}</div>
 
-                                <div class="overflow-auto" style="font-size: 16px; color: #989AA9; line-height: 28px;">
+                                <div class="overflow-auto" style="font-size: 16px; color: #989AA9; line-height: 1.4;">
                                 {{item.content}}
                                 </div>
                             </div>

@@ -568,7 +568,7 @@
 								</div>
 								<div class="">
 									<el-button v-if="rewardIndex == '180'" round class="ex-btn btn--primary"
-										:disabled="avtivity_2.priceDifference<=0"
+										:disabled="avtivity_3.priceDifference<=0"
 										@click="doRegister('CHECKIN_PACKAGE_003')">{{avtivity_3.feeAmount==avtivity_3.priceDifference? t('确认购买'):t('升级活动') }}
 									</el-button>
 								</div>
@@ -924,26 +924,6 @@
 		getUserActivityProgress(userStore.userId as any).then((res : any) => {
 
 		})
-		// // 获取策略列表
-		// getAllStrategys(userStore.userId).then(res => {
-		// 	strategys.value = res;
-		// 	console.log("res: " + JSON.stringify(res));
-		// 	try {
-		// 		avtivity_1.value = strategys.value.find((item : { strategyCode : any; }) => {
-		// 			return item.strategyCode == 'CHECKIN_PACKAGE_001'
-		// 		})
-		// 		avtivity_2.value = strategys.value.find((item : { strategyCode : any; }) => {
-		// 			return item.strategyCode == 'CHECKIN_PACKAGE_002'
-		// 		})
-		// 		avtivity_3.value = strategys.value.find((item : { strategyCode : any; }) => {
-		// 			return item.strategyCode == 'CHECKIN_PACKAGE_003'
-		// 		})
-		// 	} catch (error) {
-		// 		//TODO handle the exception
-		// 	}
-		// }).catch(err => {
-		// 	console.log(err)
-		// })
 		searchAllStrategys(userStore.userId);
 		// 获取支付钱包信息
 		getSystemConfigs(['ai.blockchain.usdt.mint', 'ai.blockchain.operation.public.key']).then(res => {
@@ -962,7 +942,7 @@
 		// 获取策略列表
 		getAllStrategys(userId).then(res => {
 			strategys.value = res;
-			console.log("res: " + JSON.stringify(res));
+			// console.log("res: " + JSON.stringify(res));
 			try {
 				avtivity_1.value = strategys.value.find((item : { strategyCode : any; }) => {
 					return item.strategyCode == 'CHECKIN_PACKAGE_001'

@@ -227,7 +227,7 @@ onMounted(()=>{
     padding: 20px;
     box-sizing: border-box;
     cursor: pointer;
-    border: 1px solid #D9D9D9
+    border: 1px solid rgba(189, 189, 189, 0.4)
 }
 
 .card:hover {

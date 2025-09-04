@@ -286,14 +286,14 @@ onMounted(()=>{
 
             <el-row :gutter="20" style="width: 1200px;">
                 <el-col v-for="(card, i) in cards" :key="i" :span="8" style="margin-top: 20px;">
-                    <div class="card" :class="animateCss[i]">
+                    <div class="card flex-direction align-center" :class="animateCss[i]">
 
                         <div>
-                            <img :src="card.imageUrl || features02" :height="72" :width="72" alt="">
+                            <img :src="card.imageUrl || features02" :height="120" :width="120" alt="">
                         </div>
 
-                        <div style="">
-                            <div style="font-size: 28px; color: #FFF; font-weight: bold; line-height: 56px;">
+                        <div style="text-align: center;">
+                            <div style="font-size: 28px; color: #FFF; font-weight: bold; line-height: 32px;">
                                 {{ card.title }}
                             </div>
 

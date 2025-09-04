@@ -31,6 +31,7 @@ export const useUserStore = defineStore('user', {
 		// 最大重连次数
 		maxReconnectAttempts: 10,
 		scrollTop:0,//页面滚动，用于首页加载到线路图动效
+		getAdapter: null
 	}),
 
 	getters: {
@@ -92,6 +93,9 @@ export const useUserStore = defineStore('user', {
 		 */
 		setHomeScrollTop(scrollTop){
 			this.scrollTop=scrollTop
+		},
+		setAdapter(e) {
+			this.getAdapter = e
 		},
 		/**
 		 * 设置用户自己的邀请码

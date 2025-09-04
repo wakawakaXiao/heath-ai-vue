@@ -82,7 +82,7 @@
                         <div style="font-size: 28px;">{{ t("中医介绍") }}</div>
 
                         <div class="overflow-auto"
-                            style="color: rgba(152, 154, 169, 1); font-size: 18px; line-height: 28px; text-align: justify;">
+                            style="color: rgba(152, 154, 169, 1); font-size: 18px; line-height: 1.4; text-align: justify;">
                             {{ t('physical-assess.description' )}}
                         </div>
                     </div>
@@ -106,8 +106,8 @@
                             <div style="flex: 1; display: flex; flex-direction: column; justify-content: space-around;" class="overflow-auto">
                                 <div style="font-size: 24px;">{{ item.title }}</div>
 
-                                <div 
-                                    style="color: rgba(152, 154, 169, 1); font-size: 16px; line-height: 28px; text-align: justify; ">
+                                <div class="overflow-auto"
+                                    style="color: rgba(152, 154, 169, 1); font-size: 16px; line-height: 1.4; text-align: justify; ">
                                     {{
                                         item.content
                                     }}

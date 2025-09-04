@@ -86,18 +86,21 @@
 	const loadContents = () => {
 		getCMSContents({ sectionId: sectionInfo.value.id }).then(res => {
 			if (res.rows) {
+				cards.value = [];
 				let years = buildTree(res.rows)
 				if (isMobile.value) {
 					cards.value = years;
 				} else {
-					years.forEach(item => {
-						item.children.forEach(child => {
-							cards.value.push({
-								year: item.year,
-								...child
+					nextTick(() => {
+						years.forEach(item => {
+							item.children.forEach(child => {
+								cards.value.push({
+									year: item.year,
+									...child
+								})
 							})
-						})
-					});
+						});
+					})
 				}
 			}
 		})
@@ -174,7 +177,6 @@
 	onMounted(() => {
 		loadData()
 	})
-	const newCcards = [1, 1, 1, 1, 1, 1, 1, 1, 1]
 
 	const pause = ref(true)
 	const onPauseMarquee = () => {
@@ -276,12 +278,12 @@
 			</div>
 			<div class="card-box" @mouseenter="onPauseMarquee" @mouseleave="onPlayMarquee">
 				<div class="line"></div>
-				<Vue3Marquee :duration="100" :pause="pause" v-if="isAnimateCss">
+				<Vue3Marquee :duration="100" :pause="pause" v-if="cards.length">
 					<div style="display: flex;">
 						<div v-for="(item, i) in cards" :key="i" style="display: flex;">
 							<div style="padding: 20px; display: flex;margin:10px">
-								<div class="display: flex; flex-direction: column;  justify-center relative"
-									:class="`animate__animated animate__bounceInLeft animate__delay-${i>5?5:1*i}s`">
+								<!-- :class="`animate__animated animate__bounceInLeft animate__delay-${i>5?5:1*i}s`" -->
+								<div class="display: flex; flex-direction: column;  justify-center relative">
 									<div class="dig">
 										<div class="lt-dig"></div>
 									</div>
@@ -295,14 +297,14 @@
 											<div class="flex flex-direction box-border" style="padding: 20px;">
 												<div
 													style="font-size: 24px; border-bottom: 1px solid #FFf; height: 60px; line-height: 60px;">
-													<span >{{ item.quarter }} </span>{{ t('季度') }}
+													<span>{{ item.quarter }} </span>{{ t('季度') }}
 												</div>
 												<div class="overflow-auto"
 													style="flex: 1; display: flex; flex-direction: column; margin-top: 10px;max-height: 250px;">
 													<div v-for="(sub,subIndex) in item.children" :key="subIndex"
 														style="flex: 1; display: flex; flex-direction: column; justify-content: center;">
-														<div style="color: #FFF; font-size: 18px; line-height: 28px;">
-															<el-icon>
+														<div class="flex " style="color: #FFF; font-size: 18px; line-height: 28px;">
+															<el-icon style="margin-top: 5px;">
 																<CaretRight style="color: rgba(40, 86, 250, 1);" />
 															</el-icon>
 															{{ sub.title }}

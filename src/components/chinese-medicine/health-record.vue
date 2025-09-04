@@ -73,7 +73,7 @@
                     <div style="display: flex; flex-direction: column; justify-content: space-around;">
                         <div style="font-size: 28px;">{{ aboutCM.title }}</div>
                         <div
-                            style="color: rgba(152, 154, 169, 1); font-size: 18px; line-height: 36px; text-align: justify;">
+                            style="color: rgba(152, 154, 169, 1); font-size: 18px; line-height: 1.5; text-align: justify;">
                             {{ aboutCM.content }}
                         </div>
                     </div>
@@ -92,8 +92,8 @@
                             <div style="margin-bottom: 20px;"></div>
                             <div style="flex: 1; display: flex; flex-direction: column; justify-content: space-around;">
                                 <div style="font-size: 24px; margin-bottom: 10px;">{{ item.title }}</div>
-                                <div
-                                    style="flex: 1; color: rgba(152, 154, 169, 1); font-size: 16px; line-height: 24px; text-align: justify;">
+                                <div class="overflow-auto"
+                                    style="height: 120px; color: rgba(152, 154, 169, 1); font-size: 16px; line-height: 1.4; text-align: justify;">
                                     {{ item.content }}
                                 </div>
                             </div>

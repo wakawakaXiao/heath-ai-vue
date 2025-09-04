@@ -31,6 +31,7 @@ declare module 'vue' {
     Partners: typeof import('./components/home/Partners.vue')['default']
     PhysicalAssess: typeof import('./components/chinese-medicine/physical-assess.vue')['default']
     QrModal: typeof import('./components/modal/qr-modal.vue')['default']
+    ReactHost: typeof import('./components/ReactHost.vue')['default']
     Record: typeof import('./components/dashboard/record.vue')['default']
     RecordModal: typeof import('./components/modal/record-modal.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
