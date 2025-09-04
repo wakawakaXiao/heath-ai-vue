@@ -9,8 +9,22 @@
 -->
 <template>
 	<section>
-		<el-dialog v-model="visible" :title="t('邀请好友')" :width="isMobile?'90%':880" :before-close="hide">
-
+		<el-dialog v-model="visible" :width="isMobile?'90%':880" :before-close="hide">
+			<div class="flex">
+				<img class="gift" src="../../assets/images/activity/gift.png " :width="191" :height="151" />
+				<div style="font-size: 24px; margin-bottom: 50px;">
+					<div class="flex flex-wrap">
+						<img src="../../assets/images/activity/switch.png " :width="34" :height="34" />
+						{{t('邀请')}}
+						<span style="color: #2856FA;">{{ requiredInviteCount }}{{t('位')}}</span>
+						{{t('好友可以免费铸造NFT！')}}
+					</div>
+					<div>{{t('并获得')}}
+						<span style="color: #2856FA;">20HN</span>
+						{{t('代币')}}！
+					</div>
+				</div>
+			</div>
 			<div class="flex flex-direction align-center justify-between" style="">
 
 				<!-- <div class="b-title b-title--style" style="margin-bottom: 50px;">开通会员解锁，更多功能</div> -->
@@ -20,13 +34,7 @@
                     <div style="font-size: 20px; margin-left: 4px;">HEALTH N</div>
                 </div> -->
 
-				<div style="font-size: 24px; margin-bottom: 50px;">
-					{{t('邀请')}}
-					<span style="color: #2856FA;">{{ requiredInviteCount }}{{t('位')}}</span>
-					{{t('好友可以免费铸造NFT！并获得')}}
-					<span style="color: #2856FA;">20HN</span>
-					{{t('代币')}}！
-				</div>
+
 
 				<!-- 邀请链接部分 - 只有登录用户且有邀请码时才显示 -->
 				<div v-if="userStore.isLoggedIn && userInviteCode" style="width: 100%; margin-bottom: 30px;">
@@ -103,10 +111,10 @@
 	const { t } = useI18n()
 	const userStore = useUserStore()
 	const isMobile = computed(() => {
-	    const storeage = localStorage.getItem('isMobile') as string
-	    return JSON.parse(storeage)?.value
+		const storeage = localStorage.getItem('isMobile') as string
+		return JSON.parse(storeage)?.value
 	})
-	
+
 	// 从环境配置读取所需邀请人数
 	const requiredInviteCount = ref<number>(parseInt(import.meta.env.VITE_INVITE_REQUIRED_COUNT || '3'))
 
@@ -236,6 +244,11 @@
 
 
 <style lang="css" scoped>
+	.gift {
+		position: relative;
+		transform: translate(-50px, -80px);
+	}
+
 	.ipt {
 		width: 100%;
 		height: 54px;
