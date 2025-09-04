@@ -3,9 +3,9 @@
  * @Date: 2025-08-02 18:17:02
  * @LastEditTime: 2025-08-10 09:40:38
  * @LastEditors: JiangYK
- * @Description: 
+ * @Description:
  * @FilePath: \ai-healthn-vue\src\components\modal\invite-modal.vue
- * 
+ *
 -->
 <template>
 	<section>
@@ -89,7 +89,7 @@
                                 <img src="@/assets/images/login001.png" :width="28" :height="28" alt="">
                                 <div style="font-size: 16px; margin-left: 8px;">MetaMask</div>
                             </div>
-                            
+
                             <div>
                                 <el-button round>Recommended</el-button>
                             </div>
@@ -108,20 +108,28 @@
 	import { getInvitedUsers } from '@/api/user.js'
 
 	import { useI18n } from "vue-i18n";
+    import {useI18nStore} from "@/store/i18n";
+    import {getUserInvitationCount} from "@/api/activity";
 	const { t } = useI18n()
 	const userStore = useUserStore()
+    const i18nStore = useI18nStore()
 	const isMobile = computed(() => {
 		const storeage = localStorage.getItem('isMobile') as string
 		return JSON.parse(storeage)?.value
 	})
+    // 监听语言切换
+    watch(() => i18nStore.locale, (newValue) => {
+        //刷新组件
+        nextTick(() => {
+            loadData()
+        })
+    })
 
-	// 从环境配置读取所需邀请人数
-	const requiredInviteCount = ref<number>(parseInt(import.meta.env.VITE_INVITE_REQUIRED_COUNT || '3'))
 
-	// 计算已激活的被邀请人数量
-	const activatedInviteCount = computed(() => {
-		return tableData.value.filter(item => item.b === '激活').length
-	})
+    //所需邀请人数
+    const requiredInviteCount = ref(0)
+    //被邀请人数量
+    const activatedInviteCount = ref(0)
 
 	// 计算进度百分比
 	const percentage = computed(() => {
@@ -187,6 +195,25 @@
 		}
 	}
 
+    const loadData = async () => {
+        const res = await getUserInvitationCount(userStore.userId,'INVITE_MEMBER_001')
+	    debugger
+        if (res){
+            let s = res.strategy
+            let rewardConditions = JSON.parse(s.rewardConditions)
+            if (rewardConditions){
+                requiredInviteCount.value = rewardConditions.invite_count
+            }else{
+                requiredInviteCount.value = 0
+            }
+            if (res.inviteCount >= rewardConditions.invite_count){
+                requiredInviteCount.value = res.inviteCount
+            }
+            activatedInviteCount.value = res.inviteCount
+        }
+        await fetchInvitedUsers()
+    }
+
 	// 复制邀请链接到剪贴板
 	const copyInviteLink = async () => {
 		if (!inviteLink.value) return
@@ -230,7 +257,7 @@
 	const show = () => {
 		visible.value = true
 		// 显示模态框时获取被邀请用户列表
-		fetchInvitedUsers()
+        loadData()
 	}
 
 	const hide = () => {

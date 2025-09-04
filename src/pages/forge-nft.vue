@@ -622,9 +622,9 @@
 
 			// 检查是否是超时错误
 			if (error.message && error.message.includes('超时')) {
-				ElMessage.error('操作超时，请检查网络连接后重试')
+				ElMessage.error(t('操作超时，请检查网络连接后重试'))
 			} else {
-				ElMessage.error(`NFT处理失败: ${error.message || '未知错误'}`)
+				ElMessage.error(error.message)
 			}
 		} finally {
             // 关闭加载框
