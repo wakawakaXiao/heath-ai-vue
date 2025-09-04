@@ -944,7 +944,7 @@
 		// }).catch(err => {
 		// 	console.log(err)
 		// })
-		searchAllStrategys();
+		searchAllStrategys(userStore.userId);
 		// 获取支付钱包信息
 		getSystemConfigs(['ai.blockchain.usdt.mint', 'ai.blockchain.operation.public.key']).then(res => {
 			if (res) {
@@ -958,9 +958,9 @@
 		loadInvitedUsers()
 		loadDates()
 	}
-	const searchAllStrategys = () => {
+	const searchAllStrategys = (userId: string | number) => {
 		// 获取策略列表
-		getAllStrategys(userStore.userId).then(res => {
+		getAllStrategys(userId).then(res => {
 			strategys.value = res;
 			console.log("res: " + JSON.stringify(res));
 			try {
