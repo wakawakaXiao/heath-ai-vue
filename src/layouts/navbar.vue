@@ -487,7 +487,9 @@
 				})
 				if (index != -1) active.value = index;
 			}
-			handleOpenMsg();
+			nextTick(()=>{
+				handleOpenMsg()
+			});
 		}
 	}, {
 		immediate: true,
