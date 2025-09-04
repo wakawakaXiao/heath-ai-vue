@@ -119,8 +119,9 @@
 							</div>
 
 							<div style="flex: 1; margin: 0 30px;">
-								<div>
-									<img src="@/assets/images/activity/img01.png" :width="240" alt="">
+								<div
+									:style="`font-size: ${global.$i18n.locale=='zh_TW'?26:25}px;line-height: 1;font-weight: 900;`">
+									{{t('升级打卡权益包')}}
 								</div>
 
 								<div style="font-size: 18px; color: #999; margin-top: 10px; width: 90%;">
@@ -148,8 +149,9 @@
 							</div>
 
 							<div style="flex: 1; margin: 0 30px;">
-								<div>
-									<img src="@/assets/images/activity/img01.png" :width="240" alt="">
+								<div
+									:style="`font-size: ${global.$i18n.locale=='zh_TW'?26:25}px;line-height: 1;font-weight: 900;`">
+									{{t('升级打卡权益包')}}
 								</div>
 
 								<div style="font-size: 18px; color: #999; margin-top: 10px; width: 90%;">
@@ -178,8 +180,9 @@
 							</div>
 
 							<div style="flex: 1; margin: 0 20px;">
-								<div>
-									<img src="@/assets/images/activity/img01.png" :width="240" alt="">
+								<div
+									:style="`font-size: ${global.$i18n.locale=='zh_TW'?26:25}px;line-height: 1;font-weight: 900;`">
+									{{t('升级打卡权益包')}}
 								</div>
 
 								<div style="font-size: 18px; color: #999; margin-top: 10px; width: 90%;">
@@ -495,25 +498,22 @@
 						<div class="reward-item reward-item--bg1" @mouseenter="rewardIndex = '7'"
 							@mouseleave="rewardIndex = ''">
 							<div class="flex-sub flex">
-								<img src="@/assets/images/activity/img02.png" :height="88" alt="">
-								<span style="font-size: 20px; align-self: center; padding-top: 30px;">({{
-                                    t('天')
-                                    }})</span>
+								<img src="@/assets/images/activity/img02.png" :height="98" alt="">
+								<span style="font-size: 20px; align-self: center; padding-top: 30px;">
+									({{ t('天')}})</span>
 							</div>
-
-							<div style="width: 200px;">
-								<div>
-									<img src="@/assets/images/activity/img01.png" alt="">
+							<div style="width: 200px;" class="h-full flex-direction justify-around">
+								<div
+									:style="`font-size: ${global.$i18n.locale=='zh_TW'?26:22}px;line-height: 1;font-weight: 900;`">
+									{{t('升级打卡权益包')}}
 								</div>
-
-								<div style="font-size: 15px; color: #999; width: 100%;">
+								<div style="font-size: 15px; color: #999; width: 100%;margin: 5px 0;">
 									{{ t('包含价值') }}
 									<span style="color: #40A3FF;">{{ t('100美元') }}</span>
 									{{ t('的奖励仅需保证金10USDT') }}
 								</div>
-
-								<div v-if="rewardIndex == '7'">
-									<el-button round class="ex-btn btn--primary"
+								<div class="">
+									<el-button v-if="rewardIndex == '7'" round class="ex-btn btn--primary"
 										:disabled="avtivity_1.priceDifference<=0"
 										@click="doRegister('CHECKIN_PACKAGE_001')">{{avtivity_1.feeAmount==avtivity_1.priceDifference? t('确认购买'):t('升级活动') }}
 									</el-button>
@@ -525,25 +525,22 @@
 						<div class="reward-item reward-item--bg2" @mouseenter="rewardIndex = '21'"
 							@mouseleave="rewardIndex = ''">
 							<div class="flex-sub flex">
-								<img src="@/assets/images/activity/img03.png" :height="98" alt="">
-								<span style="font-size: 20px; align-self: center; padding-top: 30px;">({{
-                                    t('天')
-                                    }})</span>
+								<img src="@/assets/images/activity/img03.png" :height="112" alt="">
+								<span style="font-size: 20px; align-self: center; padding-top: 30px;">
+									({{ t('天')}})</span>
 							</div>
-
-							<div style="width: 200px;">
-								<div>
-									<img src="@/assets/images/activity/img01.png" alt="">
+							<div style="width: 200px;" class="h-full flex-direction justify-around">
+								<div
+									:style="`font-size: ${global.$i18n.locale=='zh_TW'?26:22}px;line-height: 1;font-weight: 900;`">
+									{{t('升级打卡权益包')}}
 								</div>
-
-								<div style="font-size: 15px; color: #999; width: 100%;">
+								<div style="font-size: 15px; color: #999; width: 100%;margin: 5px 0;">
 									{{ t('包含价值') }}
 									<span style="color: #40A3FF;">{{ t('100美元') }}</span>
 									{{ t('的奖励仅需保证金10USDT') }}
 								</div>
-
-								<div v-if="rewardIndex == '21'">
-									<el-button round class="ex-btn btn--primary"
+								<div class="">
+									<el-button v-if="rewardIndex == '21'" round class="ex-btn btn--primary"
 										:disabled="avtivity_2.priceDifference<=0"
 										@click="doRegister('CHECKIN_PACKAGE_002')">{{avtivity_2.feeAmount==avtivity_2.priceDifference? t('确认购买'):t('升级活动') }}
 									</el-button>
@@ -554,26 +551,24 @@
 						<!-- 180天 -->
 						<div class="reward-item reward-item--bg3" @mouseenter="rewardIndex = '180'"
 							@mouseleave="rewardIndex = ''">
-							<div class="flex-sub">
-								<img src="@/assets/images/activity/img04.png" :height="68" alt="">
-								<span style="font-size: 20px; align-self: center; padding-top: 30px;">({{
-                                    t('天')
-                                    }})</span>
+							<div class="flex-sub flex">
+								<img src="@/assets/images/activity/img04.png" :height="90" alt="">
+								<span style="font-size: 20px; align-self: center; padding-top: 30px;">
+									({{ t('天')}})</span>
 							</div>
-
-							<div style="width: 200px; display: flex; flex-direction: column;">
-								<div>
-									<img src="@/assets/images/activity/img01.png" alt="">
+							<div style="width: 200px;" class="h-full flex-direction justify-around">
+								<div
+									:style="`font-size: ${global.$i18n.locale=='zh_TW'?26:22}px;line-height: 1;font-weight: 900;`">
+									{{t('升级打卡权益包')}}
 								</div>
-
-								<div style="font-size: 15px; color: #999; width: 100%;">
+								<div style="font-size: 15px; color: #999; width: 100%;margin: 5px 0;">
 									{{ t('包含价值') }}
 									<span style="color: #40A3FF;">{{ t('100美元') }}</span>
 									{{ t('的奖励仅需保证金10USDT') }}
 								</div>
-								<div v-if="rewardIndex == '180'">
-									<el-button round class="ex-btn btn--primary"
-										:disabled="avtivity_3.priceDifference<=0"
+								<div class="">
+									<el-button v-if="rewardIndex == '180'" round class="ex-btn btn--primary"
+										:disabled="avtivity_2.priceDifference<=0"
 										@click="doRegister('CHECKIN_PACKAGE_003')">{{avtivity_3.feeAmount==avtivity_3.priceDifference? t('确认购买'):t('升级活动') }}
 									</el-button>
 								</div>
@@ -763,6 +758,8 @@
 	import { nextTick, ref } from "vue";
 	import { useI18n } from 'vue-i18n'
 	import { useUserStore } from "@/store/user";
+
+	const global = inject('global') as any
 	import {
 		getAllStrategys,
 		getUserActivityProgress,
@@ -773,6 +770,10 @@
 	import { getInvitedUsers, getSystemConfigs } from "@/api/user";
 	import { getUserContinuousDays, getUserMeasurementsDates } from "@/api/medical";
 	import { getTodayDate, getYesterdayDate } from "@/utils/dateUtils";
+
+	import { useI18nStore } from "@/store/i18n";
+	const i18nStore = useI18nStore()
+
 	const shareModalRef = ref()
 	const { t } = useI18n()
 	const userStore = useUserStore()
@@ -890,6 +891,19 @@
 	const avtivity_3 = ref({
 		feeAmount: 0,
 		priceDifference: 0
+	})
+	// 监听语言切换
+	watch(() => i18nStore.locale, (newValue) => {
+		//刷新组件
+		nextTick(() => {
+			loadData()
+		})
+	})
+	// 监听用户登录状态变化
+	watch(() => userStore.userId, (newUserId) => {
+		if (newUserId) {
+			loadData()
+		}
 	})
 	onMounted(() => {
 		loadData()
@@ -1264,7 +1278,8 @@
 		width: 410px;
 		height: 100%;
 		display: flex;
-		padding: 30px 20px;
+		padding: 20px 20px;
+		align-items: center;
 		box-sizing: border-box;
 		transition: .4s;
 	}
@@ -1276,19 +1291,19 @@
 
 	.reward .reward-item--bg1 {
 		background-image: url('@/assets/images/activity/bg03.png');
-		background-size: contain;
+		background-size: 100% 100%;
 		background-repeat: no-repeat;
 	}
 
 	.reward .reward-item--bg2 {
 		background-image: url('@/assets/images/activity/bg04.png');
-		background-size: contain;
+		background-size: 100% 100%;
 		background-repeat: no-repeat;
 	}
 
 	.reward .reward-item--bg3 {
 		background-image: url('@/assets/images/activity/bg05.png');
-		background-size: contain;
+		background-size: 100% 100%;
 		background-repeat: no-repeat;
 	}
 
