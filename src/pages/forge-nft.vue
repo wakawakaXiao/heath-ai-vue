@@ -567,8 +567,8 @@
 			await new Promise(resolve => setTimeout(resolve, 3000))
 
 			// 第三步：转移NFT到运营钱包
-			console.log('🚀 开始转移NFT到运营钱包...')
-			loading.setText('🚀 '+t('开始转移NFT到运营钱包')+'...')
+			console.log('🚀 开始转移NFT到用户钱包...')
+			loading.setText('🚀 '+t('开始转移NFT到用户钱包')+'...')
 			const operationalWalletAddress = getOperationalWalletAddress()
 			const nft_address = createResult.nftMintAddress
 			console.log('📋 新铸造的NFT地址:', createResult.nftMintAddress)
@@ -615,6 +615,7 @@
 			// 关闭弹窗
 			hide()
 			loadNft()
+            active.value = 2;
 		} catch (error : any) {
 			loading.close()
 			console.error('❌ NFT处理失败:', error)
