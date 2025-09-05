@@ -104,7 +104,7 @@
 		}
 
 		.qrcode-container {
-			background-image: url('src/assets/images/activity/bg-share.png');
+			background-image: url('@/assets/images/activity/bg-share.png');
 			height: 100%;
 			width: 100%;
 			background-size: contain;
