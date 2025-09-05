@@ -534,10 +534,10 @@
 		})
 	}
 	const handleSignOut = () => {
-		const {
-			disconnect
-		} = userStore.getAdapter;
-		disconnect()
+		// const {
+		// 	disconnect
+		// } = userStore.getAdapter;
+		// disconnect()
 		userStore.logout()
 	}
 
