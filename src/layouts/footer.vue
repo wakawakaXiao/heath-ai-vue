@@ -74,10 +74,13 @@
 	}
 
 	const handleClickLink = (e) => {
-		console.log("e: " + JSON.stringify(e));
-		if (e.linkTo) {
+		if (e.slug) {
+			router.push({
+				path: e.slug,
+			})
+		}else if (e.linkTo) {
 			window.open(e.linkTo, '_blank')
-		} else if (e.type == 'text') {
+		} else if (e.content) {
 			router.push({
 				path: '/detail',
 				query: {
