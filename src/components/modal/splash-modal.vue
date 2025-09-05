@@ -227,6 +227,9 @@
 
 <script setup lang="ts">
 
+	import { useRouter } from 'vue-router'
+	// 路由实例
+	const router = useRouter()
 // const step = ref(1)
 
 	import { useI18n } from 'vue-i18n';
@@ -287,6 +290,7 @@ const nextStep = (index: number) => {
         localStorage.setItem('splashValue', JSON.stringify({
             value: false
         }))
+		router.push('/activity')
     }
 }
 
