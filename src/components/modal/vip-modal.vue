@@ -139,7 +139,6 @@
 	const handleConfirmVip = async () => {
 		if (loading.value) return;
 		loading.value = true;
-		const loadingInstance = ref({})
 		try {
 			await purchaseMembership({
 				userId: userStore.userId,
@@ -148,7 +147,7 @@
 			}).then(async (ress) => {
 				console.log(ress);
 				if (ress.feeAmount > 0) {
-					loadingInstance.value = ElLoading.service({
+					const loadingInstance= ElLoading.service({
 						lock: true,
 						text: t('支付中'),
 						background: 'rgba(0, 0, 0, 0.7)',
@@ -165,7 +164,7 @@
 						ElMessage.error(t('支付失败！'))
 					}
 					nextTick(() => {
-						if (loadingInstance.value) loadingInstance.value.close()
+						loadingInstance.close()
 					})
 				} else {
 					ElMessage.success(t('购买成功'))
@@ -179,7 +178,6 @@
 			console.log(error);
 			ElMessage.error(t('购买失败'))
 			//TODO handle the exception
-			if (loadingInstance.value) loadingInstance.value.close()
 			setTimeout(() => {
 				loading.value = false;
 			}, 500)

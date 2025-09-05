@@ -8,7 +8,6 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
-    '副本': typeof import('./layouts/navbar - 副本.vue')['default']
     About: typeof import('./components/home/About.vue')['default']
     Ask: typeof import('./components/home/Ask.vue')['default']
     Body: typeof import('./components/home/Body.vue')['default']

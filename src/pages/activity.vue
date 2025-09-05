@@ -763,8 +763,8 @@
 
 <script setup lang="ts">
 	import {
-		sendTransaction,
-	} from '@/utils/solanaService';
+		sendMintTransaction,
+	} from '@/utils/solanaWallet';
 
 	import { ElMessage, ElLoading } from "element-plus";
 	import { nextTick, ref } from "vue";
@@ -1200,11 +1200,9 @@
 					})
 					const wallet = {
 						...payInfo.value,
-						// mint:'5SWf8B895w5C2fDG4KXmEAE2ZZaeU6VYckWJ9BNbarBC',
-						// to: 'J5mJAiDSfm5CoHbY5a6TpFQ1LxRHmDShQuzzh8iit8VQ',
 						amount: ress.feeAmount,
 					}
-					const res = await sendTransaction(wallet);
+					const res = await sendMintTransaction(wallet);
 					console.log(res);
 					if (res.success) {
 						ElMessage.success(t('支付成功'))

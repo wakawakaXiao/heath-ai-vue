@@ -42,7 +42,10 @@ export const useUserStore = defineStore('user', {
 		// 最大重连次数
 		maxReconnectAttempts: 10,
 		scrollTop: 0, //页面滚动，用于首页加载到线路图动效
-		getAdapter: null
+		getAdapter: {
+			setVisible:(e)=>{},
+			disconnect:()=>{},
+		}
 	}),
 
 	getters: {

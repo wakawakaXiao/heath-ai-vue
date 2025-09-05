@@ -39,8 +39,8 @@ export const sendSOLTransaction = async (wallet) => {
 			// 接收地址
 			const recipientPublicKey = new PublicKey(wallet.to);
 			if (userStore.address !== publicKey.toString()) {
-				return reject({
-					msg: '请使用授权登录钱包交易',
+				return resolve({
+					message: '请使用授权登录钱包交易',
 					success: false
 				})
 			}
@@ -61,7 +61,7 @@ export const sendSOLTransaction = async (wallet) => {
 			console.log('signature',signature);
 			resolve({
 				sign: signature,
-				msg: '交易成功',
+				message: '交易成功',
 				success: true
 			})
 		} catch (error) {
@@ -72,8 +72,8 @@ export const sendSOLTransaction = async (wallet) => {
 			} else if (msg.indexOf('WalletSendTransactionError') != -1) {
 				msg = '交易失败'
 			}
-			reject({
-				msg: msg,
+			resolve({
+				message: msg,
 				success: false
 			})
 		}
@@ -95,8 +95,8 @@ export const sendMintTransaction = async (wallet) => {
 			const MERCHANT_OWNER = new PublicKey(wallet.to);
 			const payerPubkey = publicKey;
 			if (userStore.address !== payerPubkey.toString()) {
-				return reject({
-					msg: '请使用授权登录钱包交易',
+				return resolve({
+					message: '请使用授权登录钱包交易',
 					success: false
 				})
 			}
@@ -146,7 +146,7 @@ export const sendMintTransaction = async (wallet) => {
 			// 支付成功
 			resolve({
 				sign: signature,
-				msg: '支付成功',
+				message: '支付成功',
 				success: true
 			})
 		} catch (error) {
@@ -157,8 +157,8 @@ export const sendMintTransaction = async (wallet) => {
 			} else if (msg.indexOf('WalletSendTransactionError') != -1) {
 				msg = '交易失败'
 			}
-			reject({
-				msg: msg,
+			resolve({
+				message: msg,
 				success: false
 			})
 		}

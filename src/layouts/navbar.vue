@@ -538,12 +538,12 @@
 			disconnect
 		} = userStore.getAdapter;
 		try {
-			await disconnect()
-			await userStore.logout()
+			disconnect()
+			userStore.logout()
 			setTimeout(async () => {
 				console.log('再次退出');
-				await disconnect()
-				await userStore.logout()
+				disconnect()
+				userStore.logout()
 			}, 500)
 		} catch (error) {
 			//TODO handle the exception
@@ -602,48 +602,47 @@
 		} = userStore.getAdapter;
 		console.log('登录');
 		setVisible(true)
-		return
 
-		let walletAddress : string | null = null;
-		try {
-			walletAddress = await connectToWallet();
-			if (!walletAddress) {
-				throw new Error(t('钱包连接失败'));
-			}
+		// let walletAddress : string | null = null;
+		// try {
+		// 	walletAddress = await connectToWallet();
+		// 	if (!walletAddress) {
+		// 		throw new Error(t('钱包连接失败'));
+		// 	}
 
-			// 获取后台challenge
-			const challenge = await getChallenge(walletAddress, 'solana');
+		// 	// 获取后台challenge
+		// 	const challenge = await getChallenge(walletAddress, 'solana');
 
-			// 生成签名
-			const signature = SignatureUtils.signLoginRequest(walletAddress, 'solana', challenge.nonce);
+		// 	// 生成签名
+		// 	const signature = SignatureUtils.signLoginRequest(walletAddress, 'solana', challenge.nonce);
 
-			// 获取要使用的邀请码（来自URL，这是别人的邀请码）
-			const inviteCode = localStorage.getItem('invite_code');
+		// 	// 获取要使用的邀请码（来自URL，这是别人的邀请码）
+		// 	const inviteCode = localStorage.getItem('invite_code');
 
-			// 注意：这里不使用 userStore.getInviteCode()，因为那是用户自己的邀请码
-			// 而登录时需要的是要使用的邀请码（别人的）
-			// 这个 invite_code 是从URL解析出来的，用于建立邀请关系
+		// 	// 注意：这里不使用 userStore.getInviteCode()，因为那是用户自己的邀请码
+		// 	// 而登录时需要的是要使用的邀请码（别人的）
+		// 	// 这个 invite_code 是从URL解析出来的，用于建立邀请关系
 
-			// 后台登录
-			const loginResponse = await login(walletAddress, 'solana', challenge.nonce, signature, inviteCode || undefined);
+		// 	// 后台登录
+		// 	const loginResponse = await login(walletAddress, 'solana', challenge.nonce, signature, inviteCode || undefined);
 
-			if (loginResponse.success) {
-				// 记录到user store，包含邀请信息
-				userStore.setLogin(
-					walletAddress,
-					loginResponse.token,
-					loginResponse.userId,
-					loginResponse.inviteCode,    // 用户B自己的邀请码
-					loginResponse.inviteLink     // 用户B自己的邀请链接
-				);
-				// 显示登录成功提示
-				ElMessage.success(t('钱包登录成功！'));
-			} else {
-				throw new Error(loginResponse.message || t('后台认证失败'));
-			}
-		} catch (error) {
-			//TODO handle the exception
-		}
+		// 	if (loginResponse.success) {
+		// 		// 记录到user store，包含邀请信息
+		// 		userStore.setLogin(
+		// 			walletAddress,
+		// 			loginResponse.token,
+		// 			loginResponse.userId,
+		// 			loginResponse.inviteCode,    // 用户B自己的邀请码
+		// 			loginResponse.inviteLink     // 用户B自己的邀请链接
+		// 		);
+		// 		// 显示登录成功提示
+		// 		ElMessage.success(t('钱包登录成功！'));
+		// 	} else {
+		// 		throw new Error(loginResponse.message || t('后台认证失败'));
+		// 	}
+		// } catch (error) {
+		// 	//TODO handle the exception
+		// }
 	};
 	// 钱包登录按钮点击
 	const handleWalletLogin = async () => {
