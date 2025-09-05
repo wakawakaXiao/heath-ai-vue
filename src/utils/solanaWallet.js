@@ -1,10 +1,14 @@
 import {
-	PublicKey,
+	useWallet,
+	useConnection
+} from "@solana/wallet-adapter-react";
+import {
 	clusterApiUrl,
+	LAMPORTS_PER_SOL,
+	PublicKey,
 	SystemProgram,
-	Keypair,
-	Transaction,
-} from '@solana/web3.js';
+	Transaction
+} from "@solana/web3.js";
 import {
 	createAssociatedTokenAccountInstruction,
 	getAssociatedTokenAddress,
@@ -12,20 +16,20 @@ import {
 	createTransferCheckedInstruction,
 } from "https://esm.sh/@solana/spl-token";
 
+import {
+	ElMessage,
+	ElLoading
+} from "element-plus";
 // 发送SOL交易
 export const sendSOLTransaction = async (wallet, connection, sendTransaction) => {
 	try {
-		// 转账数量（单位 	转账数量（单位是 lamports，1 SOL = 10^9 lamports）
-		const amount = Number(wallet.amount) * 1000000000; // 例如，1 SOL
-		const fromPublicKey = new PublicKey(wallet.from)
-		const toPublicKey = new PublicKey(wallet.to)
-
-
+		const {
+			blockhash
+		} = await connection.getLatestBlockhash();
 		console.log(blockhash);
 		// 接收地址
-		const recipientPublicKey = new PublicKey('8TvKUm9Vyj97Knk4oEhTxrE6oduUbbPvF37ZpNTAWhVi');
-		console.log('555', new PublicKey(publicKey).toString())
-
+		const recipientPublicKey = new PublicKey(wallet.to);
+		const publicKey = wallet.from;
 		// 创建交易&添加指令
 		const transaction = new Transaction({
 			'recentBlockhash': blockhash,
@@ -34,66 +38,35 @@ export const sendSOLTransaction = async (wallet, connection, sendTransaction) =>
 			SystemProgram.transfer({
 				fromPubkey: publicKey,
 				toPubkey: recipientPublicKey,
-				lamports: 0.011 * LAMPORTS_PER_SOL,
+				lamports: wallet.amount * LAMPORTS_PER_SOL,
 			})
 		);
-
-		//       // 发送交易
+		// 发送交易
 		console.log('transaction', transaction);
 		const signature = await sendTransaction(transaction, connection);
 		console.log("Transaction signature:", signature);
-		return {
-			sig: signature,
-			success: true
-		};
-
-		// // 获取最近的区块哈希
-		// const {
-		// 	blockhash
-		// } = await connection.getLatestBlockhash();
-		// // 创建交易
-		// const transaction = new Transaction({
-		// 	'recentBlockhash': blockhash,
-		// 	feePayer: fromPublicKey,
-		// }).add(
-		// 	SystemProgram.transfer({
-		// 		fromPubkey: fromPublicKey, // 发送者的公钥
-		// 		toPubkey: toPublicKey, // 接收者的公钥
-		// 		lamports: amount, // 转账数量
-		// 	})
-		// );
-		// console.log(transaction);
-		// // 签名交易
-		// const signature = await connection.signAndSendTransaction(transaction);
-		// console.log(signature);
-		// const res = await connection.confirmTransaction(signature);
-		// console.log('Transaction confirmed:', res);
-		// return {
-		// 	sig: signature,
-		// 	success: true
-		// };
 	} catch (error) {
-		console.error('Error sending transaction:', error);
+		let msg = String(error);
+		if (msg.indexOf('User rejected the request') != -1) {
+			msg = '用户拒绝签名'
+		}
 		return {
-			error,
 			success: false
 		};
 	}
 };
+
 // 发送交易
-export const sendTransaction = async (wallet, connection) => {
+export const sendMintTransaction = async (wallet, connection, sendTransaction) => {
 	try {
 		// 需要获取配置
 		const MINT_ADDRESS = new PublicKey(wallet.mint);
 		const MERCHANT_OWNER = new PublicKey(wallet.to);
-		const rawAmount = 0.75;
-		const {
-			publicKey: payerPubkey,
-			signTransaction
-		} = await connectWallet();
+		const payerPubkey = wallet.from;
 		const mintInfo = await getMint(connection, MINT_ADDRESS);
 		const decimals = mintInfo.decimals;
 		const amount = BigInt(Math.round(wallet.amount * Math.pow(10, decimals)));
+
 		// 3) 计算双方 ATA
 		const payerAta = await getAssociatedTokenAddress(MINT_ADDRESS, payerPubkey, false);
 		const merchantAta = await getAssociatedTokenAddress(MINT_ADDRESS, MERCHANT_OWNER, false);
@@ -113,11 +86,13 @@ export const sendTransaction = async (wallet, connection) => {
 				)
 			);
 		}
+		console.log(new PublicKey(payerAta).toString(), '开始交易');
 		// 检查买家 ATA
 		const payerAtaInfo = await connection.getAccountInfo(payerAta);
 		if (!payerAtaInfo) {
 			throw new Error("买家没有该代币的 ATA，请先接收过一次该代币");
 		}
+
 		// 添加 transferChecked 指令
 		tx.add(
 			createTransferCheckedInstruction(
@@ -129,15 +104,18 @@ export const sendTransaction = async (wallet, connection) => {
 				decimals
 			)
 		);
+
 		// 设置近期区块哈希 & fee payer
 		tx.recentBlockhash = (await connection.getLatestBlockhash("finalized")).blockhash;
 		tx.feePayer = payerPubkey;
-		// 让钱包签名并发送
-		const signed = await signTransaction(tx);
-		const sig = await connection.sendRawTransaction(signed.serialize(), {
-			skipPreflight: false
-		});
-		const res = await connection.confirmTransaction(sig);
+
+		const res = await sendTransaction(tx, connection);
+		// // 让钱包签名并发送
+		// const signed = await signTransaction(tx);
+		// const sig = await connection.sendRawTransaction(signed.serialize(), {
+		// 	skipPreflight: false
+		// });
+		// const res = await connection.confirmTransaction(sig);
 		console.log(res);
 		// 支付成功
 		return {

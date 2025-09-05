@@ -8,7 +8,10 @@ import dynamic from "next/dynamic";
 import { useWalletModal } from '@solana/wallet-adapter-react-ui';
 
 import { useUserStore } from '../store/user.js';
-	const userStore = useUserStore()
+	
+import { ElMessage, ElMessageBox } from 'element-plus';
+import { getChallenge, login } from '../api/user.js';
+import { SignatureUtils } from '../utils/signature.js';
 // 动态导入钱包组件
 const WalletMultiButton = dynamic(async () => (await import("@solana/wallet-adapter-react-ui")).WalletMultiButton, {
   ssr: false,
@@ -24,7 +27,7 @@ const WalletModalProvider = dynamic(async () => (await import("@solana/wallet-ad
 });
 
 export default function Wallets() {
-	
+	const userStore = useUserStore()
   // 定义网络
   const network = WalletAdapterNetwork.Devnet;
   // 获取网络的RPC节点
@@ -61,14 +64,48 @@ export default function Wallets() {
     // 连接对象
     const { connection } = useConnection();
     // 公钥对象
-    const { publicKey } = useWallet();
+    const { publicKey} = useWallet();
     // 钱包余额
     const [balance, setBalance] = useState(0);
-	console.log(1,connection)
-	if(publicKey)console.log('====================', new PublicKey(publicKey).toString())
 	
-    useEffect(() => {
-		console.log(112)
+    useEffect(async() => {
+		// 有钱包地址但未登录时
+		// if(publicKey&&userStore.isLoggedIn==false){
+		// 	let walletAddress = null;
+		// 	try {
+		// 		console.log('登录=================')
+		// 		walletAddress = new PublicKey(publicKey).toString();
+		// 		if (!walletAddress) {
+		// 			throw new Error(t('钱包连接失败'));
+		// 		}
+		// 		// 获取后台challenge
+		// 		const challenge = await getChallenge(walletAddress, 'solana');
+		// 		// 生成签名
+		// 		const signature = SignatureUtils.signLoginRequest(walletAddress, 'solana', challenge.nonce);
+		// 		// 获取要使用的邀请码（来自URL，这是别人的邀请码）
+		// 		const inviteCode = localStorage.getItem('invite_code');
+		// 		// 后台登录
+		// 		const loginResponse = await login(walletAddress, 'solana', challenge.nonce, signature, inviteCode || undefined);
+			
+		// 		if (loginResponse.success) {
+		// 			// 记录到user store，包含邀请信息
+		// 			userStore.setLogin(
+		// 				walletAddress,
+		// 				loginResponse.token,
+		// 				loginResponse.userId,
+		// 				loginResponse.inviteCode,    // 用户B自己的邀请码
+		// 				loginResponse.inviteLink     // 用户B自己的邀请链接
+		// 			);
+		// 			// 显示登录成功提示
+		// 			ElMessage.success(t('钱包登录成功！'));
+		// 		} else {
+		// 			throw new Error(loginResponse.message || t('后台认证失败'));
+		// 		}
+		// 	} catch (error) {
+		// 		//TODO handle the exception
+		// 	}
+		// 	console.log('====================', new PublicKey(publicKey).toString())
+		// }
       const updateBalance = async () => {
         if (!connection || !publicKey) {
           console.error("Wallet not connected or connection unavailable");
@@ -103,16 +140,14 @@ export default function Wallets() {
     }, [connection, publicKey]);
 
     return (
-      <div className="flex flex-col gap-2">
+      <div className=""  >
         <WalletMultiButton ></WalletMultiButton>
-        <p>{publicKey ? `Balance: ${balance} SOL` : ""}</p>
       </div>
     );
   };
 
   // Send Sol 组件
   const SendSol = () => {
-	  
 	  const { setVisible } = useWalletModal();
     const { connection } = useConnection();
     const { publicKey, sendTransaction ,disconnect} = useWallet();
@@ -125,7 +160,7 @@ export default function Wallets() {
 		sendTransaction,
 		PublicKey,
 		disconnect,
-		setVisible
+		setVisible,
 	})
     const sendTx = async () => {
 	console.log(3,connection)
@@ -156,6 +191,7 @@ export default function Wallets() {
       try {
 		// 发送交易
 		console.log('transaction',transaction);
+		return
         const signature = await sendTransaction(transaction, connection);
         console.log("Transaction signature:", signature);
 		return
@@ -163,25 +199,6 @@ export default function Wallets() {
         console.error("Failed to send transaction:", error);
       }
     };
-    // return (
-    //   <div className="flex flex-col gap-2">
-    //     <input
-    //       className="border border-gray-300 rounded-md p-2 dark:text-black"
-    //       type="text"
-    //       placeholder="Recipient Address"
-    //       onChange={(e) => setRecipientAddress(e.target.value)}
-    //     />
-    //     <input
-    //       className="border border-gray-300 rounded-md p-2 dark:text-black"
-    //       type="number"
-    //       placeholder="Amount (SOL)"
-    //       onChange={(e) => setAmount(Number(e.target.value))}
-    //     />
-    //     <button className="bg-blue-500 hover:bg-blue-700 text-white font-bold p-2 rounded-md" onClick={sendTx}>
-    //       Send SOL
-    //     </button>
-    //   </div>
-    // );
   };
 
   return (
