@@ -713,26 +713,32 @@
 						<img src="@/assets/images/activity/img14.png" alt="">
 					</div>
 
-					<div class="flex align-center">
+					<div class="flex align-center ">
 						<img src="@/assets/images/activity/img15.png" :width="34" :height="28" alt=""
 							style="margin-right: 20px;">
 						<div class="flex flex-direction">
-							<div>09548709234840238.com</div>
-
+							<!-- <div>09548709234840238.com</div>
 							<div>
 								<el-button type="text">{{t('去关注推特账号')}} ></el-button>
-							</div>
+							</div> -->
+							<a  target="_blank" style="text-decoration:none;color: white;"
+								href="">
+								{{t('去关注推特账号')}} >
+							</a>
 						</div>
 					</div>
 
 					<div class="flex align-center">
 						<img src="@/assets/images/activity/img16.png" alt="" style="margin-right: 20px;">
 						<div class="flex flex-direction">
-							<div>09548709234840238.com</div>
-
+							<a  target="_blank" style="text-decoration:none;color: white;"
+								href="https://www.youtube.com/channel/UCm9cqlrPH0xoJxU7pwQarfg">
+								{{t('去关注YouaTube账号')}} >
+							</a>
+							<!-- <div>09548709234840238.com</div>
 							<div>
 								<el-button type="text">{{t('去关注YouaTube账号')}} ></el-button>
-							</div>
+							</div> -->
 						</div>
 					</div>
 				</div>
