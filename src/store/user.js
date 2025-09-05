@@ -43,9 +43,10 @@ export const useUserStore = defineStore('user', {
 		maxReconnectAttempts: 10,
 		scrollTop: 0, //页面滚动，用于首页加载到线路图动效
 		getAdapter: {
-			setVisible:(e)=>{},
-			disconnect:()=>{},
-		}
+			setVisible: (e) => {},
+			disconnect: () => {},
+		},
+		isAdapter: false, //是否点击钱包插件授权登录
 	}),
 
 	getters: {
@@ -108,14 +109,31 @@ export const useUserStore = defineStore('user', {
 		setHomeScrollTop(scrollTop) {
 			this.scrollTop = scrollTop
 		},
+		setIsAdapter(e) {
+			console.log(e);
+			this.isAdapter = e
+		},
+		/**
+		 * 设置钱包项目信息并登录
+		 * @param {Object} e
+		 */
 		async setAdapter(e) {
+			console.log(e);
 			this.getAdapter = e
-			new Promise(async (resolve, reject) => {
-				// 有钱包地址但未登录时
-				if (e.publicKey && this.isLoggedIn == false) {
-					try {
+			try {
+				console.log(5, this.isAdapter);
+				new Promise(async (resolve, reject) => {
+					// 有钱包地址但未登录时
+					if (!this.isAdapter) return;
+					// const {
+					// 	signMessage
+					// } = e;
+					// const message = new TextEncoder().encode("Al-Healthn");
+					// const signmsg = await signMessage(message);
+					// console.log(signmsg);
+					if (e.publicKey && this.isLoggedIn == false) {
 						let walletAddress = new(e.PublicKey)(e.publicKey).toString();
-						console.log(this.isLoggedIn,'登录=================',walletAddress)
+						console.log(this.isLoggedIn, '登录=================', walletAddress)
 						if (!walletAddress) {
 							throw new Error(t('钱包连接失败'));
 						}
@@ -145,12 +163,12 @@ export const useUserStore = defineStore('user', {
 						} else {
 							throw new Error(loginResponse.message || t('后台认证失败'));
 						}
-					} catch (error) {
-						//TODO handle the exception
-						console.log(error);
 					}
-				}
-			});
+				});
+			} catch (error) {
+				//TODO handle the exception
+				console.log(error);
+			}
 
 
 		},

@@ -537,6 +537,7 @@
 		const {
 			disconnect
 		} = userStore.getAdapter;
+		userStore.setIsAdapter(false);
 		try {
 			disconnect()
 			userStore.logout()
@@ -597,6 +598,7 @@
 		window.removeEventListener('navStateChange', handleNavStateChange as EventListener)
 	})
 	const connectWallet = async () => {
+		userStore.setIsAdapter(true)
 		const {
 			setVisible,
 		} = userStore.getAdapter;
