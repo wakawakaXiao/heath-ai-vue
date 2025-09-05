@@ -6,7 +6,7 @@
 import { onMounted, ref, onBeforeUnmount } from 'vue'
 import React from 'react'
 import ReactDOM from 'react-dom/client'
-import ReactApp from '../react/ReactApp.jsx'
+import ReactApp from '@/react/ReactApp.jsx'
 
 const reactRoot = ref(null)
 let root = null

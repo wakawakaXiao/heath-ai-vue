@@ -27,6 +27,16 @@
 			loadData()
 		})
 	})
+	watch(() => router.currentRoute.value, (to) => {
+		if (router.currentRoute.value) {
+			nextTick(() => {
+				loadData()
+			});
+		}
+	}, {
+		immediate: true,
+		deep: true,
+	})
 	const isMobile = computed(() => {
 		const storeage = localStorage.getItem('isMobile') as string
 		return JSON.parse(storeage)?.value
