@@ -15,6 +15,7 @@
 	import footer03 from '@/assets/images/footer03.png'
 	import footer04 from '@/assets/images/footer04.png'
 	import footer05 from '@/assets/images/footer05.png'
+	import tme from '@/assets/images/tme.png'
 	import { computed } from 'vue'
 	import { useI18nStore } from "@/store/i18n";
 	import { useI18n } from "vue-i18n";
@@ -183,19 +184,19 @@
 
 					<a style="margin-right: 10px;" target="_blank"
 						href="https://www.youtube.com/channel/UCm9cqlrPH0xoJxU7pwQarfg">
-						<img :src="footer04" :height="24" alt="" style="margin-right: 10px;">
+						<img :src="footer04" :width="24" alt="" style="margin-right: 10px;">
 					</a>
-					<!-- <a style="margin-right: 10px;" href="https://t.me/HealthN_Group">
-						<img :src="footer02" :height="24" alt="" style="margin-right: 10px;">
-					</a> -->
+					<a style="margin-right: 10px;" href="https://t.me/HealthN_Group">
+						<img :src="tme" :width="24" alt="" style="margin-right: 10px;">
+					</a>
 					<a style="margin-right: 10px;" target="_blank" href="https://www.tiktok.com/tiktokstudio">
-						<img :src="footer03" :height="24" alt="" style="margin-right: 10px;">
+						<img :src="footer03" :width="24" alt="" style="margin-right: 10px;">
 					</a>
 					<a style="margin-right: 10px;" target="_blank" href="https://x.com/HealthN_ai">
-						<img :src="footer01" :height="24" alt="">
+						<img :src="footer01" :width="24" alt="">
 					</a>
 					<a style="margin-right: 10px;" target="_blank" href="https://medium.com/@HealthN_AI">
-						<img :src="footer05" :height="24" alt="" style="margin-right: 10px;">
+						<img :src="footer05" :width="24" alt="" style="margin-right: 10px;">
 					</a>
 					<!-- <img :src="footer01" :width="24" alt="" style="margin-right: 10px;">
                     <img :src="footer02" :width="24" alt="" style="margin-right: 10px;">
