@@ -534,24 +534,19 @@
 		})
 	}
 	const handleSignOut = async () => {
-		const {
-			disconnect
-		} = userStore.getAdapter;
+		// const {
+		// 	disconnect
+		// } = userStore.getAdapter;
 		userStore.setIsAdapter(false);
-		try {
-			disconnect()
-			userStore.logout()
-			setTimeout(async () => {
-				console.log('再次退出');
-				disconnect()
-				userStore.logout()
-			}, 500)
-		} catch (error) {
-			//TODO handle the exception
-			console.log('退出失败=============================');
-			disconnect()
-			userStore.logout()
-		}
+		userStore.logout()
+		// 	disconnect()
+			
+		// } catch (error) {
+		// 	//TODO handle the exception
+		// 	console.log('退出失败=============================');
+		// 	disconnect()
+		// 	userStore.logout()
+		// }
 	}
 
 	const isMobile = computed(() => {
@@ -597,6 +592,8 @@
 		// 移除全局导航状态变化监听器
 		window.removeEventListener('navStateChange', handleNavStateChange as EventListener)
 	})
+	
+	userStore.setIsAdapter(false)
 	const connectWallet = async () => {
 		userStore.setIsAdapter(true)
 		const {

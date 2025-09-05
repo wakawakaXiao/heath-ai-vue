@@ -14,7 +14,7 @@ const request = axios.create({
 request.interceptors.request.use(
 	(config) => {
 		// 在发送请求之前做些什么
-		console.log('发送请求:', config.method?.toUpperCase(), config.url);
+		// console.log('发送请求:', config.method?.toUpperCase(), config.url);
 		// 自动添加认证token
 		const token = localStorage.getItem('auth_token');
 		if (token) {

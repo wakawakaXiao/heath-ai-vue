@@ -37,8 +37,9 @@ export const sendSOLTransaction = async (wallet) => {
 				blockhash
 			} = await connection.getLatestBlockhash();
 			// 接收地址
+			const fromPubkey = publicKey
 			const recipientPublicKey = new PublicKey(wallet.to);
-			if (userStore.address !== publicKey.toString()) {
+			if (userStore.address !== fromPubkey.toSting()) {
 				return resolve({
 					message: '请使用授权登录钱包交易',
 					success: false
@@ -47,10 +48,10 @@ export const sendSOLTransaction = async (wallet) => {
 			// 创建交易&添加指令
 			const transaction = new Transaction({
 				'recentBlockhash': blockhash,
-				feePayer: publicKey,
+				feePayer: fromPubkey,
 			}).add(
 				SystemProgram.transfer({
-					fromPubkey: publicKey,
+					fromPubkey: fromPubkey,
 					toPubkey: recipientPublicKey,
 					lamports: wallet.amount * LAMPORTS_PER_SOL,
 				})
@@ -58,7 +59,7 @@ export const sendSOLTransaction = async (wallet) => {
 			// 发送交易
 			console.log('transaction', transaction);
 			const signature = await sendTransaction(transaction, connection);
-			console.log('signature',signature);
+			console.log('signature', signature);
 			resolve({
 				sign: signature,
 				message: '交易成功',
@@ -94,7 +95,7 @@ export const sendMintTransaction = async (wallet) => {
 			const MINT_ADDRESS = new PublicKey(wallet.mint);
 			const MERCHANT_OWNER = new PublicKey(wallet.to);
 			const payerPubkey = publicKey;
-			if (userStore.address !== payerPubkey.toString()) {
+			if (userStore.address !== payerPubkey.toBase58()) {
 				return resolve({
 					message: '请使用授权登录钱包交易',
 					success: false
@@ -142,7 +143,7 @@ export const sendMintTransaction = async (wallet) => {
 			tx.recentBlockhash = (await connection.getLatestBlockhash("finalized")).blockhash;
 			tx.feePayer = payerPubkey;
 			const signature = await sendTransaction(tx, connection);
-			console.log('signature',signature);
+			console.log('signature', signature);
 			// 支付成功
 			resolve({
 				sign: signature,

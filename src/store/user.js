@@ -117,9 +117,9 @@ export const useUserStore = defineStore('user', {
 		 * 设置钱包项目信息并登录
 		 * @param {Object} e
 		 */
-		async setAdapter(e) {
-			console.log(e);
-			this.getAdapter = e
+		setAdapter(e) {
+			console.log('=================setAdapter');
+			this.getAdapter = e;
 			try {
 				console.log(5, this.isAdapter);
 				new Promise(async (resolve, reject) => {
@@ -148,7 +148,7 @@ export const useUserStore = defineStore('user', {
 						const loginResponse = await login(walletAddress, 'solana', challenge
 							.nonce, signature,
 							inviteCode || undefined);
-
+			
 						if (loginResponse.success) {
 							// 记录到user store，包含邀请信息
 							this.setLogin(
@@ -169,8 +169,6 @@ export const useUserStore = defineStore('user', {
 				//TODO handle the exception
 				console.log(error);
 			}
-
-
 		},
 		/**
 		 * 设置用户自己的邀请码

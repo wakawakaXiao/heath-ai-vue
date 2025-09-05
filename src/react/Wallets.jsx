@@ -58,31 +58,35 @@ export default function Wallets() {
 
   // Wallet 组件1
   const WalletOne = () => {
+	  const { connection } = useConnection();
+	  // 公钥对象
+	  const { publicKey,wallet,  sendTransaction ,disconnect,signMessage} = useWallet();
+	  // 钱包余额
+	  if(publicKey){
+		  const userStore = useUserStore()
+		  const { setVisible } = useWalletModal();
+		  console.log('=======================',publicKey.toBase58())
+		  // if(!userStore.isLoggedIn){
+			userStore.setAdapter({
+				connection,
+				publicKey,
+				Transaction,
+				sendTransaction,
+				PublicKey,
+				disconnect,
+				setVisible,
+				signMessage
+			})
+		  // }
+	  }
+	  
     // 连接对象
-   
     return (<WalletMultiButton ></WalletMultiButton> );
   };
 
   // Send Sol 组件
   const SendSol = () => {
-	const { connection } = useConnection();
-	// 公钥对象
-	const { publicKey,wallet,  sendTransaction ,disconnect,signMessage} = useWallet();
-	// 钱包余额
-	const userStore = useUserStore()
-	const { setVisible } = useWalletModal();
-	if(!userStore.isLoggedIn){
-		userStore.setAdapter({
-			connection,
-			publicKey,
-			Transaction,
-			sendTransaction,
-			PublicKey,
-			disconnect,
-			setVisible,
-			signMessage
-		})
-	}
+	
 	
   };
 
