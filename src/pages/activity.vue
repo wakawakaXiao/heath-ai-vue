@@ -443,7 +443,7 @@
 								style=" height: 50px; font-size: 22px; border-radius: 25px; line-height:50px;">
 								{{ t('免费激活') }}
 								<!-- <a href="#share-btn">{{ t('免费激活') }}</a> -->
-								<el-popover effect="light" placement="bottom-end" :width="200">
+								<el-popover effect="light" placement="bottom-end" :width="220">
 									<template #reference>
 										<img src="@/assets/images/icon-avtivity.png" :height="24" alt=""
 											style="margin-left: 10px;">
@@ -452,7 +452,7 @@
 										<div style="font-size: 20px; color: #0296ff; margin-bottom: 10px;">{{t('如何激活')}}
 										</div>
 										<div style="font-size: 14px; ">
-											{{ t('免费激活') }}
+											{{ t('成功邀请新用户加入HealthN.AI即可免费激活（成功铸造NFT才算有效新用户）。') }}
 										</div>
 									</div>
 								</el-popover>

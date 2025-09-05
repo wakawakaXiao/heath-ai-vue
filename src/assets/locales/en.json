@@ -593,5 +593,23 @@
 	"交易成功":"Transaction successful",
 	"交易失败":"Transaction failed",
 	"取消交易":"Cancel transaction",
-	"您还未用户该代币的 ATA，请先接收过一次该代币":"You have not yet used the ATA of this token. Please have received the token once before"
+	"您还未用户该代币的 ATA，请先接收过一次该代币":"You have not yet used the ATA of this token. Please have received the token once before",
+	"收缩压正常值是：90～120 mmHg":"The normal range for systolic blood pressure is 90-120 mmHg",
+	"舒张压正常只是：60～80 mmHg":"Normal diastolic blood pressure is only 60-80 mmHg",
+	"心率正常值是：60～100 次/分钟":"The normal heart rate is 60-100 beats per minute",
+	"血糖正产值是：3.9～6.1 mmol/L":"The positive blood glucose production value is 3.9-6.1 mmol/L",
+	"身体健康":"Physical",
+	"消化系统":"Digestive",
+	"呼吸系统":"Respiratory",
+	"心理健康":"Mental/Emotional",
+	"睡眠质量":"Sleep",
+	"皮肤健康":"Skin",
+	"性生活健康":"Six Life",
+	"1.本次 NFT 铸造基于 Solana 公链，上链后永久记录，不可修改。":"1. This NFT casting is based on the Solana public chain, which will be permanently recorded after being uploaded and cannot be modified.",
+	"2.首次铸造完成任务可享 Gas 费用减免。":"2. Upon completion of the first casting task, the Gas fee can be waived.",
+	"3.NFT 与当前钱包地址绑定，请确认账户安全。":"3. NFT is bound to the current wallet address, please confirm account security.",
+	"成功邀请新用户加入HealthN.AI即可免费激活（成功铸造NFT才算有效新用户）。":"Successfully inviting new users to join HealthN.AI will activate for free (successful casting of NFTs is considered a valid new user)."
 }
+
+
+
