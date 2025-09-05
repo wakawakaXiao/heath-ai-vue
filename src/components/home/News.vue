@@ -218,6 +218,10 @@
 
 
 <style lang="css" scoped>
+	
+	img{
+		object-fit: cover;
+	}
 	.news-item {
 		border-radius: 10px;
 		transition: 0.5s ease-in-out;
