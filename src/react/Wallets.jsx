@@ -8,7 +8,10 @@ import dynamic from "next/dynamic";
 import { useWalletModal } from '@solana/wallet-adapter-react-ui';
 
 import { useUserStore } from '../store/user.js';
-
+	
+import { ElMessage, ElMessageBox } from 'element-plus';
+import { getChallenge, login } from '../api/user.js';
+import { SignatureUtils } from '../utils/signature.js';
 // 动态导入钱包组件
 const WalletMultiButton = dynamic(async () => (await import("@solana/wallet-adapter-react-ui")).WalletMultiButton, {
   ssr: false,
@@ -24,7 +27,7 @@ const WalletModalProvider = dynamic(async () => (await import("@solana/wallet-ad
 });
 
 export default function Wallets() {
-	
+	const userStore = useUserStore()
   // 定义网络
   const network = WalletAdapterNetwork.Devnet;
   // 获取网络的RPC节点
@@ -58,36 +61,37 @@ export default function Wallets() {
 
   // Wallet 组件1
   const WalletOne = () => {
-	  const { connection } = useConnection();
-	  // 公钥对象
-	  const { publicKey,wallet,  sendTransaction ,disconnect,signMessage} = useWallet();
-	  // 钱包余额
-	  if(publicKey){
-		  const userStore = useUserStore()
-		  const { setVisible } = useWalletModal();
-		  console.log('=======================',publicKey.toBase58())
-		  // if(!userStore.isLoggedIn){
-			userStore.setAdapter({
-				connection,
-				publicKey,
-				Transaction,
-				sendTransaction,
-				PublicKey,
-				disconnect,
-				setVisible,
-				signMessage
-			})
-		  // }
-	  }
-	  
     // 连接对象
-    return (<WalletMultiButton ></WalletMultiButton> );
+    const { connection } = useConnection();
+    // 公钥对象
+    const { publicKey} = useWallet();
+    // 钱包余额
+    const [balance, setBalance] = useState(0);
+
+    return (
+      <div className=""  >
+        <WalletMultiButton ></WalletMultiButton>
+      </div>
+    );
   };
 
   // Send Sol 组件
   const SendSol = () => {
-	
-	
+	  const { setVisible } = useWalletModal();
+    const { connection } = useConnection();
+    const { publicKey, sendTransaction ,disconnect,signMessage} = useWallet();
+    const [recipientAddress, setRecipientAddress] = useState("");
+    const [amount, setAmount] = useState(0);
+	userStore.setAdapter({
+		connection,
+		publicKey,
+		Transaction,
+		sendTransaction,
+		PublicKey,
+		disconnect,
+		setVisible,
+		signMessage
+	})
   };
 
   return (
