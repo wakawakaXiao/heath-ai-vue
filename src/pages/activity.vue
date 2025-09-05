@@ -875,6 +875,15 @@
 	}
 
 	const onReceive = (index : number) => {
+        let step = steps.value[index]
+        if (step.state==2) {
+            ElMessage.warning(t('已领取'))
+            return
+        }
+        if (step.state==0) {
+            ElMessage.warning(t('请先邀请用户'))
+            return
+        }
         steps.value[index].state = 2
         ElMessage.success(t('领取成功'))
         localStorage.setItem(`receive_step_${userStore.userId}_${index}`,'true')

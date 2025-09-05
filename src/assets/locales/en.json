@@ -587,5 +587,6 @@
 	"报名成功":"Registration successful",
 	"升级活动":"Upgrade Activity",
 	"升级打卡权益包":"Upgrade check-in benefits package",
-	"去关注X":"Go follow X"
+	"去关注X":"Go follow X",
+    "请先邀请用户": "Please invite a user first"
 }
