@@ -674,7 +674,11 @@
 			ElMessage.success(t('支付成功'))
 			handleConfirm('pay')
 		} else {
-			ElMessage.error(t('支付失败！'))
+			if(res.state==1){
+				ElMessage.error(t(res.message))
+			}else{
+				ElMessage.error(t('支付失败！'))
+			}
 		}
 	}
 	const strategy = ref<any>({})

@@ -39,9 +39,11 @@ export const sendSOLTransaction = async (wallet) => {
 			// 接收地址
 			const fromPubkey = publicKey
 			const recipientPublicKey = new PublicKey(wallet.to);
+			console.log(userStore.address,'===' , fromPubkey.toSting());
 			if (userStore.address !== fromPubkey.toSting()) {
 				return resolve({
 					message: '请使用授权登录钱包交易',
+					state:1,
 					success: false
 				})
 			}
@@ -68,12 +70,16 @@ export const sendSOLTransaction = async (wallet) => {
 		} catch (error) {
 			console.error(error);
 			let msg = String(error);
+			let state=0;
 			if (msg.indexOf('User rejected the request') != -1) {
-				msg = '取消交易'
+				msg = '取消支付'
+				state=1;
 			} else if (msg.indexOf('WalletSendTransactionError') != -1) {
-				msg = '交易失败'
+				msg = '交易失败';
+				state=1;
 			}
 			resolve({
+				state,
 				message: msg,
 				success: false
 			})
@@ -95,9 +101,11 @@ export const sendMintTransaction = async (wallet) => {
 			const MINT_ADDRESS = new PublicKey(wallet.mint);
 			const MERCHANT_OWNER = new PublicKey(wallet.to);
 			const payerPubkey = publicKey;
-			if (userStore.address !== payerPubkey.toBase58()) {
+			console.log(userStore.address , new PublicKey(publicKey).toString());
+			if (userStore.address !== new PublicKey(publicKey).toString()) {
 				return resolve({
 					message: '请使用授权登录钱包交易',
+					state:1,
 					success: false
 				})
 			}
@@ -153,12 +161,16 @@ export const sendMintTransaction = async (wallet) => {
 		} catch (error) {
 			console.error(error);
 			let msg = String(error);
+			let state=0;
 			if (msg.indexOf('User rejected the request') != -1) {
 				msg = '取消支付'
+				state=1;
 			} else if (msg.indexOf('WalletSendTransactionError') != -1) {
-				msg = '交易失败'
+				msg = '交易失败';
+				state=1;
 			}
 			resolve({
+				state,
 				message: msg,
 				success: false
 			})

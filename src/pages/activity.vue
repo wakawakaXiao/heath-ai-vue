@@ -1167,7 +1167,6 @@
 			debugger
 			if (ress) {
 				console.log(ress);
-				ElMessage.success(t('报名成功'))
 				if (ress.feeAmount > 0) {
 					const loadingInstance = ElLoading.service({
 						lock: true,
@@ -1179,16 +1178,21 @@
 						amount: ress.feeAmount,
 					}
 					const res = await sendMintTransaction(wallet);
-					console.log(res);
 					if (res.success) {
 						ElMessage.success(t('支付成功'))
 					} else {
-						ElMessage.error(t('支付失败！'))
+						if(res.state==1){
+							ElMessage.error(t(res.message))
+						}else{
+							ElMessage.error(t('支付失败！'))
+						}
 					}
 					nextTick(() => {
 						// Loading should be closed asynchronously
 						loadingInstance.close()
 					})
+				}else{
+					ElMessage.success(t('报名成功'))
 				}
 				loadData()
 			}
