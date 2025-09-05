@@ -32,7 +32,7 @@
                                 <div style="font-size: 36px; flex: 1; ">中医介绍</div>
 
                                 <div
-                                    style="color: rgba(152, 154, 169, 1); font-size: 24px; line-height: 36px; text-align: justify;">
+                                    style="color: rgba(152, 154, 169, 1); font-size: 24px; line-height: 36px; ">
                                     在医疗智能化浪潮中，本项目应运而生。我们融合前沿 AI 技术与深厚医学知识，打造精准高效的 AI 问诊系统。
                                 </div>
                             </div>
@@ -59,7 +59,7 @@
                                 <div style="font-size: 36px;">介绍标题</div>
 
                                 <div
-                                    style="color: rgba(152, 154, 169, 1); font-size: 24px; line-height: 36px; text-align: justify;">
+                                    style="color: rgba(152, 154, 169, 1); font-size: 24px; line-height: 36px; ">
                                     在医疗智能化浪潮中，本项目应运而生。我们融合前沿 AI 技术与深厚医学知识，打造精准高效的 AI 问诊系统，旨在重塑开启健康新纪元。在医疗智能化浪潮中，我们融合前沿
                                     AI 技术与深厚医学。
                                 </div>
@@ -128,7 +128,7 @@
                                 <div style="font-size: 24px; flex: 1; ">{{ item.title }}</div>
 
                                 <div
-                                    style="color: rgba(152, 154, 169, 1); font-size: 16px; line-height: 36px; text-align: justify;">
+                                    style="color: rgba(152, 154, 169, 1); font-size: 16px; line-height: 36px; ">
                                     {{item.content}}
                                 </div>
                             </div>
@@ -158,7 +158,7 @@
                                 <div style="font-size: 24px; flex: 1; ">中医介绍</div>
 
                                 <div
-                                    style="color: rgba(152, 154, 169, 1); font-size: 16px; line-height: 36px; text-align: justify;">
+                                    style="color: rgba(152, 154, 169, 1); font-size: 16px; line-height: 36px; ">
                                     在医疗智能化浪潮中，本项目应运而生。我们融合前沿 AI 技术与深厚医学知识，打造精准高效的 AI 问诊系统。
                                 </div>
                             </div>
@@ -222,7 +222,7 @@
                             style="display: flex; height: 210px; padding: 20px; box-sizing: border-box; background-color: #111120;  border-radius: 15px;">
 
                             <div style="height: 100%; width: 210px;">
-                                <img :src="item.imageUrl || img02" alt=""
+                                <img  :src="item.imageUrl || img02" alt=""
                                     style="width: 100%; height: 100%; border-radius: 15px;">
                             </div>
 
@@ -232,7 +232,7 @@
                                 <div style="font-size: 24px; flex: 1; ">{{ item.title }}</div>
 
                                 <div class="overflow-auto"
-                                    style="color: rgba(152, 154, 169, 1); font-size: 16px; line-height: 1.4; text-align: justify;">
+                                    style="color: rgba(152, 154, 169, 1); font-size: 16px; line-height: 1.4; ">
                                     {{item.content}}
                                 </div>
                             </div>
@@ -259,7 +259,7 @@
                                 <div style="font-size: 24px;">介绍标题</div>
 
                                 <div
-                                    style="color: rgba(152, 154, 169, 1); font-size: 16px; line-height: 36px; text-align: justify;">
+                                    style="color: rgba(152, 154, 169, 1); font-size: 16px; line-height: 36px; ">
                                     在医疗智能化浪潮中，本项目应运而生。我们融合前沿 AI 技术与深厚医学知识，打造精准高效的 AI 问诊系统，旨在重塑开启健康新纪元。在医疗智能化浪潮中，我们融合前沿
                                     AI 技术与深厚医学。
                                 </div>
@@ -379,4 +379,8 @@ const loadContent = (index: number, id: number) => {
 
 </script>
 
-<style lang="css" scoped></style>
+<style lang="css" scoped>
+	img{
+		object-fit: cover;
+	}
+</style>
