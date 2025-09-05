@@ -306,9 +306,8 @@
 
 <script setup lang="ts">
 	import {
-		sendTransaction,
-		sendSOLTransaction
-	} from '@/utils/solanaService';
+		sendSOLTransaction,
+	} from '@/utils/solanaWallet';
 	import { requestCreateNFT, requestTransferNFT, requestGetTransactionStatus } from '@/utils/metaplex.js'
 	import { getOperationalWalletAddress, getSystemWalletKeyPair, getSystemWalletKeyPairByConfig } from '@/config/metaplex.js'
 	import { ElLoading, ElMessage } from 'element-plus'
