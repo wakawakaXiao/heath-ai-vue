@@ -586,5 +586,6 @@
     "操作超时，请检查网络连接后重试": "Operation timed out. Please check the network connection and try again",
 	"报名成功":"Registration successful",
 	"升级活动":"Upgrade Activity",
-	"升级打卡权益包":"Upgrade check-in benefits package"
+	"升级打卡权益包":"Upgrade check-in benefits package",
+	"去关注X":"Go follow X"
 }
