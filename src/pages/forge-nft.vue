@@ -610,7 +610,12 @@
             await nftRegistrationFinish({
                 userId: userStore.userId,
                 strategyId:useFree?nftReg.freeStrategyId : nftReg.strategyId,
-                rewardId: rewardId
+                rewardId: rewardId,
+                nftAddress: nft_address,
+                nftName: nftName.value,
+                nftDescription: nftDescription.value,
+                nftImage: nftImageUrl.value,
+                nftExternalUrl: createResult.metadataUri,
             })
 			// 关闭弹窗
 			hide()
