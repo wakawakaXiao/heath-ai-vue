@@ -116,7 +116,7 @@
 
 			<div class="flex align-center" style="height: 340px;  border-radius: 15px; box-sizing: border-box; ">
 
-				<el-table :data="healthRecords" :border="false" :height="300" style="width: 100%" v-loading="loading">
+				<el-table :data="healthRecords" :border="false" :height="300" style="width: 100%" element-loading-background="rgba(0, 0, 0, 0.5)" v-loading="loading">
 					<el-table-column :label="t('记录时间')" prop="createTime" width="180">
 						<template #default="scope">
 							{{ formatDateTime(scope.row.createTime) }}

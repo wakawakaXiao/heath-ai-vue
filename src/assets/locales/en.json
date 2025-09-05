@@ -532,7 +532,8 @@
 	"复制":"Copy",
 	"您的邀请链接":"Your invitation link",
 	"代币":"Token",
-	"好友可以免费铸造NFT！并获得":"Friends can mint NFTs for free! And obtain",
+	"好友可以免费铸造NFT！":"Friends can mint NFTs for free! ",
+	"并获得":"And obtain",
 	"位":"Bit",
 	"免费激活":"Free activation",
 	"如何激活":"How to activate",
@@ -571,6 +572,7 @@
 	"您确定要删除这条记录？":"Are you sure you want to delete this record?",
 	"购买失败":"Purchase failed",
 	"购买成功":"Purchase successful",
+	"升级会员":"Upgrade membership",
     "NFT铸造并转移成功": "NFT casting and transfer successful",
     "NFT铸造成功！等待确认": "NFT casting successful! Waiting for confirmation",
     "开始铸造NFT": "Start casting NFT",
@@ -580,5 +582,9 @@
     "NFT铸造交易已最终确认": "The NFT casting transaction has been final confirmed",
     "NFT铸造交易尚未最终确认": "The NFT casting transaction has not yet been final confirmed",
     "继续等待": "Please wait",
-    "开始转移NFT到运营钱包": "Start transferring NFT to the operation wallet"
+    "开始转移NFT到用户钱包": "Start transferring NFT to user wallet",
+    "操作超时，请检查网络连接后重试": "Operation timed out. Please check the network connection and try again",
+	"报名成功":"Registration successful",
+	"升级活动":"Upgrade Activity",
+	"升级打卡权益包":"Upgrade check-in benefits package"
 }

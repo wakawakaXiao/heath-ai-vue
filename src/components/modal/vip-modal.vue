@@ -66,8 +66,13 @@
 					<!-- <div class="btn pointer" @click="handleConfirmVip">
 						{{ selectVip.price }} HNA {{ t('确定开通') }}
 					</div> -->
-					<el-button class="b-btn" :loading="loading" round size="large" style="min-width: 300px;" @click="handleConfirmVip">
-					{{ selectVip.price }} HNA {{ t('确定开通') }}
+					<el-button class="b-btn" disabled
+						v-if="isVip&&(selectVip.priceDifference==0||selectVip.priceDifference==null)" :loading="loading"
+						round size="large" style="min-width: 300px;">
+						{{t('升级会员')}}
+					</el-button>
+					<el-button class="b-btn" v-if="!isVip||(selectVip.priceDifference>0)" :loading="loading" round size="large" style="min-width: 300px;" @click="handleConfirmVip">
+					{{ selectVip.priceDifference }} HNA {{isVip?t('升级会员'): t('确定开通') }}
 				</el-button>
 				</div>
 			</div>
@@ -89,7 +94,7 @@
 
 	import { ElMessage, ElLoading } from "element-plus";
 	import { openWalletPay } from '@/utils/reown.js'
-	import { getMembershipPackages, purchaseMembership, getSystemConfigs } from "@/api/user";
+	import { getMembershipPackages, purchaseMembership, getSystemConfigs, getCurrentVipInfo } from "@/api/user";
 	import { useUserStore } from "@/store/user";
 	import { useI18nStore } from "@/store/i18n";
 	import { useI18n } from "vue-i18n";
@@ -99,6 +104,7 @@
 		const storeage = localStorage.getItem('isMobile') as string
 		return JSON.parse(storeage)?.value
 	})
+	const isVip = ref(false)
 
 	const QrModalRef = ref()
 	const openQrModal = () => {
@@ -155,20 +161,20 @@
 					nextTick(() => {
 						loadingInstance.close()
 					})
-				}else{
+				} else {
 					ElMessage.success(t('购买成功'))
 				}
-				setTimeout(()=>{
+				setTimeout(() => {
 					loading.value = false;
-				},500)
+				}, 500)
 				hide();
 			})
 		} catch (error) {
 			ElMessage.error(t('购买失败'))
 			//TODO handle the exception
-			setTimeout(()=>{
+			setTimeout(() => {
 				loading.value = false;
-			},500)
+			}, 500)
 		}
 	}
 	const vipPackages = ref<any>([])
@@ -189,6 +195,14 @@
 				payInfo.value.to = res['ai.blockchain.operation.public.key']
 			}
 		})
+		isVip.value=false;
+		getCurrentVipInfo(userStore.userId).then(res => {
+			if (res) {
+				isVip.value = true
+				console.log(res);
+			}
+		})
+
 	}
 
 	const payInfo = ref<any>({
@@ -360,6 +374,7 @@
 		line-height: 60px;
 		transition: transform 0.3s ease;
 	}
+
 	.b-btn:hover {
 		transform: scale(1.05);
 	}

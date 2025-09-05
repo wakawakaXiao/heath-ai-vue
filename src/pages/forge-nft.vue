@@ -142,7 +142,7 @@
 			<div v-else style="width: 100%;  color: #FFF; margin: 0 auto; padding-bottom: 140px;">
 				<el-row>
 					<el-col v-for="(nft,i) in nfts" :key="i" :span="24" style="margin-bottom: 20px;">
-						<div class="item">
+						<div class="item" @click="pushNftInfoWeb(nft)">
 							<img :src="nft.nftImageUrl || defImage" alt=""
 								style="flex-grow: 1;margin-right: 20px;width: 66px;height: 66px;border-radius: 8px;">
 							<div style="overflow: hidden;">
@@ -285,7 +285,7 @@
 			<div v-else style="width: 1300px;  color: #FFF; margin: 0 auto; padding-bottom: 140px;">
 				<el-row :gutter="20">
 					<el-col v-for="(nft,i) in nfts" :key="i" :span="12" style="margin-bottom: 20px;">
-						<div class="item">
+						<div class="item" @click="pushNftInfoWeb(nft)">
 							<img :src="nft.nftImageUrl || defImage" alt=""
 								style="margin-right: 20px;width: 66px;height: 66px;border-radius: 8px;">
 							<div style="overflow: hidden;">
@@ -369,8 +369,8 @@
 		inputFileRef.value?.click()
 	}
 	const nftName = ref<any>('')
-	// const nftImageUrl = ref<any>('')
-	const nftImageUrl = ref<any>('https://pro.healthn.ai/ruoyi/2025/09/02/772716c3437547f2b0f17aef3cb8f30f.jpeg')
+	const nftImageUrl = ref<any>('')
+	// const nftImageUrl = ref<any>('https://pro.healthn.ai/ruoyi/2025/09/02/772716c3437547f2b0f17aef3cb8f30f.jpeg')
 	const nftDescription = ref<any>('')
 
 	const handleImageChange = (e : any) => {
@@ -567,8 +567,8 @@
 			await new Promise(resolve => setTimeout(resolve, 3000))
 
 			// 第三步：转移NFT到运营钱包
-			console.log('🚀 开始转移NFT到运营钱包...')
-			loading.setText('🚀 '+t('开始转移NFT到运营钱包')+'...')
+			console.log('🚀 开始转移NFT到用户钱包...')
+			loading.setText('🚀 '+t('开始转移NFT到用户钱包')+'...')
 			const operationalWalletAddress = getOperationalWalletAddress()
 			const nft_address = createResult.nftMintAddress
 			console.log('📋 新铸造的NFT地址:', createResult.nftMintAddress)
@@ -615,17 +615,19 @@
 			// 关闭弹窗
 			hide()
 			loadNft()
+            active.value = 2;
 		} catch (error : any) {
 			loading.close()
 			console.error('❌ NFT处理失败:', error)
 
 			// 检查是否是超时错误
 			if (error.message && error.message.includes('超时')) {
-				ElMessage.error('操作超时，请检查网络连接后重试')
+				ElMessage.error(t('操作超时，请检查网络连接后重试'))
 			} else {
-				ElMessage.error(`NFT处理失败: ${error.message || '未知错误'}`)
+				ElMessage.error(error.message)
 			}
 		} finally {
+            // 关闭加载框
 			if (loading) {
 				loading.close()
 			}
@@ -674,6 +676,7 @@
 	const rewardConditions = ref<any>({
 		invite_count: 3
 	})
+    const nftInfoBaseUrl = ref('')
 	const nfts = ref<any>([])
 	const payInfo = ref({
 		mint: "",
@@ -684,8 +687,9 @@
 		loadNft()
 		loadStrategy()
 		// 获取支付钱包信息
-		getSystemConfigs([ 'ai.blockchain.operation.public.key']).then(res => {
+		getSystemConfigs([ 'nft.baseurl','ai.blockchain.operation.public.key']).then(res => {
 			if (res) {
+                nftInfoBaseUrl.value = res['nft.baseurl']
 				payInfo.value.to = res['ai.blockchain.operation.public.key']
 			}
 		})
@@ -715,6 +719,14 @@
 			}
 		})
 	}
+
+    const pushNftInfoWeb = (row: any)=>{
+        let address = row.mintAddress
+        let url = nftInfoBaseUrl.value;
+        url = url.replace('#{address}', address);
+        window.open(url)
+    }
+
 	defineExpose({
 		show, hide
 	})

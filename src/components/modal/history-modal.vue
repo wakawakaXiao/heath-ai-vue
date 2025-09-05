@@ -174,7 +174,7 @@
 <script setup lang="ts">
 	import { ref, reactive, computed, nextTick } from 'vue'
 	import { ElMessage } from 'element-plus'
-	import { createHealthRecord ,modifyHealthRecords} from '../../api/medical.js'
+	import { createHealthRecord, modifyHealthRecords } from '../../api/medical.js'
 	import { useUserStore } from '../../store/user.js'
 	import praise from '@/assets/images/dashboard/icon-praise.png'
 	import icon1 from '@/assets/images/dashboard/bq_1.png'
@@ -210,9 +210,9 @@
 	const visible = ref(false)
 	const loading = ref(false)
 
-	const show = (data) => {
+	const show = (data = '') => {
 		visible.value = true
-		if (data.id) {
+		if (data) {
 			nextTick(() => {
 				Object.keys(data).forEach(key => {
 					formData[key] = data[key]
@@ -243,6 +243,7 @@
 	// 表单数据，与后端HealthMeasurementDto保持一致
 	const formData = reactive({
 		// 基础信息
+		id:"",
 		heightCm: '', // 身高(cm)
 		weightKg: '', // 体重(kg)
 		bodyTempC: '', // 体温(°C)
@@ -436,7 +437,8 @@
 				}
 				console.log(": " + JSON.stringify(formData));
 				loading.value = true
-				if (formData.id) {
+				console.log(formData);
+				if (formData&&formData.id!='') {
 					console.log('修改吗');
 					const result = await modifyHealthRecords(formData)
 				} else {

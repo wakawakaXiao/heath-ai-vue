@@ -8,7 +8,6 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
-    '副本': typeof import('./components/home/Timeline - 副本.vue')['default']
     About: typeof import('./components/home/About.vue')['default']
     Ask: typeof import('./components/home/Ask.vue')['default']
     Body: typeof import('./components/home/Body.vue')['default']
@@ -32,6 +31,7 @@ declare module 'vue' {
     Partners: typeof import('./components/home/Partners.vue')['default']
     PhysicalAssess: typeof import('./components/chinese-medicine/physical-assess.vue')['default']
     QrModal: typeof import('./components/modal/qr-modal.vue')['default']
+    ReactHost: typeof import('./components/ReactHost.vue')['default']
     Record: typeof import('./components/dashboard/record.vue')['default']
     RecordModal: typeof import('./components/modal/record-modal.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']

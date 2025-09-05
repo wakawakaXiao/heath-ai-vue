@@ -17,7 +17,8 @@
 				<div style="flex: 1; text-align: center; display: flex; flex-direction: column; align-items: center;">
 					<div style="font-size: 74px; font-weight: bold;">
 						<div>{{ t('您的健康') }}</div>
-						<div style="color: rgba(40, 86, 250, 1);">HealthN<span style="margin-left: 20px;">{{ t('买单') }}</span> </div>
+						<div style="color: rgba(40, 86, 250, 1);">HealthN<span
+								style="margin-left: 20px;">{{ t('买单') }}</span> </div>
 					</div>
 
 					<div class="" style="font-size: 24px; font-weight: normal; margin-top: 20px; width: 500px; ">
@@ -38,7 +39,8 @@
 						<div class="flex flex-direction align-center justify-center"
 							style="flex: 1.5; font-size: 20px; ">
 							<div style="color: #FFF; line-height: 60px;">
-								<span class="font-headlineA"  style="font-size: 60px; font-family: JCHEadA;">{{ userContinuousDay }}</span>
+								<span class="font-headlineA"
+									style="font-size: 60px; font-family: JCHEadA;">{{ userContinuousDay }}</span>
 								<span>({{ t('天') }})</span>
 							</div>
 
@@ -117,8 +119,9 @@
 							</div>
 
 							<div style="flex: 1; margin: 0 30px;">
-								<div>
-									<img src="@/assets/images/activity/img01.png" :width="240" alt="">
+								<div
+									:style="`font-size: ${global.$i18n.locale=='zh_TW'?26:25}px;line-height: 1;font-weight: 900;`">
+									{{t('升级打卡权益包')}}
 								</div>
 
 								<div style="font-size: 18px; color: #999; margin-top: 10px; width: 90%;">
@@ -127,18 +130,12 @@
 									{{ t('的奖励仅需保证金10USDT') }}
 								</div>
 
-								<div v-if="rewardIndex == '7'" style="margin-top: 10px;">
-									<el-button round class="ex-btn btn--primary"
-										@click="doRegister('CHECKIN_PACKAGE_001')">{{t('确认购买')}}
-									</el-button>
-								</div>
+								<el-button round class="ex-btn btn--primary" v-if="avtivity_1.priceDifference>0"
+									@click="doRegister('CHECKIN_PACKAGE_002')">
+									{{avtivity_1.feeAmount==avtivity_1.priceDifference? t('确认购买'):t('升级活动') }}
+								</el-button>
 							</div>
 
-							<div>
-								<el-button round class="ex-btn btn--primary"
-									style="font-size: 24px; padding: 24px 28px;"
-									@click="doRegister('CHECKIN_PACKAGE_001')">{{t('确认购买')}}</el-button>
-							</div>
 						</div>
 
 						<!-- 21天 -->
@@ -152,8 +149,9 @@
 							</div>
 
 							<div style="flex: 1; margin: 0 30px;">
-								<div>
-									<img src="@/assets/images/activity/img01.png" :width="240" alt="">
+								<div
+									:style="`font-size: ${global.$i18n.locale=='zh_TW'?26:25}px;line-height: 1;font-weight: 900;`">
+									{{t('升级打卡权益包')}}
 								</div>
 
 								<div style="font-size: 18px; color: #999; margin-top: 10px; width: 90%;">
@@ -162,18 +160,12 @@
 									{{ t('的奖励仅需保证金10USDT') }}
 								</div>
 
-								<div v-if="rewardIndex == '7'" style="margin-top: 10px;">
-									<el-button round class="ex-btn btn--primary"
-										@click="doRegister('CHECKIN_PACKAGE_001')">{{t('确认购买')}}
-									</el-button>
-								</div>
+								<el-button round class="ex-btn btn--primary" v-if="avtivity_2.priceDifference>0"
+									@click="doRegister('CHECKIN_PACKAGE_002')">
+									{{avtivity_2.feeAmount==avtivity_2.priceDifference? t('确认购买'):t('升级活动') }}
+								</el-button>
 							</div>
 
-							<div>
-								<el-button round class="ex-btn btn--primary"
-									style="font-size: 24px; padding: 24px 28px;"
-									@click="doRegister('CHECKIN_PACKAGE_001')">{{t('确认购买')}}</el-button>
-							</div>
 						</div>
 
 						<!-- 180天 -->
@@ -188,8 +180,9 @@
 							</div>
 
 							<div style="flex: 1; margin: 0 20px;">
-								<div>
-									<img src="@/assets/images/activity/img01.png" :width="240" alt="">
+								<div
+									:style="`font-size: ${global.$i18n.locale=='zh_TW'?26:25}px;line-height: 1;font-weight: 900;`">
+									{{t('升级打卡权益包')}}
 								</div>
 
 								<div style="font-size: 18px; color: #999; margin-top: 10px; width: 90%;">
@@ -198,17 +191,10 @@
 									{{ t('的奖励仅需保证金10USDT') }}
 								</div>
 
-								<div v-if="rewardIndex == '7'" style="margin-top: 10px;">
-									<el-button round class="ex-btn btn--primary"
-										@click="doRegister('CHECKIN_PACKAGE_001')">{{t('确认购买')}}
-									</el-button>
-								</div>
-							</div>
-
-							<div>
-								<el-button round class="ex-btn btn--primary"
-									style="font-size: 24px; padding: 24px 28px;"
-									@click="doRegister('CHECKIN_PACKAGE_001')">{{t('确认购买')}}</el-button>
+								<el-button round class="ex-btn btn--primary" v-if="avtivity_3.priceDifference>0"
+									@click="doRegister('CHECKIN_PACKAGE_003')">
+									{{avtivity_3.feeAmount==avtivity_3.priceDifference? t('确认购买'):t('升级活动') }}
+								</el-button>
 							</div>
 						</div>
 					</div>
@@ -399,7 +385,8 @@
 				<div class="bg001" style="flex: 1; ">
 					<div style="font-size: 62px; font-weight: bold; padding-top: 140px;">
 						<div>{{ t('您的健康') }}</div>
-						<div style="color: rgba(40, 86, 250, 1);">HealthN<span style="margin-left: 20px;">{{ t('买单') }}</span> </div>
+						<div style="color: rgba(40, 86, 250, 1);">HealthN<span
+								style="margin-left: 20px;">{{ t('买单') }}</span> </div>
 					</div>
 
 					<div class=""
@@ -506,30 +493,29 @@
 					</div>
 
 					<div class="reward">
+
 						<!-- 7天 -->
 						<div class="reward-item reward-item--bg1" @mouseenter="rewardIndex = '7'"
 							@mouseleave="rewardIndex = ''">
 							<div class="flex-sub flex">
-								<img src="@/assets/images/activity/img02.png" :height="88" alt="">
-								<span style="font-size: 20px; align-self: center; padding-top: 30px;">({{
-                                    t('天')
-                                    }})</span>
+								<img src="@/assets/images/activity/img02.png" :height="98" alt="">
+								<span style="font-size: 20px; align-self: center; padding-top: 30px;">
+									({{ t('天')}})</span>
 							</div>
-
-							<div style="width: 200px;">
-								<div>
-									<img src="@/assets/images/activity/img01.png" alt="">
+							<div style="width: 200px;" class="h-full flex-direction justify-around">
+								<div
+									:style="`font-size: ${global.$i18n.locale=='zh_TW'?26:22}px;line-height: 1;font-weight: 900;`">
+									{{t('升级打卡权益包')}}
 								</div>
-
-								<div style="font-size: 15px; color: #999; width: 100%;">
+								<div style="font-size: 15px; color: #999; width: 100%;margin: 5px 0;">
 									{{ t('包含价值') }}
 									<span style="color: #40A3FF;">{{ t('100美元') }}</span>
 									{{ t('的奖励仅需保证金10USDT') }}
 								</div>
-
-								<div v-if="rewardIndex == '7'" >
-									<el-button round class="ex-btn btn--primary"
-										@click="doRegister('CHECKIN_PACKAGE_001')">{{t('确认购买')}}
+								<div class="">
+									<el-button v-if="rewardIndex == '7'" round class="ex-btn btn--primary"
+										:disabled="avtivity_1.priceDifference<=0"
+										@click="doRegister('CHECKIN_PACKAGE_001')">{{avtivity_1.feeAmount==avtivity_1.priceDifference? t('确认购买'):t('升级活动') }}
 									</el-button>
 								</div>
 							</div>
@@ -539,26 +525,24 @@
 						<div class="reward-item reward-item--bg2" @mouseenter="rewardIndex = '21'"
 							@mouseleave="rewardIndex = ''">
 							<div class="flex-sub flex">
-								<img src="@/assets/images/activity/img03.png" :height="98" alt="">
-								<span style="font-size: 20px; align-self: center; padding-top: 30px;">({{
-                                    t('天')
-                                    }})</span>
+								<img src="@/assets/images/activity/img03.png" :height="112" alt="">
+								<span style="font-size: 20px; align-self: center; padding-top: 30px;">
+									({{ t('天')}})</span>
 							</div>
-
-							<div style="width: 200px;">
-								<div>
-									<img src="@/assets/images/activity/img01.png" alt="">
+							<div style="width: 200px;" class="h-full flex-direction justify-around">
+								<div
+									:style="`font-size: ${global.$i18n.locale=='zh_TW'?26:22}px;line-height: 1;font-weight: 900;`">
+									{{t('升级打卡权益包')}}
 								</div>
-
-								<div style="font-size: 15px; color: #999; width: 100%;">
+								<div style="font-size: 15px; color: #999; width: 100%;margin: 5px 0;">
 									{{ t('包含价值') }}
 									<span style="color: #40A3FF;">{{ t('100美元') }}</span>
 									{{ t('的奖励仅需保证金10USDT') }}
 								</div>
-
-								<div v-if="rewardIndex == '21'" >
-									<el-button round class="ex-btn btn--primary"
-										@click="doRegister('CHECKIN_PACKAGE_002')">{{ t('确认购买') }}
+								<div class="">
+									<el-button v-if="rewardIndex == '21'" round class="ex-btn btn--primary"
+										:disabled="avtivity_2.priceDifference<=0"
+										@click="doRegister('CHECKIN_PACKAGE_002')">{{avtivity_2.feeAmount==avtivity_2.priceDifference? t('确认购买'):t('升级活动') }}
 									</el-button>
 								</div>
 							</div>
@@ -567,27 +551,25 @@
 						<!-- 180天 -->
 						<div class="reward-item reward-item--bg3" @mouseenter="rewardIndex = '180'"
 							@mouseleave="rewardIndex = ''">
-							<div class="flex-sub">
-								<img src="@/assets/images/activity/img04.png" :height="68" alt="">
-								<span style="font-size: 20px; align-self: center; padding-top: 30px;">({{
-                                    t('天')
-                                    }})</span>
+							<div class="flex-sub flex">
+								<img src="@/assets/images/activity/img04.png" :height="90" alt="">
+								<span style="font-size: 20px; align-self: center; padding-top: 30px;">
+									({{ t('天')}})</span>
 							</div>
-
-							<div style="width: 200px; display: flex; flex-direction: column;">
-								<div>
-									<img src="@/assets/images/activity/img01.png" alt="">
+							<div style="width: 200px;" class="h-full flex-direction justify-around">
+								<div
+									:style="`font-size: ${global.$i18n.locale=='zh_TW'?26:22}px;line-height: 1;font-weight: 900;`">
+									{{t('升级打卡权益包')}}
 								</div>
-
-								<div style="font-size: 15px; color: #999; width: 100%;">
+								<div style="font-size: 15px; color: #999; width: 100%;margin: 5px 0;">
 									{{ t('包含价值') }}
 									<span style="color: #40A3FF;">{{ t('100美元') }}</span>
 									{{ t('的奖励仅需保证金10USDT') }}
 								</div>
-
-								<div v-if="rewardIndex == '180'" >
-									<el-button round class="ex-btn btn--primary"
-										@click="doRegister('CHECKIN_PACKAGE_003')">{{ t('确认购买') }}
+								<div class="">
+									<el-button v-if="rewardIndex == '180'" round class="ex-btn btn--primary"
+										:disabled="avtivity_3.priceDifference<=0"
+										@click="doRegister('CHECKIN_PACKAGE_003')">{{avtivity_3.feeAmount==avtivity_3.priceDifference? t('确认购买'):t('升级活动') }}
 									</el-button>
 								</div>
 							</div>
@@ -776,16 +758,22 @@
 	import { nextTick, ref } from "vue";
 	import { useI18n } from 'vue-i18n'
 	import { useUserStore } from "@/store/user";
-    import {
-        getAllStrategys,
-        getUserActivityProgress,
-        getUserInvitationCount,
-        getUserPendingReward,
-        registerActivity
-    } from "@/api/activity";
+
+	const global = inject('global') as any
+	import {
+		getAllStrategys,
+		getUserActivityProgress,
+		getUserInvitationCount,
+		getUserPendingReward,
+		registerActivity
+	} from "@/api/activity";
 	import { getInvitedUsers, getSystemConfigs } from "@/api/user";
-    import {getUserContinuousDays, getUserMeasurementsDates} from "@/api/medical";
+	import { getUserContinuousDays, getUserMeasurementsDates } from "@/api/medical";
 	import { getTodayDate, getYesterdayDate } from "@/utils/dateUtils";
+
+	import { useI18nStore } from "@/store/i18n";
+	const i18nStore = useI18nStore()
+
 	const shareModalRef = ref()
 	const { t } = useI18n()
 	const userStore = useUserStore()
@@ -819,7 +807,6 @@
 		//     ],
 		// }
 	]);
-
 
 	// 已打卡日期
 	const checked = ref<any>([])
@@ -891,8 +878,33 @@
 
 	// 签到类型【0不用签到1今日签到2补卡】
 	const signType = ref(0)
-    // 用户连续签到天数
-    const userContinuousDay = ref(0)
+	// 用户连续签到天数
+	const userContinuousDay = ref(0)
+	const avtivity_1 = ref({
+		feeAmount: 0,
+		priceDifference: 0
+	})
+	const avtivity_2 = ref({
+		feeAmount: 0,
+		priceDifference: 0
+	})
+	const avtivity_3 = ref({
+		feeAmount: 0,
+		priceDifference: 0
+	})
+	// 监听语言切换
+	watch(() => i18nStore.locale, (newValue) => {
+		//刷新组件
+		nextTick(() => {
+			loadData()
+		})
+	})
+	// 监听用户登录状态变化
+	watch(() => userStore.userId, (newUserId) => {
+		if (newUserId) {
+			loadData()
+		}
+	})
 	onMounted(() => {
 		loadData()
 	})
@@ -912,12 +924,7 @@
 		getUserActivityProgress(userStore.userId as any).then((res : any) => {
 
 		})
-		// 获取策略列表
-		getAllStrategys(userStore.userId).then(res => {
-			strategys.value = res;
-		}).catch(err => {
-			console.log(err)
-		})
+		searchAllStrategys(userStore.userId);
 		// 获取支付钱包信息
 		getSystemConfigs(['ai.blockchain.usdt.mint', 'ai.blockchain.operation.public.key']).then(res => {
 			if (res) {
@@ -925,13 +932,34 @@
 				payInfo.value.to = res['ai.blockchain.operation.public.key']
 			}
 		})
-        getUserContinuousDays(userStore.userId).then(res=>{
-            userContinuousDay.value = res
-        })
+		getUserContinuousDays(userStore.userId).then(res => {
+			userContinuousDay.value = res
+		})
 		loadInvitedUsers()
 		loadDates()
 	}
-
+	const searchAllStrategys = (userId: string | number) => {
+		// 获取策略列表
+		getAllStrategys(userId).then(res => {
+			strategys.value = res;
+			// console.log("res: " + JSON.stringify(res));
+			try {
+				avtivity_1.value = strategys.value.find((item : { strategyCode : any; }) => {
+					return item.strategyCode == 'CHECKIN_PACKAGE_001'
+				})
+				avtivity_2.value = strategys.value.find((item : { strategyCode : any; }) => {
+					return item.strategyCode == 'CHECKIN_PACKAGE_002'
+				})
+				avtivity_3.value = strategys.value.find((item : { strategyCode : any; }) => {
+					return item.strategyCode == 'CHECKIN_PACKAGE_003'
+				})
+			} catch (error) {
+				//TODO handle the exception
+			}
+		}).catch(err => {
+			console.log(err)
+		})
+	}
 	const loadDates = () => {
 		getUserMeasurementsDates(userStore.userId).then(res => {
 			if (res) {
@@ -1047,6 +1075,7 @@
 		shareModalRef.value.show()
 	}
 
+	const isLoading = ref(false)
 	/**
 	 * 注册活动
 	 * @param code []
@@ -1082,6 +1111,7 @@
 						// 使用 scrollIntoView 滚动到该元素
 						element.scrollIntoView({ behavior: 'smooth' });
 					}
+
 					return
 				}
 			}
@@ -1102,8 +1132,9 @@
 			ElMessage.error(t('请先登录'))
 			return
 		}
-
-		registerActivity({
+		if (isLoading.value) return;
+		isLoading.value = true
+		await registerActivity({
 			strategyId: id,
 			userId: userStore.userId,
 			registrationSource: 'web',
@@ -1113,7 +1144,7 @@
 			debugger
 			if (ress) {
 				console.log(ress);
-				ElMessage.success(t('注册成功'))
+				ElMessage.success(t('报名成功'))
 				if (ress.feeAmount > 0) {
 					const loadingInstance = ElLoading.service({
 						lock: true,
@@ -1145,6 +1176,9 @@
 			debugger
 			ElMessage.error(err.message)
 		})
+		setTimeout(() => {
+			isLoading.value = false
+		}, 2000)
 	}
 	const HistoryModalRef = ref()
 	const openHistoryModal = () => {
@@ -1215,6 +1249,7 @@
 	.reward {
 		width: 100%;
 		height: 178px;
+		height: 200px;
 		display: flex;
 		justify-content: space-between;
 	}
@@ -1223,30 +1258,32 @@
 		width: 410px;
 		height: 100%;
 		display: flex;
-		padding: 30px 20px;
+		padding: 20px 20px;
+		align-items: center;
 		box-sizing: border-box;
+		transition: .4s;
 	}
 
 	.reward .reward-item:hover {
-		transform: scale(1.2);
+		transform: scale(1.1);
 		transition: .4s;
 	}
 
 	.reward .reward-item--bg1 {
 		background-image: url('@/assets/images/activity/bg03.png');
-		background-size: contain;
+		background-size: 100% 100%;
 		background-repeat: no-repeat;
 	}
 
 	.reward .reward-item--bg2 {
 		background-image: url('@/assets/images/activity/bg04.png');
-		background-size: contain;
+		background-size: 100% 100%;
 		background-repeat: no-repeat;
 	}
 
 	.reward .reward-item--bg3 {
 		background-image: url('@/assets/images/activity/bg05.png');
-		background-size: contain;
+		background-size: 100% 100%;
 		background-repeat: no-repeat;
 	}
 

@@ -36,7 +36,7 @@
 					<div style="color: #6AB9FF; margin-left: 30px;">{{ t('当前排行') }}</div>
 					 <div  class="font-headlineA" style="font-size: 68px; margin-left: 20px;">{{ 0 }}</div>
                 </div>
-                <el-button class="ex-btn btn--primary"
+                <el-button class="ex-btn btn--primary" @click="onInviteModal"
                     style="font-size: 22px; border-radius: 25px; line-height:50px; width: 132px; height: 50px;">
                     {{ t('去邀请') }}
                 </el-button>
@@ -65,8 +65,8 @@
                     <div class="card-item--mobile bg002" style="color: #000;  height: 240px;">
                         <img src="@/assets/images/rankings/img002.png" alt="" style="position: absolute;top: -45px;">
                         <div style="flex: 1; display: flex; flex-direction: column; align-items: center; padding-bottom: 20px;">
-                            <div style="font-size: 26px; flex: 1;">{{ getTopItemName(1) }}</div>
-                            <div style="font-size: 32px; margin-bottom: 10px; color: #748EA2; font-weight: bold;">
+                            <div class="word-break" style="font-size: 20px; flex: 1;padding: 0 10px;">{{ getTopItemName(1) }}</div>
+                            <div  style="font-size: 32px; margin-bottom: 10px; color: #748EA2; font-weight: bold;">
                                 {{ getTopItemValue(1) }}
                             </div>
                             <div style="font-size: 20px; color: #748EA2;">
@@ -80,9 +80,8 @@
                     <div class="card-item--mobile bg001" style="color: #000; height: 260px;">
                         <img src="@/assets/images/rankings/img001.png" alt="" style="position: absolute;top: -45px;">
                         <div style="flex: 1; display: flex; flex-direction: column; align-items: center; padding-bottom: 20px;">
-                            <div style="font-size: 26px; flex: 1;">{{ getTopItemName(0) }}</div>
-
-                            <div style="font-size: 32px; margin-bottom: 10px; color: #748EA2; font-weight: bold;">
+                            <div class="word-break" style="font-size: 20px; flex: 1;padding: 0 10px;">{{ getTopItemName(0) }}</div>
+                            <div  style="font-size: 32px; margin-bottom: 10px; color: #748EA2; font-weight: bold;">
                                 {{ getTopItemValue(0) }}
                             </div>
 
@@ -97,8 +96,8 @@
                     <div class="card-item--mobile bg003" style="color: #000;">
                         <img src="@/assets/images/rankings/img003.png" alt="" style="position: absolute;top: -45px;">
                         <div style="flex: 1; display: flex; flex-direction: column; align-items: center; padding-bottom: 20px;">
-                            <div style="font-size: 26px; flex: 1;">{{ getTopItemName(2) }}</div>
-                            <div style="font-size: 32px; margin-bottom: 10px; color: #748EA2; font-weight: bold;">
+                            <div class="word-break" style="font-size: 20px; flex: 1;padding: 0 10px;">{{ getTopItemName(2) }}</div>
+                            <div  style="font-size: 32px; margin-bottom: 10px; color: #748EA2; font-weight: bold;">
                                 {{ getTopItemValue(2) }}
                             </div>
                             <div style="font-size: 20px; color: #748EA2;">
@@ -190,7 +189,7 @@
                     <div :class="'card-item bg00'+(index+1)" style="color: #000;">
                         <img :src="getRankingImage(index)" alt="">
                         <div style="flex: 1; padding-left: 10px; line-height: 24px;">
-                            <div style="font-size: 23px; margin-bottom: 20px;height: 60px;">
+                            <div class="word-break" style="font-size: 23px; margin-bottom: 20px;height: 60px;">
                                 {{ item.walletAddress }}
                             </div>
                             <div v-if="active==1" style="font-size: 16px;">

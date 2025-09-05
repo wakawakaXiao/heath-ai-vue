@@ -3,14 +3,28 @@
  * @Date: 2025-08-02 18:17:02
  * @LastEditTime: 2025-08-10 09:40:38
  * @LastEditors: JiangYK
- * @Description: 
+ * @Description:
  * @FilePath: \ai-healthn-vue\src\components\modal\invite-modal.vue
- * 
+ *
 -->
 <template>
 	<section>
-		<el-dialog v-model="visible" :title="t('邀请好友')" :width="880" :before-close="hide">
-
+		<el-dialog v-model="visible" :width="isMobile?'90%':880" :before-close="hide">
+			<div class="flex">
+				<img class="gift" src="../../assets/images/activity/gift.png " :width="191" :height="151" />
+				<div style="font-size: 24px; margin-bottom: 50px;">
+					<div class="flex flex-wrap">
+						<img src="../../assets/images/activity/switch.png " :width="34" :height="34" />
+						{{t('邀请')}}
+						<span style="color: #2856FA;">{{ requiredInviteCount }}{{t('位')}}</span>
+						{{t('好友可以免费铸造NFT！')}}
+					</div>
+					<div>{{t('并获得')}}
+						<span style="color: #2856FA;">20HN</span>
+						{{t('代币')}}！
+					</div>
+				</div>
+			</div>
 			<div class="flex flex-direction align-center justify-between" style="">
 
 				<!-- <div class="b-title b-title--style" style="margin-bottom: 50px;">开通会员解锁，更多功能</div> -->
@@ -20,13 +34,7 @@
                     <div style="font-size: 20px; margin-left: 4px;">HEALTH N</div>
                 </div> -->
 
-				<div style="font-size: 24px; margin-bottom: 50px;">
-					{{t('邀请')}}
-					<span style="color: #2856FA;">{{ requiredInviteCount }}{{t('位')}}</span>
-					{{t('好友可以免费铸造NFT！并获得')}}
-					<span style="color: #2856FA;">20HN</span>
-					{{t('代币')}}！
-				</div>
+
 
 				<!-- 邀请链接部分 - 只有登录用户且有邀请码时才显示 -->
 				<div v-if="userStore.isLoggedIn && userInviteCode" style="width: 100%; margin-bottom: 30px;">
@@ -81,7 +89,7 @@
                                 <img src="@/assets/images/login001.png" :width="28" :height="28" alt="">
                                 <div style="font-size: 16px; margin-left: 8px;">MetaMask</div>
                             </div>
-                            
+
                             <div>
                                 <el-button round>Recommended</el-button>
                             </div>
@@ -100,16 +108,28 @@
 	import { getInvitedUsers } from '@/api/user.js'
 
 	import { useI18n } from "vue-i18n";
+    import {useI18nStore} from "@/store/i18n";
+    import {getUserInvitationCount} from "@/api/activity";
 	const { t } = useI18n()
 	const userStore = useUserStore()
-
-	// 从环境配置读取所需邀请人数
-	const requiredInviteCount = ref<number>(parseInt(import.meta.env.VITE_INVITE_REQUIRED_COUNT || '3'))
-
-	// 计算已激活的被邀请人数量
-	const activatedInviteCount = computed(() => {
-		return tableData.value.filter(item => item.b === '激活').length
+    const i18nStore = useI18nStore()
+	const isMobile = computed(() => {
+		const storeage = localStorage.getItem('isMobile') as string
+		return JSON.parse(storeage)?.value
 	})
+    // 监听语言切换
+    watch(() => i18nStore.locale, (newValue) => {
+        //刷新组件
+        nextTick(() => {
+            loadData()
+        })
+    })
+
+
+    //所需邀请人数
+    const requiredInviteCount = ref(0)
+    //被邀请人数量
+    const activatedInviteCount = ref(0)
 
 	// 计算进度百分比
 	const percentage = computed(() => {
@@ -175,6 +195,25 @@
 		}
 	}
 
+    const loadData = async () => {
+        const res = await getUserInvitationCount(userStore.userId,'INVITE_MEMBER_001')
+	    debugger
+        if (res){
+            let s = res.strategy
+            let rewardConditions = JSON.parse(s.rewardConditions)
+            if (rewardConditions){
+                requiredInviteCount.value = rewardConditions.invite_count
+            }else{
+                requiredInviteCount.value = 0
+            }
+            if (res.inviteCount >= rewardConditions.invite_count){
+                requiredInviteCount.value = res.inviteCount
+            }
+            activatedInviteCount.value = res.inviteCount
+        }
+        await fetchInvitedUsers()
+    }
+
 	// 复制邀请链接到剪贴板
 	const copyInviteLink = async () => {
 		if (!inviteLink.value) return
@@ -218,7 +257,7 @@
 	const show = () => {
 		visible.value = true
 		// 显示模态框时获取被邀请用户列表
-		fetchInvitedUsers()
+        loadData()
 	}
 
 	const hide = () => {
@@ -232,6 +271,11 @@
 
 
 <style lang="css" scoped>
+	.gift {
+		position: relative;
+		transform: translate(-50px, -80px);
+	}
+
 	.ipt {
 		width: 100%;
 		height: 54px;

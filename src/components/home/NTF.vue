@@ -87,15 +87,17 @@
 
 
 					<div class="flex" style="gap: 20px;">
+						<!-- @mouseenter="onButtonMouseEnter"
+							@mouseleave="onButtonMouseLeave" -->
 						<el-button :class="`ex-button ${getButtonAnimationClass('animation-dd')}`"
 							style="width: 260px; height: 74px; font-size: 28px; border-radius: 50px; opacity: 0;"
-							@click="onNftModal" @mouseenter="onButtonMouseEnter"
-							@mouseleave="onButtonMouseLeave">{{ t('免费锻造NFT') }}</el-button>
+							@click="onNftModal" >{{ t('免费锻造NFT') }}</el-button>
+						<!-- @mouseenter="onButtonMouseEnter"
+						@mouseleave="onButtonMouseLeave" -->
 						<el-button v-if="showTokenButton"
 							:class="`ex-button ${getButtonAnimationClass('animation-dd')}`"
 							style="width: 260px; height: 74px; font-size: 28px; border-radius: 50px; opacity: 0;"
-							@click="onTokenModal" @mouseenter="onButtonMouseEnter"
-							@mouseleave="onButtonMouseLeave">{{ t('免费锻造TOKEN') }}</el-button>
+							@click="onTokenModal" >{{ t('免费锻造TOKEN') }}</el-button>
 					</div>
 				</div>
 			</div>
@@ -120,14 +122,16 @@
 
 
 					<div class="flex" style="gap: 20px;">
+						<!-- @mouseenter="onButtonMouseEnter"
+							@mouseleave="onButtonMouseLeave" -->
 						<el-button :class="`ex-button ${getButtonAnimationClass('animation-d')}`"
 							style="width: 260px; height: 74px; font-size: 28px; border-radius: 50px; opacity: 0;"
-							@click="onNftModal" @mouseenter="onButtonMouseEnter"
-							@mouseleave="onButtonMouseLeave">{{ t('免费锻造NFT') }}</el-button>
+							@click="onNftModal" >{{ t('免费锻造NFT') }}</el-button>
+						<!-- @mouseenter="onButtonMouseEnter"
+							@mouseleave="onButtonMouseLeave" -->
 						<el-button v-if="showTokenButton" :class="`ex-button ${getButtonAnimationClass('animation-d')}`"
 							style="width: 260px; height: 74px; font-size: 28px; border-radius: 50px; opacity: 0;"
-							@click="onTokenModal" @mouseenter="onButtonMouseEnter"
-							@mouseleave="onButtonMouseLeave">{{ t('免费锻造TOKEN') }}</el-button>
+							@click="onTokenModal" >{{ t('免费锻造TOKEN') }}</el-button>
 					</div>
 				</div>
 			</div>
