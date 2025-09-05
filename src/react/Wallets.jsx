@@ -106,37 +106,37 @@ export default function Wallets() {
 		// 	}
 		// 	console.log('====================', new PublicKey(publicKey).toString())
 		// }
-      const updateBalance = async () => {
-        if (!connection || !publicKey) {
-          console.error("Wallet not connected or connection unavailable");
-          return;
-        }
-        try {
-          // 监听钱包余额变化
-          connection.onAccountChange(
-            publicKey,
-            (updateAccountInfo) => {
-              setBalance(updateAccountInfo.lamports / LAMPORTS_PER_SOL);
-            },
-            {
-              commitment: "confirmed",
-            }
-          );
+      // const updateBalance = async () => {
+      //   if (!connection || !publicKey) {
+      //     console.error("Wallet not connected or connection unavailable");
+      //     return;
+      //   }
+      //   try {
+      //     // 监听钱包余额变化
+      //     connection.onAccountChange(
+      //       publicKey,
+      //       (updateAccountInfo) => {
+      //         setBalance(updateAccountInfo.lamports / LAMPORTS_PER_SOL);
+      //       },
+      //       {
+      //         commitment: "confirmed",
+      //       }
+      //     );
 
-          // 获取钱包余额
-          const accountInfo = await connection.getAccountInfo(publicKey);
+      //     // 获取钱包余额
+      //     const accountInfo = await connection.getAccountInfo(publicKey);
 
-          if (accountInfo) {
-            setBalance(accountInfo.lamports / LAMPORTS_PER_SOL);
-          } else {
-            throw new Error("Account info not found");
-          }
-        } catch (error) {
-          console.error("Failed to retrieve account info:", error);
-        }
-      };
+      //     if (accountInfo) {
+      //       setBalance(accountInfo.lamports / LAMPORTS_PER_SOL);
+      //     } else {
+      //       throw new Error("Account info not found");
+      //     }
+      //   } catch (error) {
+      //     console.error("Failed to retrieve account info:", error);
+      //   }
+      // };
 
-      updateBalance();
+      // updateBalance();
     }, [connection, publicKey]);
 
     return (

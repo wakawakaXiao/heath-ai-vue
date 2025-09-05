@@ -254,14 +254,13 @@
 				</div>
 			</el-dialog>
 		</div>
-		<!-- <div v-show="isReact" style="position: absolute; z-index: -1;opacity: 0;">
-			<ReactHost />
-		</div> -->
+		<div v-if="isReact" style="position: absolute; z-index: -1;opacity: 0;">
+			<!-- <ReactHost /> -->
+		</div>
 	</div>
 </template>
 
 <script setup lang="ts">
-	// import ReactHost from '@/components/ReactHost.vue'
 	import {
 		connectToWallet,
 	} from '@/utils/solanaService';
@@ -278,6 +277,7 @@
 	import LoginModal from '../components/modal/login-modal.vue';
 	import { useI18nStore } from "@/store/i18n";
 	import { useI18n } from 'vue-i18n';
+	// import ReactHost from '@/components/ReactHost.vue'
 	const userStore = useUserStore()
 	const global = inject('global') as any
 	const i18nStore = useI18nStore()
