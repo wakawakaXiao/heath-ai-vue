@@ -73,7 +73,10 @@
 	}
 
 	const handleClickLink = (e) => {
-		if (e.id) {
+		console.log("e: " + JSON.stringify(e));
+		if (e.linkTo) {
+			window.open(e.linkTo, '_blank')
+		} else if (e.type == 'text') {
 			router.push({
 				path: '/detail',
 				query: {
@@ -113,7 +116,8 @@
 						<div class="label" style="font-size: 20px;">{{ item.title }}</div>
 						<div class="link pointer" style="font-size: 18px; line-height: 36px;"
 							v-for="(sub, subIndex) in item.contents" :key="subIndex" @click="handleClickLink(sub)">
-							{{sub.title}}</div>
+							{{sub.title}}
+						</div>
 					</div>
 				</div>
 

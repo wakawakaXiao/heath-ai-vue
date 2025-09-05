@@ -714,16 +714,16 @@
 					</div>
 
 					<div class="flex align-center ">
-						<img src="@/assets/images/activity/img15.png" :width="34" :height="28" alt=""
-							style="margin-right: 20px;">
+						<!-- <img src="@/assets/images/activity/img15.png" :width="34" :height="28" alt=""
+							style="margin-right: 20px;"> -->
+						<div class="font-headlineA" style="font-size: 28px; margin-right: 20px;">X</div>
 						<div class="flex flex-direction">
 							<!-- <div>09548709234840238.com</div>
 							<div>
 								<el-button type="text">{{t('去关注推特账号')}} ></el-button>
 							</div> -->
-							<a  target="_blank" style="text-decoration:none;color: white;"
-								href="">
-								{{t('去关注推特账号')}} >
+							<a target="_blank" style="text-decoration:none;color: white;" href="">
+								{{t('去关注X')}} >
 							</a>
 						</div>
 					</div>
@@ -731,7 +731,7 @@
 					<div class="flex align-center">
 						<img src="@/assets/images/activity/img16.png" alt="" style="margin-right: 20px;">
 						<div class="flex flex-direction">
-							<a  target="_blank" style="text-decoration:none;color: white;"
+							<a target="_blank" style="text-decoration:none;color: white;"
 								href="https://www.youtube.com/channel/UCm9cqlrPH0xoJxU7pwQarfg">
 								{{t('去关注YouaTube账号')}} >
 							</a>
@@ -944,7 +944,7 @@
 		loadInvitedUsers()
 		loadDates()
 	}
-	const searchAllStrategys = (userId: string | number) => {
+	const searchAllStrategys = (userId : string | number) => {
 		// 获取策略列表
 		getAllStrategys(userId).then(res => {
 			strategys.value = res;
