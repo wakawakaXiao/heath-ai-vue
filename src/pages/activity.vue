@@ -271,13 +271,16 @@
 
 							<div class="invite-progress" style="width: 100%; margin-top: 40px;">
 								<div v-for="(item, i) in steps" :key="i" class="invite-progress-item">
-									<div :class="['invite-progress-item-badge--mobile', current >= i ? 'invite-progress-item-badge--active' : '', current == i ? 'invite-progress-item-badge--current' : '']"
+									<div :class="[
+                                        'invite-progress-item-badge--mobile',
+                                        item.state==1 ? 'invite-progress-item-badge--active' : '',
+                                        item.state==2 ? 'invite-progress-item-badge--current' : '']"
 										@click="onReceive(i)">
 										<span style="font-size: 20px;">{{ stepText(item, i) }}</span>
 									</div>
 
 									<div>
-										<img v-if="current >= i" src="@/assets/images/activity/img17.png" :width="34"
+										<img v-if="item.state>0" src="@/assets/images/activity/img17.png" :width="34"
 											alt="" />
 										<img v-else src="@/assets/images/activity/img09.png" :width="34" alt="" />
 									</div>
@@ -641,13 +644,16 @@
 
 							<div class="invite-progress">
 								<div v-for="(item, i) in steps" :key="i" class="invite-progress-item">
-									<div :class="['invite-progress-item-badge', current >= i ? 'invite-progress-item-badge--active' : '', current == i ? 'invite-progress-item-badge--current' : '']"
+									<div :class="[
+                                        'invite-progress-item-badge',
+                                        item.state==1 ? 'invite-progress-item-badge--active' : '',
+                                        item.state==2 ? 'invite-progress-item-badge--current' : ''
+                                        ]"
 										@click="onReceive(i)">
 										<span>{{ stepText(item, i) }}</span>
 									</div>
-
 									<div>
-										<img v-if="current >= i" src="@/assets/images/activity/img17.png" :width="28"
+										<img v-if="item.state>0" src="@/assets/images/activity/img17.png" :width="28"
 											alt="" />
 										<img v-else src="@/assets/images/activity/img09.png" :width="28" alt="" />
 									</div>
@@ -816,8 +822,6 @@
 
 	// 已打卡日期
 	const checked = ref<any>([])
-
-
 	const isChecked = (e : any) => {
 		// console.log('isCheck:', e)
 		const id = e.id as any
@@ -837,27 +841,33 @@
 		console.log(month) // 月
 	}
 
-
-
-	// 当前步骤
-	const current = ref<number>(1)
+    /**
+     * 步骤 {valeu:值，state:状态【0未达标1已达标2已领取】}
+     */
 	const steps = ref([
 		{
-			value: 60,
-		}, {
-			value: 60,
-		}, {
-			value: 60,
-		}, {
-			value: 60,
+			value: 0,
+            state: 2
 		},
+        {
+            value: 20,
+            state: 1,
+        },
+        {
+            value: 20,
+            state: 0,
+        },
+        {
+            value: 20,
+            state: 0,
+        }
 	])
 
 	// 格式化显示文本
 	const stepText = (item, i) => {
-		if (current.value == i) {
+		if (item.state==1) {
 			return t('领取奖励')
-		} else if (current.value > i) {
+		} else if (item.state==2) {
 			return t('已领取')
 		} else {
 			return item.value + 'HAN'
@@ -865,13 +875,13 @@
 	}
 
 	const onReceive = (index : number) => {
-		if (current.value == index) {
-			current.value++
-		}
+        steps.value[index].state = 2
+        ElMessage.success(t('领取成功'))
+        localStorage.setItem(`receive_step_${userStore.userId}_${index}`,'true')
 	}
 	const strategys = ref<any>([])
 	const invitedUsers = ref<any>([])
-
+    const serInvitationCount = ref<any>({})
 	const userPendingReward = ref({
 		mintableNftCount: 0,//待领取的NFT数量
 		claimableTokens: [],//可以领取的Token数量列表
@@ -1019,6 +1029,39 @@
 				invitedUsers.value = res
 			}
 		})
+        getUserInvitationCount(userStore.userId as any,'INVITE_MEMBER_001').then(res => {
+            serInvitationCount.value = res
+            if (res) {
+                if (res.reward){
+                    steps.value[0].value = res.reward.value
+                    steps.value[1].value = res.reward.value
+                    steps.value[2].value = res.reward.value
+                    steps.value[3].value = res.reward.value
+                }
+                if (res.conditionCount==0){
+                    steps.value[0].state = 2
+                    steps.value[1].state = 2
+                    steps.value[2].state = 2
+                    steps.value[3].state = 2
+                }else{
+                    if (res.inviteCount>0){
+                        let maxCount = 3;
+                        if (res.inviteCount>maxCount){
+                            res.inviteCount = maxCount
+                        }
+                        for (let i = 0; i < maxCount; i++) {
+                            let key = `receive_step_${userStore.userId}_${i+1}`
+                            let value = localStorage.getItem(key)
+                            if (value && value=='true') {
+                                steps.value[i+1].state = 2
+                            }else{
+                                steps.value[i+1].state = 1
+                            }
+                        }
+                    }
+                }
+            }
+        })
 	}
 	const canRegister = (id : any) => {
 		if (userPendingReward.value && userPendingReward.value.availableActivities && userPendingReward.value.availableActivities.length > 0) {
