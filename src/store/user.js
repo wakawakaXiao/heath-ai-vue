@@ -6,6 +6,17 @@ import {
 	closeSSE
 } from '../api/notification.js'
 
+import {
+	ElMessage,
+	ElMessageBox
+} from 'element-plus';
+import {
+	getChallenge,
+	login
+} from '../api/user.js';
+import {
+	SignatureUtils
+} from '../utils/signature.js';
 export const useUserStore = defineStore('user', {
 	state: () => ({
 		// 钱包地址
@@ -30,7 +41,7 @@ export const useUserStore = defineStore('user', {
 		reconnectCount: 0,
 		// 最大重连次数
 		maxReconnectAttempts: 10,
-		scrollTop:0,//页面滚动，用于首页加载到线路图动效
+		scrollTop: 0, //页面滚动，用于首页加载到线路图动效
 		getAdapter: null
 	}),
 
@@ -72,11 +83,11 @@ export const useUserStore = defineStore('user', {
 
 			// 保存token到localStorage，供request.js使用
 			localStorage.setItem('auth_token', token)
-            localStorage.setItem('auth_user_id', userId)
-            localStorage.setItem('auth_user_address', address)
-            localStorage.setItem('auth_user_invite_code', myInviteCode)
-            localStorage.setItem('auth_user_invite', myInviteLink)
-			
+			localStorage.setItem('auth_user_id', userId)
+			localStorage.setItem('auth_user_address', address)
+			localStorage.setItem('auth_user_invite_code', myInviteCode)
+			localStorage.setItem('auth_user_invite', myInviteLink)
+
 
 			// 为新用户生成AI会话ID
 			this.generateAiSessionId()
@@ -91,11 +102,54 @@ export const useUserStore = defineStore('user', {
 		 * 页面滚动scrollTop
 		 * @param {number} scrollTop
 		 */
-		setHomeScrollTop(scrollTop){
-			this.scrollTop=scrollTop
+		setHomeScrollTop(scrollTop) {
+			this.scrollTop = scrollTop
 		},
-		setAdapter(e) {
+		async setAdapter(e) {
 			this.getAdapter = e
+			new Promise(async (resolve, reject) => {
+				// 有钱包地址但未登录时
+				if (e.publicKey && this.isLoggedIn == false) {
+					try {
+						let walletAddress = new(e.PublicKey)(e.publicKey).toString();
+						console.log(this.isLoggedIn,'登录=================',walletAddress)
+						if (!walletAddress) {
+							throw new Error(t('钱包连接失败'));
+						}
+						// 获取后台challenge
+						const challenge = await getChallenge(walletAddress, 'solana');
+						// 生成签名
+						const signature = SignatureUtils.signLoginRequest(walletAddress,
+							'solana', challenge.nonce);
+						// 获取要使用的邀请码（来自URL，这是别人的邀请码）
+						const inviteCode = localStorage.getItem('invite_code');
+						// 后台登录
+						const loginResponse = await login(walletAddress, 'solana', challenge
+							.nonce, signature,
+							inviteCode || undefined);
+
+						if (loginResponse.success) {
+							// 记录到user store，包含邀请信息
+							this.setLogin(
+								walletAddress,
+								loginResponse.token,
+								loginResponse.userId,
+								loginResponse.inviteCode, // 用户B自己的邀请码
+								loginResponse.inviteLink // 用户B自己的邀请链接
+							);
+							// 显示登录成功提示
+							// ElMessage.success(t('钱包登录成功！'));
+						} else {
+							throw new Error(loginResponse.message || t('后台认证失败'));
+						}
+					} catch (error) {
+						//TODO handle the exception
+						console.log(error);
+					}
+				}
+			});
+
+
 		},
 		/**
 		 * 设置用户自己的邀请码
@@ -134,10 +188,10 @@ export const useUserStore = defineStore('user', {
 
 			// 清理localStorage中的token
 			localStorage.removeItem('auth_token')
-            localStorage.removeItem('auth_user_id')
-            localStorage.removeItem('auth_user_address')
-            localStorage.removeItem('auth_user_invite')
-            localStorage.removeItem('auth_user_invite_code')
+			localStorage.removeItem('auth_user_id')
+			localStorage.removeItem('auth_user_address')
+			localStorage.removeItem('auth_user_invite')
+			localStorage.removeItem('auth_user_invite_code')
 
 			// 清理AI会话ID
 			this.aiSessionId = ''
@@ -161,15 +215,15 @@ export const useUserStore = defineStore('user', {
 			// 页面刷新后，所有状态都会重置
 			// 用户需要重新登录才能获取状态
 			console.log('用户状态已初始化，需要重新登录')
-            this.token = localStorage.getItem('auth_token')
-            this.userId = localStorage.getItem('auth_user_id')
-            this.address = localStorage.getItem('auth_user_address')
-            this.myInviteLink = localStorage.getItem('auth_user_invite')
-            this.myInviteCode = localStorage.getItem('auth_user_invite_code')
-			
-            if (this.userId || this.token){
-                this.isLoggedIn = true
-            }
+			this.token = localStorage.getItem('auth_token')
+			this.userId = localStorage.getItem('auth_user_id')
+			this.address = localStorage.getItem('auth_user_address')
+			this.myInviteLink = localStorage.getItem('auth_user_invite')
+			this.myInviteCode = localStorage.getItem('auth_user_invite_code')
+
+			if (this.userId || this.token) {
+				this.isLoggedIn = true
+			}
 		},
 
 		/**

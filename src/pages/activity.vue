@@ -783,9 +783,6 @@
 	const shareModalRef = ref()
 	const { t } = useI18n()
 	const userStore = useUserStore()
-	const inviteLink = userStore.myInviteLink || '';
-	console.log(inviteLink);
-
 	const isMobile = computed(() => {
 		const storeage = localStorage.getItem('isMobile') as string
 		return JSON.parse(storeage)?.value
@@ -1036,6 +1033,7 @@
 	 * 复制分享链接
 	 */
 	const handleCopyShare = async () => {
+		const inviteLink=userStore.myInviteLink || ''
 		if (!inviteLink) return
 		copyLoading.value = true
 		try {

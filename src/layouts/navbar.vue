@@ -254,8 +254,8 @@
 				</div>
 			</el-dialog>
 		</div>
-		<div v-if="isReact" style="position: absolute; z-index: -1;opacity: 0;">
-			<!-- <ReactHost /> -->
+		<div style="position: absolute; z-index: -1;opacity: 0;">
+			<ReactHost />
 		</div>
 	</div>
 </template>
@@ -277,7 +277,7 @@
 	import LoginModal from '../components/modal/login-modal.vue';
 	import { useI18nStore } from "@/store/i18n";
 	import { useI18n } from 'vue-i18n';
-	// import ReactHost from '@/components/ReactHost.vue'
+	import ReactHost from '@/components/ReactHost.vue'
 	const userStore = useUserStore()
 	const global = inject('global') as any
 	const i18nStore = useI18nStore()
@@ -498,9 +498,9 @@
 				})
 				if (index != -1) active.value = index;
 			}
-			
+
 			nextTick(() => {
-				isReact.value=true;
+				isReact.value = true;
 				handleOpenMsg()
 			});
 		}
@@ -533,12 +533,24 @@
 			path: nav.path
 		})
 	}
-	const handleSignOut = () => {
-		// const {
-		// 	disconnect
-		// } = userStore.getAdapter;
-		// disconnect()
-		userStore.logout()
+	const handleSignOut = async () => {
+		const {
+			disconnect
+		} = userStore.getAdapter;
+		try {
+			await disconnect()
+			await userStore.logout()
+			setTimeout(async () => {
+				console.log('再次退出');
+				await disconnect()
+				await userStore.logout()
+			}, 500)
+		} catch (error) {
+			//TODO handle the exception
+			console.log('退出失败=============================');
+			disconnect()
+			userStore.logout()
+		}
 	}
 
 	const isMobile = computed(() => {
@@ -585,12 +597,12 @@
 		window.removeEventListener('navStateChange', handleNavStateChange as EventListener)
 	})
 	const connectWallet = async () => {
-		// const {
-		// 	setVisible,
-		// } = userStore.getAdapter;
-		// console.log('登录');
-		// setVisible(true)
-		// return
+		const {
+			setVisible,
+		} = userStore.getAdapter;
+		console.log('登录');
+		setVisible(true)
+		return
 
 		let walletAddress : string | null = null;
 		try {
