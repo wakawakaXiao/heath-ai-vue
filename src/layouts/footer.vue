@@ -109,7 +109,7 @@
 
 					<div class="flex-wrap" style="display: flex; font-size: 24px;">
 						<div>{{ t('智能') }}</div>
-						<div style="color: rgba(40, 86, 250, 1);">{{t('AI问诊')}}}</div>，
+						<div style="color: rgba(40, 86, 250, 1);">{{t('AI咨询')}}}</div>，
 						<div>{{t('健康咨询触手可及')}}。</div>
 					</div>
 				</div>
@@ -159,7 +159,7 @@
 
 					<div class="flex-wrap" style="display: flex; font-size: 18px;">
 						<div>{{t('智能')}}</div>
-						<div style="color: rgba(40, 86, 250, 1);margin-left: 10px;">{{t('AI问诊')}}</div>，
+						<div style="color: rgba(40, 86, 250, 1);margin-left: 10px;">{{t('AI咨询')}}</div>，
 						<div>{{t('健康咨询触手可及')}}。</div>
 					</div>
 				</div>
