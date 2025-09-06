@@ -192,7 +192,7 @@
 					<a style="margin-right: 10px;" href="https://t.me/HealthN_Group">
 						<img :src="tme" :width="24" alt="" style="margin-right: 10px;">
 					</a>
-					<a style="margin-right: 10px;" target="_blank" href="https://www.tiktok.com/tiktokstudio">
+					<a style="margin-right: 10px;" target="_blank" href="https://www.tiktok.com/@health.n_ai">
 						<img :src="footer03" :width="24" alt="" style="margin-right: 10px;">
 					</a>
 					<a style="margin-right: 10px;" target="_blank" href="https://x.com/HealthN_ai">

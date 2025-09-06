@@ -163,7 +163,7 @@
         </div>
 
         <!-- 弹窗3 -->
-        <div :class="['cu-modal', visible[2] ? 'show' : '']" style="width: 100%; margin: 0 auto; z-index: 99999;">
+        <div :class="['cu-modal', false ? 'show' : '']" style="width: 100%; margin: 0 auto; z-index: 99999;">
             <div class="cu-dialog splash2">
                 <div style="padding-left: 10px;">
                     <div style="margin-top: 30px; display: flex; justify-content: flex-start;">
@@ -286,7 +286,7 @@ const nextStep = (index: number) => {
         visible.value[index] = true
     })
 
-    if(index == 3) {
+    if(index == 2) {
         localStorage.setItem('splashValue', JSON.stringify({
             value: false
         }))

@@ -17,7 +17,6 @@
 	import router from "./router";
 	import { useI18n } from "vue-i18n";
 	
-	// import ReactHost from '@/components/ReactHost.vue'
 	const { t } = useI18n()
 
 	try {
@@ -205,9 +204,6 @@
 
 		<!-- 引导弹窗 -->
 		<SplashModal ref="SplashModalRef" />
-		<!-- <div  style="position: absolute; z-index: -1;opacity: 0;">
-			<ReactHost />
-		</div> -->
 	</div>
 </template>
 
