@@ -47,6 +47,7 @@ export const useUserStore = defineStore('user', {
 			disconnect: () => {},
 		},
 		isAdapter: false, //是否点击钱包插件授权登录
+		isAdapterCount: 0,
 	}),
 
 	getters: {
@@ -110,64 +111,68 @@ export const useUserStore = defineStore('user', {
 			this.scrollTop = scrollTop
 		},
 		setIsAdapter(e) {
-			console.log(e);
-			this.isAdapter = e
+			this.isAdapter = e;
+			this.isAdapterCount = 0;
 		},
 		/**
 		 * 设置钱包项目信息并登录
 		 * @param {Object} e
 		 */
 		setAdapter(e) {
-			console.log('=================setAdapter');
 			this.getAdapter = e;
-			try {
-				console.log(5, this.isAdapter);
+			const {
+				signMessage,
+				publicKey,
+				disconnect
+			} = e;
+			if (e.publicKey) {
+				this.isAdapterCount++; //打开选择钱包弹窗时会调用一次 点击指定钱包授权时调用第二次
 				new Promise(async (resolve, reject) => {
 					// 有钱包地址但未登录时
-					if (!this.isAdapter) return;
-					// const {
-					// 	signMessage
-					// } = e;
-					// const message = new TextEncoder().encode("Al-Healthn");
-					// const signmsg = await signMessage(message);
-					// console.log(signmsg);
-					if (e.publicKey && this.isLoggedIn == false) {
-						let walletAddress = new(e.PublicKey)(e.publicKey).toString();
-						console.log(this.isLoggedIn, '登录=================', walletAddress)
-						if (!walletAddress) {
-							throw new Error(t('钱包连接失败'));
+					try {
+						if (!this.isAdapter) return;
+						if (e.publicKey && this.isLoggedIn == false && this.isAdapterCount == 1) {
+							const message = new TextEncoder().encode("Al-Healthn");
+							const signmsg = await signMessage(message);
+							console.log(signmsg);
+							let walletAddress = new(e.PublicKey)(e.publicKey).toString();
+							if (!walletAddress) {
+								throw new Error(t('钱包连接失败'));
+							}
+							// 获取后台challenge
+							const challenge = await getChallenge(walletAddress, 'solana');
+							// 生成签名
+							const signature = SignatureUtils.signLoginRequest(walletAddress,
+								'solana', challenge.nonce);
+							// 获取要使用的邀请码（来自URL，这是别人的邀请码）
+							const inviteCode = localStorage.getItem('invite_code');
+							// 后台登录
+							const loginResponse = await login(walletAddress, 'solana', challenge
+								.nonce, signature,
+								inviteCode || undefined);
+							if (loginResponse.success) {
+								// 记录到user store，包含邀请信息
+								this.setLogin(
+									walletAddress,
+									loginResponse.token,
+									loginResponse.userId,
+									loginResponse.inviteCode, // 用户B自己的邀请码
+									loginResponse.inviteLink // 用户B自己的邀请链接
+								);
+								// 显示登录成功提示
+								// ElMessage.success(t('钱包登录成功！'));
+							} else {
+								throw new Error(loginResponse.message || t('后台认证失败'));
+							}
 						}
-						// 获取后台challenge
-						const challenge = await getChallenge(walletAddress, 'solana');
-						// 生成签名
-						const signature = SignatureUtils.signLoginRequest(walletAddress,
-							'solana', challenge.nonce);
-						// 获取要使用的邀请码（来自URL，这是别人的邀请码）
-						const inviteCode = localStorage.getItem('invite_code');
-						// 后台登录
-						const loginResponse = await login(walletAddress, 'solana', challenge
-							.nonce, signature,
-							inviteCode || undefined);
-			
-						if (loginResponse.success) {
-							// 记录到user store，包含邀请信息
-							this.setLogin(
-								walletAddress,
-								loginResponse.token,
-								loginResponse.userId,
-								loginResponse.inviteCode, // 用户B自己的邀请码
-								loginResponse.inviteLink // 用户B自己的邀请链接
-							);
-							// 显示登录成功提示
-							// ElMessage.success(t('钱包登录成功！'));
-						} else {
-							throw new Error(loginResponse.message || t('后台认证失败'));
+					} catch (error) {
+						//TODO handle the exception
+						if(String(error).indexOf('User rejected the request.')!=-1){
+							disconnect();
 						}
+						console.log(error);
 					}
 				});
-			} catch (error) {
-				//TODO handle the exception
-				console.log(error);
 			}
 		},
 		/**

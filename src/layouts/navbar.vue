@@ -534,12 +534,12 @@
 		})
 	}
 	const handleSignOut = async () => {
-		// const {
-		// 	disconnect
-		// } = userStore.getAdapter;
+		const {
+			disconnect
+		} = userStore.getAdapter;
 		userStore.setIsAdapter(false);
 		userStore.logout()
-		// 	disconnect()
+		disconnect()
 			
 		// } catch (error) {
 		// 	//TODO handle the exception
