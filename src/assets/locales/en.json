@@ -605,9 +605,9 @@
 	"睡眠质量":"Sleep",
 	"皮肤健康":"Skin",
 	"性生活健康":"Six Life",
-	"1.本次 NFT 铸造基于 Solana 公链，上链后永久记录，不可修改。":"1. This NFT casting is based on the Solana public chain, which will be permanently recorded after being uploaded and cannot be modified.",
-	"2.首次铸造完成任务可享 Gas 费用减免。":"2. Upon completion of the first casting task, the Gas fee can be waived.",
-	"3.NFT 与当前钱包地址绑定，请确认账户安全。":"3. NFT is bound to the current wallet address, please confirm account security.",
+	"本次 NFT 铸造基于 Solana 公链，上链后永久记录，不可修改。":"This NFT casting is based on the Solana public chain, which will be permanently recorded after being uploaded and cannot be modified.",
+	"首次铸造完成任务可享 Gas 费用减免。":"Upon completion of the first casting task, the Gas fee can be waived.",
+	"NFT 与当前钱包地址绑定，请确认账户安全。":"NFT is bound to the current wallet address, please confirm account security.",
 	"成功邀请新用户加入HealthN.AI即可免费激活（成功铸造NFT才算有效新用户）。":"Successfully inviting new users to join HealthN.AI will activate for free (successful casting of NFTs is considered a valid new user)."
 }
 
