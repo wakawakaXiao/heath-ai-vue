@@ -5,13 +5,8 @@ import { WalletAdapterNetwork } from "@solana/wallet-adapter-base";
 import { clusterApiUrl, LAMPORTS_PER_SOL, PublicKey, SystemProgram, Transaction } from "@solana/web3.js";
 import "@solana/wallet-adapter-react-ui/styles.css";
 import dynamic from "next/dynamic";
-import { useWalletModal } from '@solana/wallet-adapter-react-ui';
 
-import { useUserStore } from '../store/user.js';
-	
-import { ElMessage, ElMessageBox } from 'element-plus';
-import { getChallenge, login } from '../api/user.js';
-import { SignatureUtils } from '../utils/signature.js';
+import { useWalletModal } from '@solana/wallet-adapter-react-ui';
 // 动态导入钱包组件
 const WalletMultiButton = dynamic(async () => (await import("@solana/wallet-adapter-react-ui")).WalletMultiButton, {
   ssr: false,
@@ -25,21 +20,13 @@ const WalletDisconnectButton = dynamic(
 const WalletModalProvider = dynamic(async () => (await import("@solana/wallet-adapter-react-ui")).WalletModalProvider, {
   ssr: false,
 });
-
+import { useUserStore } from '../store/user.js';
 export default function Wallets() {
 	const userStore = useUserStore()
   // 定义网络
   const network = WalletAdapterNetwork.Devnet;
   // 获取网络的RPC节点
   const endpoint = useMemo(() => clusterApiUrl(network), [network]);
-  // const connection = new Connection(clusterApiUrl(network));
-
-  // console.log("连接网络", connection);
-  // console.log("rpc节点", endpoint);
-  // console.log("网络类型", network);
-  // endpoint：https://api.devnet.solana.com
-  // network：devnet
-  // 钱包
   const wallets = useMemo(
     () => [
       // new SolflareWalletAdapter(),
@@ -58,30 +45,18 @@ export default function Wallets() {
     ],
     []
   );
-
   // Wallet 组件1
   const WalletOne = () => {
     // 连接对象
     const { connection } = useConnection();
-    // 公钥对象
-    const { publicKey} = useWallet();
     // 钱包余额
     const [balance, setBalance] = useState(0);
-
-    return (
-      <div className=""  >
-        <WalletMultiButton ></WalletMultiButton>
-      </div>
-    );
-  };
-
-  // Send Sol 组件
-  const SendSol = () => {
-	  const { setVisible } = useWalletModal();
-    const { connection } = useConnection();
-    const { publicKey, sendTransaction ,disconnect,signMessage} = useWallet();
-    const [recipientAddress, setRecipientAddress] = useState("");
-    const [amount, setAmount] = useState(0);
+	const { setVisible } = useWalletModal();
+	const {connected, connect,wallet, publicKey, sendTransaction ,disconnect,signMessage} = useWallet();
+	const [amount, setAmount] = useState(0);
+	const handleOpen=()=>{
+		setVisible(true)
+	}
 	userStore.setAdapter({
 		connection,
 		publicKey,
@@ -92,6 +67,12 @@ export default function Wallets() {
 		setVisible,
 		signMessage
 	})
+    return (
+      <div className="">
+        <WalletMultiButton />
+        <WalletDisconnectButton />
+      </div>
+    );
   };
 
   return (
@@ -99,12 +80,7 @@ export default function Wallets() {
       <ConnectionProvider endpoint={endpoint}>
         <WalletProvider wallets={wallets} autoConnect>
           <WalletModalProvider>
-            <div className="items-center justify-items-center p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-              <div className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-                <WalletOne />
-                <SendSol />
-              </div>
-            </div>
+             <WalletOne />
           </WalletModalProvider>
         </WalletProvider>
       </ConnectionProvider>

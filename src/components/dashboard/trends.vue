@@ -54,7 +54,7 @@
 						</el-icon>
 						<span style="margin: 0 6px;">{{ healthSummary }}</span>
 						<el-button class="ex-button" style="height: 28; font-size: 12px; border-radius: 50px;"
-							@click="router.push('/ai')">{{t('AI问诊')}}</el-button>
+							@click="router.push('/ai')">{{t('AI咨询')}}</el-button>
 					</div>
 				</div>
 			</div>
@@ -98,8 +98,8 @@
 							<Warning />
 						</el-icon>
 						<span style="margin: 0 6px;">{{ healthSummary }}</span>
-						<el-button class="ex-button"
-							style="height: 28; font-size: 12px; border-radius: 50px;">{{t('AI问诊')}}</el-button>
+						<el-button class="ex-button" style="height: 28; font-size: 12px; border-radius: 50px;"
+							@click="router.push('/ai')">{{t('AI咨询')}}</el-button>
 					</div>
 				</div>
 			</div>

@@ -276,7 +276,7 @@
                                         item.state==1 ? 'invite-progress-item-badge--active' : '',
                                         item.state==2 ? 'invite-progress-item-badge--current' : '']"
 										@click="onReceive(i)">
-										<span style="font-size: 20px;">{{ stepText(item, i) }}</span>
+										<span class="invite-span" style="font-size: 20px;">{{ stepText(item, i) }}</span>
 									</div>
 
 									<div>
@@ -578,7 +578,7 @@
 						</div>
 
 						<div class="text-center"
-							style="font-size: 20px; color: #999; margin-bottom: 30px;padding: 0 10px;">
+							style="font-size: 20px; color: #999; margin-bottom: 30px;padding: 0 30px;">
 							{{ t('填写今日身体数据完成打卡') }}
 						</div>
 
@@ -636,7 +636,7 @@
                                         item.state==1 ? 'invite-progress-item-badge--active' : '',
                                         item.state==2 ? 'invite-progress-item-badge--current' : ''
                                         ]" @click="onReceive(i)">
-										<span>{{ stepText(item, i) }}</span>
+										<span class="invite-span">{{ stepText(item, i) }}</span>
 									</div>
 									<div>
 										<img v-if="item.state>0" src="@/assets/images/activity/img17.png" :width="28"
@@ -1403,7 +1403,15 @@
 		height: 34px;
 		background-image: url('@/assets/images/activity/img10.png');
 		text-align: center;
-		line-height: 32px;
+		
+		line-height: 1;
+		.invite-span{
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			width: 76px;
+			height: 30px;
+		}
 	}
 
 	.invite .invite-progress-item-badge--mobile {
@@ -1418,6 +1426,14 @@
 		background-size: 100% 50px;
 		text-align: center;
 		line-height: 44px;
+		.invite-span{
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			width: 110px;
+			height: 42px;
+			line-height: 1;
+		}
 	}
 
 	.invite .invite-progress-item-badge--active {

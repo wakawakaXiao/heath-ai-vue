@@ -127,11 +127,12 @@
 					</div>
 
 					<div
-						style="width: 100%; height: 153px; background-color: #05194b; font-size: 20px; padding: 20px; box-sizing: border-box;">
+						style="width: 100%; background-color: #05194b; font-size: 20px; padding: 20px; box-sizing: border-box;">
 						<div style="font-size: 24px;">说明</div>
 						<ol>
-							<li>说明文案说明文案说明文案说明文案说明</li>
-							<li>说明文案说明文案说明文案说明文案说明</li>
+							<li>{{t('本次 NFT 铸造基于 Solana 公链，上链后永久记录，不可修改。')}}</li>
+							<li>{{t('首次铸造完成任务可享 Gas 费用减免。')}}</li>
+							<li>{{t('NFT 与当前钱包地址绑定，请确认账户安全。')}}</li>
 						</ol>
 					</div>
 				</div>
@@ -273,9 +274,9 @@
 						style="width: 849px; height: 153px; background-color: #05194b; font-size: 16px; padding: 20px; box-sizing: border-box;">
 						<div style="font-size: 18px;">{{ t('说明') }}</div>
 						<ol>
-							<li>{{t('1.本次 NFT 铸造基于 Solana 公链，上链后永久记录，不可修改。')}}</li>
-							<li>{{t('2.首次铸造完成任务可享 Gas 费用减免。')}}</li>
-							<li>{{t('3.NFT 与当前钱包地址绑定，请确认账户安全。')}}</li>
+							<li>{{t('本次 NFT 铸造基于 Solana 公链，上链后永久记录，不可修改。')}}</li>
+							<li>{{t('首次铸造完成任务可享 Gas 费用减免。')}}</li>
+							<li>{{t('NFT 与当前钱包地址绑定，请确认账户安全。')}}</li>
 						</ol>
 					</div>
 				</div>
