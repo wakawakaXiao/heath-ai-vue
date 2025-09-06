@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-27 08:54:30
- * @LastEditTime: 2025-09-02 00:01:14
+ * @LastEditTime: 2025-09-06 21:25:34
  * @LastEditors: JiangYK
  * @Description:
  * @FilePath: \ai-healthn-vue\src\components\home\Body.vue
@@ -795,45 +795,44 @@ const onInviteModal = ()=> {
 
 
 .pos21 {
-    top: 200px;
+    top: 150px;
     left: 190px;
     cursor: pointer;
-
 }
 
 .pos22 {
-    top: 240px;
-    left: 210px;
+    top: 180px;
+    left: 220px;
     cursor: pointer;
 }
 
 .pos23 {
-    top: 276px;
+    top: 230px;
     left: 200px;
     cursor: pointer;
 }
 
 .pos24 {
-    top: 306px;
-    left: 226px;
+    top: 245px;
+    left: 235px;
     cursor: pointer;
 }
 
 .pos25 {
-    top: 346px;
-    left: 200px;
+    top: 290px;
+    left: 220px;
     cursor: pointer;
 }
 
 .pos26 {
-    top: 388px;
-    left: 210px;
+    top: 360px;
+    left: 220px;
     cursor: pointer;
 }
 
 .pos27 {
-    top: 235px;
-    left: 235px;
+    top: 185px;
+    left: 245px;
     cursor: pointer;
 }
 
