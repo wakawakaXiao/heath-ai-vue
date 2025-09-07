@@ -686,7 +686,7 @@
 							</el-table-column>
 							<el-table-column :label="t('状态')" prop="isMember" width="140px">
 								<template #default="scope">
-									<div>{{ scope.row.isMember ? t('已加入') : t('未加入') }}</div>
+									<div>{{ scope.row.isMember ? t('激活') : t('未激活') }}</div>
 								</template>
 							</el-table-column>
 						</el-table>

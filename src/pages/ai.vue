@@ -16,13 +16,14 @@
                     style="font-size: 64px; font-weight: bold; padding-top: 100px; ">
 
                     <div style="text-align: center; margin-bottom: 30px;">
-                        <div>{{ t('独特强大的Ai技术') }}</div>
-                        <div>{{ t('解锁个性化中医技术') }}</div>
+                       <div>{{ t('智能') }}</div>
+                       <div class="mx-20" style="color: rgba(40, 86, 250, 1);">{{ t('AI咨询') }}</div>,
+                       <div>{{ t('健康咨询触手可及') }}</div>
                     </div>
 
                     <div class="animation-c text-center"
                         style="opacity: 0; color: rgba(152, 154, 169, 1); font-size: 24px; font-weight: normal; margin-bottom: 80px; width: 78%;">
-                        {{ t('依托全球前沿人工智能与深度医学知识图谱，为您提供超越时空界限的精准健康初筛与专业级风险评估，开启智慧医疗新范式') }}
+                         {{ t('依托全球前沿人工智能与深度医学知识图谱，为您提供超越时空界限的精准健康初筛与专业级风险评估，开启智慧医疗新范式。') }}
                     </div>
                 </div>
             </div>
@@ -41,7 +42,7 @@
                             </div>
 
 
-                            <div ref="ChatWindowRef" class="chat-window" style="height: 100%;">
+                            <div ref="ChatWindowRef" class="chat-window" style="height: 500px;">
                                 <div v-for="(chat, i) in chatList" :key="i" class="chat-item" style="margin-bottom: 30px;">
                                     <div v-if="chat.status == 0" class="answer">
                                         <div class="date" style="color: #A6AFD4; font-size: 18px; line-height: 36px;">

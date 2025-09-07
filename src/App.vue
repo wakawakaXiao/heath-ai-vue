@@ -155,7 +155,7 @@
 						<Footer />
 					</div>
 					<!-- 悬浮框 -->
-					<div v-if="!isMobile" class="shortcuts">
+					<div  class="shortcuts">
 						<div class="shortcuts-item" @click="router.push('/ai')">
 							<img src="@/assets/images/shortcuts001.png" width="100%" alt=""
 								style="margin-left: -14px;" />
