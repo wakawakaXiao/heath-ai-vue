@@ -40,15 +40,15 @@
 							<div class="flex justify-between align-end">
 								<div class="flex-direction">
 									<span>{{t('共获得')}}</span>
-									<span>{{t('30$HAN')}}</span>
+									<span>{{userRewardTotal}}{{t('$HAN')}}</span>
 								</div>
 								<div class="flex-direction align-center flex-1">
 									<span>{{t('已领取')}}</span>
-									<span>{{t('89$HAN5')}}</span>
+									<span>{{userRewarded}}{{t('$HAN')}}</span>
 								</div>
 								<div class="flex-direction">
 									<span>{{t('可领取')}}</span>
-									<span>{{t('56$HAN')}}</span>
+									<span>{{userRewardSurplus}}{{t('$HAN')}}</span>
 								</div>
 								<el-button class="ex-button" size="small"
 									style="border-radius: 50px; margin-left: 15px; background: #2856FA; border: 0;color: white;"
@@ -147,6 +147,12 @@
 		})
 	})
 
+    // 总奖励
+    const userRewardTotal = ref(0)
+    // 已领取
+    const userRewarded = ref(0)
+    // 待领取
+    const userRewardSurplus = ref(0)
 
 	//所需邀请人数
 	const requiredInviteCount = ref(0)
@@ -219,7 +225,6 @@
 
 	const loadData = async () => {
 		const res = await getUserInvitationCount(userStore.userId, 'INVITE_MEMBER_001')
-		debugger
 		if (res) {
 			let s = res.strategy
 			let rewardConditions = JSON.parse(s.rewardConditions)
@@ -232,6 +237,32 @@
 				requiredInviteCount.value = res.inviteCount
 			}
 			activatedInviteCount.value = res.inviteCount
+            let rv = 20;
+            if (res.reward) {
+                rv = Number(res.reward.value);
+            }
+            if (res.conditionCount > 0) {
+                let userTotal1 = 0;
+                let userTotal2 = 0;
+                userRewardTotal.value = res.conditionCount*rv
+                if (res.inviteCount > 0) {
+                    let maxCount = 3;
+                    if (res.inviteCount > maxCount) {
+                        res.inviteCount = maxCount
+                    }
+                    for (let i = 0; i < maxCount; i++) {
+                        let key = `receive_step_${userStore.userId}_${i + 1}`
+                        let value = localStorage.getItem(key)
+                        if (value && value == 'true') {
+                            userTotal1 += rv
+                        } else {
+                            userTotal2 += rv
+                        }
+                    }
+                }
+                userRewarded.value = userTotal1
+                userRewardSurplus.value = userTotal2
+            }
 		}
 		await fetchInvitedUsers()
 	}
