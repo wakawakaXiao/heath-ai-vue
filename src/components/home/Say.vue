@@ -216,7 +216,7 @@ onMounted(()=>{
                     <div style="height: 530px; display: flex; justify-content: center;">
                         <div class="card-content"
                             style="width: 300px; height: 100%; position: relative; overflow: hidden; border-radius: 25px;">
-                            <img :src="card.imageUrl || say01" alt="" style="width: 100%; height: 100%;">
+                            <img  v-if="card.content==null || card.content==''" :src="card.imageUrl || say01" alt="" style="width: 100%; height: 100%;">
                             <video v-if="card.content && card.content!=''"  ref="videoRefs"
                                    style="width: 300px; height: 100%;position: absolute;top:0;left: 0;">
                                 <source :src="card.content" type="video/mp4"></source>
@@ -276,7 +276,7 @@ onMounted(()=>{
                     <div style="height: 530px; display: flex; justify-content: center;">
                         <div class="card-content"
                             style="width: 300px; height: 100%; position: relative; overflow: hidden; border-radius: 25px;">
-                            <img :src="card.imageUrl || say01" alt="" style="width: 100%; height: 100%;">
+                            <img v-if="card.content==null || card.content==''" :src="card.imageUrl || say01" alt="" style="width: 100%; height: 100%;">
                             <video v-if="card.content && card.content!=''"  ref="videoRefs"
                                    style="width: 300px; height: 100%;position: absolute;top:0;left: 0;">
                                 <source :src="card.content" type="video/mp4"></source>
@@ -324,7 +324,9 @@ onMounted(()=>{
     box-sizing: border-box;
     display: flex;
 }
-
+.card-content{
+    background-color: #0A0F1E;
+}
 .mask {
     background-color: rgba(40, 86, 250, 0.6509803922);
 }
