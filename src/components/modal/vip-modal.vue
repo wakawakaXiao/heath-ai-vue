@@ -9,9 +9,9 @@
 -->
 <template>
 	<section>
-		<el-dialog v-model="visible" :width="isMobile?'90%':'50%'" :before-close="hide">
+		<el-dialog v-model="visible" :width="isMobile?'90%':'51%'" :before-close="hide">
 			<div class="vip-box" style="">
-				<div class="flex align-center">
+				<div class="flex align-center" style="padding: 0 30px;">
 					<img :src="vip" :height="162" alt="">
 					<div class="title">
 						<div class="flex flex-wrap " :class="isMobile?'flex-direction justify-center':''">
@@ -40,7 +40,7 @@
 						<span>{{t('每日健康推送，让您随时监管自己的健康并提供专业的健康管理')}}</span>
 					</div>
 				</div>
-				<div style="width: 100%;overflow: auto;">
+				<div style="width: 90%;overflow: auto;margin:0 auto">
 					<div class="vip-card ">
 						<div :class="[item.id==selectVip.id?'active':'']"
 							class="pointer vip-item  flex-direction justify-center align-center relative"
@@ -62,10 +62,16 @@
 						</div>
 					</div>
 				</div>
+				<div class="flex justify-end align-center" v-if="vipInfo?.durationDays"
+					style="font-size: 18px;background: rgba(39, 39, 75, 0.4);padding: 10px;margin-top: 20px;">
+					<span>{{t('已购会员状态：')}}</span>
+					<img style="margin: 0 30px;" 
+						:src="iconMap[i18nStore.locale+'_'+vipInfo?.durationDays]" :height="40" alt="">
+					<span>{{t('有效期至')}}</span>
+					<span>({{dayjs(vipInfo.endTime).format('YYYY/MM/DD')}})</span>
+
+				</div>
 				<div class="flex justify-center">
-					<!-- <div class="btn pointer" @click="handleConfirmVip">
-						{{ selectVip.price }} HNA {{ t('确定开通') }}
-					</div> -->
 					<el-button class="b-btn" disabled
 						v-if="isVip&&(selectVip.priceDifference==0||selectVip.priceDifference==null)" :loading="loading"
 						round size="large" style="min-width: 300px;">
@@ -87,6 +93,7 @@
 </template>
 
 <script setup lang="ts">
+	import dayjs from 'dayjs';
 	import {
 		sendTransaction,
 	} from '@/utils/solanaService';
@@ -104,12 +111,28 @@
 	import { useI18nStore } from "@/store/i18n";
 	import { useI18n } from "vue-i18n";
 	import { nextTick, watch } from "vue";
+	import en_US_3 from '@/assets/images/dashboard/en_US_3.png'
+	import en_US_7 from '@/assets/images/dashboard/en_US_7.png'
+	import en_US_30 from '@/assets/images/dashboard/en_US_30.png'
+	import en_US_365 from '@/assets/images/dashboard/en_US_365.png'
+
+	import zh_TW_3 from '@/assets/images/dashboard/zh_TW_3.png'
+	import zh_TW_7 from '@/assets/images/dashboard/zh_TW_7.png'
+	import zh_TW_30 from '@/assets/images/dashboard/zh_TW_30.png'
+	import zh_TW_365 from '@/assets/images/dashboard/zh_TW_365.png'
+
+	const iconMap = {
+		en_US_3, en_US_7, en_US_30, en_US_365, zh_TW_3, zh_TW_7, zh_TW_30, zh_TW_365
+	};
 	const userStore = useUserStore()
 	const isMobile = computed(() => {
 		const storeage = localStorage.getItem('isMobile') as string
 		return JSON.parse(storeage)?.value
 	})
 	const isVip = ref(false)
+	const vipInfo = ref<any>({
+		durationDays: 0
+	})
 
 	const QrModalRef = ref()
 	const openQrModal = () => {
@@ -147,7 +170,7 @@
 			}).then(async (ress) => {
 				console.log(ress);
 				if (ress.feeAmount > 0) {
-					const loadingInstance= ElLoading.service({
+					const loadingInstance = ElLoading.service({
 						lock: true,
 						text: t('支付中'),
 						background: 'rgba(0, 0, 0, 0.7)',
@@ -161,9 +184,9 @@
 					if (res.success) {
 						ElMessage.success(t('支付成功'))
 					} else {
-						if(res.state==1){
+						if (res.state == 1) {
 							ElMessage.error(t(res.message))
-						}else{
+						} else {
 							ElMessage.error(t('支付失败！'))
 						}
 					}
@@ -206,10 +229,11 @@
 			}
 		})
 		isVip.value = false;
+		vipInfo.value = {}
 		getCurrentVipInfo(userStore.userId).then(res => {
 			if (res) {
 				isVip.value = true
-				console.log(res);
+				vipInfo.value = res
 			}
 		})
 
@@ -392,7 +416,8 @@
 	::v-deep(.el-dialog) {
 		background-color: #111120;
 		border-radius: 25px;
-		padding: 15px 30px 50px 30px;
+		padding:
+			30px 0;
 	}
 
 	::v-deep(.el-dialog__title) {

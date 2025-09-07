@@ -90,7 +90,7 @@
 								</template>
 							</el-dropdown>
 						</div>
-						<div class="more-menu-item" @click="handleSignOut">
+						<div class="more-menu-item" v-if="userStore.isLoggedIn" @click="handleSignOut">
 							<span>{{ t('退出登录') }}</span>
 							<el-icon>
 								<ArrowRight />
@@ -496,9 +496,6 @@
 			path: '/activity',
 		},
 	])
-	if (isMobile.value) {
-		console.log(555555555);
-	}
 	const currentPath = ref()
 	watch(() => router.currentRoute.value, (to) => {
 		if (router.currentRoute.value) {
