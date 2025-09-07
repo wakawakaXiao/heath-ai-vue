@@ -46,6 +46,7 @@
 						<el-col :span="isMobile?24:12">
 							<el-form-item :label="t('血糖')" required prop="bloodGlucoseMmol">
 								<el-input v-model="formData.bloodGlucoseMmol" :placeholder="t('请输入血糖(mmol/L)')" />
+								<span style="color: #999 ;line-height:1.2">{{t('血糖正产值是：3.9～6.1 mmol/L')}}</span>
 							</el-form-item>
 						</el-col>
 						<el-col :span="isMobile?24:12">
@@ -64,6 +65,7 @@
 						<el-col :span="isMobile?24:12">
 							<el-form-item :label="t('收缩压')" required prop="bpSystolic">
 								<el-input v-model="formData.bpSystolic" :placeholder="t('请输入收缩压(mmHg)')" />
+								<span style="color: #999 ;line-height:1.2">{{t('收缩压正常值是：90～120 mmHg')}}</span>
 							</el-form-item>
 						</el-col>
 						<el-col :span="isMobile?24:12">
@@ -82,6 +84,7 @@
 						<el-col :span="isMobile?24:12">
 							<el-form-item :label="t('舒张压')" required prop="bpDiastolic">
 								<el-input v-model="formData.bpDiastolic" :placeholder="t('请输入舒张压(mmHg)')" />
+								<span style="color: #999 ;line-height:1.2">{{t('舒张压正常只是：60～80 mmHg')}}</span>
 							</el-form-item>
 						</el-col>
 						<el-col :span="isMobile?24:12">
@@ -100,6 +103,7 @@
 						<el-col :span="isMobile?24:12">
 							<el-form-item :label="t('心率')" required prop="heartRateBpm">
 								<el-input v-model="formData.heartRateBpm" :placeholder="t('请输入心率(bpm)')" />
+								<span style="color: #999 ;line-height:1.2">{{t('心率正常值是：60～100 次/分钟')}}</span>
 							</el-form-item>
 						</el-col>
 

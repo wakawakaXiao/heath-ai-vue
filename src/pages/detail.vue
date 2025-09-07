@@ -3,7 +3,7 @@
 		<div class="content text-white" style=" min-height: 600px;">
 			<div style="display: flex; flex-direction: column; flex: 1;">
 				<div class="text-center" v-text="detail.title"></div>
-				<div class="memo" style="margin-top: 10px;" v-text="detail.content"></div>
+				<div class="memo" style="margin-top: 10px;" v-html="detail.content"></div>
 			</div>
 		</div>
 

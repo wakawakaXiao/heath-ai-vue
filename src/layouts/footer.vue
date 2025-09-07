@@ -67,6 +67,7 @@
 			})
 			vs.push({
 				title: element.title,
+				slug: element.code,
 				contents: res.rows
 			})
 		}
@@ -74,11 +75,12 @@
 	}
 
 	const handleClickLink = (e) => {
+		console.log(e);
 		if (e.slug) {
 			router.push({
 				path: e.slug,
 			})
-		}else if (e.linkTo) {
+		} else if (e.linkTo) {
 			window.open(e.linkTo, '_blank')
 		} else if (e.content) {
 			router.push({
@@ -117,7 +119,10 @@
 
 				<div style="flex: 1; display: flex; flex-wrap: wrap; text-align: justify;">
 					<div style="width: 33.33%;" v-for="(item, index) in datas" :key="index">
-						<div class="label" style="font-size: 20px;">{{ item.title }}</div>
+						<div class="label" style="font-size: 20px;" v-if="item.slug" @click="handleClickLink(item)">{{ item.title }}</div>
+						<div class="label" style="font-size: 20px;" v-else >{{ item.title }}</div>
+						
+						
 						<div class="link pointer" style="font-size: 18px; line-height: 36px;"
 							v-for="(sub, subIndex) in item.contents" :key="subIndex" @click="handleClickLink(sub)">
 							{{sub.title}}
@@ -167,8 +172,11 @@
 
 				<div style="flex: 2; display: flex; justify-content: space-around; text-align: justify;">
 					<div v-for="(item, index) in datas" :key="index">
-						<div class="label">{{ item.title }}</div>
-						<div class="link pointer" v-for="(sub, subIndex) in item.contents"
+						<div class="label pointer" v-if="item.slug" @click="handleClickLink(item)">
+							{{ item.title }}
+						</div>
+						<div class="label" v-else>{{ item.title }}</div>
+						<div class="link pointer" v-for="(sub, subIndex) in item.contents" :key="subIndex"
 							@click="handleClickLink(sub)">
 							{{sub.title}}
 						</div>
