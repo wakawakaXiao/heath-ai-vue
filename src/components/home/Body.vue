@@ -330,11 +330,13 @@ const drawLine = (div1: any) => {
         if (svg.innerHTML) {
             svg.innerHTML = ''
 
-            if (active.value) {
-                setTimeout(() => {
-                    drawLine(div1)
-                }, 1000);
-            }
+            active.value = null
+
+            // if (active.value) {
+            //     setTimeout(() => {
+            //         drawLine(div1)
+            //     }, 1000);
+            // }
         }
     });
 
@@ -344,11 +346,13 @@ const drawLine = (div1: any) => {
         if (svg.innerHTML) {
             svg.innerHTML = ''
 
-            if (active.value) {
-                setTimeout(() => {
-                    drawLine(div1)
-                }, 1000);
-            }
+            active.value = null
+
+            // if (active.value) {
+            //     setTimeout(() => {
+            //         drawLine(div1)
+            //     }, 1000);
+            // }
         }
     });
 }
@@ -478,7 +482,7 @@ const onInviteModal = ()=> {
     </div>
 
     <div v-else class="flex flex-direction justify-between text-white"
-        style="height: 100%; padding: 60px 0; box-sizing: border-box;">
+        style="height: 100%; padding: 60px 0; box-sizing: border-box;" >
 
         <div class="flex flex-direction align-center" style="font-size: 30px; font-weight: bold;">
             <div class="flex">
@@ -503,7 +507,7 @@ const onInviteModal = ()=> {
         </div>
 
         <div  class="body-bg"
-            style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding-top: 120px; box-sizing: border-box; position: relative;">
+            style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding-top: 120px; box-sizing: border-box; position: relative;" @mouseleave="onCase(null)">
 
             <div v-if="genderIndex < 2"
                 style="width: 178px; height: 98px; position: absolute; bottom: 0; left: 884px; background-size: contain; background-repeat: no-repeat;box-sizing: border-box;"
