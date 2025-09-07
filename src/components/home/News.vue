@@ -105,7 +105,7 @@
 
 			<el-row :gutter="20">
 				<el-col v-for="(item,index) in newList" :key="index" :span="12" class="news-item"
-					style="margin-bottom: 20px;">
+					@click="$router.push(`/detail?id=${item.id}`)" style="margin-bottom: 20px;">
 					<div
 						style="width: 100%; height: 320px; background-color: #111930; display: flex; flex-direction: column;">
 						<img :src="item.imageUrl || news01" style="width: 100%; height: 180px;" alt="">
@@ -169,7 +169,7 @@
 		<div style="flex: 1; width: 1200px; margin: 0 auto; padding-top: 80px;">
 			<el-row :gutter="20">
 				<el-col v-for="(item,index) in newList" :key="index" :span="6" class="news-item"
-					style="margin-bottom: 20px;">
+					@click="$router.push(`/detail?id=${item.id}`)" style="margin-bottom: 20px;">
 					<div
 						style="width: 100%; height: 300px; background-color: #111930; display: flex; flex-direction: column;">
 						<img :src="item.imageUrl || news01" style="width: 100%; height: 180px;" alt="">
@@ -218,6 +218,10 @@
 
 
 <style lang="css" scoped>
+	
+	img{
+		object-fit: cover;
+	}
 	.news-item {
 		border-radius: 10px;
 		transition: 0.5s ease-in-out;

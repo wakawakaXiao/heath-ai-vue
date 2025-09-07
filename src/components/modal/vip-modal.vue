@@ -71,9 +71,10 @@
 						round size="large" style="min-width: 300px;">
 						{{t('升级会员')}}
 					</el-button>
-					<el-button class="b-btn" v-if="!isVip||(selectVip.priceDifference>0)" :loading="loading" round size="large" style="min-width: 300px;" @click="handleConfirmVip">
-					{{ selectVip.priceDifference }} HNA {{isVip?t('升级会员'): t('确定开通') }}
-				</el-button>
+					<el-button class="b-btn" v-if="!isVip||(selectVip.priceDifference>0)" :loading="loading" round
+						size="large" style="min-width: 300px;" @click="handleConfirmVip">
+						{{ selectVip.priceDifference }} HNA {{isVip?t('升级会员'): t('确定开通') }}
+					</el-button>
 				</div>
 			</div>
 
@@ -89,6 +90,10 @@
 	import {
 		sendTransaction,
 	} from '@/utils/solanaService';
+	import {
+		sendMintTransaction
+	} from '@/utils/solanaWallet';
+
 	import vip from '@/assets/images/vip.png'
 	import vipPoint from '@/assets/images/vip-point.png'
 
@@ -142,7 +147,7 @@
 			}).then(async (ress) => {
 				console.log(ress);
 				if (ress.feeAmount > 0) {
-					const loadingInstance = ElLoading.service({
+					const loadingInstance= ElLoading.service({
 						lock: true,
 						text: t('支付中'),
 						background: 'rgba(0, 0, 0, 0.7)',
@@ -151,12 +156,16 @@
 						...payInfo.value,
 						amount: ress.feeAmount,
 					}
-					const res = await sendTransaction(wallet);
+					const res = await sendMintTransaction(wallet);
 					console.log(res);
 					if (res.success) {
 						ElMessage.success(t('支付成功'))
 					} else {
-						ElMessage.error(t('支付失败！'))
+						if(res.state==1){
+							ElMessage.error(t(res.message))
+						}else{
+							ElMessage.error(t('支付失败！'))
+						}
 					}
 					nextTick(() => {
 						loadingInstance.close()
@@ -170,6 +179,7 @@
 				hide();
 			})
 		} catch (error) {
+			console.log(error);
 			ElMessage.error(t('购买失败'))
 			//TODO handle the exception
 			setTimeout(() => {
@@ -195,7 +205,7 @@
 				payInfo.value.to = res['ai.blockchain.operation.public.key']
 			}
 		})
-		isVip.value=false;
+		isVip.value = false;
 		getCurrentVipInfo(userStore.userId).then(res => {
 			if (res) {
 				isVip.value = true

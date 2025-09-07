@@ -16,7 +16,7 @@
 	import { onMounted } from "vue";
 	import router from "./router";
 	import { useI18n } from "vue-i18n";
-
+	
 	const { t } = useI18n()
 
 	try {

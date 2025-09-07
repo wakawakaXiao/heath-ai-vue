@@ -1,8 +1,7 @@
 <template>
+	<div class="flex-direction " style="padding: 50px;">
+	</div>
 </template>
 
-<script>
+<script setup>
 </script>
-
-<style>
-</style>

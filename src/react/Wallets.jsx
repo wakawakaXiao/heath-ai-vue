@@ -1,0 +1,89 @@
+import React, { useEffect, useMemo, useState } from "react";
+import { ConnectionProvider, WalletProvider, useWallet, useConnection } from "@solana/wallet-adapter-react";
+import { WalletAdapterNetwork } from "@solana/wallet-adapter-base";
+// import { WalletMultiButton, WalletDisconnectButton, WalletModalProvider } from "@solana/wallet-adapter-react-ui"
+import { clusterApiUrl, LAMPORTS_PER_SOL, PublicKey, SystemProgram, Transaction } from "@solana/web3.js";
+import "@solana/wallet-adapter-react-ui/styles.css";
+import dynamic from "next/dynamic";
+
+import { useWalletModal } from '@solana/wallet-adapter-react-ui';
+// 动态导入钱包组件
+const WalletMultiButton = dynamic(async () => (await import("@solana/wallet-adapter-react-ui")).WalletMultiButton, {
+  ssr: false,
+});
+
+const WalletDisconnectButton = dynamic(
+  async () => (await import("@solana/wallet-adapter-react-ui")).WalletDisconnectButton,
+  { ssr: false }
+);
+
+const WalletModalProvider = dynamic(async () => (await import("@solana/wallet-adapter-react-ui")).WalletModalProvider, {
+  ssr: false,
+});
+import { useUserStore } from '../store/user.js';
+export default function Wallets() {
+	const userStore = useUserStore()
+  // 定义网络
+  const network = WalletAdapterNetwork.Devnet;
+  // 获取网络的RPC节点
+  const endpoint = useMemo(() => clusterApiUrl(network), [network]);
+  const wallets = useMemo(
+    () => [
+      // new SolflareWalletAdapter(),
+      /**
+       * Wallets that implement either of these standards will be available automatically.
+       *
+       *   - Solana Mobile Stack Mobile Wallet Adapter Protocol
+       *     (https://github.com/solana-mobile/mobile-wallet-adapter)
+       *   - Solana Wallet Standard
+       *     (https://github.com/anza-xyz/wallet-standard)
+       *
+       * If you wish to support a wallet that supports neither of those standards,
+       * instantiate its legacy wallet adapter here. Common legacy adapters can be found
+       * in the npm package `@solana/wallet-adapter-wallets`.
+       */
+    ],
+    []
+  );
+  // Wallet 组件1
+  const WalletOne = () => {
+    // 连接对象
+    const { connection } = useConnection();
+    // 钱包余额
+    const [balance, setBalance] = useState(0);
+	const { setVisible } = useWalletModal();
+	const {connected, connect,wallet, publicKey, sendTransaction ,disconnect,signMessage} = useWallet();
+	const [amount, setAmount] = useState(0);
+	const handleOpen=()=>{
+		setVisible(true)
+	}
+	userStore.setAdapter({
+		connection,
+		publicKey,
+		Transaction,
+		sendTransaction,
+		PublicKey,
+		disconnect,
+		setVisible,
+		signMessage
+	})
+    return (
+      <div className="">
+        <WalletMultiButton />
+        <WalletDisconnectButton />
+      </div>
+    );
+  };
+
+  return (
+    <div suppressHydrationWarning>
+      <ConnectionProvider endpoint={endpoint}>
+        <WalletProvider wallets={wallets} autoConnect>
+          <WalletModalProvider>
+             <WalletOne />
+          </WalletModalProvider>
+        </WalletProvider>
+      </ConnectionProvider>
+    </div>
+  );
+}

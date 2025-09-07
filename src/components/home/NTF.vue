@@ -74,7 +74,7 @@
 					style="font-size: 62px; font-weight: bold;  opacity: 0;">
 					<div class="flex flex-wrap justify-center" style="">
 						<div>{{ t('智能') }}</div>
-						<div style="color: rgba(40, 86, 250, 1);" class="mx-20">{{ t('AI问诊') }}</div>
+						<div style="color: rgba(40, 86, 250, 1);" class="mx-20">{{ t('AI咨询') }}</div>
 						<div>, {{ t('健康咨询') }}</div>
 					</div>
 
@@ -109,7 +109,7 @@
 				<div style="font-size: 62px; font-weight: bold;padding-top: 140px;">
 					<div class="flex animation-a flex-wrap" style="opacity: 0">
 						<div>{{ t('智能') }}</div>
-						<div style="color: rgba(40, 86, 250, 1);">{{ t('AI问诊') }}</div>,
+						<div style="color: rgba(40, 86, 250, 1);">{{ t('AI咨询') }}</div>,
 						<div> {{ t('健康咨询') }}</div>
 					</div>
 

@@ -271,13 +271,16 @@
 
 							<div class="invite-progress" style="width: 100%; margin-top: 40px;">
 								<div v-for="(item, i) in steps" :key="i" class="invite-progress-item">
-									<div :class="['invite-progress-item-badge--mobile', current >= i ? 'invite-progress-item-badge--active' : '', current == i ? 'invite-progress-item-badge--current' : '']"
+									<div :class="[
+                                        'invite-progress-item-badge--mobile',
+                                        item.state==1 ? 'invite-progress-item-badge--active' : '',
+                                        item.state==2 ? 'invite-progress-item-badge--current' : '']"
 										@click="onReceive(i)">
-										<span style="font-size: 20px;">{{ stepText(item, i) }}</span>
+										<span class="invite-span" style="font-size: 20px;">{{ stepText(item, i) }}</span>
 									</div>
 
 									<div>
-										<img v-if="current >= i" src="@/assets/images/activity/img17.png" :width="34"
+										<img v-if="item.state>0" src="@/assets/images/activity/img17.png" :width="34"
 											alt="" />
 										<img v-else src="@/assets/images/activity/img09.png" :width="34" alt="" />
 									</div>
@@ -344,30 +347,17 @@
 						{{t('关注官方账号 获得更多奖励')}}
 					</div>
 
-					<div style="width: 100%; display: flex; justify-content: space-between;">
-						<div class="flex align-center">
-							<img src="@/assets/images/activity/img15.png" :width="40" alt=""
-								style="margin-right: 15px;">
-							<div class="flex flex-direction" style="font-size: 18px; line-height: 24px;">
-								<div>09548709234840238.com</div>
-
-								<div>
-									<el-button type="text" style="font-size: 18px;">{{t('去关注推特账号')}} ></el-button>
-								</div>
-							</div>
-						</div>
-
-						<div class="flex align-center">
-							<img src="@/assets/images/activity/img16.png" :height="35" alt=""
+					<div style="width: 100%; display: flex; justify-content: space-between;margin-top: 20px;">
+						<a class="flex align-center " target="_blank" style="text-decoration:none;color: white;" href="https://x.com/HealthN_ai"><img
+								src="@/assets/images/activity/img15.png" :width="34" :height="28" alt=""
 								style="margin-right: 20px;">
-							<div class="flex flex-direction" style="font-size: 18px; line-height: 24px;">
-								<div>09548709234840238.com</div>
-
-								<div>
-									<el-button type="text" style="font-size: 18px;">{{t('去关注YouaTube账号')}} ></el-button>
-								</div>
-							</div>
-						</div>
+							{{t('去关注X')}} >
+						</a>
+						<a target="_blank" class="flex align-center" style="text-decoration:none;color: white;"
+							href="https://www.youtube.com/channel/UCm9cqlrPH0xoJxU7pwQarfg">
+							<img src="@/assets/images/activity/img16.png" alt="" style="margin-right: 20px;">
+							{{t('去关注YouaTube账号')}} >
+						</a>
 					</div>
 				</div>
 			</div>
@@ -453,7 +443,7 @@
 								style=" height: 50px; font-size: 22px; border-radius: 25px; line-height:50px;">
 								{{ t('免费激活') }}
 								<!-- <a href="#share-btn">{{ t('免费激活') }}</a> -->
-								<el-popover effect="light" placement="bottom-end" :width="200">
+								<el-popover effect="light" placement="bottom-end" :width="220">
 									<template #reference>
 										<img src="@/assets/images/icon-avtivity.png" :height="24" alt=""
 											style="margin-left: 10px;">
@@ -462,7 +452,7 @@
 										<div style="font-size: 20px; color: #0296ff; margin-bottom: 10px;">{{t('如何激活')}}
 										</div>
 										<div style="font-size: 14px; ">
-											{{ t('免费激活') }}
+											{{ t('成功邀请新用户加入HealthN.AI即可免费激活（成功铸造NFT才算有效新用户）。') }}
 										</div>
 									</div>
 								</el-popover>
@@ -568,7 +558,7 @@
 								</div>
 								<div class="">
 									<el-button v-if="rewardIndex == '180'" round class="ex-btn btn--primary"
-										:disabled="avtivity_2.priceDifference<=0"
+										:disabled="avtivity_3.priceDifference<=0"
 										@click="doRegister('CHECKIN_PACKAGE_003')">{{avtivity_3.feeAmount==avtivity_3.priceDifference? t('确认购买'):t('升级活动') }}
 									</el-button>
 								</div>
@@ -588,7 +578,7 @@
 						</div>
 
 						<div class="text-center"
-							style="font-size: 20px; color: #999; margin-bottom: 30px;padding: 0 10px;">
+							style="font-size: 20px; color: #999; margin-bottom: 30px;padding: 0 30px;">
 							{{ t('填写今日身体数据完成打卡') }}
 						</div>
 
@@ -641,13 +631,15 @@
 
 							<div class="invite-progress">
 								<div v-for="(item, i) in steps" :key="i" class="invite-progress-item">
-									<div :class="['invite-progress-item-badge', current >= i ? 'invite-progress-item-badge--active' : '', current == i ? 'invite-progress-item-badge--current' : '']"
-										@click="onReceive(i)">
-										<span>{{ stepText(item, i) }}</span>
+									<div :class="[
+                                        'invite-progress-item-badge',
+                                        item.state==1 ? 'invite-progress-item-badge--active' : '',
+                                        item.state==2 ? 'invite-progress-item-badge--current' : ''
+                                        ]" @click="onReceive(i)">
+										<span class="invite-span">{{ stepText(item, i) }}</span>
 									</div>
-
 									<div>
-										<img v-if="current >= i" src="@/assets/images/activity/img17.png" :width="28"
+										<img v-if="item.state>0" src="@/assets/images/activity/img17.png" :width="28"
 											alt="" />
 										<img v-else src="@/assets/images/activity/img09.png" :width="28" alt="" />
 									</div>
@@ -712,29 +704,16 @@
 					<div>
 						<img src="@/assets/images/activity/img14.png" alt="">
 					</div>
-
-					<div class="flex align-center">
-						<img src="@/assets/images/activity/img15.png" :width="34" :height="28" alt=""
+					<a class="flex align-center " target="_blank" style="text-decoration:none;color: white;" href="https://x.com/HealthN_ai"><img
+							src="@/assets/images/activity/img15.png" :width="34" :height="28" alt=""
 							style="margin-right: 20px;">
-						<div class="flex flex-direction">
-							<div>09548709234840238.com</div>
-
-							<div>
-								<el-button type="text">{{t('去关注推特账号')}} ></el-button>
-							</div>
-						</div>
-					</div>
-
-					<div class="flex align-center">
+						{{t('去关注X')}} >
+					</a>
+					<a target="_blank" class="flex align-center" style="text-decoration:none;color: white;"
+						href="https://www.youtube.com/channel/UCm9cqlrPH0xoJxU7pwQarfg">
 						<img src="@/assets/images/activity/img16.png" alt="" style="margin-right: 20px;">
-						<div class="flex flex-direction">
-							<div>09548709234840238.com</div>
-
-							<div>
-								<el-button type="text">{{t('去关注YouaTube账号')}} ></el-button>
-							</div>
-						</div>
-					</div>
+						{{t('去关注YouaTube账号')}} >
+					</a>
 				</div>
 			</div>
 
@@ -751,8 +730,8 @@
 
 <script setup lang="ts">
 	import {
-		sendTransaction,
-	} from '@/utils/solanaService';
+		sendMintTransaction,
+	} from '@/utils/solanaWallet';
 
 	import { ElMessage, ElLoading } from "element-plus";
 	import { nextTick, ref } from "vue";
@@ -777,9 +756,6 @@
 	const shareModalRef = ref()
 	const { t } = useI18n()
 	const userStore = useUserStore()
-	const inviteLink = userStore.myInviteLink || '';
-	console.log(inviteLink);
-
 	const isMobile = computed(() => {
 		const storeage = localStorage.getItem('isMobile') as string
 		return JSON.parse(storeage)?.value
@@ -810,8 +786,6 @@
 
 	// 已打卡日期
 	const checked = ref<any>([])
-
-
 	const isChecked = (e : any) => {
 		// console.log('isCheck:', e)
 		const id = e.id as any
@@ -831,27 +805,33 @@
 		console.log(month) // 月
 	}
 
-
-
-	// 当前步骤
-	const current = ref<number>(1)
+	/**
+	 * 步骤 {valeu:值，state:状态【0未达标1已达标2已领取】}
+	 */
 	const steps = ref([
 		{
-			value: 60,
-		}, {
-			value: 60,
-		}, {
-			value: 60,
-		}, {
-			value: 60,
+			value: 0,
+			state: 2
 		},
+		{
+			value: 20,
+			state: 1,
+		},
+		{
+			value: 20,
+			state: 0,
+		},
+		{
+			value: 20,
+			state: 0,
+		}
 	])
 
 	// 格式化显示文本
 	const stepText = (item, i) => {
-		if (current.value == i) {
+		if (item.state == 1) {
 			return t('领取奖励')
-		} else if (current.value > i) {
+		} else if (item.state == 2) {
 			return t('已领取')
 		} else {
 			return item.value + 'HAN'
@@ -859,13 +839,22 @@
 	}
 
 	const onReceive = (index : number) => {
-		if (current.value == index) {
-			current.value++
+        let step = steps.value[index]
+        if (step.state == 2) {
+            ElMessage.warning(t('已领取'))
+			return
 		}
+        if (step.state == 0){
+            ElMessage.warning(t('未达标,请先邀请用户'))
+            return
+        }
+		steps.value[index].state = 2
+		ElMessage.success(t('领取成功'))
+		localStorage.setItem(`receive_step_${userStore.userId}_${index}`, 'true')
 	}
 	const strategys = ref<any>([])
 	const invitedUsers = ref<any>([])
-
+	const serInvitationCount = ref<any>({})
 	const userPendingReward = ref({
 		mintableNftCount: 0,//待领取的NFT数量
 		claimableTokens: [],//可以领取的Token数量列表
@@ -924,26 +913,6 @@
 		getUserActivityProgress(userStore.userId as any).then((res : any) => {
 
 		})
-		// // 获取策略列表
-		// getAllStrategys(userStore.userId).then(res => {
-		// 	strategys.value = res;
-		// 	console.log("res: " + JSON.stringify(res));
-		// 	try {
-		// 		avtivity_1.value = strategys.value.find((item : { strategyCode : any; }) => {
-		// 			return item.strategyCode == 'CHECKIN_PACKAGE_001'
-		// 		})
-		// 		avtivity_2.value = strategys.value.find((item : { strategyCode : any; }) => {
-		// 			return item.strategyCode == 'CHECKIN_PACKAGE_002'
-		// 		})
-		// 		avtivity_3.value = strategys.value.find((item : { strategyCode : any; }) => {
-		// 			return item.strategyCode == 'CHECKIN_PACKAGE_003'
-		// 		})
-		// 	} catch (error) {
-		// 		//TODO handle the exception
-		// 	}
-		// }).catch(err => {
-		// 	console.log(err)
-		// })
 		searchAllStrategys(userStore.userId);
 		// 获取支付钱包信息
 		getSystemConfigs(['ai.blockchain.usdt.mint', 'ai.blockchain.operation.public.key']).then(res => {
@@ -958,11 +927,11 @@
 		loadInvitedUsers()
 		loadDates()
 	}
-	const searchAllStrategys = (userId: string | number) => {
+	const searchAllStrategys = (userId : string | number) => {
 		// 获取策略列表
 		getAllStrategys(userId).then(res => {
 			strategys.value = res;
-			console.log("res: " + JSON.stringify(res));
+			// console.log("res: " + JSON.stringify(res));
 			try {
 				avtivity_1.value = strategys.value.find((item : { strategyCode : any; }) => {
 					return item.strategyCode == 'CHECKIN_PACKAGE_001'
@@ -1033,6 +1002,39 @@
 				invitedUsers.value = res
 			}
 		})
+		getUserInvitationCount(userStore.userId as any, 'INVITE_MEMBER_001').then(res => {
+			serInvitationCount.value = res
+			if (res) {
+				if (res.reward) {
+					steps.value[0].value = res.reward.value
+					steps.value[1].value = res.reward.value
+					steps.value[2].value = res.reward.value
+					steps.value[3].value = res.reward.value
+				}
+				if (res.conditionCount == 0) {
+					steps.value[0].state = 2
+					steps.value[1].state = 2
+					steps.value[2].state = 2
+					steps.value[3].state = 2
+				} else {
+					if (res.inviteCount > 0) {
+						let maxCount = 3;
+						if (res.inviteCount > maxCount) {
+							res.inviteCount = maxCount
+						}
+						for (let i = 0; i < maxCount; i++) {
+							let key = `receive_step_${userStore.userId}_${i + 1}`
+							let value = localStorage.getItem(key)
+							if (value && value == 'true') {
+								steps.value[i + 1].state = 2
+							} else {
+								steps.value[i + 1].state = 1
+							}
+						}
+					}
+				}
+			}
+		})
 	}
 	const canRegister = (id : any) => {
 		if (userPendingReward.value && userPendingReward.value.availableActivities && userPendingReward.value.availableActivities.length > 0) {
@@ -1050,6 +1052,7 @@
 	 * 复制分享链接
 	 */
 	const handleCopyShare = async () => {
+		const inviteLink = userStore.myInviteLink || ''
 		if (!inviteLink) return
 		copyLoading.value = true
 		try {
@@ -1164,7 +1167,6 @@
 			debugger
 			if (ress) {
 				console.log(ress);
-				ElMessage.success(t('报名成功'))
 				if (ress.feeAmount > 0) {
 					const loadingInstance = ElLoading.service({
 						lock: true,
@@ -1173,21 +1175,24 @@
 					})
 					const wallet = {
 						...payInfo.value,
-						// mint:'5SWf8B895w5C2fDG4KXmEAE2ZZaeU6VYckWJ9BNbarBC',
-						// to: 'J5mJAiDSfm5CoHbY5a6TpFQ1LxRHmDShQuzzh8iit8VQ',
 						amount: ress.feeAmount,
 					}
-					const res = await sendTransaction(wallet);
-					console.log(res);
+					const res = await sendMintTransaction(wallet);
 					if (res.success) {
 						ElMessage.success(t('支付成功'))
 					} else {
-						ElMessage.error(t('支付失败！'))
+						if(res.state==1){
+							ElMessage.error(t(res.message))
+						}else{
+							ElMessage.error(t('支付失败！'))
+						}
 					}
 					nextTick(() => {
 						// Loading should be closed asynchronously
 						loadingInstance.close()
 					})
+				}else{
+					ElMessage.success(t('报名成功'))
 				}
 				loadData()
 			}
@@ -1398,7 +1403,15 @@
 		height: 34px;
 		background-image: url('@/assets/images/activity/img10.png');
 		text-align: center;
-		line-height: 32px;
+		
+		line-height: 1;
+		.invite-span{
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			width: 76px;
+			height: 30px;
+		}
 	}
 
 	.invite .invite-progress-item-badge--mobile {
@@ -1413,6 +1426,14 @@
 		background-size: 100% 50px;
 		text-align: center;
 		line-height: 44px;
+		.invite-span{
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			width: 110px;
+			height: 42px;
+			line-height: 1;
+		}
 	}
 
 	.invite .invite-progress-item-badge--active {

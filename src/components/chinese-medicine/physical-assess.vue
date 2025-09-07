@@ -27,7 +27,7 @@
                         <div style="font-size: 28px; margin: 30px 0 20px 0;">{{ item.title }}</div>
 
                         <div
-                            style="color: rgba(152, 154, 169, 1); font-size: 18px; line-height: 36px; text-align: justify;">
+                            style="color: rgba(152, 154, 169, 1); font-size: 18px; line-height: 36px; ">
                            {{item.content}}
                         </div>
                     </div>
@@ -50,7 +50,7 @@
                                     <div style="font-size: 24px; margin-bottom: 20px;">{{ item.title }}</div>
 
                                     <div
-                                        style="color: rgba(152, 154, 169, 1); font-size: 16px; line-height: 28px; text-align: justify;">
+                                        style="color: rgba(152, 154, 169, 1); font-size: 16px; line-height: 28px; ">
                                         {{
                                             item.content
                                         }}
@@ -82,7 +82,7 @@
                         <div style="font-size: 28px;">{{ t("中医介绍") }}</div>
 
                         <div class="overflow-auto"
-                            style="color: rgba(152, 154, 169, 1); font-size: 18px; line-height: 28px; text-align: justify;">
+                            style="color: rgba(152, 154, 169, 1); font-size: 18px; line-height: 1.4; ">
                             {{ t('physical-assess.description' )}}
                         </div>
                     </div>
@@ -106,8 +106,8 @@
                             <div style="flex: 1; display: flex; flex-direction: column; justify-content: space-around;" class="overflow-auto">
                                 <div style="font-size: 24px;">{{ item.title }}</div>
 
-                                <div 
-                                    style="color: rgba(152, 154, 169, 1); font-size: 16px; line-height: 28px; text-align: justify; ">
+                                <div class="overflow-auto"
+                                    style="color: rgba(152, 154, 169, 1); font-size: 16px; line-height: 1.4;  ">
                                     {{
                                         item.content
                                     }}
@@ -181,4 +181,9 @@ const loadContent = (type:number,id:string)=>{
 }
 </script>
 
-<style lang="css" scoped></style>
+
+<style lang="css" scoped>
+	img{
+		object-fit: cover;
+	}
+</style>

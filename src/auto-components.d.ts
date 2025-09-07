@@ -8,6 +8,7 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
+    '副本': typeof import('./components/dashboard/trends - 副本.vue')['default']
     About: typeof import('./components/home/About.vue')['default']
     Ask: typeof import('./components/home/Ask.vue')['default']
     Body: typeof import('./components/home/Body.vue')['default']
@@ -25,12 +26,14 @@ declare module 'vue' {
     InviteModal: typeof import('./components/modal/invite-modal.vue')['default']
     LoginModal: typeof import('./components/modal/login-modal.vue')['default']
     Navbar: typeof import('./layouts/navbar.vue')['default']
+    Navbar1: typeof import('./layouts/navbar-1.vue')['default']
     News: typeof import('./components/home/News.vue')['default']
     NftModal: typeof import('./components/modal/nft-modal.vue')['default']
     NTF: typeof import('./components/home/NTF.vue')['default']
     Partners: typeof import('./components/home/Partners.vue')['default']
     PhysicalAssess: typeof import('./components/chinese-medicine/physical-assess.vue')['default']
     QrModal: typeof import('./components/modal/qr-modal.vue')['default']
+    ReactHost: typeof import('./components/ReactHost.vue')['default']
     Record: typeof import('./components/dashboard/record.vue')['default']
     RecordModal: typeof import('./components/modal/record-modal.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
@@ -43,6 +46,7 @@ declare module 'vue' {
     TimelineCopy: typeof import('./components/home/Timeline-copy.vue')['default']
     TokenModal: typeof import('./components/modal/token-modal.vue')['default']
     Trends: typeof import('./components/dashboard/trends.vue')['default']
+    'Trends - 副本': typeof import('./components/dashboard/trends - 副本.vue')['default']
     Vip: typeof import('./components/home/Vip.vue')['default']
     VipIcon: typeof import('./components/modal/vip-icon.vue')['default']
     VipModal: typeof import('./components/modal/vip-modal.vue')['default']

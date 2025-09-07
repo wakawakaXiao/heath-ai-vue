@@ -21,13 +21,15 @@
 				<div style="padding: 20px;">
 					<div class="flex" style="width: 100%; font-size: 14px; flex-wrap: wrap;">
 						<div v-for="(item, i) in computedTrends" :key="i"
-							style="padding: 5px; box-sizing: border-box; width: 50%;;" @click="handleChangeItem(item,i)">
-							<div class="flex flex-direction justify-around line-box text-white" :class="[charChecked[i]?'active':'']"
+							style="padding: 5px; box-sizing: border-box; width: 50%;;"
+							@click="handleChangeItem(item,i)">
+							<div class="flex flex-direction justify-around line-box text-white"
+								:class="[charChecked[i]?'active':'']"
 								style="height: 108px; border-radius: 15px; border: 1px solid #555; padding: 15px 20px; box-sizing: border-box;">
 
 								<div class="flex align-center justify-center">
 									<img :src="item.icon" :width="36" alt="">
-									<div style="font-size: 22px;">{{ item.title }}</div>
+									<div style="font-size: 22px;">{{ t(item.name) }}</div>
 								</div>
 
 								<div>
@@ -52,7 +54,7 @@
 						</el-icon>
 						<span style="margin: 0 6px;">{{ healthSummary }}</span>
 						<el-button class="ex-button" style="height: 28; font-size: 12px; border-radius: 50px;"
-							@click="router.push('/ai')">{{t('AI问诊')}}</el-button>
+							@click="router.push('/ai')">{{t('AI咨询')}}</el-button>
 					</div>
 				</div>
 			</div>
@@ -63,7 +65,7 @@
 
 			<div class="flex flex-direction" style="height: 560px; border-radius: 15px;  box-sizing: border-box; ">
 
-	
+
 				<div style="padding: 20px;">
 					<div class="flex" style="width: 100%; font-size: 14px;">
 						<div v-for="(item, i) in computedTrends" :key="i"
@@ -71,7 +73,7 @@
 							:class="[charChecked[i]?'active':'']" @click="handleChangeItem(item,i)">
 							<div class="flex align-center justify-center text-white">
 								<img :src="item.icon" :width="32" alt="">
-								<div style="font-size: 16px;">{{ item.title }}</div>
+								<div style="font-size: 16px;">{{ t(item.name) }}</div>
 							</div>
 
 							<div>
@@ -96,8 +98,8 @@
 							<Warning />
 						</el-icon>
 						<span style="margin: 0 6px;">{{ healthSummary }}</span>
-						<el-button class="ex-button"
-							style="height: 28; font-size: 12px; border-radius: 50px;">{{t('AI问诊')}}</el-button>
+						<el-button class="ex-button" style="height: 28; font-size: 12px; border-radius: 50px;"
+							@click="router.push('/ai')">{{t('AI咨询')}}</el-button>
 					</div>
 				</div>
 			</div>
@@ -122,7 +124,6 @@
 	import { useUserStore } from '../../store/user.js'
 	import { useI18n } from 'vue-i18n'
 	import router from '@/router/index.js'
-
 	const { t } = useI18n()
 
 	const isMobile = /iPhone|iPad|iPod|Android/i.test(window.navigator.userAgent);
@@ -160,46 +161,53 @@
 	// 响应式数据
 	const healthRecords = ref<HealthRecord[]>([])
 	const loading = ref(false)
-
 	// 基础趋势配置
 	const baseTrends = [
 		{
 			title: 'Physical',
+			name: '身体健康',
 			icon: img02,
 			color: '#FF3B30',
 			key: 'physical'
 		}, {
 			title: 'Digestive',
+			name: '消化系统',
 			icon: img03,
 			color: '#FFCC00',
 			key: 'digestive'
 		}, {
 			title: 'Respiratory',
+			name: '呼吸系统',
 			icon: img22,
 			color: '#007AFF',
 			key: 'respiratory'
 		}, {
 			title: 'Mental/Emotional',
+			name: '心理健康ME',
 			icon: img23,
 			color: '#34C759',
 			key: 'mental'
 		}, {
 			title: 'Sleep',
+			name: '睡眠质量',
 			icon: img04,
 			color: '#32ADE6',
 			key: 'sleep'
 		}, {
 			title: 'Skin',
+			name: '皮肤健康',
 			icon: img05,
 			color: '#AF52DE',
 			key: 'skin'
 		}, {
 			title: 'Six Life',
+			name: '性生活健康',
 			icon: img06,
 			color: '#00C7BE',
 			key: 'sixLife'
 		},
 	]
+
 	const charChecked = ref([true, true, true, true, true, true, true])
 	// 计算趋势数据
 	const computedTrends = computed(() => {
@@ -503,17 +511,6 @@
 		{ immediate: true }
 	)
 
-	// 监听用户ID变化
-	watch(
-		() => userStore.userId,
-		(newUserId) => {
-			if (newUserId && userStore.isLoggedIn) {
-				// 用户ID变化且已登录，重新获取健康记录
-				console.log('用户ID变化，重新获取健康记录')
-				fetchHealthRecords()
-			}
-		}
-	)
 
 	const echartRef = ref()
 
@@ -522,7 +519,7 @@
 		if (!healthRecords.value || healthRecords.value.length === 0) {
 			return {
 				legend: {
-					data: userStore.isLoggedIn?['Overall Severity', 'Mental/Emotional', 'Physical']:[],
+					data: [],
 					orient: 'horizontal',
 					left: 'center',
 					itemGap: 30,
@@ -537,7 +534,7 @@
 					top: 30,
 					left: 30,
 					right: 30,
-					bottom: isMobile?100:20,
+					bottom: 20,
 					containLabel: true
 				},
 				xAxis: {
@@ -733,13 +730,13 @@
 		})
 		const digestiveData = recentRecords.map(item => { return (item.giStatus as any) * 18 })
 		const respiratoryData = recentRecords.map(item => { return item.respirationStatus as any * 22 })
-		const mentalData = recentRecords.map(item  => { return item.mentalHealth as any * 66 })
-		const sleepData = recentRecords.map(item => { return item.sleepMinutes as any* 10 })
-		const skinData = recentRecords.map(item => { return item.skinStatus as any* 46 })
+		const mentalData = recentRecords.map(item => { return item.mentalHealth as any * 66 })
+		const sleepData = recentRecords.map(item => { return item.sleepMinutes as any * 10 })
+		const skinData = recentRecords.map(item => { return item.skinStatus as any * 46 })
 		const sixData = recentRecords.map(item => { return item.sexActivityDesc as any * 10 })
 		return {
 			legend: {
-				data: ['Physical', 'Digestive', 'Respiratory', 'Mental/Emotional', 'Sleep', 'Skin', 'Six Life'],
+				data: [],
 				orient: 'horizontal',
 				left: 'center',
 				itemGap: 30,
@@ -754,7 +751,7 @@
 				top: 30,
 				left: 30,
 				right: 30,
-					bottom: isMobile?100:20,
+				bottom: 20,
 				containLabel: true
 			},
 			xAxis: {
@@ -847,15 +844,15 @@
 			}],
 		}
 	})
-	const handleChangeItem = (item,i) => {
-		charChecked.value[i] = charChecked.value[i]==true?false:true
+	const handleChangeItem = (item, i) => {
+		charChecked.value[i] = charChecked.value[i] == true ? false : true
 		echart.value.dispatchAction({
 			type: charChecked.value[i] ? 'legendSelect' : 'legendUnSelect',
 			name: item.title
 		});
 
 	}
-	const  echart=ref()
+	const echart = ref()
 	onMounted(() => {
 		echart.value = echarts.init(echartRef.value)
 

@@ -68,7 +68,7 @@
                                         <div v-else-if="chat.file.type == 'multiple_images'" >
                                             <div class="flex flex-wrap gap-5">
                                                 <img v-for="(img, index) in chat.images" :key="index"
-                                                     :src="img.url" :height="60" :alt="`图片${index + 1}`"
+                                                     :src="img.url" :height="60" :alt="`${t('图片')}${index + 1}`"
                                                      style="border-radius: 4px;">
                                             </div>
                                         </div>
@@ -90,8 +90,8 @@
                             <!-- 图片预览区域 -->
                             <div v-if="currentImages.length > 0" class="image-preview" style="padding: 10px 15px; border-bottom: 1px solid #333;">
                                 <div class="flex align-center" style="margin-bottom: 10px;">
-                                    <span style="color: #A6AFD4; font-size: 12px; margin-right: 10px;">已选择 {{ currentImages.length }} 张图片：</span>
-                                    <el-button size="small" type="danger" @click="clearImages">清空图片</el-button>
+                                    <span style="color: #A6AFD4; font-size: 12px; margin-right: 10px;">{{t('已选择')}} {{ currentImages.length }} {{t('张图片')}}：</span>
+                                    <el-button size="small" type="danger" @click="clearImages">{{t('清空图片')}}</el-button>
                                 </div>
                                 <div class="flex flex-wrap gap-10">
                                     <div v-for="(img, index) in currentImages" :key="index" class="image-item" style="position: relative;">
@@ -175,7 +175,7 @@
                                 style="font-size: 62px; font-weight: bold; padding-top: 100px; ">
                                 <div class="flex animation-a flex-wrap" style="opacity: 0; margin-bottom: 50px;">
                                     <div>{{ t('智能') }}</div>
-                                    <div class="mx-20" style="color: rgba(40, 86, 250, 1);">{{ t('AI问诊') }}</div>,
+                                    <div class="mx-20" style="color: rgba(40, 86, 250, 1);">{{ t('AI咨询') }}</div>,
                                     <div>{{ t('健康咨询触手可及') }}</div>
                                 </div>
 

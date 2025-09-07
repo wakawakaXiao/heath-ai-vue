@@ -111,9 +111,22 @@
 								<span style="font-size: 14px;">scl</span>
 							</div>
 
-							<el-button
+							<el-button @click="onInviteModal"
 								style="width: 168px; height: 40px; background-color: #5D95FF; color: #FFF; font-size: 18px; border: none;">
 								{{t('减免gas费用')}}
+								<el-popover effect="light" placement="bottom-end" :width="220">
+									<template #reference>
+										<img src="@/assets/images/icon-avtivity.png" :height="24" alt=""
+											style="margin-left: 10px;">
+									</template>
+									<div>
+										<div style="font-size: 20px; color: #0296ff; margin-bottom: 10px;">{{t('如何减免')}}
+										</div>
+										<div style="font-size: 14px; ">
+											{{ t('邀请一人并铸造NFT会减免铸造NFT手续费。') }}
+										</div>
+									</div>
+								</el-popover>
 							</el-button>
 						</div>
 
@@ -127,11 +140,12 @@
 					</div>
 
 					<div
-						style="width: 100%; height: 153px; background-color: #05194b; font-size: 20px; padding: 20px; box-sizing: border-box;">
+						style="width: 100%; background-color: #05194b; font-size: 20px; padding: 20px; box-sizing: border-box;">
 						<div style="font-size: 24px;">说明</div>
 						<ol>
-							<li>说明文案说明文案说明文案说明文案说明</li>
-							<li>说明文案说明文案说明文案说明文案说明</li>
+							<li>{{t('本次 NFT 铸造基于 Solana 公链，上链后永久记录，不可修改。')}}</li>
+							<li>{{t('首次铸造完成任务可享 Gas 费用减免。')}}</li>
+							<li>{{t('NFT 与当前钱包地址绑定，请确认账户安全。')}}</li>
 						</ol>
 					</div>
 				</div>
@@ -254,9 +268,22 @@
 								<span style="font-size: 14px;">scl</span>
 							</div>
 
-							<el-button
+							<el-button @click="onInviteModal"
 								style="width: 168px; height: 40px; background-color: #5D95FF; color: #FFF; font-size: 18px; border: none;">
 								{{t('减免gas费用')}}
+								<el-popover effect="light" placement="bottom-end" :width="220">
+									<template #reference>
+										<img src="@/assets/images/icon-avtivity.png" :height="24" alt=""
+											style="margin-left: 10px;">
+									</template>
+									<div>
+										<div style="font-size: 20px; color: #0296ff; margin-bottom: 10px;">{{t('如何减免')}}
+										</div>
+										<div style="font-size: 14px; ">
+											{{ t('邀请一人并铸造NFT会减免铸造NFT手续费。') }}
+										</div>
+									</div>
+								</el-popover>
 							</el-button>
 						</div>
 
@@ -273,8 +300,9 @@
 						style="width: 849px; height: 153px; background-color: #05194b; font-size: 16px; padding: 20px; box-sizing: border-box;">
 						<div style="font-size: 18px;">{{ t('说明') }}</div>
 						<ol>
-							<li>说明文案说明文案说明文案说明文案说明</li>
-							<li>说明文案说明文案说明文案说明文案说明</li>
+							<li>{{t('本次 NFT 铸造基于 Solana 公链，上链后永久记录，不可修改。')}}</li>
+							<li>{{t('首次铸造完成任务可享 Gas 费用减免。')}}</li>
+							<li>{{t('NFT 与当前钱包地址绑定，请确认账户安全。')}}</li>
 						</ol>
 					</div>
 				</div>
@@ -301,14 +329,16 @@
 				</el-row>
 			</div>
 		</div>
+		
+		<!-- 邀请弹窗 -->
+		<InviteModal ref="InviteModalRef" />
 	</section>
 </template>
 
 <script setup lang="ts">
 	import {
-		sendTransaction,
-		sendSOLTransaction
-	} from '@/utils/solanaService';
+		sendSOLTransaction,
+	} from '@/utils/solanaWallet';
 	import { requestCreateNFT, requestTransferNFT, requestGetTransactionStatus } from '@/utils/metaplex.js'
 	import { getOperationalWalletAddress, getSystemWalletKeyPair, getSystemWalletKeyPairByConfig } from '@/config/metaplex.js'
 	import { ElLoading, ElMessage } from 'element-plus'
@@ -341,6 +371,10 @@
 	const show = () => {
 		visible.value = true
 	}
+const InviteModalRef = ref()
+const onInviteModal = ()=> {
+    InviteModalRef.value.show()
+}
 
 	// 定义emit
 	const emit = defineEmits(['close'])
@@ -610,7 +644,12 @@
             await nftRegistrationFinish({
                 userId: userStore.userId,
                 strategyId:useFree?nftReg.freeStrategyId : nftReg.strategyId,
-                rewardId: rewardId
+                rewardId: rewardId,
+                nftAddress: nft_address,
+                nftName: nftName.value,
+                nftDescription: nftDescription.value,
+                nftImage: nftImageUrl.value,
+                nftExternalUrl: createResult.metadataUri,
             })
 			// 关闭弹窗
 			hide()
@@ -669,7 +708,11 @@
 			ElMessage.success(t('支付成功'))
 			handleConfirm('pay')
 		} else {
-			ElMessage.error(t('支付失败！'))
+			if(res.state==1){
+				ElMessage.error(t(res.message))
+			}else{
+				ElMessage.error(t('支付失败！'))
+			}
 		}
 	}
 	const strategy = ref<any>({})
