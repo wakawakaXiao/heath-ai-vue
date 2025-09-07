@@ -48,9 +48,9 @@
                             </el-form-item>
                         </el-col>
 
-                        <el-col :xs="24" :sm="12">
+                        <el-col :xs="24" >
                             <el-form-item :label="t('基础病描述')" prop="underlyingDisease">
-                                <el-input v-model="formData.underlyingDisease" :placeholder="t('请输入基础病描述')" />
+                                <el-input v-model="formData.underlyingDisease" :placeholder="t('请输入基础病描述')" type="textarea" :rows="4" resize="none" />
                             </el-form-item>
                         </el-col>
 
