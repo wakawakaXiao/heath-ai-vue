@@ -119,7 +119,7 @@
 						<div
 							style="width: 100%; height: 74px; background-color: #0D3E71; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; box-sizing: border-box; margin-bottom: 50px;">
 							<div style="font-size: 20px;">{{t('预估gas费用')}}</div>
-							<div style="font-size: 36px;">${{t(rewardConditions.gas||'0.02')}}
+							<div style="font-size: 36px;">${{t(payInfo.amount||'0.02')}}
 								<span style="font-size: 14px;">SOL</span>
 							</div>
 
@@ -288,7 +288,7 @@
 						<div style="font-size: 28px;">{{t('您将获得')}}</div>
 						<div class="nft-input">
 							<div style="font-size: 20px;">{{t('预估gas费用')}}</div>
-							<div style="font-size: 36px;">${{rewardConditions.gas||'0.02'}}
+							<div style="font-size: 36px;">${{payInfo.amount||'0.02'}}
 								<span style="font-size: 14px;">SOL</span>
 							</div>
 

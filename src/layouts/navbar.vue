@@ -557,8 +557,6 @@
 	}
 
 
-
-
 	// 钱包状态变化处理函数
 	const handleWalletStatusChange = (status) => {
 		console.log('🔄 检测到钱包状态变化:', status);
