@@ -39,14 +39,14 @@ export const sendSOLTransaction = async (wallet) => {
 			// 接收地址
 			const fromPubkey = publicKey
 			const recipientPublicKey = new PublicKey(wallet.to);
-			console.log(userStore.address,'===' , fromPubkey.toSting());
-			if (userStore.address !== fromPubkey.toSting()) {
-				return resolve({
-					message: '请使用授权登录钱包交易',
-					state:1,
-					success: false
-				})
-			}
+			// console.log(userStore.address,'===' , fromPubkey.toSting());
+			// if ( new PublicKey(userStore.address) !== fromPubkey) {
+			// 	return resolve({
+			// 		message: '请使用授权登录钱包交易',
+			// 		state:1,
+			// 		success: false
+			// 	})
+			// }
 			// 创建交易&添加指令
 			const transaction = new Transaction({
 				'recentBlockhash': blockhash,
@@ -102,13 +102,13 @@ export const sendMintTransaction = async (wallet) => {
 			const MERCHANT_OWNER = new PublicKey(wallet.to);
 			const payerPubkey = publicKey;
 			console.log(userStore.address , new PublicKey(publicKey).toString());
-			if (userStore.address !== new PublicKey(publicKey).toString()) {
-				return resolve({
-					message: '请使用授权登录钱包交易',
-					state:1,
-					success: false
-				})
-			}
+			// if (userStore.address !== new PublicKey(publicKey).toString()) {
+			// 	return resolve({
+			// 		message: '请使用授权登录钱包交易',
+			// 		state:1,
+			// 		success: false
+			// 	})
+			// }
 			const mintInfo = await getMint(connection, MINT_ADDRESS);
 			const decimals = mintInfo.decimals;
 			const amount = BigInt(Math.round(wallet.amount * Math.pow(10, decimals)));

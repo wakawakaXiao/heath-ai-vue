@@ -107,8 +107,8 @@
 						<div
 							style="width: 100%; height: 74px; background-color: #0D3E71; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; box-sizing: border-box; margin-bottom: 50px;">
 							<div style="font-size: 20px;">{{t('预估gas费用')}}</div>
-							<div style="font-size: 36px;">$0.09
-								<span style="font-size: 14px;">scl</span>
+							<div style="font-size: 36px;">$0.02
+								<span style="font-size: 14px;">SOL</span>
 							</div>
 
 							<el-button @click="onInviteModal"

@@ -50,7 +50,7 @@
 							</div>
 							<div class="center flex-direction justify-center align-center">
 								<div class="flex align-end ">
-									<span class="trial">{{t('试用')}}</span>
+									<span class="trial" v-if="item.price=='0.00'">{{t('试用')}}</span>
 									<div class="date">{{item.durationDays}}</div>
 									<div class="day">{{t('天')}}</div>
 								</div>
