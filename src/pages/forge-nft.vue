@@ -264,8 +264,8 @@
 						<div style="font-size: 28px;">{{t('您将获得')}}</div>
 						<div class="nft-input">
 							<div style="font-size: 20px;">{{t('预估gas费用')}}</div>
-							<div style="font-size: 36px;">$0.09
-								<span style="font-size: 14px;">scl</span>
+							<div style="font-size: 36px;">$0.02
+								<span style="font-size: 14px;">SOL</span>
 							</div>
 
 							<el-button @click="onInviteModal"
