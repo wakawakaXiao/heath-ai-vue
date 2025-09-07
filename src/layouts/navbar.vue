@@ -16,19 +16,20 @@
 			<div class="flex align-center">
 				<div>
 					<div v-if="!userStore.isLoggedIn" class="login-btn" @click="connectWallet">{{ t('钱包登录') }}</div>
-					<div class="flex align-center" v-else>
+					<el-button v-else round size="small" class="wallet-info-button"
+						style="height: 40px;font-size: 18px;">
+						{{addressFormat(address)}}
+					</el-button>
+					<!-- <div class="flex align-center" v-else>
 						<el-dropdown>
-							<el-button round size="small" class="wallet-info-button"
-								style="height: 40px;font-size: 18px;">
-								{{addressFormat(address)}}
-							</el-button>
+							
 							<template #dropdown>
 								<el-dropdown-menu>
 									<el-dropdown-item @click="handleSignOut">{{t('退出登录')}}</el-dropdown-item>
 								</el-dropdown-menu>
 							</template>
 						</el-dropdown>
-					</div>
+					</div> -->
 				</div>
 				<div class="navs-btn active" style="margin: auto 30px;padding: 6px 20px;font-size: 18px"
 					@click="router.push('/activity')">
@@ -88,6 +89,12 @@
 									</el-dropdown-menu>
 								</template>
 							</el-dropdown>
+						</div>
+						<div class="more-menu-item" @click="handleSignOut">
+							<span>{{ t('退出登录') }}</span>
+							<el-icon>
+								<ArrowRight />
+							</el-icon>
 						</div>
 					</el-menu>
 				</div>
@@ -546,13 +553,7 @@
 		userStore.setIsAdapter(false);
 		userStore.logout()
 		disconnect()
-
-		// } catch (error) {
-		// 	//TODO handle the exception
-		// 	console.log('退出失败=============================');
-		// 	disconnect()
-		// 	userStore.logout()
-		// }
+		navInfo.value.visible = false
 	}
 
 

@@ -15,7 +15,7 @@
                 <div class="flex flex-direction justify-center align-center"
                     style="font-size: 64px; font-weight: bold; padding-top: 100px; ">
 
-                    <div style="text-align: center; margin-bottom: 30px;">
+                    <div class="flex flex-wrap justify-center"  style="text-align: center; margin-bottom: 30px;">
                        <div>{{ t('智能') }}</div>
                        <div class="mx-20" style="color: rgba(40, 86, 250, 1);">{{ t('AI咨询') }}</div>,
                        <div>{{ t('健康咨询触手可及') }}</div>
@@ -27,8 +27,7 @@
                     </div>
                 </div>
             </div>
-
-
+	
             <div style="flex: 1; display: flex; align-items: flex-end; overflow: hidden;">
 
                 <div
