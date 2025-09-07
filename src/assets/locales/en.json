@@ -613,5 +613,7 @@
 	"已选择": "Selected",
 	"张图片": "a picture",
 	"清空图片": "Clear images",
-	"图片": "Image"
+	"图片": "Image",
+	"如何减免":"How to reduce or waive",
+	"邀请一人并铸造NFT会减免铸造NFT手续费。":"Inviting someone to mint an NFT will reduce the NFT minting fee."
 }

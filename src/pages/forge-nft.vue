@@ -111,9 +111,22 @@
 								<span style="font-size: 14px;">scl</span>
 							</div>
 
-							<el-button
+							<el-button @click="onInviteModal"
 								style="width: 168px; height: 40px; background-color: #5D95FF; color: #FFF; font-size: 18px; border: none;">
 								{{t('减免gas费用')}}
+								<el-popover effect="light" placement="bottom-end" :width="220">
+									<template #reference>
+										<img src="@/assets/images/icon-avtivity.png" :height="24" alt=""
+											style="margin-left: 10px;">
+									</template>
+									<div>
+										<div style="font-size: 20px; color: #0296ff; margin-bottom: 10px;">{{t('如何减免')}}
+										</div>
+										<div style="font-size: 14px; ">
+											{{ t('邀请一人并铸造NFT会减免铸造NFT手续费。') }}
+										</div>
+									</div>
+								</el-popover>
 							</el-button>
 						</div>
 
@@ -255,9 +268,22 @@
 								<span style="font-size: 14px;">scl</span>
 							</div>
 
-							<el-button
+							<el-button @click="onInviteModal"
 								style="width: 168px; height: 40px; background-color: #5D95FF; color: #FFF; font-size: 18px; border: none;">
 								{{t('减免gas费用')}}
+								<el-popover effect="light" placement="bottom-end" :width="220">
+									<template #reference>
+										<img src="@/assets/images/icon-avtivity.png" :height="24" alt=""
+											style="margin-left: 10px;">
+									</template>
+									<div>
+										<div style="font-size: 20px; color: #0296ff; margin-bottom: 10px;">{{t('如何减免')}}
+										</div>
+										<div style="font-size: 14px; ">
+											{{ t('邀请一人并铸造NFT会减免铸造NFT手续费。') }}
+										</div>
+									</div>
+								</el-popover>
 							</el-button>
 						</div>
 
@@ -303,6 +329,9 @@
 				</el-row>
 			</div>
 		</div>
+		
+		<!-- 邀请弹窗 -->
+		<InviteModal ref="InviteModalRef" />
 	</section>
 </template>
 
@@ -342,6 +371,10 @@
 	const show = () => {
 		visible.value = true
 	}
+const InviteModalRef = ref()
+const onInviteModal = ()=> {
+    InviteModalRef.value.show()
+}
 
 	// 定义emit
 	const emit = defineEmits(['close'])
