@@ -52,15 +52,15 @@
 						<div class="flex flex-direction justify-around" style=" width: 260px;padding-right: 20px;">
 							<div class="flex justify-between">
 								<div style="font-size: 20px; color: #B3A2FF; width: 6em;">{{ t('总奖励') }}</div>
-								<div style="font-size: 24px; color: #FFF;">10HAN</div>
+								<div style="font-size: 24px; color: #FFF;">{{userRewardTotal}}HAN</div>
 							</div>
 							<div class="flex justify-between">
 								<div style="font-size: 20px; color: #B3A2FF; width: 6em;">{{ t('已领取') }}</div>
-								<div style="font-size: 24px; color: #FFF;">10HAN</div>
+								<div style="font-size: 24px; color: #FFF;">{{userRewarded}}HAN</div>
 							</div>
 							<div class="flex justify-between">
 								<div style="font-size: 20px; color: #B3A2FF; width: 6em;">{{ t('剩余可领') }}</div>
-								<div style="font-size: 24px; color: #FFF;">10HAN</div>
+								<div style="font-size: 24px; color: #FFF;">{{userRewardSurplus}}HAN</div>
 							</div>
 						</div>
 					</div>
@@ -406,15 +406,15 @@
 						<div class="flex flex-direction justify-around" style=" width: 200px;padding-right: 20px;">
 							<div class="flex justify-between">
 								<div style="font-size: 18px; color: #B3A2FF; width: 6em;">{{ t('总奖励') }}</div>
-								<div style="font-size: 20px; color: #FFF;">10HAN</div>
+								<div style="font-size: 20px; color: #FFF;">{{userRewardTotal}}HAN</div>
 							</div>
 							<div class="flex justify-between">
 								<div style="font-size: 18px; color: #B3A2FF; width: 6em;">{{ t('已领取') }}</div>
-								<div style="font-size: 20px; color: #FFF;">10HAN</div>
+								<div style="font-size: 20px; color: #FFF;">{{userRewarded}}HAN</div>
 							</div>
 							<div class="flex justify-between">
 								<div style="font-size: 18px; color: #B3A2FF; width: 6em;">{{ t('剩余可领') }}</div>
-								<div style="font-size: 20px; color: #FFF;">10HAN</div>
+								<div style="font-size: 20px; color: #FFF;">{{userRewardSurplus}}HAN</div>
 							</div>
 						</div>
 					</div>
@@ -855,6 +855,7 @@
 	const strategys = ref<any>([])
 	const invitedUsers = ref<any>([])
 	const serInvitationCount = ref<any>({})
+
 	const userPendingReward = ref({
 		mintableNftCount: 0,//待领取的NFT数量
 		claimableTokens: [],//可以领取的Token数量列表
@@ -864,6 +865,12 @@
 		mint: '',
 		to: '',
 	})
+    // 总奖励
+    const userRewardTotal = ref(0)
+    // 已领取
+    const userRewarded = ref(0)
+    // 待领取
+    const userRewardSurplus = ref(0)
 
 	// 签到类型【0不用签到1今日签到2补卡】
 	const signType = ref(0)
@@ -1005,7 +1012,9 @@
 		getUserInvitationCount(userStore.userId as any, 'INVITE_MEMBER_001').then(res => {
 			serInvitationCount.value = res
 			if (res) {
+                let rv = 20;
 				if (res.reward) {
+                    rv = Number(res.reward.value);
 					steps.value[0].value = res.reward.value
 					steps.value[1].value = res.reward.value
 					steps.value[2].value = res.reward.value
@@ -1017,6 +1026,9 @@
 					steps.value[2].state = 2
 					steps.value[3].state = 2
 				} else {
+                    let userTotal1 = 0;
+                    let userTotal2 = 0;
+                    userRewardTotal.value = res.conditionCount*rv
 					if (res.inviteCount > 0) {
 						let maxCount = 3;
 						if (res.inviteCount > maxCount) {
@@ -1027,11 +1039,15 @@
 							let value = localStorage.getItem(key)
 							if (value && value == 'true') {
 								steps.value[i + 1].state = 2
+                                userTotal1 += rv
 							} else {
 								steps.value[i + 1].state = 1
+                                userTotal2 += rv
 							}
 						}
 					}
+                    userRewarded.value = userTotal1
+                    userRewardSurplus.value = userTotal2
 				}
 			}
 		})
@@ -1403,7 +1419,7 @@
 		height: 34px;
 		background-image: url('@/assets/images/activity/img10.png');
 		text-align: center;
-		
+
 		line-height: 1;
 		.invite-span{
 			display: flex;
