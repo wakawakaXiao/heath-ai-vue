@@ -50,9 +50,9 @@
 									<span>{{t('可领取')}}</span>
 									<span>{{userRewardSurplus}}{{t('$HAN')}}</span>
 								</div>
-								<el-button class="ex-button" size="small"
+								<el-button class="ex-button" size="small" v-if="canReward"
 									style="border-radius: 50px; margin-left: 15px; background: #2856FA; border: 0;color: white;"
-									@click="copyInviteLink" :loading="copyLoading">
+									@click="onUserRewardClick" :loading="copyLoading">
 									{{ t('领取')}}
 								</el-button>
 							</div>
@@ -147,6 +147,10 @@
 		})
 	})
 
+    // 是否能领取
+    const canReward = computed(() => {
+        return userRewardSurplus.value > 0
+    })
     // 总奖励
     const userRewardTotal = ref(0)
     // 已领取
@@ -246,9 +250,9 @@
                 let userTotal2 = 0;
                 userRewardTotal.value = res.conditionCount*rv
                 if (res.inviteCount > 0) {
-                    let maxCount = 3;
-                    if (res.inviteCount > maxCount) {
-                        res.inviteCount = maxCount
+                    let maxCount = res.inviteCount;
+                    if (maxCount > 3) {
+                        maxCount = 3
                     }
                     for (let i = 0; i < maxCount; i++) {
                         let key = `receive_step_${userStore.userId}_${i + 1}`
@@ -266,7 +270,18 @@
 		}
 		await fetchInvitedUsers()
 	}
-
+    const onUserRewardClick = () => {
+		if (activatedInviteCount.value>0){
+            for (let i = 0; i < activatedInviteCount.value; i++) {
+                let key = `receive_step_${userStore.userId}_${i + 1}`
+                localStorage.setItem(key, 'true')
+            }
+            debugger
+            userRewarded.value = activatedInviteCount.value*20;
+            userRewardSurplus.value = 0;
+            ElMessage.success(t('领取成功'))
+        }
+	}
 	// 复制邀请链接到剪贴板
 	const copyInviteLink = async () => {
 		if (!inviteLink.value) return
