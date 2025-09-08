@@ -912,6 +912,8 @@
 	watch(() => userStore.userId, (newUserId) => {
 		if (newUserId) {
 			loadData()
+		}else{
+			isFeeActivity.value=false;
 		}
 	})
 	onMounted(() => {
