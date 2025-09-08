@@ -51,7 +51,6 @@ declare module 'vue' {
     Vip: typeof import('./components/home/Vip.vue')['default']
     VipIcon: typeof import('./components/modal/vip-icon.vue')['default']
     VipModal: typeof import('./components/modal/vip-modal.vue')['default']
-    VipModalCopy: typeof import('./components/modal/vip-modal-copy.vue')['default']
     Wallet: typeof import('./components/dashboard/wallet.vue')['default']
     WalletCopy: typeof import('./components/dashboard/wallet-copy.vue')['default']
   }
