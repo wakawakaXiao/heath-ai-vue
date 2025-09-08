@@ -826,7 +826,7 @@
 		},
 		{
 			value: 20,
-			state: 1,
+			state: 0,
 		},
 		{
 			value: 20,
@@ -1023,9 +1023,28 @@
 				invitedUsers.value = res
 			}
 		})
+        steps.value = [
+            {
+                value: 0,
+                state: 2
+            },
+            {
+                value: 20,
+                state: 0,
+            },
+            {
+                value: 20,
+                state: 0,
+            },
+            {
+                value: 20,
+                state: 0,
+            }
+        ]
 		getUserInvitationCount(userStore.userId as any, 'INVITE_MEMBER_001').then(res => {
 			serInvitationCount.value = res
 			if (res) {
+                debugger
 				let rv = 20;
 				if (res.reward) {
 					rv = Number(res.reward.value);
@@ -1044,9 +1063,9 @@
 					let userTotal2 = 0;
 					userRewardTotal.value = res.conditionCount * rv
 					if (res.inviteCount > 0) {
-						let maxCount = 3;
-						if (res.inviteCount > maxCount) {
-							res.inviteCount = maxCount
+						let maxCount = res.inviteCount;
+						if (maxCount > 3) {
+                            maxCount = 3;
 						}
 						for (let i = 0; i < maxCount; i++) {
 							let key = `receive_step_${userStore.userId}_${i + 1}`
@@ -1424,7 +1443,7 @@
 		bottom: 5px;
 		height: 15px;
 		border-radius: 50px;
-		max-width: 400px;
+		max-width: 100%;
 		background-image: linear-gradient(90deg, #0E59FD, #2EE3FF);
 		;
 	}
