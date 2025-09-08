@@ -111,6 +111,7 @@
 						<!-- 7天 -->
 						<div class="reward reward-item--bg1 flex-wrap"
 							style="width: 100%; background-size: 100% 100%; align-items: center; padding: 0 30px; box-sizing: border-box; margin-bottom: 30px;">
+							<div class="is-buy" v-if="isBuyCode=='CHECKIN_PACKAGE_001'"><span>{{t('已购买')}}</span></div>
 							<div class="flex">
 								<img src="@/assets/images/activity/img02.png" :height="88" alt="">
 								<span style="font-size: 20px; align-self: center; padding-top: 50px;">({{
@@ -141,6 +142,7 @@
 						<!-- 21天 -->
 						<div class="reward reward-item--bg2 flex-wrap"
 							style="width: 100%; background-size: 100% 100%; align-items: center; padding: 0 30px; box-sizing: border-box; margin-bottom: 30px;">
+							<div class="is-buy" v-if="isBuyCode=='CHECKIN_PACKAGE_002'"><span>{{t('已购买')}}</span></div>
 							<div class="flex">
 								<img src="@/assets/images/activity/img03.png" :height="88" alt="">
 								<span style="font-size: 20px; align-self: center; padding-top: 50px;">({{
@@ -172,6 +174,7 @@
 						<div class="reward reward-item--bg3 flex-wrap" @mouseenter="rewardIndex = '7'"
 							style="width: 100%; background-size: 100% 100%; align-items: center; padding: 0 30px; box-sizing: border-box;"
 							@mouseleave="rewardIndex = ''">
+							<div class="is-buy" v-if="isBuyCode=='CHECKIN_PACKAGE_003'"><span>{{t('已购买')}}</span></div>
 							<div class="flex">
 								<img src="@/assets/images/activity/img04.png" :height="88" alt="">
 								<span style="font-size: 20px; align-self: center; padding-top: 50px;">({{
@@ -270,7 +273,9 @@
 							</div>
 
 							<div class="invite-progress" style="width: 100%; margin-top: 40px;">
-								<div class="progress-bar" :style="{bottom:'9px',height:'20px',width:`${(invitedUsers.length)/(steps.length-1) *100}%`}"></div>
+								<div class="progress-bar"
+									:style="{bottom:'9px',height:'20px',width:`${(invitedUsers.length)/(steps.length-1) *100}%`}">
+								</div>
 								<div v-for="(item, i) in steps" :key="i" class="invite-progress-item">
 									<div :class="[
                                         'invite-progress-item-badge--mobile',
@@ -489,6 +494,7 @@
 						<!-- 7天 -->
 						<div class="reward-item reward-item--bg1" @mouseenter="rewardIndex = '7'"
 							@mouseleave="rewardIndex = ''">
+							<div class="is-buy" v-if="isBuyCode=='CHECKIN_PACKAGE_001'"><span>{{t('已购买')}}</span></div>
 							<div class="flex-sub flex">
 								<img src="@/assets/images/activity/img02.png" :height="98" alt="">
 								<span style="font-size: 20px; align-self: center; padding-top: 30px;">
@@ -516,6 +522,7 @@
 						<!-- 21天 -->
 						<div class="reward-item reward-item--bg2" @mouseenter="rewardIndex = '21'"
 							@mouseleave="rewardIndex = ''">
+							<div class="is-buy" v-if="isBuyCode=='CHECKIN_PACKAGE_002'"><span>{{t('已购买')}}</span></div>
 							<div class="flex-sub flex">
 								<img src="@/assets/images/activity/img03.png" :height="112" alt="">
 								<span style="font-size: 20px; align-self: center; padding-top: 30px;">
@@ -543,6 +550,7 @@
 						<!-- 180天 -->
 						<div class="reward-item reward-item--bg3" @mouseenter="rewardIndex = '180'"
 							@mouseleave="rewardIndex = ''">
+							<div class="is-buy" v-if="isBuyCode=='CHECKIN_PACKAGE_003'"><span><span>{{t('已购买')}}</span></span></div>
 							<div class="flex-sub flex">
 								<img src="@/assets/images/activity/img04.png" :height="90" alt="">
 								<span style="font-size: 20px; align-self: center; padding-top: 30px;">
@@ -631,7 +639,8 @@
 								<span>20HAN</span>
 							</div>
 							<div class="invite-progress">
-								<div class="progress-bar" :style="{width:`${(invitedUsers.length)/(steps.length-1) *100}%`}"></div>
+								<div class="progress-bar"
+									:style="{width:`${(invitedUsers.length)/(steps.length-1) *100}%`}"></div>
 								<div v-for="(item, i) in steps" :key="i" class="invite-progress-item">
 									<div :class="[
                                         'invite-progress-item-badge',
@@ -762,7 +771,7 @@
 		const storeage = localStorage.getItem('isMobile') as string
 		return JSON.parse(storeage)?.value
 	})
-
+	const isBuyCode = ref('')
 	const rewardIndex = ref()
 
 	// 未激活
@@ -951,6 +960,9 @@
 				avtivity_3.value = strategys.value.find((item : { strategyCode : any; }) => {
 					return item.strategyCode == 'CHECKIN_PACKAGE_003'
 				})
+				if (avtivity_1.value.priceDifference == null) isBuyCode.value = 'CHECKIN_PACKAGE_001'
+				if (avtivity_2.value.priceDifference == null) isBuyCode.value = 'CHECKIN_PACKAGE_002'
+				if (avtivity_3.value.priceDifference == null) isBuyCode.value = 'CHECKIN_PACKAGE_003'
 			} catch (error) {
 				//TODO handle the exception
 			}
@@ -1202,7 +1214,7 @@
 						if (res.state == 1) {
 							ElMessage.error(t(res.message))
 						} else {
-							ElMessage.error(t('支付失败！'))
+							ElMessage.error(t('支付失败'))
 						}
 					}
 					nextTick(() => {
@@ -1295,6 +1307,7 @@
 		height: 200px;
 		display: flex;
 		justify-content: space-between;
+		position: relative;
 	}
 
 	.reward .reward-item {
@@ -1305,6 +1318,29 @@
 		align-items: center;
 		box-sizing: border-box;
 		transition: .4s;
+		position: relative;
+	}
+
+	.reward .is-buy {
+		position: absolute;
+		top: 10px;
+		left: 0;
+		width: 115px;
+		line-height: 38px;
+		background-image: url('@/assets/images/activity/is-buy.png');
+		background-size: 100% 100%;
+		background-repeat: no-repeat;
+		font-size: 18px;
+		text-align: center;
+		span{
+			margin-left: -10px;
+		}
+		/* padding: 0 20px;
+		font-size: 18px;
+		line-height: 36px;
+		background-image: linear-gradient(#2856FA, #183394);
+		border-top-right-radius: 50px;
+		border-bottom-right-radius: 50px; */
 	}
 
 	.reward .reward-item:hover {
@@ -1393,7 +1429,8 @@
 		height: 15px;
 		border-radius: 50px;
 		max-width: 400px;
-		background-image:linear-gradient(90deg, #0E59FD, #2EE3FF);;
+		background-image: linear-gradient(90deg, #0E59FD, #2EE3FF);
+		;
 	}
 
 	.invite .invite-progress {

@@ -735,7 +735,7 @@
 			if (res.state == 1) {
 				ElMessage.error(t(res.message))
 			} else {
-				ElMessage.error(t('支付失败！'))
+				ElMessage.error(t('支付失败'))
 			}
 		}
 	}

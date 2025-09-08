@@ -233,7 +233,7 @@
 	const loading = ref(false)
 	const VipModalRef = ref()
 	const vipInfo = ref<any>({
-		durationDays: ''
+		durationDays:''
 	})
 	const openVipModal = () => {
 		VipModalRef.value.show()
@@ -273,12 +273,11 @@
 		}
 	}
 	const searchVipInfo = () => {
-		// getCurrentVipInfo(userStore.userId).then(res => {
-		// 	if (res) {
-		// 		vipInfo.value = res
-		// 		console.log(res);
-		// 	}
-		// })
+		getCurrentVipInfo(userStore.userId).then(res => {
+			if (res) {
+				vipInfo.value = res
+			}
+		})
 	}
 
 	const openRecordModal = () => {

@@ -388,7 +388,7 @@
 	"取消": "Cancel",
 	"确定": "Confirm",
 	"开通会员每日会为您推送每日身体保养方式及食膳。": "Opening a membership will push you daily body care methods and meals.",
-	"去开通": "Go open it",
+	"去开通": "Get Membership",
 	"请输入身高": "Please enter your height",
 	"身高范围50-250cm": "Height range 50-250cm",
 	"请输入体重": "Please enter your weight",
@@ -631,5 +631,8 @@
 	"6": "six",
 	"7": "seven",
 	"8": "eight",
-	"9": "nine"
+	"9": "nine",
+	"已购买":"Purchased",
+	"已购会员状态：":"Purchased member status:",
+	"有效期至":"Valid until"
 }

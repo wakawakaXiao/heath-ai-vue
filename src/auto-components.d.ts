@@ -41,6 +41,7 @@ declare module 'vue' {
     Say: typeof import('./components/home/Say.vue')['default']
     ShareModal: typeof import('./components/modal/share-modal.vue')['default']
     SplashModal: typeof import('./components/modal/splash-modal.vue')['default']
+    'SplashModal - 副本': typeof import('./components/modal/splash-modal - 副本.vue')['default']
     SplashModalCopy: typeof import('./components/modal/splash-modal-copy.vue')['default']
     Timeline: typeof import('./components/home/Timeline.vue')['default']
     TimelineCopy: typeof import('./components/home/Timeline-copy.vue')['default']
