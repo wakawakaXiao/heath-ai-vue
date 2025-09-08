@@ -39,7 +39,7 @@
 					</div>
 					<div class="flex align-center">
 						<div style="color: #6AB9FF;">{{ t('当前排行') }}</div>
-						<div class="font-headlineA" style="font-size: 68px; margin-left: 20px;">{{ 0 }}</div>
+						<div class="font-headlineA" style="font-size: 68px; margin-left: 20px;">{{ rankingNum }}</div>
 					</div>
 				</div>
 				<el-button class="ex-btn btn--primary" @click="onInviteModal"
@@ -185,7 +185,7 @@
 					</div>
 					<div style=" padding-top: 20px;">({{ t('人') }})</div>
 					<div style="color: #6AB9FF; margin-left: 50px;">{{ t('当前排行') }}</div>
-					<div class="font-headlineA" style="font-size: 68px; margin-left: 20px;">{{ 0 }}</div>
+					<div class="font-headlineA" style="font-size: 68px; margin-left: 20px;">{{ rankingNum }}</div>
 				</div>
 
 				<el-button class="ex-btn btn--primary" @click="onInviteModal"
@@ -384,8 +384,9 @@
 	}
 	const loadData = () => {
 		userInviteRankNum(userStore.userId).then(res => {
-			debugger
-			rankingNum.value = res.data
+			if (res){
+                rankingNum.value = res
+            }
 		})
 		userInviteRanking({ pageNum: 1, pageSize: 13 }).then(res => {
 			if (res.rows != null && res.rows.length > 0) {
