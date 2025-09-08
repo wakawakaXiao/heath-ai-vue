@@ -278,16 +278,16 @@
 								</div>
 								<div v-for="(item, i) in steps" :key="i" class="invite-progress-item">
 									<div :class="[
-                                        'invite-progress-item-badge--mobile',
+                                        i>0?'invite-progress-item-badge--mobile':'',
                                         item.state==1 ? 'invite-progress-item-badge--active' : '',
                                         item.state==2 ? 'invite-progress-item-badge--current' : '']"
 										@click="onReceive(i)">
-										<span class="invite-span"
+										<span class="invite-span" v-if="i>0"
 											style="font-size: 20px;">{{ stepText(item, i) }}</span>
 									</div>
 
 									<div>
-										<img v-if="item.state>0" src="@/assets/images/activity/img17.png" :width="34"
+										<img v-if="item.state>0 && i > 0" src="@/assets/images/activity/img17.png" :width="34"
 											alt="" />
 										<img v-else src="@/assets/images/activity/img09.png" :width="34" alt="" />
 									</div>
@@ -643,14 +643,14 @@
 									:style="{width:`${(invitedUsers.length)/(steps.length-1) *100}%`}"></div>
 								<div v-for="(item, i) in steps" :key="i" class="invite-progress-item">
 									<div :class="[
-                                        'invite-progress-item-badge',
+                                        i > 0 ? 'invite-progress-item-badge':'',
                                         item.state==1 ? 'invite-progress-item-badge--active' : '',
                                         item.state==2 ? 'invite-progress-item-badge--current' : ''
                                         ]" @click="onReceive(i)">
-										<span class="invite-span">{{ stepText(item, i) }}</span>
+										<span v-if="i > 0" class="invite-span">{{ stepText(item, i) }}</span>
 									</div>
 									<div>
-										<img v-if="item.state>0" src="@/assets/images/activity/img17.png" :width="28"
+										<img v-if="item.state>0 && i > 0" src="@/assets/images/activity/img17.png" :width="28"
 											alt="" />
 										<img v-else src="@/assets/images/activity/img09.png" :width="28" alt="" />
 									</div>
