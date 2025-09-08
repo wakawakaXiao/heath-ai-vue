@@ -164,7 +164,7 @@
 							</video>
 							<div :class="['inner-card', active == i ? '' : 'mask']">
 								<div class="w-full" style="padding-right: 15px;">
-									<div class="truncate-3" style="font-size: 14px;">
+									<div class="truncate-3" style="font-size: 16px;">
 										{{ card.summary }}
 									</div>
 									<div style="display: flex; align-items: center; margin-top: 20px;">
@@ -227,7 +227,7 @@
 							</video>
 							<div :class="['inner-card', active == i ? '' : 'mask']">
 								<div class="w-full">
-									<div class="truncate-3" style="font-size: 14px;">
+									<div class="truncate-3" style="font-size: 16px;">
 										{{ card.summary }}
 									</div>
 									<div style="display: flex; align-items: center; margin-top: 20px;">
