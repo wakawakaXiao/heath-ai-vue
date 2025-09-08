@@ -20,16 +20,6 @@
 						style="height: 40px;font-size: 18px;">
 						{{addressFormat(address)}}
 					</el-button>
-					<!-- <div class="flex align-center" v-else>
-						<el-dropdown>
-							
-							<template #dropdown>
-								<el-dropdown-menu>
-									<el-dropdown-item @click="handleSignOut">{{t('退出登录')}}</el-dropdown-item>
-								</el-dropdown-menu>
-							</template>
-						</el-dropdown>
-					</div> -->
 				</div>
 				<div class="navs-btn active" style="margin: auto 30px;padding: 6px 20px;font-size: 18px"
 					@click="router.push('/activity')">
@@ -477,10 +467,14 @@
 				path: '/chinese-medicine',
 			}, {
 				title: '白皮书',
-				path: '/',
+				state: 'link',
+				zh_TW: 'https://healthn-ai.gitbook.io/healthn.ai-whitepaper/',
+				en_US: 'https://healthn-ai.gitbook.io/healthn.ai-whitepaper/',
 			}, {
 				title: '怎么赚钱',
-				path: '/',
+				state: 'link',
+				zh_TW: 'https://healthn-ai.gitbook.io/healthn.ai-whitepaper/how-to-earn-with-healthn.ai',
+				en_US: 'https://healthn-ai.gitbook.io/healthn.ai-whitepaper/how-to-earn-with-healthn.ai',
 			}, {
 				title: 'nft铸造',
 				path: '/forge-nft',
@@ -519,11 +513,12 @@
 		deep: true,
 	})
 	const handleClickPath = (nav : any, type : any = '') => {
-		if (nav.path === '/dashboard' && !userStore.isLoggedIn) {
+		if (nav.state == 'link') {
+			window.open(nav[locale.value], '_blank')
+		} else if (nav.path === '/dashboard' && !userStore.isLoggedIn) {
 			ElMessage.warning(t('请先登录后再访问个人中心'));
 			return;
-		}
-		if (nav.path) {
+		} else if (nav.path) {
 			if (type == 'visible') navInfo.value.visible = false;
 			router.push({
 				path: nav.path
