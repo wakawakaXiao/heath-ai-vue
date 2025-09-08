@@ -106,9 +106,9 @@
 						</div>
 					</template>
 				</el-popover>
-				<div>
+				<div style="margin-top: 6px;">
 					<img v-if="vipInfo?.durationDays" :src="iconMap[i18nStore.locale+'_'+vipInfo?.durationDays]"
-						:height="40" alt="">
+						:height="30" alt="">
 				</div>
 			</div>
 			<VipIcon class="userVip pointer" v-if="isMobile" @click="openVipModal" />
