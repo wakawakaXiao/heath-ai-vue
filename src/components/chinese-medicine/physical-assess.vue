@@ -79,7 +79,6 @@
 					</div>
 				</div>
 			</div>
-
 			<!-- 场景痛点 -->
 			<div style="width: 100%; display: flex; flex-direction: column;">
 				<div style="font-size: 28px; font-weight: bold; line-height: 72px;">{{ section2.title }}</div>
