@@ -1176,10 +1176,6 @@
 			return
 		}
 		let id = strategy.id;
-		// 购买会员套餐用这个币mint         4fW6pwYN7KY5qst6JNjTfepo5tQMMx74S8HDemhFrmbJ
-		// 购买活动用这个币mint                5SWf8B895w5C2fDG4KXmEAE2ZZaeU6VYckWJ9BNbarBC
-		// 平台收款地址          J5mJAiDSfm5CoHbY5a6TpFQ1LxRHmDShQuzzh8iit8VQ
-
 		// 检查用户是否已登录
 		if (!userStore.userId) {
 			ElMessage.error(t('请先登录'))
