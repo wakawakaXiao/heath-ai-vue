@@ -71,9 +71,9 @@
 						<div class="flex flex-direction justify-between" style="flex: 2; height: 100%; color: #FFF;">
 							<div class="flex align-center">
 								<div style="font-size: 24px; margin-right: 1em;">{{ t('健康奖励体验包') }}</div>
-								<div style="font-size: 20px; " :style="{ color: isActive ? '#999' : '#ff9800' }">
-									{{t('未激活') }}
-								</div>
+								<el-button round  :style="{backgroundColor:isFeeActivity?'#16C3B5':'#40A3FF',color:'white !important',cursor:'text'}">
+									{{isFeeActivity?t('已激活'): t('未激活') }}
+								</el-button>
 							</div>
 
 							<div style="font-size: 20px;">
@@ -84,7 +84,7 @@
 						</div>
 
 						<div style="flex: 1; display: flex; justify-content: flex-end; align-items: center;">
-							<el-button class="ex-btn btn--primary" @click="doRegister('EXPERIENCE_ACTIVITY_001')"
+							<el-button class="ex-btn btn--primary" :disabled="isFeeActivity" @click="doRegister('EXPERIENCE_ACTIVITY_001')"
 								style="width: 200px; height: 50px; font-size: 22px; border-radius: 25px;">
 								{{ t('免费激活') }}
 
@@ -287,8 +287,8 @@
 									</div>
 
 									<div>
-										<img v-if="item.state>0 && i > 0" src="@/assets/images/activity/img17.png" :width="34"
-											alt="" />
+										<img v-if="item.state>0 && i > 0" src="@/assets/images/activity/img17.png"
+											:width="34" alt="" />
 										<img v-else src="@/assets/images/activity/img09.png" :width="34" alt="" />
 									</div>
 								</div>
@@ -433,9 +433,9 @@
 								<div style="font-size: 24px; margin-right: 1em; line-height: 24px;">{{ t('健康奖励体验包') }}
 								</div>
 								<!-- :style="{ color: isActive ? '#999' : '#ff9800' }" -->
-
-								<div class="ex-btn" style="font-size: 14px; padding: 3px 12px; border-radius: 25px;">{{
-                                    t('未激活') }}</div>
+								<el-button round  :style="{backgroundColor:isFeeActivity?'#16C3B5':'#40A3FF',color:'white !important',cursor:'text'}">
+									{{isFeeActivity?t('已激活'): t('未激活') }}
+								</el-button>
 							</div>
 
 							<div style="font-size: 20px;">
@@ -444,9 +444,8 @@
 								{{ t('美元奖励') }}
 							</div>
 						</div>
-
 						<div style="flex: 1; display: flex; justify-content: flex-end; align-items: center;">
-							<el-button class="ex-btn btn--primary" @click="doRegister('EXPERIENCE_ACTIVITY_001')"
+							<el-button class="ex-btn btn--primary" :disabled="isFeeActivity" @click="doRegister('EXPERIENCE_ACTIVITY_001')"
 								style=" height: 50px; font-size: 22px; border-radius: 25px; line-height:50px;">
 								{{ t('免费激活') }}
 								<!-- <a href="#share-btn">{{ t('免费激活') }}</a> -->
@@ -550,7 +549,8 @@
 						<!-- 180天 -->
 						<div class="reward-item reward-item--bg3" @mouseenter="rewardIndex = '180'"
 							@mouseleave="rewardIndex = ''">
-							<div class="is-buy" v-if="isBuyCode=='CHECKIN_PACKAGE_003'"><span><span>{{t('已购买')}}</span></span></div>
+							<div class="is-buy" v-if="isBuyCode=='CHECKIN_PACKAGE_003'">
+								<span><span>{{t('已购买')}}</span></span></div>
 							<div class="flex-sub flex">
 								<img src="@/assets/images/activity/img04.png" :height="90" alt="">
 								<span style="font-size: 20px; align-self: center; padding-top: 30px;">
@@ -650,8 +650,8 @@
 										<span v-if="i > 0" class="invite-span">{{ stepText(item, i) }}</span>
 									</div>
 									<div>
-										<img v-if="item.state>0 && i > 0" src="@/assets/images/activity/img17.png" :width="28"
-											alt="" />
+										<img v-if="item.state>0 && i > 0" src="@/assets/images/activity/img17.png"
+											:width="28" alt="" />
 										<img v-else src="@/assets/images/activity/img09.png" :width="28" alt="" />
 									</div>
 								</div>
@@ -899,6 +899,8 @@
 		feeAmount: 0,
 		priceDifference: 0
 	})
+	// 是否包名免费活动
+	const isFeeActivity = ref(false)
 	// 监听语言切换
 	watch(() => i18nStore.locale, (newValue) => {
 		//刷新组件
@@ -916,6 +918,7 @@
 		loadData()
 	})
 
+
 	const loadData = () => {
 		// 检查用户是否已登录
 		if (!userStore.userId) {
@@ -928,8 +931,14 @@
 			}
 		})
 		// 查询用户参与的活动进度
+		isFeeActivity.value=false;
 		getUserActivityProgress(userStore.userId as any).then((res : any) => {
-
+			if (res) {
+				const obj = res.find(item => {
+					return item.activityId == 2
+				})
+				if(obj.activityId)isFeeActivity.value = true;
+			}
 		})
 		searchAllStrategys(userStore.userId);
 		// 获取支付钱包信息
@@ -1023,28 +1032,28 @@
 				invitedUsers.value = res
 			}
 		})
-        steps.value = [
-            {
-                value: 0,
-                state: 2
-            },
-            {
-                value: 20,
-                state: 0,
-            },
-            {
-                value: 20,
-                state: 0,
-            },
-            {
-                value: 20,
-                state: 0,
-            }
-        ]
+		steps.value = [
+			{
+				value: 0,
+				state: 2
+			},
+			{
+				value: 20,
+				state: 0,
+			},
+			{
+				value: 20,
+				state: 0,
+			},
+			{
+				value: 20,
+				state: 0,
+			}
+		]
 		getUserInvitationCount(userStore.userId as any, 'INVITE_MEMBER_001').then(res => {
 			serInvitationCount.value = res
 			if (res) {
-                debugger
+				debugger
 				let rv = 20;
 				if (res.reward) {
 					rv = Number(res.reward.value);
@@ -1065,7 +1074,7 @@
 					if (res.inviteCount > 0) {
 						let maxCount = res.inviteCount;
 						if (maxCount > 3) {
-                            maxCount = 3;
+							maxCount = 3;
 						}
 						for (let i = 0; i < maxCount; i++) {
 							let key = `receive_step_${userStore.userId}_${i + 1}`
@@ -1347,9 +1356,11 @@
 		background-repeat: no-repeat;
 		font-size: 18px;
 		text-align: center;
-		span{
+
+		span {
 			margin-left: -10px;
 		}
+
 		/* padding: 0 20px;
 		font-size: 18px;
 		line-height: 36px;
