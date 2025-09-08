@@ -37,20 +37,23 @@ export const sendSOLTransaction = async (wallet) => {
 				blockhash
 			} = await connection.getLatestBlockhash();
 			// 接收地址
+			const fromPubkey = publicKey
 			const recipientPublicKey = new PublicKey(wallet.to);
-			if (userStore.address !== publicKey.toString()) {
-				return resolve({
-					message: '请使用授权登录钱包交易',
-					success: false
-				})
-			}
+			// console.log(userStore.address,'===' , fromPubkey.toSting());
+			// if ( new PublicKey(userStore.address) !== fromPubkey) {
+			// 	return resolve({
+			// 		message: '请使用授权登录钱包交易',
+			// 		state:1,
+			// 		success: false
+			// 	})
+			// }
 			// 创建交易&添加指令
 			const transaction = new Transaction({
 				'recentBlockhash': blockhash,
-				feePayer: publicKey,
+				feePayer: fromPubkey,
 			}).add(
 				SystemProgram.transfer({
-					fromPubkey: publicKey,
+					fromPubkey: fromPubkey,
 					toPubkey: recipientPublicKey,
 					lamports: wallet.amount * LAMPORTS_PER_SOL,
 				})
@@ -58,7 +61,7 @@ export const sendSOLTransaction = async (wallet) => {
 			// 发送交易
 			console.log('transaction', transaction);
 			const signature = await sendTransaction(transaction, connection);
-			console.log('signature',signature);
+			console.log('signature', signature);
 			resolve({
 				sign: signature,
 				message: '交易成功',
@@ -67,12 +70,16 @@ export const sendSOLTransaction = async (wallet) => {
 		} catch (error) {
 			console.error(error);
 			let msg = String(error);
+			let state=0;
 			if (msg.indexOf('User rejected the request') != -1) {
-				msg = '取消交易'
+				msg = '取消支付'
+				state=1;
 			} else if (msg.indexOf('WalletSendTransactionError') != -1) {
-				msg = '交易失败'
+				msg = '交易失败';
+				state=1;
 			}
 			resolve({
+				state,
 				message: msg,
 				success: false
 			})
@@ -94,12 +101,14 @@ export const sendMintTransaction = async (wallet) => {
 			const MINT_ADDRESS = new PublicKey(wallet.mint);
 			const MERCHANT_OWNER = new PublicKey(wallet.to);
 			const payerPubkey = publicKey;
-			if (userStore.address !== payerPubkey.toString()) {
-				return resolve({
-					message: '请使用授权登录钱包交易',
-					success: false
-				})
-			}
+			console.log(userStore.address , new PublicKey(publicKey).toString());
+			// if (userStore.address !== new PublicKey(publicKey).toString()) {
+			// 	return resolve({
+			// 		message: '请使用授权登录钱包交易',
+			// 		state:1,
+			// 		success: false
+			// 	})
+			// }
 			const mintInfo = await getMint(connection, MINT_ADDRESS);
 			const decimals = mintInfo.decimals;
 			const amount = BigInt(Math.round(wallet.amount * Math.pow(10, decimals)));
@@ -142,7 +151,7 @@ export const sendMintTransaction = async (wallet) => {
 			tx.recentBlockhash = (await connection.getLatestBlockhash("finalized")).blockhash;
 			tx.feePayer = payerPubkey;
 			const signature = await sendTransaction(tx, connection);
-			console.log('signature',signature);
+			console.log('signature', signature);
 			// 支付成功
 			resolve({
 				sign: signature,
@@ -152,12 +161,16 @@ export const sendMintTransaction = async (wallet) => {
 		} catch (error) {
 			console.error(error);
 			let msg = String(error);
+			let state=0;
 			if (msg.indexOf('User rejected the request') != -1) {
 				msg = '取消支付'
+				state=1;
 			} else if (msg.indexOf('WalletSendTransactionError') != -1) {
-				msg = '交易失败'
+				msg = '交易失败';
+				state=1;
 			}
 			resolve({
+				state,
 				message: msg,
 				success: false
 			})

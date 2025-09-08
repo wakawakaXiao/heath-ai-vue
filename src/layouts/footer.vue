@@ -67,6 +67,7 @@
 			})
 			vs.push({
 				title: element.title,
+				slug: element.code,
 				contents: res.rows
 			})
 		}
@@ -74,11 +75,12 @@
 	}
 
 	const handleClickLink = (e) => {
+		console.log(e);
 		if (e.slug) {
 			router.push({
 				path: e.slug,
 			})
-		}else if (e.linkTo) {
+		} else if (e.linkTo) {
 			window.open(e.linkTo, '_blank')
 		} else if (e.content) {
 			router.push({
@@ -109,7 +111,7 @@
 
 					<div class="flex-wrap" style="display: flex; font-size: 24px;">
 						<div>{{ t('智能') }}</div>
-						<div style="color: rgba(40, 86, 250, 1);">{{t('AI问诊')}}}</div>，
+						<div style="color: rgba(40, 86, 250, 1);">{{t('AI咨询')}}}</div>，
 						<div>{{t('健康咨询触手可及')}}。</div>
 					</div>
 				</div>
@@ -117,7 +119,10 @@
 
 				<div style="flex: 1; display: flex; flex-wrap: wrap; text-align: justify;">
 					<div style="width: 33.33%;" v-for="(item, index) in datas" :key="index">
-						<div class="label" style="font-size: 20px;">{{ item.title }}</div>
+						<div class="label" style="font-size: 20px;" v-if="item.slug" @click="handleClickLink(item)">{{ item.title }}</div>
+						<div class="label" style="font-size: 20px;" v-else >{{ item.title }}</div>
+						
+						
 						<div class="link pointer" style="font-size: 18px; line-height: 36px;"
 							v-for="(sub, subIndex) in item.contents" :key="subIndex" @click="handleClickLink(sub)">
 							{{sub.title}}
@@ -159,7 +164,7 @@
 
 					<div class="flex-wrap" style="display: flex; font-size: 18px;">
 						<div>{{t('智能')}}</div>
-						<div style="color: rgba(40, 86, 250, 1);margin-left: 10px;">{{t('AI问诊')}}</div>，
+						<div style="color: rgba(40, 86, 250, 1);margin-left: 10px;">{{t('AI咨询')}}</div>，
 						<div>{{t('健康咨询触手可及')}}。</div>
 					</div>
 				</div>
@@ -167,8 +172,11 @@
 
 				<div style="flex: 2; display: flex; justify-content: space-around; text-align: justify;">
 					<div v-for="(item, index) in datas" :key="index">
-						<div class="label">{{ item.title }}</div>
-						<div class="link pointer" v-for="(sub, subIndex) in item.contents"
+						<div class="label pointer" v-if="item.slug" @click="handleClickLink(item)">
+							{{ item.title }}
+						</div>
+						<div class="label" v-else>{{ item.title }}</div>
+						<div class="link pointer" v-for="(sub, subIndex) in item.contents" :key="subIndex"
 							@click="handleClickLink(sub)">
 							{{sub.title}}
 						</div>
@@ -192,7 +200,7 @@
 					<a style="margin-right: 10px;" href="https://t.me/HealthN_Group">
 						<img :src="tme" :width="24" alt="" style="margin-right: 10px;">
 					</a>
-					<a style="margin-right: 10px;" target="_blank" href="https://www.tiktok.com/tiktokstudio">
+					<a style="margin-right: 10px;" target="_blank" href="https://www.tiktok.com/@health.n_ai">
 						<img :src="footer03" :width="24" alt="" style="margin-right: 10px;">
 					</a>
 					<a style="margin-right: 10px;" target="_blank" href="https://x.com/HealthN_ai">

@@ -17,7 +17,6 @@
 	import router from "./router";
 	import { useI18n } from "vue-i18n";
 	
-	// import ReactHost from '@/components/ReactHost.vue'
 	const { t } = useI18n()
 
 	try {
@@ -156,7 +155,7 @@
 						<Footer />
 					</div>
 					<!-- 悬浮框 -->
-					<div v-if="!isMobile" class="shortcuts">
+					<div  class="shortcuts">
 						<div class="shortcuts-item" @click="router.push('/ai')">
 							<img src="@/assets/images/shortcuts001.png" width="100%" alt=""
 								style="margin-left: -14px;" />
@@ -205,9 +204,6 @@
 
 		<!-- 引导弹窗 -->
 		<SplashModal ref="SplashModalRef" />
-		<!-- <div  style="position: absolute; z-index: -1;opacity: 0;">
-			<ReactHost />
-		</div> -->
 	</div>
 </template>
 

@@ -13,52 +13,54 @@
 			<div class="flex align-center">
 				<img :src="Logo" alt="" :height="32" class="margin-right-xs" @click="router.push('/')">
 			</div>
-			<div class="flex">
-				<div class="more flex align-center" @click="handleOpenNav('more')">
-					<span>{{t('更多')}}</span>
-					<el-icon style="margin-left: 6px;">
-						<ArrowUp v-if="navInfo.type=='more'&&navInfo.visible" />
-						<ArrowDown v-else />
-					</el-icon>
+			<div class="flex align-center">
+				<div>
+					<div v-if="!userStore.isLoggedIn" class="login-btn" @click="connectWallet">{{ t('钱包登录') }}</div>
+					<el-button v-else round size="small" class="wallet-info-button"
+						style="height: 40px;font-size: 18px;">
+						{{addressFormat(address)}}
+					</el-button>
+					<!-- <div class="flex align-center" v-else>
+						<el-dropdown>
+							
+							<template #dropdown>
+								<el-dropdown-menu>
+									<el-dropdown-item @click="handleSignOut">{{t('退出登录')}}</el-dropdown-item>
+								</el-dropdown-menu>
+							</template>
+						</el-dropdown>
+					</div> -->
 				</div>
-				<div class="navs-btn active" style="margin: auto 30px;padding: 4px 20px;">
+				<div class="navs-btn active" style="margin: auto 30px;padding: 6px 20px;font-size: 18px"
+					@click="router.push('/activity')">
 					{{t('存钱罐')}}
 				</div>
 				<el-icon @click="handleOpenNav('menu')" :size="42" style="color: #FFF;">
-					<Close v-if="navInfo.type=='menu'&&navInfo.visible" />
+					<Close v-if="navInfo.visible" />
 					<MoreFilled v-else />
 				</el-icon>
 			</div>
 			<el-dialog modal-class="navMenuDialog" v-model="navInfo.visible" width="100%" top="0" :show-close="false">
 				<div class="w-full " style="">
-					<el-menu v-if="navInfo.type=='menu'">
+					<el-menu>
 						<template v-for="(item ,index) in navList" :key="index">
 							<el-sub-menu v-if="item.childs?.length" :index="index">
 								<template #title>
 									<span>{{t(item.title)}}</span>
 								</template>
-								<el-menu-item v-for="(child ,cindex) in item.childs" :key="cindex"
-									:index="`${index}-${cindex}`" @click="handleClickPath(child,'visible')"><span
-										:class="[{'menu__item':currentPath==item.path}]">{{t(child.title)}}</span></el-menu-item>
+								<el-menu-item class="flex justify-between" v-for="(child ,cindex) in item.childs"
+									:key="cindex" :index="`${index}-${cindex}`"
+									@click="handleClickPath(child,'visible')">
+									<span :class="[{'menu__item':currentPath==item.path}]">{{t(child.title)}}</span>
+									<ArrowRight style="color: white; width: 30px;" />
+								</el-menu-item>
 							</el-sub-menu>
-							<el-menu-item v-else :index="index" @click="handleClickPath(item,'visible')">
+							<el-menu-item class="flex justify-between" v-else :index="index"
+								@click="handleClickPath(item,'visible')">
 								<span :class="[{'menu__item':currentPath==item.path}]">{{t(item.title)}}</span>
+								<ArrowRight style="color: white; width: 30px;" />
 							</el-menu-item>
 						</template>
-					</el-menu>
-					<div class="more-menu" v-if="navInfo.type=='more'">
-						<div class="more-menu-item" v-if="!userStore.isLoggedIn" @click="hadnleMoreItem('login')">
-							<span>{{ t('钱包登录') }}</span>
-							<el-icon>
-								<ArrowRight />
-							</el-icon>
-						</div>
-						<div class="more-menu-item" v-else @click="hadnleMoreItem('sign')">
-							<span>{{ t('退出登录') }}</span>
-							<el-icon>
-								<ArrowRight />
-							</el-icon>
-						</div>
 						<div class="more-menu-item" @click="hadnleMoreItem('buy')">
 							<span>{{ t('代币购买') }}</span>
 							<el-icon>
@@ -88,7 +90,13 @@
 								</template>
 							</el-dropdown>
 						</div>
-					</div>
+						<div class="more-menu-item" v-if="userStore.isLoggedIn" @click="handleSignOut">
+							<span>{{ t('退出登录') }}</span>
+							<el-icon>
+								<ArrowRight />
+							</el-icon>
+						</div>
+					</el-menu>
 				</div>
 			</el-dialog>
 		</div>
@@ -288,7 +296,11 @@
 	const addressFormat = (value : String) => {
 		return value.replace(/^(.{4})(?:\w+)(.{4})$/, "$1****$2");
 	}
-	const isReact = ref(false)
+	const isMobile = computed(() => {
+		const storeage = localStorage.getItem('isMobile') as string
+		return JSON.parse(storeage)?.value
+	})
+
 
 	const navModalRef = ref()
 	const navInfo = ref({
@@ -296,7 +308,6 @@
 		visible: false
 	})
 	const handleOpenNav = (type : string) => {
-		navInfo.value.type = type
 		navInfo.value.visible = true
 	}
 	const hadnleMoreItem = (type : any) => {
@@ -500,7 +511,6 @@
 			}
 
 			nextTick(() => {
-				isReact.value = true;
 				handleOpenMsg()
 			});
 		}
@@ -538,28 +548,10 @@
 			disconnect
 		} = userStore.getAdapter;
 		userStore.setIsAdapter(false);
-		try {
-			disconnect()
-			userStore.logout()
-			setTimeout(async () => {
-				console.log('再次退出');
-				disconnect()
-				userStore.logout()
-			}, 500)
-		} catch (error) {
-			//TODO handle the exception
-			console.log('退出失败=============================');
-			disconnect()
-			userStore.logout()
-		}
+		userStore.logout()
+		disconnect()
+		navInfo.value.visible = false
 	}
-
-	const isMobile = computed(() => {
-		const storeage = localStorage.getItem('isMobile') as string
-		return JSON.parse(storeage)?.value
-	})
-
-
 
 
 	// 钱包状态变化处理函数
@@ -597,6 +589,8 @@
 		// 移除全局导航状态变化监听器
 		window.removeEventListener('navStateChange', handleNavStateChange as EventListener)
 	})
+
+	userStore.setIsAdapter(false)
 	const connectWallet = async () => {
 		userStore.setIsAdapter(true)
 		const {
@@ -870,7 +864,7 @@
 			border: 1px solid #565865;
 			font-size: 28px;
 			color: white !important;
-			padding: 0 30px !important;
+			padding: 0 20px !important;
 
 		}
 	}
@@ -967,6 +961,8 @@
 		background: #67C23A;
 		border: none;
 		color: #FFF;
+		height: 30px;
+		font-size: 16px;
 	}
 
 	::v-deep(.wallet-info-button):hover {
@@ -1108,11 +1104,11 @@
 	.login-btn {
 		font-size: 16px;
 		min-width: 60px;
-		line-height: 31px;
-		height: 31px;
+		line-height: 38px;
 		font-size: 14px;
 		border-radius: 5px;
-		padding: 0 10px;
+		padding: 0 20px;
+		text-align: center;
 		cursor: pointer;
 		border: 1px solid #125D9D
 	}

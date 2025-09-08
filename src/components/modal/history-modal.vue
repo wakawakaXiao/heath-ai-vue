@@ -26,7 +26,7 @@
 							</el-form-item>
 						</el-col> -->
 						<el-col :span="isMobile?24:12">
-							<el-form-item :label="t('体温')" required prop="bodyTempC">
+							<el-form-item :label="t('体温')" required prop="bodyTempC" >
 								<el-input v-model="formData.bodyTempC" :placeholder="t('请输入体温(°C)')" />
 							</el-form-item>
 						</el-col>
@@ -46,6 +46,7 @@
 						<el-col :span="isMobile?24:12">
 							<el-form-item :label="t('血糖')" required prop="bloodGlucoseMmol">
 								<el-input v-model="formData.bloodGlucoseMmol" :placeholder="t('请输入血糖(mmol/L)')" />
+								<span style="color: #999 ;line-height:1.2">{{t('血糖正产值是：3.9～6.1 mmol/L')}}</span>
 							</el-form-item>
 						</el-col>
 						<el-col :span="isMobile?24:12">
@@ -64,6 +65,7 @@
 						<el-col :span="isMobile?24:12">
 							<el-form-item :label="t('收缩压')" required prop="bpSystolic">
 								<el-input v-model="formData.bpSystolic" :placeholder="t('请输入收缩压(mmHg)')" />
+								<span style="color: #999 ;line-height:1.2">{{t('收缩压正常值是：90～120 mmHg')}}</span>
 							</el-form-item>
 						</el-col>
 						<el-col :span="isMobile?24:12">
@@ -82,6 +84,7 @@
 						<el-col :span="isMobile?24:12">
 							<el-form-item :label="t('舒张压')" required prop="bpDiastolic">
 								<el-input v-model="formData.bpDiastolic" :placeholder="t('请输入舒张压(mmHg)')" />
+								<span style="color: #999 ;line-height:1.2">{{t('舒张压正常只是：60～80 mmHg')}}</span>
 							</el-form-item>
 						</el-col>
 						<el-col :span="isMobile?24:12">
@@ -100,6 +103,7 @@
 						<el-col :span="isMobile?24:12">
 							<el-form-item :label="t('心率')" required prop="heartRateBpm">
 								<el-input v-model="formData.heartRateBpm" :placeholder="t('请输入心率(bpm)')" />
+								<span style="color: #999 ;line-height:1.2">{{t('心率正常值是：60～100 次/分钟')}}</span>
 							</el-form-item>
 						</el-col>
 
@@ -264,94 +268,94 @@
 	const rules = reactive({
 		heightCm: [
 			{ required: true, message: t('请输入身高'), trigger: 'blur' },
-			{
-				validator: (rule, value, callback) => {
-					if (value && (isNaN(Number(value)) || Number(value) < 50 || Number(value) > 250)) {
-						callback(new Error(t('身高范围50-250cm')));
-					} else {
-						callback();
-					}
-				},
-				trigger: 'blur'
-			}
+			// {
+			// 	validator: (rule, value, callback) => {
+			// 		if (value && (isNaN(Number(value)) || Number(value) < 50 || Number(value) > 250)) {
+			// 			callback(new Error(t('身高范围50-250cm')));
+			// 		} else {
+			// 			callback();
+			// 		}
+			// 	},
+			// 	trigger: 'blur'
+			// }
 		],
 		weightKg: [
 			{ required: true, message: t('请输入体重'), trigger: 'blur' },
-			{
-				validator: (rule, value, callback) => {
-					if (value && (isNaN(Number(value)) || Number(value) < 20 || Number(value) > 300)) {
-						callback(new Error(t('体重范围20-300kg')));
-					} else {
-						callback();
-					}
-				},
-				trigger: 'blur'
-			}
+			// {
+			// 	validator: (rule, value, callback) => {
+			// 		if (value && (isNaN(Number(value)) || Number(value) < 20 || Number(value) > 300)) {
+			// 			callback(new Error(t('体重范围20-300kg')));
+			// 		} else {
+			// 			callback();
+			// 		}
+			// 	},
+			// 	trigger: 'blur'
+			// }
 		],
 		bodyTempC: [
 			{ required: true, message: t('请输入体温'), trigger: 'blur' },
-			{
-				validator: (rule, value, callback) => {
-					if (value && (isNaN(Number(value)) || Number(value) < 30 || Number(value) > 45)) {
-						callback(new Error(t('体温范围30-45°C')));
-					} else {
-						callback();
-					}
-				},
-				trigger: 'blur'
-			}
+		// 	{
+		// 		validator: (rule, value, callback) => {
+		// 			if (value && (isNaN(Number(value)) || Number(value) < 30 || Number(value) > 45)) {
+		// 				callback(new Error(t('体温范围30-45°C')));
+		// 			} else {
+		// 				callback();
+		// 			}
+		// 		},
+		// 		trigger: 'blur'
+		// 	}
 		],
 		bloodGlucoseMmol: [
 			{ required: true, message: t('请输入血糖'), trigger: 'blur' },
-			{
-				validator: (rule, value, callback) => {
-					if (value && (isNaN(Number(value)) || Number(value) < 1 || Number(value) > 30)) {
-						callback(new Error(t('血糖范围1-30mmol/L')));
-					} else {
-						callback();
-					}
-				},
-				trigger: 'blur'
-			}
+			// {
+			// 	validator: (rule, value, callback) => {
+			// 		if (value && (isNaN(Number(value)) || Number(value) < 1 || Number(value) > 30)) {
+			// 			callback(new Error(t('血糖范围1-30mmol/L')));
+			// 		} else {
+			// 			callback();
+			// 		}
+			// 	},
+			// 	trigger: 'blur'
+			// }
 		],
 		bpSystolic: [
 			{ required: true, message: t('请输入收缩压'), trigger: 'blur' },
-			{
-				validator: (rule, value, callback) => {
-					if (value && (isNaN(Number(value)) || Number(value) < 60 || Number(value) > 250)) {
-						callback(new Error(t('收缩压范围60-250mmHg')));
-					} else {
-						callback();
-					}
-				},
-				trigger: 'blur'
-			}
+			// {
+			// 	validator: (rule, value, callback) => {
+			// 		if (value && (isNaN(Number(value)) || Number(value) < 60 || Number(value) > 250)) {
+			// 			callback(new Error(t('收缩压范围60-250mmHg')));
+			// 		} else {
+			// 			callback();
+			// 		}
+			// 	},
+			// 	trigger: 'blur'
+			// }
 		],
 		bpDiastolic: [
 			{ required: true, message: t('请输入舒张压'), trigger: 'blur' },
-			{
-				validator: (rule, value, callback) => {
-					if (value && (isNaN(Number(value)) || Number(value) < 40 || Number(value) > 150)) {
-						callback(new Error(t('舒张压范围40-150mmHg')));
-					} else {
-						callback();
-					}
-				},
-				trigger: 'blur'
-			}
+			// {
+			// 	validator: (rule, value, callback) => {
+			// 		if (value && (isNaN(Number(value)) || Number(value) < 40 || Number(value) > 150)) {
+			// 			callback(new Error(t('舒张压范围40-150mmHg')));
+			// 		} else {
+			// 			callback();
+			// 		}
+			// 	},
+			// 	trigger: 'blur'
+			// }
 		],
 		heartRateBpm: [
 			{ required: true, message: t('请输入心率'), trigger: 'blur' },
-			{
-				validator: (rule, value, callback) => {
-					if (value && (isNaN(Number(value)) || Number(value) < 40 || Number(value) > 200)) {
-						callback(new Error(t('心率范围40-200bpm')));
-					} else {
-						callback();
-					}
-				},
-				trigger: 'blur'
-			}
+			// {
+			// 	validator: (rule, value, callback) => {
+			// 		if (value && (isNaN(Number(value)) || Number(value) < 40 || Number(value) > 200)) {
+			// 			callback(new Error(t('心率范围40-200bpm')));
+			// 		} else {
+			// 			callback();
+			// 		}
+			// 	},
+			// 	trigger: 'blur'
+			// }
 		],
 		sleepMinutes: [
 			{ required: true, message: t('请输入睡眠时长'), trigger: 'blur' },

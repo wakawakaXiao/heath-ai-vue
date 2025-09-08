@@ -52,15 +52,15 @@
 						<div class="flex flex-direction justify-around" style=" width: 260px;padding-right: 20px;">
 							<div class="flex justify-between">
 								<div style="font-size: 20px; color: #B3A2FF; width: 6em;">{{ t('总奖励') }}</div>
-								<div style="font-size: 24px; color: #FFF;">10HAN</div>
+								<div style="font-size: 24px; color: #FFF;">{{userRewardTotal}}HAN</div>
 							</div>
 							<div class="flex justify-between">
 								<div style="font-size: 20px; color: #B3A2FF; width: 6em;">{{ t('已领取') }}</div>
-								<div style="font-size: 24px; color: #FFF;">10HAN</div>
+								<div style="font-size: 24px; color: #FFF;">{{userRewarded}}HAN</div>
 							</div>
 							<div class="flex justify-between">
 								<div style="font-size: 20px; color: #B3A2FF; width: 6em;">{{ t('剩余可领') }}</div>
-								<div style="font-size: 24px; color: #FFF;">10HAN</div>
+								<div style="font-size: 24px; color: #FFF;">{{userRewardSurplus}}HAN</div>
 							</div>
 						</div>
 					</div>
@@ -270,13 +270,15 @@
 							</div>
 
 							<div class="invite-progress" style="width: 100%; margin-top: 40px;">
+								<div class="progress-bar" :style="{bottom:'9px',height:'20px',width:`${(invitedUsers.length)/(steps.length-1) *100}%`}"></div>
 								<div v-for="(item, i) in steps" :key="i" class="invite-progress-item">
 									<div :class="[
                                         'invite-progress-item-badge--mobile',
                                         item.state==1 ? 'invite-progress-item-badge--active' : '',
                                         item.state==2 ? 'invite-progress-item-badge--current' : '']"
 										@click="onReceive(i)">
-										<span style="font-size: 20px;">{{ stepText(item, i) }}</span>
+										<span class="invite-span"
+											style="font-size: 20px;">{{ stepText(item, i) }}</span>
 									</div>
 
 									<div>
@@ -333,7 +335,7 @@
 						</el-table-column>
 						<el-table-column :label="t('状态')" prop="isMember" width="140px">
 							<template #default="scope">
-								<div>{{ scope.row.isMember ? t('已加入') : t('未加入') }}</div>
+								<div>{{ scope.row.isMember ? t('激活') : t('未激活') }}</div>
 							</template>
 						</el-table-column>
 					</el-table>
@@ -348,9 +350,9 @@
 					</div>
 
 					<div style="width: 100%; display: flex; justify-content: space-between;margin-top: 20px;">
-						<a class="flex align-center " target="_blank" style="text-decoration:none;color: white;" href="https://x.com/HealthN_ai"><img
-								src="@/assets/images/activity/img15.png" :width="34" :height="28" alt=""
-								style="margin-right: 20px;">
+						<a class="flex align-center " target="_blank" style="text-decoration:none;color: white;"
+							href="https://x.com/HealthN_ai"><img src="@/assets/images/activity/img15.png" :width="34"
+								:height="28" alt="" style="margin-right: 20px;">
 							{{t('去关注X')}} >
 						</a>
 						<a target="_blank" class="flex align-center" style="text-decoration:none;color: white;"
@@ -406,15 +408,15 @@
 						<div class="flex flex-direction justify-around" style=" width: 200px;padding-right: 20px;">
 							<div class="flex justify-between">
 								<div style="font-size: 18px; color: #B3A2FF; width: 6em;">{{ t('总奖励') }}</div>
-								<div style="font-size: 20px; color: #FFF;">10HAN</div>
+								<div style="font-size: 20px; color: #FFF;">{{userRewardTotal}}HAN</div>
 							</div>
 							<div class="flex justify-between">
 								<div style="font-size: 18px; color: #B3A2FF; width: 6em;">{{ t('已领取') }}</div>
-								<div style="font-size: 20px; color: #FFF;">10HAN</div>
+								<div style="font-size: 20px; color: #FFF;">{{userRewarded}}HAN</div>
 							</div>
 							<div class="flex justify-between">
 								<div style="font-size: 18px; color: #B3A2FF; width: 6em;">{{ t('剩余可领') }}</div>
-								<div style="font-size: 20px; color: #FFF;">10HAN</div>
+								<div style="font-size: 20px; color: #FFF;">{{userRewardSurplus}}HAN</div>
 							</div>
 						</div>
 					</div>
@@ -443,7 +445,7 @@
 								style=" height: 50px; font-size: 22px; border-radius: 25px; line-height:50px;">
 								{{ t('免费激活') }}
 								<!-- <a href="#share-btn">{{ t('免费激活') }}</a> -->
-								<el-popover effect="light" placement="bottom-end" :width="200">
+								<el-popover effect="light" placement="bottom-end" :width="220">
 									<template #reference>
 										<img src="@/assets/images/icon-avtivity.png" :height="24" alt=""
 											style="margin-left: 10px;">
@@ -452,7 +454,7 @@
 										<div style="font-size: 20px; color: #0296ff; margin-bottom: 10px;">{{t('如何激活')}}
 										</div>
 										<div style="font-size: 14px; ">
-											{{ t('免费激活') }}
+											{{ t('成功邀请新用户加入HealthN.AI即可免费激活（成功铸造NFT才算有效新用户）。') }}
 										</div>
 									</div>
 								</el-popover>
@@ -578,7 +580,7 @@
 						</div>
 
 						<div class="text-center"
-							style="font-size: 20px; color: #999; margin-bottom: 30px;padding: 0 10px;">
+							style="font-size: 20px; color: #999; margin-bottom: 30px;padding: 0 30px;">
 							{{ t('填写今日身体数据完成打卡') }}
 						</div>
 
@@ -628,15 +630,15 @@
 								<span>{{ t('再邀请一人即可获得') }}</span>
 								<span>20HAN</span>
 							</div>
-
 							<div class="invite-progress">
+								<div class="progress-bar" :style="{width:`${(invitedUsers.length)/(steps.length-1) *100}%`}"></div>
 								<div v-for="(item, i) in steps" :key="i" class="invite-progress-item">
 									<div :class="[
                                         'invite-progress-item-badge',
                                         item.state==1 ? 'invite-progress-item-badge--active' : '',
                                         item.state==2 ? 'invite-progress-item-badge--current' : ''
                                         ]" @click="onReceive(i)">
-										<span>{{ stepText(item, i) }}</span>
+										<span class="invite-span">{{ stepText(item, i) }}</span>
 									</div>
 									<div>
 										<img v-if="item.state>0" src="@/assets/images/activity/img17.png" :width="28"
@@ -686,7 +688,7 @@
 							</el-table-column>
 							<el-table-column :label="t('状态')" prop="isMember" width="140px">
 								<template #default="scope">
-									<div>{{ scope.row.isMember ? t('已加入') : t('未加入') }}</div>
+									<div>{{ scope.row.isMember ? t('激活') : t('未激活') }}</div>
 								</template>
 							</el-table-column>
 						</el-table>
@@ -704,9 +706,9 @@
 					<div>
 						<img src="@/assets/images/activity/img14.png" alt="">
 					</div>
-					<a class="flex align-center " target="_blank" style="text-decoration:none;color: white;" href="https://x.com/HealthN_ai"><img
-							src="@/assets/images/activity/img15.png" :width="34" :height="28" alt=""
-							style="margin-right: 20px;">
+					<a class="flex align-center " target="_blank" style="text-decoration:none;color: white;"
+						href="https://x.com/HealthN_ai"><img src="@/assets/images/activity/img15.png" :width="34"
+							:height="28" alt="" style="margin-right: 20px;">
 						{{t('去关注X')}} >
 					</a>
 					<a target="_blank" class="flex align-center" style="text-decoration:none;color: white;"
@@ -839,15 +841,15 @@
 	}
 
 	const onReceive = (index : number) => {
-        let step = steps.value[index]
-        if (step.state == 2) {
-            ElMessage.warning(t('已领取'))
+		let step = steps.value[index]
+		if (step.state == 2) {
+			ElMessage.warning(t('已领取'))
 			return
 		}
-        if (step.state == 0){
-            ElMessage.warning(t('未达标,请先邀请用户'))
-            return
-        }
+		if (step.state == 0) {
+			ElMessage.warning(t('未达标,请先邀请用户'))
+			return
+		}
 		steps.value[index].state = 2
 		ElMessage.success(t('领取成功'))
 		localStorage.setItem(`receive_step_${userStore.userId}_${index}`, 'true')
@@ -855,6 +857,7 @@
 	const strategys = ref<any>([])
 	const invitedUsers = ref<any>([])
 	const serInvitationCount = ref<any>({})
+
 	const userPendingReward = ref({
 		mintableNftCount: 0,//待领取的NFT数量
 		claimableTokens: [],//可以领取的Token数量列表
@@ -864,6 +867,12 @@
 		mint: '',
 		to: '',
 	})
+	// 总奖励
+	const userRewardTotal = ref(0)
+	// 已领取
+	const userRewarded = ref(0)
+	// 待领取
+	const userRewardSurplus = ref(0)
 
 	// 签到类型【0不用签到1今日签到2补卡】
 	const signType = ref(0)
@@ -1005,7 +1014,9 @@
 		getUserInvitationCount(userStore.userId as any, 'INVITE_MEMBER_001').then(res => {
 			serInvitationCount.value = res
 			if (res) {
+				let rv = 20;
 				if (res.reward) {
+					rv = Number(res.reward.value);
 					steps.value[0].value = res.reward.value
 					steps.value[1].value = res.reward.value
 					steps.value[2].value = res.reward.value
@@ -1017,6 +1028,9 @@
 					steps.value[2].state = 2
 					steps.value[3].state = 2
 				} else {
+					let userTotal1 = 0;
+					let userTotal2 = 0;
+					userRewardTotal.value = res.conditionCount * rv
 					if (res.inviteCount > 0) {
 						let maxCount = 3;
 						if (res.inviteCount > maxCount) {
@@ -1027,11 +1041,15 @@
 							let value = localStorage.getItem(key)
 							if (value && value == 'true') {
 								steps.value[i + 1].state = 2
+								userTotal1 += rv
 							} else {
 								steps.value[i + 1].state = 1
+								userTotal2 += rv
 							}
 						}
 					}
+					userRewarded.value = userTotal1
+					userRewardSurplus.value = userTotal2
 				}
 			}
 		})
@@ -1167,7 +1185,6 @@
 			debugger
 			if (ress) {
 				console.log(ress);
-				ElMessage.success(t('报名成功'))
 				if (ress.feeAmount > 0) {
 					const loadingInstance = ElLoading.service({
 						lock: true,
@@ -1179,16 +1196,21 @@
 						amount: ress.feeAmount,
 					}
 					const res = await sendMintTransaction(wallet);
-					console.log(res);
 					if (res.success) {
 						ElMessage.success(t('支付成功'))
 					} else {
-						ElMessage.error(t('支付失败！'))
+						if (res.state == 1) {
+							ElMessage.error(t(res.message))
+						} else {
+							ElMessage.error(t('支付失败！'))
+						}
 					}
 					nextTick(() => {
 						// Loading should be closed asynchronously
 						loadingInstance.close()
 					})
+				} else {
+					ElMessage.success(t('报名成功'))
 				}
 				loadData()
 			}
@@ -1365,6 +1387,15 @@
 		padding: 30px;
 	}
 
+	.progress-bar {
+		position: absolute;
+		bottom: 5px;
+		height: 15px;
+		border-radius: 50px;
+		max-width: 400px;
+		background-image:linear-gradient(90deg, #0E59FD, #2EE3FF);;
+	}
+
 	.invite .invite-progress {
 		position: relative;
 		width: 400px;
@@ -1399,7 +1430,16 @@
 		height: 34px;
 		background-image: url('@/assets/images/activity/img10.png');
 		text-align: center;
-		line-height: 32px;
+
+		line-height: 1;
+
+		.invite-span {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			width: 76px;
+			height: 30px;
+		}
 	}
 
 	.invite .invite-progress-item-badge--mobile {
@@ -1414,6 +1454,15 @@
 		background-size: 100% 50px;
 		text-align: center;
 		line-height: 44px;
+
+		.invite-span {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			width: 110px;
+			height: 42px;
+			line-height: 1;
+		}
 	}
 
 	.invite .invite-progress-item-badge--active {

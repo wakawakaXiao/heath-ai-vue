@@ -25,8 +25,7 @@
 					</div>
 				</div>
 			</div>
-			<div class="flex flex-direction align-center justify-between" style="">
-
+			<div class="flex flex-direction align-center justify-between" style="margin-top: -50px;">
 				<!-- <div class="b-title b-title--style" style="margin-bottom: 50px;">开通会员解锁，更多功能</div> -->
 
 				<!-- <div style="display: flex; align-items: center; margin-bottom: 10px;">
@@ -34,18 +33,40 @@
                     <div style="font-size: 20px; margin-left: 4px;">HEALTH N</div>
                 </div> -->
 
-
-
 				<!-- 邀请链接部分 - 只有登录用户且有邀请码时才显示 -->
 				<div v-if="userStore.isLoggedIn && userInviteCode" style="width: 100%; margin-bottom: 30px;">
-
-					<div style="margin-bottom: 15px;">
-						<div class="flex justify-end">
-							<div style="font-size: 14px; color: #A6AFD4;">{{ percentage }}%</div>
-						</div>
-						<el-progress :stroke-width="12" color="#2856FA" striped :show-text="false"
-							:percentage="percentage"></el-progress>
-					</div>
+					<el-row :gutter="20">
+						<el-col :span="24" :md="12">
+							<div class="flex justify-between align-end">
+								<div class="flex-direction">
+									<span>{{t('共获得')}}</span>
+									<span>{{userRewardTotal}}{{t('$HAN')}}</span>
+								</div>
+								<div class="flex-direction align-center flex-1">
+									<span>{{t('已领取')}}</span>
+									<span>{{userRewarded}}{{t('$HAN')}}</span>
+								</div>
+								<div class="flex-direction">
+									<span>{{t('可领取')}}</span>
+									<span>{{userRewardSurplus}}{{t('$HAN')}}</span>
+								</div>
+								<el-button class="ex-button" size="small"
+									style="border-radius: 50px; margin-left: 15px; background: #2856FA; border: 0;color: white;"
+									@click="copyInviteLink" :loading="copyLoading">
+									{{ t('领取')}}
+								</el-button>
+							</div>
+						</el-col>
+						<el-col :span="24" :md="12">
+							<div style="margin-bottom: 15px;">
+								<div class="flex justify-end">
+									<div style="font-size: 14px; color: #A6AFD4;">{{ percentage }}%</div>
+								</div>
+								<el-progress :stroke-width="12" color="#2856FA" striped :show-text="false"
+									:percentage="percentage"></el-progress>
+							</div>
+						</el-col>
+					</el-row>
 
 					<div class="flex align-center" style="width: 100%; height: 50px; font-size: 14px;">
 						<span
@@ -59,6 +80,7 @@
 							{{ copyLoading ? t('复制中') : t('复制') }}
 						</el-button>
 					</div>
+					<div>{{t('1.邀请用户需完成NFT铸造才算做有效数据。2.被邀请用户消费$HAN购买服务，可以获得20%代币分润，另外80%销毁')}}</div>
 				</div>
 
 				<!-- 未登录或无邀请码时的提示 -->
@@ -108,28 +130,34 @@
 	import { getInvitedUsers } from '@/api/user.js'
 
 	import { useI18n } from "vue-i18n";
-    import {useI18nStore} from "@/store/i18n";
-    import {getUserInvitationCount} from "@/api/activity";
+	import { useI18nStore } from "@/store/i18n";
+	import { getUserInvitationCount } from "@/api/activity";
 	const { t } = useI18n()
 	const userStore = useUserStore()
-    const i18nStore = useI18nStore()
+	const i18nStore = useI18nStore()
 	const isMobile = computed(() => {
 		const storeage = localStorage.getItem('isMobile') as string
 		return JSON.parse(storeage)?.value
 	})
-    // 监听语言切换
-    watch(() => i18nStore.locale, (newValue) => {
-        //刷新组件
-        nextTick(() => {
-            loadData()
-        })
-    })
+	// 监听语言切换
+	watch(() => i18nStore.locale, (newValue) => {
+		//刷新组件
+		nextTick(() => {
+			loadData()
+		})
+	})
 
+    // 总奖励
+    const userRewardTotal = ref(0)
+    // 已领取
+    const userRewarded = ref(0)
+    // 待领取
+    const userRewardSurplus = ref(0)
 
-    //所需邀请人数
-    const requiredInviteCount = ref(0)
-    //被邀请人数量
-    const activatedInviteCount = ref(0)
+	//所需邀请人数
+	const requiredInviteCount = ref(0)
+	//被邀请人数量
+	const activatedInviteCount = ref(0)
 
 	// 计算进度百分比
 	const percentage = computed(() => {
@@ -195,24 +223,49 @@
 		}
 	}
 
-    const loadData = async () => {
-        const res = await getUserInvitationCount(userStore.userId,'INVITE_MEMBER_001')
-	    debugger
-        if (res){
-            let s = res.strategy
-            let rewardConditions = JSON.parse(s.rewardConditions)
-            if (rewardConditions){
-                requiredInviteCount.value = rewardConditions.invite_count
-            }else{
-                requiredInviteCount.value = 0
+	const loadData = async () => {
+		const res = await getUserInvitationCount(userStore.userId, 'INVITE_MEMBER_001')
+		if (res) {
+			let s = res.strategy
+			let rewardConditions = JSON.parse(s.rewardConditions)
+			if (rewardConditions) {
+				requiredInviteCount.value = rewardConditions.invite_count
+			} else {
+				requiredInviteCount.value = 0
+			}
+			if (res.inviteCount >= rewardConditions.invite_count) {
+				requiredInviteCount.value = res.inviteCount
+			}
+			activatedInviteCount.value = res.inviteCount
+            let rv = 20;
+            if (res.reward) {
+                rv = Number(res.reward.value);
             }
-            if (res.inviteCount >= rewardConditions.invite_count){
-                requiredInviteCount.value = res.inviteCount
+            if (res.conditionCount > 0) {
+                let userTotal1 = 0;
+                let userTotal2 = 0;
+                userRewardTotal.value = res.conditionCount*rv
+                if (res.inviteCount > 0) {
+                    let maxCount = 3;
+                    if (res.inviteCount > maxCount) {
+                        res.inviteCount = maxCount
+                    }
+                    for (let i = 0; i < maxCount; i++) {
+                        let key = `receive_step_${userStore.userId}_${i + 1}`
+                        let value = localStorage.getItem(key)
+                        if (value && value == 'true') {
+                            userTotal1 += rv
+                        } else {
+                            userTotal2 += rv
+                        }
+                    }
+                }
+                userRewarded.value = userTotal1
+                userRewardSurplus.value = userTotal2
             }
-            activatedInviteCount.value = res.inviteCount
-        }
-        await fetchInvitedUsers()
-    }
+		}
+		await fetchInvitedUsers()
+	}
 
 	// 复制邀请链接到剪贴板
 	const copyInviteLink = async () => {
@@ -257,7 +310,7 @@
 	const show = () => {
 		visible.value = true
 		// 显示模态框时获取被邀请用户列表
-        loadData()
+		loadData()
 	}
 
 	const hide = () => {

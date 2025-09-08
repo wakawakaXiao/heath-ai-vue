@@ -1,7 +1,7 @@
 <!--
  * @Author: JiangYK
  * @Date: 2025-07-27 08:54:30
- * @LastEditTime: 2025-09-02 00:01:14
+ * @LastEditTime: 2025-09-06 21:25:34
  * @LastEditors: JiangYK
  * @Description:
  * @FilePath: \ai-healthn-vue\src\components\home\Body.vue
@@ -330,11 +330,13 @@ const drawLine = (div1: any) => {
         if (svg.innerHTML) {
             svg.innerHTML = ''
 
-            if (active.value) {
-                setTimeout(() => {
-                    drawLine(div1)
-                }, 1000);
-            }
+            active.value = null
+
+            // if (active.value) {
+            //     setTimeout(() => {
+            //         drawLine(div1)
+            //     }, 1000);
+            // }
         }
     });
 
@@ -344,11 +346,13 @@ const drawLine = (div1: any) => {
         if (svg.innerHTML) {
             svg.innerHTML = ''
 
-            if (active.value) {
-                setTimeout(() => {
-                    drawLine(div1)
-                }, 1000);
-            }
+            active.value = null
+
+            // if (active.value) {
+            //     setTimeout(() => {
+            //         drawLine(div1)
+            //     }, 1000);
+            // }
         }
     });
 }
@@ -478,7 +482,7 @@ const onInviteModal = ()=> {
     </div>
 
     <div v-else class="flex flex-direction justify-between text-white"
-        style="height: 100%; padding: 60px 0; box-sizing: border-box;">
+        style="height: 100%; padding: 60px 0; box-sizing: border-box;" >
 
         <div class="flex flex-direction align-center" style="font-size: 30px; font-weight: bold;">
             <div class="flex">
@@ -503,7 +507,7 @@ const onInviteModal = ()=> {
         </div>
 
         <div  class="body-bg"
-            style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding-top: 120px; box-sizing: border-box; position: relative;">
+            style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding-top: 120px; box-sizing: border-box; position: relative;" @mouseleave="onCase(null)">
 
             <div v-if="genderIndex < 2"
                 style="width: 178px; height: 98px; position: absolute; bottom: 0; left: 884px; background-size: contain; background-repeat: no-repeat;box-sizing: border-box;"
@@ -795,45 +799,44 @@ const onInviteModal = ()=> {
 
 
 .pos21 {
-    top: 200px;
+    top: 150px;
     left: 190px;
     cursor: pointer;
-
 }
 
 .pos22 {
-    top: 240px;
-    left: 210px;
+    top: 180px;
+    left: 220px;
     cursor: pointer;
 }
 
 .pos23 {
-    top: 276px;
+    top: 230px;
     left: 200px;
     cursor: pointer;
 }
 
 .pos24 {
-    top: 306px;
-    left: 226px;
+    top: 245px;
+    left: 235px;
     cursor: pointer;
 }
 
 .pos25 {
-    top: 346px;
-    left: 200px;
+    top: 290px;
+    left: 220px;
     cursor: pointer;
 }
 
 .pos26 {
-    top: 388px;
-    left: 210px;
+    top: 360px;
+    left: 220px;
     cursor: pointer;
 }
 
 .pos27 {
-    top: 235px;
-    left: 235px;
+    top: 185px;
+    left: 245px;
     cursor: pointer;
 }
 
