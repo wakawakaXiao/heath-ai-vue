@@ -750,13 +750,14 @@
 	import { useUserStore } from "@/store/user";
 
 	const global = inject('global') as any
-	import {
-		getAllStrategys,
-		getUserActivityProgress,
-		getUserInvitationCount,
-		getUserPendingReward,
-		registerActivity
-	} from "@/api/activity";
+    import {
+        claimInviteReward,
+        getAllStrategys,
+        getUserActivityProgress,
+        getUserInvitationCount, getUserInvitationRewardList,
+        getUserPendingReward,
+        registerActivity
+    } from "@/api/activity";
 	import { getInvitedUsers, getSystemConfigs } from "@/api/user";
 	import { getUserContinuousDays, getUserMeasurementsDates } from "@/api/medical";
 	import { getTodayDate, getYesterdayDate } from "@/utils/dateUtils";
@@ -859,10 +860,88 @@
 			ElMessage.warning(t('未达标,请先邀请用户'))
 			return
 		}
-		steps.value[index].state = 2
-		ElMessage.success(t('领取成功'))
-		localStorage.setItem(`receive_step_${userStore.userId}_${index}`, 'true')
+        claimInviteReward( {
+            userId: userStore.userId,
+            strategyCode: 'INVITE_MEMBER_001',
+            steps: [index],
+            amount: steps.value[index].value
+        }).then((res) => {
+            steps.value[index].state = 2
+            ElMessage.success(t('领取成功'))
+        })
+
+		//localStorage.setItem(`receive_step_${userStore.userId}_${index}`, 'true')
 	}
+    const loadInvitedUsers = async () => {
+        // 检查用户是否已登录
+        if (!userStore.userId) {
+            return
+        }
+        const listRes = await getInvitedUsers(userStore.userId as any)
+        invitedUsers.value = listRes
+        const rewardList = await getUserInvitationRewardList(userStore.userId, 'INVITE_MEMBER_001')
+        steps.value = [
+            {
+                value: 0,
+                state: 2
+            },
+            {
+                value: 20,
+                state: 0,
+            },
+            {
+                value: 20,
+                state: 0,
+            },
+            {
+                value: 20,
+                state: 0,
+            }
+        ]
+        const res = await getUserInvitationCount(userStore.userId as any, 'INVITE_MEMBER_001')
+        serInvitationCount.value = res
+        if (res) {
+            let rv = 20;
+            if (res.reward) {
+                rv = Number(res.reward.value);
+                steps.value[0].value = res.reward.value
+                steps.value[1].value = res.reward.value
+                steps.value[2].value = res.reward.value
+                steps.value[3].value = res.reward.value
+            }
+            if (res.conditionCount == 0) {
+                steps.value[0].state = 2
+                steps.value[1].state = 2
+                steps.value[2].state = 2
+                steps.value[3].state = 2
+            } else {
+                let userTotal1 = 0;
+                let userTotal2 = 0;
+                userRewardTotal.value = res.conditionCount * rv
+                if (res.inviteCount > 0) {
+                    let maxCount = res.inviteCount;
+                    if (maxCount > 3) {
+                        maxCount = 3;
+                    }
+                    for (let i = 1; i <= maxCount; i++) {
+                        let value = ''
+                        if (rewardList){
+                            value = rewardList[i];
+                        }
+                        if (value && value != '') {
+                            steps.value[i].state = 2
+                            userTotal1 += rv
+                        } else {
+                            steps.value[i].state = 1
+                            userTotal2 += rv
+                        }
+                    }
+                }
+                userRewarded.value = userTotal1
+                userRewardSurplus.value = userTotal2
+            }
+        }
+    }
 	const strategys = ref<any>([])
 	const invitedUsers = ref<any>([])
 	const serInvitationCount = ref<any>({})
@@ -1024,78 +1103,7 @@
 		return null;
 	}
 
-	const loadInvitedUsers = () => {
-		// 检查用户是否已登录
-		if (!userStore.userId) {
-			return
-		}
-		getInvitedUsers(userStore.userId as any).then((res : any) => {
-			if (res) {
-				invitedUsers.value = res
-			}
-		})
-		steps.value = [
-			{
-				value: 0,
-				state: 2
-			},
-			{
-				value: 20,
-				state: 0,
-			},
-			{
-				value: 20,
-				state: 0,
-			},
-			{
-				value: 20,
-				state: 0,
-			}
-		]
-		getUserInvitationCount(userStore.userId as any, 'INVITE_MEMBER_001').then(res => {
-			serInvitationCount.value = res
-			if (res) {
-				debugger
-				let rv = 20;
-				if (res.reward) {
-					rv = Number(res.reward.value);
-					steps.value[0].value = res.reward.value
-					steps.value[1].value = res.reward.value
-					steps.value[2].value = res.reward.value
-					steps.value[3].value = res.reward.value
-				}
-				if (res.conditionCount == 0) {
-					steps.value[0].state = 2
-					steps.value[1].state = 2
-					steps.value[2].state = 2
-					steps.value[3].state = 2
-				} else {
-					let userTotal1 = 0;
-					let userTotal2 = 0;
-					userRewardTotal.value = res.conditionCount * rv
-					if (res.inviteCount > 0) {
-						let maxCount = res.inviteCount;
-						if (maxCount > 3) {
-							maxCount = 3;
-						}
-						for (let i = 0; i < maxCount; i++) {
-							let key = `receive_step_${userStore.userId}_${i + 1}`
-							let value = localStorage.getItem(key)
-							if (value && value == 'true') {
-								steps.value[i + 1].state = 2
-								userTotal1 += rv
-							} else {
-								steps.value[i + 1].state = 1
-								userTotal2 += rv
-							}
-						}
-					}
-					userRewarded.value = userTotal1
-					userRewardSurplus.value = userTotal2
-				}
-			}
-		})
-	}
+
 	const canRegister = (id : any) => {
 		if (userPendingReward.value && userPendingReward.value.availableActivities && userPendingReward.value.availableActivities.length > 0) {
 			userPendingReward.value.availableActivities.forEach((item : any) => {

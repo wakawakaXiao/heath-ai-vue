@@ -131,7 +131,7 @@
 
 	import { useI18n } from "vue-i18n";
 	import { useI18nStore } from "@/store/i18n";
-	import { getUserInvitationCount } from "@/api/activity";
+    import {claimInviteReward, getUserInvitationCount, getUserInvitationRewardList} from "@/api/activity";
 	const { t } = useI18n()
 	const userStore = useUserStore()
 	const i18nStore = useI18nStore()
@@ -226,10 +226,11 @@
 			tableData.value = []
 		}
 	}
-
+    const rewardAmount = ref(0)
 	const loadData = async () => {
 		const res = await getUserInvitationCount(userStore.userId, 'INVITE_MEMBER_001')
 		if (res) {
+            let rewardList = await getUserInvitationRewardList(userStore.userId, 'INVITE_MEMBER_001')
 			let s = res.strategy
 			let rewardConditions = JSON.parse(s.rewardConditions)
 			if (rewardConditions) {
@@ -244,6 +245,7 @@
             let rv = 20;
             if (res.reward) {
                 rv = Number(res.reward.value);
+                rewardAmount.value = rv
             }
             if (res.conditionCount > 0) {
                 let userTotal1 = 0;
@@ -254,10 +256,12 @@
                     if (maxCount > 3) {
                         maxCount = 3
                     }
-                    for (let i = 0; i < maxCount; i++) {
-                        let key = `receive_step_${userStore.userId}_${i + 1}`
-                        let value = localStorage.getItem(key)
-                        if (value && value == 'true') {
+                    for (let i = 1; i <= maxCount; i++) {
+                        let value = ''
+                        if (rewardList){
+                            value = rewardList[i]
+                        }
+                        if (value && value !== '') {
                             userTotal1 += rv
                         } else {
                             userTotal2 += rv
@@ -270,16 +274,24 @@
 		}
 		await fetchInvitedUsers()
 	}
-    const onUserRewardClick = () => {
+    const onUserRewardClick = async () => {
 		if (activatedInviteCount.value>0){
-            for (let i = 0; i < activatedInviteCount.value; i++) {
-                let key = `receive_step_${userStore.userId}_${i + 1}`
-                localStorage.setItem(key, 'true')
+            let indexs:any = [];
+            for (let i = 1; i <= activatedInviteCount.value; i++) {
+                indexs.push(i)
             }
-            debugger
-            userRewarded.value = activatedInviteCount.value*20;
-            userRewardSurplus.value = 0;
-            ElMessage.success(t('领取成功'))
+            claimInviteReward( {
+                userId: userStore.userId,
+                strategyCode: 'INVITE_MEMBER_001',
+                steps: indexs,
+                amount: rewardAmount.value
+            }).then((res) => {
+                debugger
+                userRewarded.value = activatedInviteCount.value*20;
+                userRewardSurplus.value = 0;
+                ElMessage.success(t('领取成功'))
+            })
+
         }
 	}
 	// 复制邀请链接到剪贴板

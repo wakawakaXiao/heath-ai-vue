@@ -146,7 +146,7 @@ export function getUserInvitationCount(userId,strategyCode){
 }
 
 export function getUserInvitationRewardList(userId,strategyCode){
-    return get(`${ACTIVITY_BASE_URL}//claim-invite-reward/list`, {strategyCode,userId});
+    return get(`${ACTIVITY_BASE_URL}/claim-invite-reward/list`, {strategyCode,userId});
 }
 export function claimInviteReward(data){
     return post(`${ACTIVITY_BASE_URL}/claim-invite-reward`, data);
