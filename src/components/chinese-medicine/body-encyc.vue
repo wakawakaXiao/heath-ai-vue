@@ -57,24 +57,22 @@
 										<img :src="item.imageUrl || img02" width="100%" height="100%" alt="">
 									</div>
 								</div>
-
-								<div style="flex: 1; display: flex; justify-content: center;">
-									<el-button
-										style="width: 120px; height: 48px; font-size: 20px; color: #FFF; border-radius: 50px; background-color: #171923; border: 1px solid rgba(255, 255, 255, 0.1);">
-										{{ item.title }}</el-button>
+								<div
+									style="flex: 1; display: flex; justify-content: center; padding: 0 20px;font-size: 20px;">
+									{{item.title}}
 								</div>
-
-
 								<div style="flex: 1; display: flex; justify-content: center;">
-									<span style="font-size: 20px;">{{ item.slug || 0}}{{ t('个') }}</span>
+									<span style="font-size: 20px;">{{ item.slug || 0}}</span>
+									<span>{{t(item.linkTo)}}</span>
 								</div>
 
 							</div>
 
 							<div style="height: 100%; display: flex; flex-direction: column;">
-								<div style="flex: 1; font-size: 24px; margin-bottom: 15px;">{{ item.summary }}</div>
-
-								<div style="font-size: 16px; color: #989AA9; line-height: 32px;" v-html="item.content">
+								<div style=" font-size: 24px; margin-bottom: 15px;">{{ item.summary }}</div>
+								<div class="overflow-auto"
+									style="flex: 1;font-size: 16px; color: #989AA9; line-height: 32px;"
+									v-html="item.content">
 								</div>
 							</div>
 						</div>
@@ -123,28 +121,23 @@
 						style="height: 230px; margin-bottom: 20px;">
 						<div
 							style="height: 100%; display: flex; align-items: center; background-color: #111120; border-radius: 15px; padding: 20px; box-sizing: border-box;">
-
 							<div
 								style="width: 104px; height: 104px; border-radius: 15px; background-color: #0b0b0b; overflow: hidden;">
 								<img :src="item.imageUrl || img02" width="100%" height="100%" alt="">
 							</div>
-
-							<div style="flex: 1; display: flex; justify-content: center;">
-								<el-button
-									style=" height: 48px; font-size: 20px; color: #FFF; border-radius: 50px; background-color: #171923; border: 1px solid rgba(255, 255, 255, 0.1);">
-									{{ item.title }}</el-button>
+							<div
+								style="flex: 1; display: flex; justify-content: center; padding: 0 20px;font-size: 16px;">
+								{{item.title}}
 							</div>
-
-
-							<div style="flex: 1; display: flex; justify-content: center;">
-								<span style="font-size: 20px;">{{ item.slug }}</span>
+							<div class="flex align-center justify-center flex-1">
+								<span style="font-size: 20px;margin-right: 6PX;">{{ item.slug }}</span>
+								<span>{{t(item.linkTo)}}</span>
 							</div>
 
 							<div style="width: 690px; height: 100%; display: flex; flex-direction: column;">
-								<div style="flex: 1; font-size: 20px;">{{ item.summary }}</div>
-
-								<div class="overflow-auto" style="font-size: 16px; color: #989AA9; line-height: 1.4;"
-									v-html="item.content">
+								<div style=" font-size: 20px;">{{ item.summary }}</div>
+								<div class="overflow-auto flex-1"
+									style="font-size: 16px; color: #989AA9; margin-top: 20px;" v-html="item.content">
 								</div>
 							</div>
 						</div>
@@ -225,5 +218,10 @@
 <style lang="css" scoped>
 	img {
 		object-fit: cover;
+	}
+
+	p {
+		margin: 0 !important;
+		padding: 0 !important;
 	}
 </style>

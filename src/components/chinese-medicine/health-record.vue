@@ -87,7 +87,7 @@
 							<div style="margin-bottom: 20px;"></div>
 							<div style="flex: 1; display: flex; flex-direction: column; justify-content: space-around;">
 								<div style="font-size: 24px; margin-bottom: 10px;">{{ item.title }}</div>
-								<div class="overflow-auto"
+								<div class="overflow-auto flex-1"
 									style="height: 120px; color: rgba(152, 154, 169, 1); font-size: 16px; line-height: 1.4; "
 									v-html="item.content">
 								</div>

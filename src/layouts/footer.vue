@@ -65,9 +65,10 @@
 			contents.sort((a : any, b : any) => {
 				return a.sortOrder - b.sortOrder;
 			})
+			console.log("element: " + JSON.stringify(element));
 			vs.push({
 				title: element.title,
-				slug: element.code,
+				summary: element.description||element.code,
 				contents: res.rows
 			})
 		}
@@ -75,11 +76,17 @@
 	}
 
 	const handleClickLink = (e) => {
-		console.log(e);
-		if (e.slug) {
-			router.push({
-				path: e.slug,
-			})
+		console.log(JSON.stringify(e));
+		// return ;
+		if (e.summary) {
+			if(e.summary.indexOf('http:')!==-1||e.summary.indexOf('https:')!==-1){
+				window.open(e.summary, '_blank')
+			}else{
+				router.push({
+					path: e.summary,
+				})
+			}
+			
 		} else if (e.linkTo) {
 			window.open(e.linkTo, '_blank')
 		} else if (e.content) {
@@ -119,7 +126,7 @@
 
 				<div style="flex: 1; display: flex; flex-wrap: wrap; text-align: justify;">
 					<div style="width: 33.33%;" v-for="(item, index) in datas" :key="index">
-						<div class="label" style="font-size: 20px;" v-if="item.slug" @click="handleClickLink(item)">{{ item.title }}</div>
+						<div class="label" style="font-size: 20px;" v-if="item.summary" @click="handleClickLink(item)">{{ item.title }}</div>
 						<div class="label" style="font-size: 20px;" v-else >{{ item.title }}</div>
 						
 						
@@ -172,7 +179,7 @@
 
 				<div style="flex: 2; display: flex; justify-content: space-around; text-align: justify;">
 					<div v-for="(item, index) in datas" :key="index">
-						<div class="label pointer" v-if="item.slug" @click="handleClickLink(item)">
+						<div class="label pointer" v-if="item.summary" @click="handleClickLink(item)">
 							{{ item.title }}
 						</div>
 						<div class="label" v-else>{{ item.title }}</div>
