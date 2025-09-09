@@ -1018,7 +1018,8 @@
 				const obj = res.find(item => {
 					return item.activityId == 2
 				})
-				if(obj.activityId)isFeeActivity.value = true;
+				console.log(obj!=undefined);
+				if(obj!=undefined)isFeeActivity.value = true;
 			}
 		})
 		searchAllStrategys(userStore.userId);

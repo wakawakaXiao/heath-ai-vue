@@ -56,7 +56,7 @@
 								</div>
 								<div class="price">
 									<span>{{t('费用')}}：</span>
-									<span>{{item.price}} HNA</span>
+									<span>{{item.price}} HAN</span>
 								</div>
 							</div>
 						</div>
@@ -79,7 +79,7 @@
 					</el-button>
 					<el-button class="b-btn" v-if="!isVip||(selectVip.priceDifference>0)" :loading="loading" round
 						size="large" style="min-width: 300px;" @click="handleConfirmVip">
-						{{ selectVip.priceDifference }} HNA {{isVip?t('升级会员'): t('确定开通') }}
+						{{ selectVip.priceDifference }} HAN {{isVip?t('升级会员'): t('确定开通') }}
 					</el-button>
 				</div>
 			</div>

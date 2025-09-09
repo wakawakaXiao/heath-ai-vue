@@ -15,7 +15,7 @@
 							<span class="nVip">{{t('HealthN会员')}}</span>
 						</div>
 						<span>{{t('每日仅需')}}</span>
-						<span class="price">{{t('2.5 HNA')}}</span>
+						<span class="price">2.5 $HAN</span>
 					</div>
 					<template v-if="!isMobile">
 						<div class="desc">{{t('保持健康和井然有序 — 免费试用我们的会员，立即开始改善您的生活')}}</div>

@@ -3,35 +3,31 @@
 		<el-dialog modal-class="shareDialog" :width="480" top="30vh" v-model="visible" :show-close="false"
 			:before-close="hide">
 			<div class="share-box" style="position: relative;">
-				<div class="flex justify-center text-white" style="font-size: 28px;position: absolute;top: 50px;">
-					{{t('海报分享')}}</div>
 				<div class="qrcode-container" ref="shareModal">
-					<canvas ref="qrcodeCanvas" style="border-radius:10px;" class="canvas"></canvas>
+					<img :src="icons[locale]" class="full" />
+					<canvas ref="qrcodeCanvas" style="border-radius:10px;" class="canvas absolute"></canvas>
 				</div>
+
 				<div class="share-btn" @click="handleDownload">{{t('下载')}}</div>
 			</div>
+
 		</el-dialog>
 	</section>
 </template>
 
-<script setup>
-	import {
-		useI18n
-	} from "vue-i18n";
-	const {
-		t
-	} = useI18n()
+<script setup lang="ts">
+	import { useI18n } from "vue-i18n";
+	const { t, locale } = useI18n()
+	import { ref, nextTick } from 'vue';
+
 	import QRCode from 'qrcode'
 	import html2canvas from 'html2canvas';
-	import { ElMessage ,ElLoading} from "element-plus";
-	import {
-		ref,
-		nextTick
-	} from 'vue';
-
-	import {
-		useUserStore
-	} from "@/store/user";
+	import { ElMessage, ElLoading } from "element-plus";
+	import en_US from '@/assets/images/share/en_US.png';
+	import zh_TW from '@/assets/images/share/zh_TW.png';
+	const icons = { zh_TW, en_US }
+	console.log(locale, 'locale');
+	import { useUserStore } from "@/store/user";
 	const userStore = useUserStore()
 	const visible = ref(false)
 	const shareModal = ref(null)
@@ -40,7 +36,7 @@
 		try {
 			await nextTick()
 			const img = await QRCode.toCanvas(qrcodeCanvas.value, userStore.myInviteLink, {
-				width: 280,
+				width: 200,
 				margin: 2,
 				color: {
 					dark: '#000',
@@ -57,12 +53,12 @@
 		html2canvas(shareModal.value).then((canvas) => {
 			const link = document.createElement('a');
 			link.href = canvas.toDataURL('image/png'); // 将canvas转换为PNG格式的图片
-			link.download = 'qrcode.png'; // 设置下载文件名
+			link.download = `${new Date().getTime()}.png`; // 设置下载文件名
 			link.click(); // 自动点击链接以触发下载
 		});
 	}
 	const show = () => {
-		if (!userStore.myInviteLink) return  ElMessage.error(t('获取邀请链接失败'))
+		if (!userStore.myInviteLink) return ElMessage.error(t('获取邀请链接失败'))
 		visible.value = true
 		setTimeout(() => {
 			generateQR()
@@ -83,19 +79,11 @@
 
 <style lang="css" scoped>
 	::v-deep(.shareDialog) {
-
 		.el-dialog__title,
 		.el-dialog__header {
 			display: none !important;
 		}
-
-		.el-dialog__body {
-			height: 484px;
-		}
-
 		.share-box {
-			width: 415px;
-			height: 484px;
 			position: relative;
 			display: flex;
 			flex-direction: column;
@@ -104,27 +92,27 @@
 		}
 
 		.qrcode-container {
-			background-image: url('@/assets/images/activity/bg-share.png');
-			height: 100%;
-			width: 100%;
-			background-size: contain;
-			background-repeat: no-repeat;
-			background-color: transparent;
-			padding: 30px;
+			width: 351px;
+			height: 406px;
+			position: relative;
 			box-sizing: border-box;
-			text-align: center;
 			display: flex;
 			flex-direction: column;
 			align-items: center;
-			justify-content: center;
+			background-color: transparent;
 		}
+		
+		.canvas {
+			bottom: 50px;
+			left: 17%;
+		}	
 
 		.share-btn {
 			display: flex;
 			align-items: center;
 			justify-content: center;
-			position: absolute;
-			bottom: 35px;
+			margin-top: 30px;
+			margin-right: 20px;
 			font-size: 16px;
 			font-weight: 600;
 			color: white;
