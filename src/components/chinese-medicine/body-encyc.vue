@@ -61,9 +61,9 @@
 									style="flex: 1; display: flex; justify-content: center; padding: 0 20px;font-size: 20px;">
 									{{item.title}}
 								</div>
-								<div style="flex: 1; display: flex; justify-content: center;">
+								<div style="flex: 1; display: flex; justify-content: center; padding: 0 10px;">
 									<span style="font-size: 20px;">{{ item.slug || 0}}</span>
-									<span>{{t(item.linkTo)}}</span>
+									<span v-if="item.linkTo">{{t(item.linkTo)}}</span>
 								</div>
 
 							</div>
@@ -129,9 +129,9 @@
 								style="flex: 1; display: flex; justify-content: center; padding: 0 20px;font-size: 16px;">
 								{{item.title}}
 							</div>
-							<div class="flex align-center justify-center flex-1">
+							<div class="flex align-center justify-center flex-wrap " style="margin-right: 20px;">
 								<span style="font-size: 20px;margin-right: 6PX;">{{ item.slug }}</span>
-								<span>{{t(item.linkTo)}}</span>
+								<span v-if="item.linkTo">{{t(item.linkTo)}}</span>
 							</div>
 
 							<div style="width: 690px; height: 100%; display: flex; flex-direction: column;">
@@ -220,8 +220,5 @@
 		object-fit: cover;
 	}
 
-	p {
-		margin: 0 !important;
-		padding: 0 !important;
-	}
+	
 </style>

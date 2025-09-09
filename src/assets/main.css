@@ -114,7 +114,9 @@ div {
 	text-overflow: ellipsis;
 	line-height: 1.5;
 }
-
+p {
+		margin: 2px !important;
+}
 /* a,
 .green {
     text-decoration: none;
