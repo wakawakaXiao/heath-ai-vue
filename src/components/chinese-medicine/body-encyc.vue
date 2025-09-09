@@ -129,7 +129,7 @@
 								style="flex: 1; display: flex; justify-content: center; padding: 0 20px;font-size: 16px;">
 								{{item.title}}
 							</div>
-							<div class="flex align-center justify-center flex-wrap " style="margin-right: 20px;">
+							<div class="flex align-center justify-center flex-wrap flex-1" style="margin-right: 10px;">
 								<span style="font-size: 20px;margin-right: 6PX;">{{ item.slug }}</span>
 								<span v-if="item.linkTo">{{t(item.linkTo)}}</span>
 							</div>

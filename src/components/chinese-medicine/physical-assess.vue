@@ -39,15 +39,13 @@
 					<el-col v-for="(item,index) in abouts" :key="index" :span="24" style="margin-bottom: 20px;">
 						<div
 							style="height: 100%; display: flex; background-color: #111120; border-radius: 15px; padding: 20px; box-sizing: border-box;">
-
 							<img :src="item.imageUrl || img01" width="25%" height="auto" alt=""
 								style="border-radius: 15px; flex-shrink: 0;">
-
 							<div style="flex: 1; ">
 								<div
 									style="display: flex; flex-direction: column; justify-content: space-around; margin-left: 30px;">
 									<div style="font-size: 24px; margin-bottom: 20px;">{{ item.title }}</div>
-									<div style="color: rgba(152, 154, 169, 1); font-size: 16px; line-height: 28px; "
+									<div class="overflow-auto flex-1" style="color: rgba(152, 154, 169, 1); font-size: 16px; line-height: 28px; "
 										v-html="item.content">
 									</div>
 								</div>
@@ -87,12 +85,12 @@
 						style=" margin-bottom: 20px;padding-bottom: 10px;">
 						<div
 							style="height: 100%; display: flex; flex-direction: column; background-color: #111120; border-radius: 15px; padding: 20px; box-sizing: border-box;">
-							<img :src="item.imageUrl || img01" width="100%" alt="" style="border-radius: 15px;">
-							<div style="margin-bottom: 30px;"></div>
+							<img :src="item.imageUrl || img01" :height="230" width="100%" alt=""
+								style="border-radius: 15px;">
 							<div style="flex: 1; display: flex; flex-direction: column; justify-content: space-around;"
 								class="overflow-auto">
-								<div style="font-size: 24px;">{{ item.title }}</div>
-								<div class="overflow-auto"
+								<div style="font-size: 24px;margin: 20px 0;">{{ item.title }}</div>
+								<div class="overflow-auto flex-1"
 									style="color: rgba(152, 154, 169, 1); font-size: 16px; line-height: 1.4;  "
 									v-html="item.content">
 								</div>
