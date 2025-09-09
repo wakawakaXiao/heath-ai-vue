@@ -468,12 +468,12 @@
 			}, {
 				title: '白皮书',
 				state: 'link',
-				zh_TW: 'https://healthn-ai.gitbook.io/healthn.ai-whitepaper/',
+				zh_TW: 'https://healthn-ai.gitbook.io/healthn.ai-whitepaper-zh-tw/',
 				en_US: 'https://healthn-ai.gitbook.io/healthn.ai-whitepaper/',
 			}, {
 				title: '怎么赚钱',
 				state: 'link',
-				zh_TW: 'https://healthn-ai.gitbook.io/healthn.ai-whitepaper/how-to-earn-with-healthn.ai',
+				zh_TW: 'https://healthn-ai.gitbook.io/healthn.ai-whitepaper-zh-tw/ru-he-tou-guo-healthn.ai-zhuan-qian',
 				en_US: 'https://healthn-ai.gitbook.io/healthn.ai-whitepaper/how-to-earn-with-healthn.ai',
 			}, {
 				title: 'nft铸造',

@@ -101,7 +101,6 @@ export const sendMintTransaction = async (wallet) => {
 			const MINT_ADDRESS = new PublicKey(wallet.mint);
 			const MERCHANT_OWNER = new PublicKey(wallet.to);
 			const payerPubkey = publicKey;
-			console.log(userStore.address , new PublicKey(publicKey).toString());
 			// if (userStore.address !== new PublicKey(publicKey).toString()) {
 			// 	return resolve({
 			// 		message: '请使用授权登录钱包交易',
@@ -112,7 +111,6 @@ export const sendMintTransaction = async (wallet) => {
 			const mintInfo = await getMint(connection, MINT_ADDRESS);
 			const decimals = mintInfo.decimals;
 			const amount = BigInt(Math.round(wallet.amount * Math.pow(10, decimals)));
-
 			// 3) 计算双方 ATA
 			const payerAta = await getAssociatedTokenAddress(MINT_ADDRESS, payerPubkey, false);
 			const merchantAta = await getAssociatedTokenAddress(MINT_ADDRESS, MERCHANT_OWNER,
@@ -131,6 +129,7 @@ export const sendMintTransaction = async (wallet) => {
 					)
 				);
 			}
+			
 			// 检查买家 ATA
 			const payerAtaInfo = await connection.getAccountInfo(payerAta);
 			if (!payerAtaInfo) {

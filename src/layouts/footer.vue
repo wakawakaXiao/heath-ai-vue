@@ -65,7 +65,6 @@
 			contents.sort((a : any, b : any) => {
 				return a.sortOrder - b.sortOrder;
 			})
-			console.log("element: " + JSON.stringify(element));
 			vs.push({
 				title: element.title,
 				summary: element.description||element.code,
@@ -76,8 +75,6 @@
 	}
 
 	const handleClickLink = (e) => {
-		console.log(JSON.stringify(e));
-		// return ;
 		if (e.summary) {
 			if(e.summary.indexOf('http:')!==-1||e.summary.indexOf('https:')!==-1){
 				window.open(e.summary, '_blank')

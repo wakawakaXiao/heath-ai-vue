@@ -41,9 +41,9 @@
 					</div>
 
 					<div
-						style="font-size: 16px; color: #999; text-align: justify;line-height: 32px;padding-right: 20px;"  v-html="buildMarkdownCode(calenderInfo.content)">
+						style="font-size: 16px; color: #999; text-align: justify;line-height: 32px;padding-right: 20px;"  v-html="rmContent">
 					</div>
-					<!-- 						{{calenderInfo.content}}						{{ t('补充钙和维生素D（如牛奶、豆制品、鱼类），适量晒太阳，进行负重运动（如步行、跳绳），避免吸烟和过量饮酒。') }}
+					<!-- 				{{ t('补充钙和维生素D（如牛奶、豆制品、鱼类），适量晒太阳，进行负重运动（如步行、跳绳），避免吸烟和过量饮酒。') }}
 					{{ t('补充钙和维生素D（如牛奶、豆制品、鱼类），适量晒太阳，进行负重运动（如步行、跳绳），避免吸烟和过量饮酒。') }}
 					{{ t('补充钙和维生素D（如牛奶、豆制品、鱼类），适量晒太阳，进行负重运动（如步行、跳绳），避免吸烟和过量饮酒。') }} -->
 				</div>
@@ -79,7 +79,7 @@
 							</div>
 						</div>
 						<div class="overflow-auto flex-1"
-							style="max-height: 200px;font-size: 16px; color: #999; text-align: justify;line-height: 32px;" v-html="buildMarkdownCode(calenderInfo.content)">
+							style="max-height: 200px;font-size: 16px; color: #999; text-align: justify;line-height: 32px;" v-html="rmContent">
 						</div>
 						<!-- 
 							{{ t('补充钙和维生素D（如牛奶、豆制品、鱼类），适量晒太阳，进行负重运动（如步行、跳绳），避免吸烟和过量饮酒。') }}
@@ -101,28 +101,10 @@
 	import { ref, computed } from 'vue'
 	import { useI18n } from 'vue-i18n'
 	import { getRecommendInfo } from '@/api/user.js';
-	import { useUserStore } from '@/store/user.js';
+	const props =defineProps({
+		rmContent:String
+	})
 	
-	import { useI18nStore } from "@/store/i18n";
-	const i18nStore = useI18nStore()
-	const userStore = useUserStore()
-	import { Marked } from 'marked';
-	import { markedHighlight } from "marked-highlight"
-	import hljs from 'highlight.js'
-	const marked = new Marked(
-		markedHighlight({
-			langPrefix: 'hljs language-',
-			highlight(code, lang) {
-				const language = hljs.getLanguage(lang) ? lang : 'shell'
-				return hljs.highlight(code, { language }).value
-			}
-		})
-	)
-	const buildMarkdownCode = (code : string) => {
-		// console.log('markdown code:', code)
-		return marked.parse(code);
-	}
-
 	const { t } = useI18n()
 
 	const isMobile = computed(() => {
@@ -157,26 +139,7 @@
 	const openVipModal = () => {
 		VipModalRef.value.show()
 	}
-	// 监听语言切换
-	watch(() => i18nStore.locale, (newValue) => {
-		//刷新组件
-		nextTick(() => {
-			searchInfo()
-		})
-	})
-	onMounted(() => {
-		searchInfo()
-	})
-	const calenderInfo = ref({
-		content: ''
-	})
-	const searchInfo = async () => {
-		const res = await getRecommendInfo(userStore.userId)
-		if (res.length) {
-			// console.log(": " + JSON.stringify(res[0]));
-			calenderInfo.value = res[0]
-		}
-	}
+	
 </script>
 
 <style lang="css" scoped>
