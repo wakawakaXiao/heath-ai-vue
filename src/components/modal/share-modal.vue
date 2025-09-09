@@ -8,7 +8,7 @@
 					<canvas ref="qrcodeCanvas" style="border-radius:10px;" class="canvas absolute"></canvas>
 				</div>
 
-				<div class="share-btn" @click="handleDownload">{{t('下载')}}</div>
+				<div class="share-btn" @click="handleDownload">{{t('下载海报')}}</div>
 			</div>
 
 		</el-dialog>
@@ -30,7 +30,7 @@
 	import { useUserStore } from "@/store/user";
 	const userStore = useUserStore()
 	const visible = ref(false)
-	const shareModal = ref(null)
+	const shareModal = ref<any>(null)
 	const qrcodeCanvas = ref(null)
 	const generateQR = async () => {
 		try {
