@@ -131,7 +131,7 @@
 							</div>
 							<div class="flex align-center justify-center flex-wrap flex-1" style="margin-right: 10px;">
 								<span style="font-size: 20px;margin-right: 6PX;">{{ item.slug }}</span>
-								<span v-if="item.linkTo">{{t(item.linkTo)}}</span>
+								<span style="font-size: 22px" v-if="item.linkTo">{{t(item.linkTo)}}</span>
 							</div>
 
 							<div style="width: 690px; height: 100%; display: flex; flex-direction: column;">
