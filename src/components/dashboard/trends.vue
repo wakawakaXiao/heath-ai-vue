@@ -125,7 +125,22 @@
 	import { useI18n } from 'vue-i18n'
 	import router from '@/router/index.js'
 	const { t } = useI18n()
-
+	import { Marked } from 'marked';
+	import { markedHighlight } from "marked-highlight"
+	import hljs from 'highlight.js'
+	const marked = new Marked(
+		markedHighlight({
+			langPrefix: 'hljs language-',
+			highlight(code, lang) {
+				const language = hljs.getLanguage(lang) ? lang : 'shell'
+				return hljs.highlight(code, { language }).value
+			}
+		})
+	)
+	const buildMarkdownCode = (code : string) => {
+		// console.log('markdown code:', code)
+		return marked.parse(code);
+	}
 	const isMobile = /iPhone|iPad|iPod|Android/i.test(window.navigator.userAgent);
 	localStorage.setItem('isMobile', JSON.stringify({
 		value: isMobile
