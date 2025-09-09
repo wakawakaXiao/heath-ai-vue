@@ -134,7 +134,12 @@ export const sendMintTransaction = async (wallet) => {
 			// 检查买家 ATA
 			const payerAtaInfo = await connection.getAccountInfo(payerAta);
 			if (!payerAtaInfo) {
-				throw ("您还未用户该代币的 ATA，请先接收过一次该代币");
+				return resolve({
+					message: '您还未用户该代币的 ATA，请先接收过一次该代币',
+					state:1,
+					success: false
+				})
+				// throw ("您还未用户该代币的 ATA，请先接收过一次该代币");
 			}
 			// 添加 transferChecked 指令
 			tx.add(

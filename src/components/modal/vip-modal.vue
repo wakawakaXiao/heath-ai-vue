@@ -66,7 +66,7 @@
 					style="font-size: 18px;background: rgba(39, 39, 75, 0.4);padding: 10px;margin-top: 20px;">
 					<span>{{t('已购会员状态：')}}</span>
 					<img style="margin: 0 30px;" 
-						:src="iconMap[i18nStore.locale+'_'+vipInfo?.durationDays]" :height="40" alt="">
+						:src="iconMap[i18nStore.locale+'_'+vipInfo?.durationDays]" :height="30" alt="">
 					<span>{{t('有效期至')}}</span>
 					<span>({{dayjs(vipInfo.endTime).format('YYYY/MM/DD')}})</span>
 
@@ -187,7 +187,7 @@
 						if (res.state == 1) {
 							ElMessage.error(t(res.message))
 						} else {
-							ElMessage.error(t('支付失败！'))
+							ElMessage.error(t('支付失败'))
 						}
 					}
 					nextTick(() => {

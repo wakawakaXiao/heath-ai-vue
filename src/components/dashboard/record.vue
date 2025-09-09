@@ -106,9 +106,9 @@
 						</div>
 					</template>
 				</el-popover>
-				<div>
+				<div style="margin-top: 6px;">
 					<img v-if="vipInfo?.durationDays" :src="iconMap[i18nStore.locale+'_'+vipInfo?.durationDays]"
-						:height="40" alt="">
+						:height="30" alt="">
 				</div>
 			</div>
 			<VipIcon class="userVip pointer" v-if="isMobile" @click="openVipModal" />
@@ -233,7 +233,7 @@
 	const loading = ref(false)
 	const VipModalRef = ref()
 	const vipInfo = ref<any>({
-		durationDays: ''
+		durationDays:''
 	})
 	const openVipModal = () => {
 		VipModalRef.value.show()
@@ -273,12 +273,11 @@
 		}
 	}
 	const searchVipInfo = () => {
-		// getCurrentVipInfo(userStore.userId).then(res => {
-		// 	if (res) {
-		// 		vipInfo.value = res
-		// 		console.log(res);
-		// 	}
-		// })
+		getCurrentVipInfo(userStore.userId).then(res => {
+			if (res) {
+				vipInfo.value = res
+			}
+		})
 	}
 
 	const openRecordModal = () => {

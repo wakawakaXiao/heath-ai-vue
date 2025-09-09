@@ -71,9 +71,9 @@
 						<div class="flex flex-direction justify-between" style="flex: 2; height: 100%; color: #FFF;">
 							<div class="flex align-center">
 								<div style="font-size: 24px; margin-right: 1em;">{{ t('健康奖励体验包') }}</div>
-								<div style="font-size: 20px; " :style="{ color: isActive ? '#999' : '#ff9800' }">
-									{{t('未激活') }}
-								</div>
+								<el-button round  :style="{backgroundColor:isFeeActivity?'#16C3B5':'#40A3FF',color:'white !important',cursor:'text'}">
+									{{isFeeActivity?t('已激活'): t('未激活') }}
+								</el-button>
 							</div>
 
 							<div style="font-size: 20px;">
@@ -84,7 +84,7 @@
 						</div>
 
 						<div style="flex: 1; display: flex; justify-content: flex-end; align-items: center;">
-							<el-button class="ex-btn btn--primary" @click="doRegister('EXPERIENCE_ACTIVITY_001')"
+							<el-button class="ex-btn btn--primary" :disabled="isFeeActivity" @click="doRegister('EXPERIENCE_ACTIVITY_001')"
 								style="width: 200px; height: 50px; font-size: 22px; border-radius: 25px;">
 								{{ t('免费激活') }}
 
@@ -111,6 +111,7 @@
 						<!-- 7天 -->
 						<div class="reward reward-item--bg1 flex-wrap"
 							style="width: 100%; background-size: 100% 100%; align-items: center; padding: 0 30px; box-sizing: border-box; margin-bottom: 30px;">
+							<div class="is-buy" v-if="isBuyCode=='CHECKIN_PACKAGE_001'"><span>{{t('已购买')}}</span></div>
 							<div class="flex">
 								<img src="@/assets/images/activity/img02.png" :height="88" alt="">
 								<span style="font-size: 20px; align-self: center; padding-top: 50px;">({{
@@ -141,6 +142,7 @@
 						<!-- 21天 -->
 						<div class="reward reward-item--bg2 flex-wrap"
 							style="width: 100%; background-size: 100% 100%; align-items: center; padding: 0 30px; box-sizing: border-box; margin-bottom: 30px;">
+							<div class="is-buy" v-if="isBuyCode=='CHECKIN_PACKAGE_002'"><span>{{t('已购买')}}</span></div>
 							<div class="flex">
 								<img src="@/assets/images/activity/img03.png" :height="88" alt="">
 								<span style="font-size: 20px; align-self: center; padding-top: 50px;">({{
@@ -172,6 +174,7 @@
 						<div class="reward reward-item--bg3 flex-wrap" @mouseenter="rewardIndex = '7'"
 							style="width: 100%; background-size: 100% 100%; align-items: center; padding: 0 30px; box-sizing: border-box;"
 							@mouseleave="rewardIndex = ''">
+							<div class="is-buy" v-if="isBuyCode=='CHECKIN_PACKAGE_003'"><span>{{t('已购买')}}</span></div>
 							<div class="flex">
 								<img src="@/assets/images/activity/img04.png" :height="88" alt="">
 								<span style="font-size: 20px; align-self: center; padding-top: 50px;">({{
@@ -270,20 +273,22 @@
 							</div>
 
 							<div class="invite-progress" style="width: 100%; margin-top: 40px;">
-								<div class="progress-bar" :style="{bottom:'9px',height:'20px',width:`${(invitedUsers.length)/(steps.length-1) *100}%`}"></div>
+								<div class="progress-bar"
+									:style="{bottom:'9px',height:'20px',width:`${(invitedUsers.length)/(steps.length-1) *100}%`}">
+								</div>
 								<div v-for="(item, i) in steps" :key="i" class="invite-progress-item">
 									<div :class="[
-                                        'invite-progress-item-badge--mobile',
+                                        i>0?'invite-progress-item-badge--mobile':'',
                                         item.state==1 ? 'invite-progress-item-badge--active' : '',
                                         item.state==2 ? 'invite-progress-item-badge--current' : '']"
 										@click="onReceive(i)">
-										<span class="invite-span"
+										<span class="invite-span" v-if="i>0"
 											style="font-size: 20px;">{{ stepText(item, i) }}</span>
 									</div>
 
 									<div>
-										<img v-if="item.state>0" src="@/assets/images/activity/img17.png" :width="34"
-											alt="" />
+										<img v-if="item.state>0 && i > 0" src="@/assets/images/activity/img17.png"
+											:width="34" alt="" />
 										<img v-else src="@/assets/images/activity/img09.png" :width="34" alt="" />
 									</div>
 								</div>
@@ -428,9 +433,9 @@
 								<div style="font-size: 24px; margin-right: 1em; line-height: 24px;">{{ t('健康奖励体验包') }}
 								</div>
 								<!-- :style="{ color: isActive ? '#999' : '#ff9800' }" -->
-
-								<div class="ex-btn" style="font-size: 14px; padding: 3px 12px; border-radius: 25px;">{{
-                                    t('未激活') }}</div>
+								<el-button round  :style="{backgroundColor:isFeeActivity?'#16C3B5':'#40A3FF',color:'white !important',cursor:'text'}">
+									{{isFeeActivity?t('已激活'): t('未激活') }}
+								</el-button>
 							</div>
 
 							<div style="font-size: 20px;">
@@ -439,9 +444,8 @@
 								{{ t('美元奖励') }}
 							</div>
 						</div>
-
 						<div style="flex: 1; display: flex; justify-content: flex-end; align-items: center;">
-							<el-button class="ex-btn btn--primary" @click="doRegister('EXPERIENCE_ACTIVITY_001')"
+							<el-button class="ex-btn btn--primary" :disabled="isFeeActivity" @click="doRegister('EXPERIENCE_ACTIVITY_001')"
 								style=" height: 50px; font-size: 22px; border-radius: 25px; line-height:50px;">
 								{{ t('免费激活') }}
 								<!-- <a href="#share-btn">{{ t('免费激活') }}</a> -->
@@ -489,6 +493,7 @@
 						<!-- 7天 -->
 						<div class="reward-item reward-item--bg1" @mouseenter="rewardIndex = '7'"
 							@mouseleave="rewardIndex = ''">
+							<div class="is-buy" v-if="isBuyCode=='CHECKIN_PACKAGE_001'"><span>{{t('已购买')}}</span></div>
 							<div class="flex-sub flex">
 								<img src="@/assets/images/activity/img02.png" :height="98" alt="">
 								<span style="font-size: 20px; align-self: center; padding-top: 30px;">
@@ -516,6 +521,7 @@
 						<!-- 21天 -->
 						<div class="reward-item reward-item--bg2" @mouseenter="rewardIndex = '21'"
 							@mouseleave="rewardIndex = ''">
+							<div class="is-buy" v-if="isBuyCode=='CHECKIN_PACKAGE_002'"><span>{{t('已购买')}}</span></div>
 							<div class="flex-sub flex">
 								<img src="@/assets/images/activity/img03.png" :height="112" alt="">
 								<span style="font-size: 20px; align-self: center; padding-top: 30px;">
@@ -543,6 +549,8 @@
 						<!-- 180天 -->
 						<div class="reward-item reward-item--bg3" @mouseenter="rewardIndex = '180'"
 							@mouseleave="rewardIndex = ''">
+							<div class="is-buy" v-if="isBuyCode=='CHECKIN_PACKAGE_003'">
+								<span><span>{{t('已购买')}}</span></span></div>
 							<div class="flex-sub flex">
 								<img src="@/assets/images/activity/img04.png" :height="90" alt="">
 								<span style="font-size: 20px; align-self: center; padding-top: 30px;">
@@ -631,18 +639,19 @@
 								<span>20HAN</span>
 							</div>
 							<div class="invite-progress">
-								<div class="progress-bar" :style="{width:`${(invitedUsers.length)/(steps.length-1) *100}%`}"></div>
+								<div class="progress-bar"
+									:style="{width:`${(invitedUsers.length)/(steps.length-1) *100}%`}"></div>
 								<div v-for="(item, i) in steps" :key="i" class="invite-progress-item">
 									<div :class="[
-                                        'invite-progress-item-badge',
+                                        i > 0 ? 'invite-progress-item-badge':'',
                                         item.state==1 ? 'invite-progress-item-badge--active' : '',
                                         item.state==2 ? 'invite-progress-item-badge--current' : ''
                                         ]" @click="onReceive(i)">
-										<span class="invite-span">{{ stepText(item, i) }}</span>
+										<span v-if="i > 0" class="invite-span">{{ stepText(item, i) }}</span>
 									</div>
 									<div>
-										<img v-if="item.state>0" src="@/assets/images/activity/img17.png" :width="28"
-											alt="" />
+										<img v-if="item.state>0 && i > 0" src="@/assets/images/activity/img17.png"
+											:width="28" alt="" />
 										<img v-else src="@/assets/images/activity/img09.png" :width="28" alt="" />
 									</div>
 								</div>
@@ -762,7 +771,7 @@
 		const storeage = localStorage.getItem('isMobile') as string
 		return JSON.parse(storeage)?.value
 	})
-
+	const isBuyCode = ref('')
 	const rewardIndex = ref()
 
 	// 未激活
@@ -817,7 +826,7 @@
 		},
 		{
 			value: 20,
-			state: 1,
+			state: 0,
 		},
 		{
 			value: 20,
@@ -890,6 +899,8 @@
 		feeAmount: 0,
 		priceDifference: 0
 	})
+	// 是否包名免费活动
+	const isFeeActivity = ref(false)
 	// 监听语言切换
 	watch(() => i18nStore.locale, (newValue) => {
 		//刷新组件
@@ -901,11 +912,14 @@
 	watch(() => userStore.userId, (newUserId) => {
 		if (newUserId) {
 			loadData()
+		}else{
+			isFeeActivity.value=false;
 		}
 	})
 	onMounted(() => {
 		loadData()
 	})
+
 
 	const loadData = () => {
 		// 检查用户是否已登录
@@ -919,8 +933,14 @@
 			}
 		})
 		// 查询用户参与的活动进度
+		isFeeActivity.value=false;
 		getUserActivityProgress(userStore.userId as any).then((res : any) => {
-
+			if (res) {
+				const obj = res.find(item => {
+					return item.activityId == 2
+				})
+				if(obj.activityId)isFeeActivity.value = true;
+			}
 		})
 		searchAllStrategys(userStore.userId);
 		// 获取支付钱包信息
@@ -951,6 +971,9 @@
 				avtivity_3.value = strategys.value.find((item : { strategyCode : any; }) => {
 					return item.strategyCode == 'CHECKIN_PACKAGE_003'
 				})
+				if (avtivity_1.value.priceDifference == null) isBuyCode.value = 'CHECKIN_PACKAGE_001'
+				if (avtivity_2.value.priceDifference == null) isBuyCode.value = 'CHECKIN_PACKAGE_002'
+				if (avtivity_3.value.priceDifference == null) isBuyCode.value = 'CHECKIN_PACKAGE_003'
 			} catch (error) {
 				//TODO handle the exception
 			}
@@ -1011,9 +1034,28 @@
 				invitedUsers.value = res
 			}
 		})
+		steps.value = [
+			{
+				value: 0,
+				state: 2
+			},
+			{
+				value: 20,
+				state: 0,
+			},
+			{
+				value: 20,
+				state: 0,
+			},
+			{
+				value: 20,
+				state: 0,
+			}
+		]
 		getUserInvitationCount(userStore.userId as any, 'INVITE_MEMBER_001').then(res => {
 			serInvitationCount.value = res
 			if (res) {
+				debugger
 				let rv = 20;
 				if (res.reward) {
 					rv = Number(res.reward.value);
@@ -1032,9 +1074,9 @@
 					let userTotal2 = 0;
 					userRewardTotal.value = res.conditionCount * rv
 					if (res.inviteCount > 0) {
-						let maxCount = 3;
-						if (res.inviteCount > maxCount) {
-							res.inviteCount = maxCount
+						let maxCount = res.inviteCount;
+						if (maxCount > 3) {
+							maxCount = 3;
 						}
 						for (let i = 0; i < maxCount; i++) {
 							let key = `receive_step_${userStore.userId}_${i + 1}`
@@ -1164,10 +1206,6 @@
 			return
 		}
 		let id = strategy.id;
-		// 购买会员套餐用这个币mint         4fW6pwYN7KY5qst6JNjTfepo5tQMMx74S8HDemhFrmbJ
-		// 购买活动用这个币mint                5SWf8B895w5C2fDG4KXmEAE2ZZaeU6VYckWJ9BNbarBC
-		// 平台收款地址          J5mJAiDSfm5CoHbY5a6TpFQ1LxRHmDShQuzzh8iit8VQ
-
 		// 检查用户是否已登录
 		if (!userStore.userId) {
 			ElMessage.error(t('请先登录'))
@@ -1202,7 +1240,7 @@
 						if (res.state == 1) {
 							ElMessage.error(t(res.message))
 						} else {
-							ElMessage.error(t('支付失败！'))
+							ElMessage.error(t('支付失败'))
 						}
 					}
 					nextTick(() => {
@@ -1295,6 +1333,7 @@
 		height: 200px;
 		display: flex;
 		justify-content: space-between;
+		position: relative;
 	}
 
 	.reward .reward-item {
@@ -1305,6 +1344,31 @@
 		align-items: center;
 		box-sizing: border-box;
 		transition: .4s;
+		position: relative;
+	}
+
+	.reward .is-buy {
+		position: absolute;
+		top: 10px;
+		left: 0;
+		width: 115px;
+		line-height: 38px;
+		background-image: url('@/assets/images/activity/is-buy.png');
+		background-size: 100% 100%;
+		background-repeat: no-repeat;
+		font-size: 18px;
+		text-align: center;
+
+		span {
+			margin-left: -10px;
+		}
+
+		/* padding: 0 20px;
+		font-size: 18px;
+		line-height: 36px;
+		background-image: linear-gradient(#2856FA, #183394);
+		border-top-right-radius: 50px;
+		border-bottom-right-radius: 50px; */
 	}
 
 	.reward .reward-item:hover {
@@ -1392,8 +1456,9 @@
 		bottom: 5px;
 		height: 15px;
 		border-radius: 50px;
-		max-width: 400px;
-		background-image:linear-gradient(90deg, #0E59FD, #2EE3FF);;
+		max-width: 100%;
+		background-image: linear-gradient(90deg, #0E59FD, #2EE3FF);
+		;
 	}
 
 	.invite .invite-progress {
