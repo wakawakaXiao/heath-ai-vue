@@ -166,13 +166,13 @@
                     </div> -->
 
 					<div class="flex align-center justify-center mx-20"
-						style="width: 100%; height: 100px; font-size: 20px; ">
+						style="width: 100%; height: 100px; font-size: 24px; ">
 						<div style="line-height: 30px; margin-right: 8px; color: rgba(255, 255, 255, 0.5);">
 							{{ t('您可以完善您的健康档案，让AI为你创建独立健康数据库！') }}
 						</div>
 						<el-button style="min-width: 220px;" link>
-							<span style="font-size: 20px;">{{ t('去完善') }}</span>
-							<el-icon>
+							<span style="font-size: 24px;">{{ t('去完善') }}</span>
+							<el-icon size="24">
 								<ArrowRightBold />
 							</el-icon>
 						</el-button>
@@ -363,12 +363,12 @@
 						</div>
 
 						<div class="flex align-center justify-center"
-							style="width: 100%; height: 80px; font-size: 12px; ">
+							style="width: 100%; height: 80px; font-size: 16px; ">
 							<div style="line-height: 30px; margin-right: 8px; color: rgba(255, 255, 255, 0.5);">
 								{{ t('您可以完善您的健康档案，让AI为你创建独立健康数据库！') }}
 							</div>
 							<el-button link @click="toDashboard">
-								<span>{{ t('去完善') }}</span>
+								<span style=" font-size: 16px;">{{ t('去完善') }}</span>
 								<el-icon>
 									<ArrowRightBold />
 								</el-icon>
