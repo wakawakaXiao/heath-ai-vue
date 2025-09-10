@@ -26,7 +26,6 @@
 	import en_US from '@/assets/images/share/en_US.png';
 	import zh_TW from '@/assets/images/share/zh_TW.png';
 	const icons = { zh_TW, en_US }
-	console.log(locale, 'locale');
 	import { useUserStore } from "@/store/user";
 	const userStore = useUserStore()
 	const visible = ref(false)
