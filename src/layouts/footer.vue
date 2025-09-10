@@ -132,7 +132,7 @@
 						<div class="link pointer" style="font-size: 18px; line-height: 36px;"
 							v-for="(sub, subIndex) in item.contents" :key="subIndex">
 							<a v-if="sub.summary&&(sub.summary.indexOf('http:') !== -1 || sub.summary.indexOf('https:') !== -1)"
-								:href="sub.summary" rel="nofollow" target="_blank"> {{sub.title}}5</a>
+								:href="sub.summary" rel="nofollow" target="_blank"> {{sub.title}}</a>
 							<span v-else @click="handleClickLink(sub)">{{sub.title}}</span>
 						</div>
 					</div>
@@ -147,28 +147,23 @@
 					©2025 HEALTH N. All rights reserved.
 				</div>
 				<div>
-
-					<a style="margin-right: 10px;" target="_blank"
+					<a style="margin-right: 20px;" target="_blank" rel="nofollow" href="https://t.me/HealthN_Group">
+						<img :src="tme" :height="24" :width="24" alt="">
+					</a>
+					<a style="margin-right: 20px;" target="_blank" rel="nofollow"
+						href="https://www.tiktok.com/@health.n_ai">
+						<img :src="footer03" :height="24" :width="24" alt="">
+					</a>
+					<a style="margin-right: 20px;" target="_blank" rel="nofollow" href="https://x.com/HealthN_ai">
+						<img :src="footer01" :height="24" :width="24" alt="">
+					</a>
+					<a style="margin-right: 20px;" target="_blank" rel="nofollow" href="https://medium.com/@HealthN_AI">
+						<img :src="footer05" :height="24" :width="24" alt="">
+					</a>
+					<a style="margin-right: 20px;" target="_blank" rel="nofollow"
 						href="https://www.youtube.com/channel/UCm9cqlrPH0xoJxU7pwQarfg">
-						<img :src="footer04" :width="24" alt="" style="margin-right: 10px;">
+						<img :src="footer04" :height="24" :width="24" alt="">
 					</a>
-					<a style="margin-right: 10px;" target="_blank" href="https://t.me/HealthN_Group">
-						<img :src="tme" :width="24" alt="" style="margin-right: 10px;">
-					</a>
-					<a style="margin-right: 10px;" target="_blank" href="https://www.tiktok.com/@health.n_ai">
-						<img :src="footer03" :width="24" alt="" style="margin-right: 10px;">
-					</a>
-					<a style="margin-right: 10px;" target="_blank" href="https://x.com/HealthN_ai">
-						<img :src="footer01" :width="24" alt="">
-					</a>
-					<a style="margin-right: 10px;" target="_blank" href="https://medium.com/@HealthN_AI">
-						<img :src="footer05" :width="24" alt="" style="margin-right: 10px;">
-					</a>
-					<!-- <img :src="footer01" :width="24" alt="" style="margin-right: 10px;">
-			        <img :src="footer02" :width="24" alt="" style="margin-right: 10px;">
-			        <img :src="footer03" :width="24" alt="" style="margin-right: 10px;">
-			        <img :src="footer04" :width="24" alt="" style="margin-right: 10px;">
-			        <img :src="footer05" :width="24" alt="" style="margin-right: 10px;"> -->
 				</div>
 			</div>
 
@@ -203,7 +198,7 @@
 						<div class="label" v-else>{{ item.title }}</div>
 						<div class="link pointer " v-for="(sub, subIndex) in item.contents" :key="subIndex">
 							<a v-if="sub.summary&&(sub.summary.indexOf('http:') !== -1 || sub.summary.indexOf('https:') !== -1)"
-								:href="sub.summary" rel="nofollow" target="_blank"> {{sub.title}}5</a>
+								:href="sub.summary" rel="nofollow" target="_blank"> {{sub.title}}</a>
 							<span v-else @click="handleClickLink(sub)">{{sub.title}}</span>
 						</div>
 					</div>
@@ -218,28 +213,23 @@
 					©2025 HEALTH N. All rights reserved.
 				</div>
 				<div>
-
-					<a style="margin-right: 10px;" target="_blank"
-						href="https://www.youtube.com/channel/UCm9cqlrPH0xoJxU7pwQarfg">5
-						<img :src="footer04" :width="24" alt="" style="margin-right: 10px;">
+					<a style="margin-right: 20px;" target="_blank" rel="nofollow" href="https://t.me/HealthN_Group">
+						<img :src="tme" :height="24" :width="24" alt="">
 					</a>
-					<a style="margin-right: 10px;" target="_blank" href="https://t.me/HealthN_Group">
-						<img :src="tme" :width="24" alt="" style="margin-right: 10px;">
+					<a style="margin-right: 20px;" target="_blank" rel="nofollow"
+						href="https://www.tiktok.com/@health.n_ai">
+						<img :src="footer03" :height="24" :width="24" alt="">
 					</a>
-					<a style="margin-right: 10px;" target="_blank" href="https://www.tiktok.com/@health.n_ai">
-						<img :src="footer03" :width="24" alt="" style="margin-right: 10px;">
+					<a style="margin-right: 20px;" target="_blank" rel="nofollow" href="https://x.com/HealthN_ai">
+						<img :src="footer01" :height="24" :width="24" alt="">
 					</a>
-					<a style="margin-right: 10px;" target="_blank" href="https://x.com/HealthN_ai">
-						<img :src="footer01" :width="24" alt="">
+					<a style="margin-right: 20px;" target="_blank" rel="nofollow" href="https://medium.com/@HealthN_AI">
+						<img :src="footer05" :height="24" :width="24" alt="">
 					</a>
-					<a style="margin-right: 10px;" target="_blank" href="https://medium.com/@HealthN_AI">
-						<img :src="footer05" :width="24" alt="" style="margin-right: 10px;">
+					<a style="margin-right: 20px;" target="_blank" rel="nofollow"
+						href="https://www.youtube.com/channel/UCm9cqlrPH0xoJxU7pwQarfg">
+						<img :src="footer04" :height="24" :width="24" alt="">
 					</a>
-					<!-- <img :src="footer01" :width="24" alt="" style="margin-right: 10px;">
-                    <img :src="footer02" :width="24" alt="" style="margin-right: 10px;">
-                    <img :src="footer03" :width="24" alt="" style="margin-right: 10px;">
-                    <img :src="footer04" :width="24" alt="" style="margin-right: 10px;">
-                    <img :src="footer05" :width="24" alt="" style="margin-right: 10px;"> -->
 				</div>
 			</div>
 		</div>
