@@ -67,7 +67,7 @@
 			})
 			vs.push({
 				title: element.title,
-				summary: element.description||element.code,
+				summary: element.description || element.code,
 				contents: res.rows
 			})
 		}
@@ -76,14 +76,14 @@
 
 	const handleClickLink = (e) => {
 		if (e.summary) {
-			if(e.summary.indexOf('http:')!==-1||e.summary.indexOf('https:')!==-1){
+			if (e.summary.indexOf('http:') !== -1 || e.summary.indexOf('https:') !== -1) {
 				window.open(e.summary, '_blank')
-			}else{
+			} else {
 				router.push({
 					path: e.summary,
 				})
 			}
-			
+
 		} else if (e.linkTo) {
 			window.open(e.linkTo, '_blank')
 		} else if (e.content) {
@@ -123,13 +123,17 @@
 
 				<div style="flex: 1; display: flex; flex-wrap: wrap; text-align: justify;">
 					<div style="width: 33.33%;" v-for="(item, index) in datas" :key="index">
-						<div class="label" style="font-size: 20px;" v-if="item.summary" @click="handleClickLink(item)">{{ item.title }}</div>
-						<div class="label" style="font-size: 20px;" v-else >{{ item.title }}</div>
-						
-						
+						<div class="label" style="font-size: 20px;" v-if="item.summary" @click="handleClickLink(item)">
+							{{ item.title }}
+						</div>
+						<div class="label" style="font-size: 20px;" v-else>{{ item.title }}</div>
+
+
 						<div class="link pointer" style="font-size: 18px; line-height: 36px;"
-							v-for="(sub, subIndex) in item.contents" :key="subIndex" @click="handleClickLink(sub)">
-							{{sub.title}}
+							v-for="(sub, subIndex) in item.contents" :key="subIndex">
+							<a v-if="sub.summary&&(sub.summary.indexOf('http:') !== -1 || sub.summary.indexOf('https:') !== -1)"
+								:href="sub.summary" rel="nofollow" target="_blank"> {{sub.title}}5</a>
+							<span v-else @click="handleClickLink(sub)">{{sub.title}}</span>
 						</div>
 					</div>
 				</div>
@@ -138,17 +142,34 @@
 
 
 			<div
-				style="border-top: 1px solid rgba(40, 86, 250, 0.2);margin: 20px; height: 60px; text-align: center; font-size: 14px; line-height: 60px;">
+				style="border-top: 1px solid rgba(40, 86, 250, 0.2);margin: 20px;height: 80px; display: flex; justify-content: space-between; align-items: center; font-size: 14px;">
 				<div>
 					©2025 HEALTH N. All rights reserved.
 				</div>
-				<!-- <div>
-                <img :src="footer01" :width="24" alt="" style="margin-right: 10px;">
-                <img :src="footer02" :width="24" alt="" style="margin-right: 10px;">
-                <img :src="footer03" :width="24" alt="" style="margin-right: 10px;">
-                <img :src="footer04" :width="24" alt="" style="margin-right: 10px;">
-                <img :src="footer05" :width="24" alt="" style="margin-right: 10px;">
-            </div> -->
+				<div>
+
+					<a style="margin-right: 10px;" target="_blank"
+						href="https://www.youtube.com/channel/UCm9cqlrPH0xoJxU7pwQarfg">
+						<img :src="footer04" :width="24" alt="" style="margin-right: 10px;">
+					</a>
+					<a style="margin-right: 10px;" target="_blank" href="https://t.me/HealthN_Group">
+						<img :src="tme" :width="24" alt="" style="margin-right: 10px;">
+					</a>
+					<a style="margin-right: 10px;" target="_blank" href="https://www.tiktok.com/@health.n_ai">
+						<img :src="footer03" :width="24" alt="" style="margin-right: 10px;">
+					</a>
+					<a style="margin-right: 10px;" target="_blank" href="https://x.com/HealthN_ai">
+						<img :src="footer01" :width="24" alt="">
+					</a>
+					<a style="margin-right: 10px;" target="_blank" href="https://medium.com/@HealthN_AI">
+						<img :src="footer05" :width="24" alt="" style="margin-right: 10px;">
+					</a>
+					<!-- <img :src="footer01" :width="24" alt="" style="margin-right: 10px;">
+			        <img :src="footer02" :width="24" alt="" style="margin-right: 10px;">
+			        <img :src="footer03" :width="24" alt="" style="margin-right: 10px;">
+			        <img :src="footer04" :width="24" alt="" style="margin-right: 10px;">
+			        <img :src="footer05" :width="24" alt="" style="margin-right: 10px;"> -->
+				</div>
 			</div>
 
 		</div>
@@ -180,9 +201,10 @@
 							{{ item.title }}
 						</div>
 						<div class="label" v-else>{{ item.title }}</div>
-						<div class="link pointer" v-for="(sub, subIndex) in item.contents" :key="subIndex"
-							@click="handleClickLink(sub)">
-							{{sub.title}}
+						<div class="link pointer " v-for="(sub, subIndex) in item.contents" :key="subIndex">
+							<a v-if="sub.summary&&(sub.summary.indexOf('http:') !== -1 || sub.summary.indexOf('https:') !== -1)"
+								:href="sub.summary" rel="nofollow" target="_blank"> {{sub.title}}5</a>
+							<span v-else @click="handleClickLink(sub)">{{sub.title}}</span>
 						</div>
 					</div>
 				</div>
@@ -198,10 +220,10 @@
 				<div>
 
 					<a style="margin-right: 10px;" target="_blank"
-						href="https://www.youtube.com/channel/UCm9cqlrPH0xoJxU7pwQarfg">
+						href="https://www.youtube.com/channel/UCm9cqlrPH0xoJxU7pwQarfg">5
 						<img :src="footer04" :width="24" alt="" style="margin-right: 10px;">
 					</a>
-					<a style="margin-right: 10px;" href="https://t.me/HealthN_Group">
+					<a style="margin-right: 10px;" target="_blank" href="https://t.me/HealthN_Group">
 						<img :src="tme" :width="24" alt="" style="margin-right: 10px;">
 					</a>
 					<a style="margin-right: 10px;" target="_blank" href="https://www.tiktok.com/@health.n_ai">

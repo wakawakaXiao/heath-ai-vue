@@ -71,6 +71,7 @@ div {
 .overflow-auto {
 	overflow: auto;
 }
+
 .ralative,
 .relative {
 	position: relative;
@@ -106,6 +107,7 @@ div {
 	text-overflow: ellipsis;
 	line-height: 1.5;
 }
+
 .truncate-3 {
 	display: -webkit-box;
 	-webkit-line-clamp: 3;
@@ -114,9 +116,17 @@ div {
 	text-overflow: ellipsis;
 	line-height: 1.5;
 }
+
 p {
-		margin: 2px !important;
+	margin: 2px !important;
 }
+
+a {
+	color: rgba(152, 154, 169, 1);
+	cursor: pointer;
+	text-decoration: none;
+}
+
 /* a,
 .green {
     text-decoration: none;
