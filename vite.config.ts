@@ -99,19 +99,20 @@ export default defineConfig({
       'Cross-Origin-Opener-Policy': 'same-origin'
     },
     proxy: {
-      '/api/v1': {
-        // target: 'http://localhost:8080',
-		target: 'http://56.155.135.199:8080',
-		// target: 'http://192.168.1.33:8080',
-        changeOrigin: true,
-        secure: false,
-        configure: (proxy: any, _options: any) => {
-          proxy.on('error', (err: Error) => {
-            console.log('代理错误:', err);
-          });
-          return proxy;
-        },
-      }
+      // '/api/v1': {
+      //   // target: 'http://localhost:8080',
+		// // target: 'http://56.155.135.199:8080',
+		// target: 'https://api.healthn.ai',
+		// // target: 'http://192.168.1.33:8080',
+      //   changeOrigin: true,
+      //   secure: false,
+      //   configure: (proxy: any, _options: any) => {
+      //     proxy.on('error', (err: Error) => {
+      //       console.log('代理错误:', err);
+      //     });
+      //     return proxy;
+      //   },
+      // }
     }
   }
 })
