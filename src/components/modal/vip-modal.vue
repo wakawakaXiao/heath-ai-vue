@@ -98,7 +98,8 @@
 		sendTransaction,
 	} from '@/utils/solanaService';
 	import {
-		sendMintTransaction
+		sendMintTransaction,
+		sendPDATransaction
 	} from '@/utils/solanaWallet';
 
 	import vip from '@/assets/images/vip.png'
@@ -179,7 +180,7 @@
 						...payInfo.value,
 						amount: ress.feeAmount,
 					}
-					const res = await sendMintTransaction(wallet);
+					const res = await sendPDATransaction(wallet);
 					console.log(res);
 					if (res.success) {
 						ElMessage.success(t('支付成功'))
@@ -222,10 +223,10 @@
 				selectVip.value = datas[0]
 			}
 		})
-		getSystemConfigs(['ai.blockchain.spl.mint', 'ai.blockchain.operation.public.key']).then(res => {
+		getSystemConfigs(['ai.blockchain.spl.mint', 'PDA_HAN']).then(res => {
 			if (res) {
 				payInfo.value.mint = res['ai.blockchain.spl.mint']
-				payInfo.value.to = res['ai.blockchain.operation.public.key']
+				payInfo.value.to = res['PDA_HAN']
 			}
 		})
 		isVip.value = false;
