@@ -52,7 +52,7 @@
 						<el-icon :size="18">
 							<Warning />
 						</el-icon>
-						<div style="margin: 0 6px;" v-html="condition"></div>
+						<div style="margin: 0 6px;" v-html="condition||t('暂无健康数据，请先添加健康记录。')"></div>
 						<el-button class="ex-button" style="height: 28; font-size: 12px; border-radius: 50px;"
 							@click="router.push('/ai')">{{t('AI咨询')}}</el-button>
 					</div>
@@ -95,7 +95,7 @@
 						<el-icon :size="18">
 							<Warning />
 						</el-icon>
-						<div style="margin: 0 6px;" v-html="condition"></div>
+						<div style="margin: 0 6px;" v-html="condition||t('暂无健康数据，请先添加健康记录。')"></div>
 						<el-button class="ex-button" style="height: 28; font-size: 12px; border-radius: 50px;"
 							@click="router.push('/ai')">{{t('AI咨询')}}</el-button>
 					</div>
