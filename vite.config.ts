@@ -100,10 +100,7 @@ export default defineConfig({
     },
     proxy: {
       '/dev-api': {
-        // target: 'http://localhost:8080/api/v1',
-		target: 'http://56.155.135.199:8080/api/v1',
-		// target: 'https://api.healthn.ai/api/v1',
-		// target: 'http://192.168.1.33:8080/api/v1',
+        target: 'http://localhost:8080/api/v1',
         changeOrigin: true,
         secure: false,
         configure: (proxy: any, _options: any) => {

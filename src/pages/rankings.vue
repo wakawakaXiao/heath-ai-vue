@@ -136,7 +136,11 @@
 				style="width: 98%; height: auto; overflow: hidden; color: #FFF; display: flex; margin: 0 auto; background-color: #031132;padding: 20px; box-sizing: border-box;">
 				<el-table v-if="active==1" :data="userInviteRankings" :border="false" :max-height="640" size="large"
 					style="width: 100%" show-overflow-tooltip>
-					<el-table-column type="index" :label="t('序号')" width="100px" align="center" />
+                    <el-table-column type="index" :label="t('序号')" width="100px" align="center" >
+                        <template #="scope">
+                            <span class="ranking-num">{{scope.row.ranking}}</span>
+                        </template>
+                    </el-table-column>
 					<el-table-column :label="t('用户')" prop="walletAddress" align="center"></el-table-column>
 					<el-table-column :label="t('状态')" prop="status" width="140px">
 						<template #="scope">
@@ -146,7 +150,11 @@
 				</el-table>
 				<el-table v-if="active==2" :data="userTokenHoldingRankings" :border="false" :max-height="640"
 					size="large" style="width: 100%" show-overflow-tooltip>
-					<el-table-column type="index" :label="t('序号')" width="100px" align="center" />
+                    <el-table-column type="index" :label="t('序号')" width="100px" align="center" >
+                        <template #="scope">
+                            <span class="ranking-num">{{scope.row.ranking}}</span>
+                        </template>
+                    </el-table-column>
 					<el-table-column :label="t('用户')" prop="walletAddress" align="center"></el-table-column>
 					<el-table-column :label="t('状态')" prop="status" width="140px">
 						<template #="scope">
@@ -263,7 +271,11 @@
 
 				<el-table class="rank-table" v-if="active==1" :data="userInviteRankings" :border="false"
 					:max-height="580" size="large" style="width: 100%" show-overflow-tooltip>
-					<el-table-column type="index" :label="t('序号')" width="100px" align="center" />
+					<el-table-column type="index" :label="t('序号')" width="100px" align="center" >
+                        <template #="scope">
+                            <span class="ranking-num">{{scope.row.ranking}}</span>
+                        </template>
+                    </el-table-column>
 					<el-table-column :label="t('用户')" prop="walletAddress" align="center"></el-table-column>
 					<el-table-column :label="t('状态')" prop="status" width="140px">
 						<template #="scope">
@@ -273,7 +285,11 @@
 				</el-table>
 				<el-table v-if="active==2" :data="userTokenHoldingRankings" :border="false" :max-height="580"
 					size="large" style="width: 100%" show-overflow-tooltip>
-					<el-table-column type="index" :label="t('序号')" width="100px" align="center" />
+					<el-table-column :label="t('序号')" width="100px" align="center" >
+                        <template #="scope">
+                            <span class="ranking-num">{{scope.row.ranking}}</span>
+                        </template>
+                    </el-table-column>
 					<el-table-column :label="t('用户')" prop="walletAddress" align="center"></el-table-column>
 					<el-table-column :label="t('状态')" prop="status" width="140px">
 						<template #="scope">
