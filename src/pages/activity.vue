@@ -742,6 +742,7 @@
 <script setup lang="ts">
 	import {
 		sendMintTransaction,
+		sendPDATransaction
 	} from '@/utils/solanaWallet';
 
 	import { ElMessage, ElLoading } from "element-plus";
@@ -1018,15 +1019,15 @@
 				const obj = res.find(item => {
 					return item.activityId == 2
 				})
-				if(obj.activityId)isFeeActivity.value = true;
+				if(obj!=undefined)isFeeActivity.value = true;
 			}
 		})
 		searchAllStrategys(userStore.userId);
 		// 获取支付钱包信息
-		getSystemConfigs(['ai.blockchain.usdt.mint', 'ai.blockchain.operation.public.key']).then(res => {
+		getSystemConfigs(['ai.blockchain.usdt.mint', 'PDA_USDT']).then(res => {
 			if (res) {
 				payInfo.value.mint = res['ai.blockchain.usdt.mint']
-				payInfo.value.to = res['ai.blockchain.operation.public.key']
+				payInfo.value.to = res['PDA_USDT']
 			}
 		})
 		getUserContinuousDays(userStore.userId).then(res => {
@@ -1241,7 +1242,7 @@
 						...payInfo.value,
 						amount: ress.feeAmount,
 					}
-					const res = await sendMintTransaction(wallet);
+					const res = await sendPDATransaction(wallet);
 					if (res.success) {
 						ElMessage.success(t('支付成功'))
 					} else {

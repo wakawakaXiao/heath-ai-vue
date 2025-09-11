@@ -20,7 +20,7 @@
 						{{t('好友可以免费铸造NFT！')}}
 					</div>
 					<div>{{t('并获得')}}
-						<span style="color: #2856FA;">20HN</span>
+						<span style="color: #2856FA;">20HAN</span>
 						{{t('代币')}}！
 					</div>
 				</div>

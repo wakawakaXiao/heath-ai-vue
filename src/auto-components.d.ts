@@ -12,6 +12,7 @@ declare module 'vue' {
     About: typeof import('./components/home/About.vue')['default']
     Ask: typeof import('./components/home/Ask.vue')['default']
     Body: typeof import('./components/home/Body.vue')['default']
+    'Body - 副本': typeof import('./components/home/Body - 副本.vue')['default']
     BodyEncyc: typeof import('./components/chinese-medicine/body-encyc.vue')['default']
     Calendar: typeof import('./components/dashboard/calendar.vue')['default']
     Chat: typeof import('./components/dashboard/chat.vue')['default']

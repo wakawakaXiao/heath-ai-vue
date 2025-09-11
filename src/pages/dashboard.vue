@@ -20,7 +20,8 @@
 							<img :src="item.icon" alt="" :height="27" class="">
 							<span> {{t(item.title)}}</span>
 						</div>
-						<VipIcon v-if="!isMobile" class="userVip pointer" style="margin-bottom: 50px;" @click="openVipModal" />
+						<VipIcon v-if="!isMobile" class="userVip pointer" style="margin-bottom: 50px;"
+							@click="openVipModal" />
 					</div>
 
 
@@ -32,8 +33,8 @@
 					<!-- 档案 -->
 					<div class="item-box" :class="isActiveCode=='user'?'active':''">
 						<Record />
-						<Trends />
-						<Calendar />
+						<Trends :condition="calenderInfo.summary" />
+						<Calendar :rmContent="calenderInfo.content" />
 					</div>
 					<!-- 档案管理 -->
 					<div class="item-box" :class="isActiveCode=='archive'?'active':''">
@@ -68,11 +69,19 @@
 	import router from '@/router';
 	const { t } = useI18n()
 
+	import { useI18nStore } from "@/store/i18n";
+	const i18nStore = useI18nStore()
+	import { useUserStore } from '@/store/user.js';
+	const userStore = useUserStore()
+
 	import userVip from '@/assets/images/dashboard/user-vip.png'
 	import icon_user from '@/assets/images/dashboard/user.png'
 	import icon_archive from '@/assets/images/dashboard/user-archive.png'
 	import icon_record from '@/assets/images/dashboard/user-record.png'
 	import icon_wallet from '@/assets/images/dashboard/user-wallet.png'
+
+
+	import { getRecommendInfo } from '@/api/user.js';
 	const VipModalRef = ref()
 	const openVipModal = () => {
 		VipModalRef.value.show()
@@ -82,6 +91,23 @@
 		const storeage = localStorage.getItem('isMobile') as string
 		return JSON.parse(storeage)?.value
 	})
+	import { Marked } from 'marked';
+	import { markedHighlight } from "marked-highlight"
+	import hljs from 'highlight.js'
+	const marked = new Marked(
+		markedHighlight({
+			langPrefix: 'hljs language-',
+			highlight(code, lang) {
+				const language = hljs.getLanguage(lang) ? lang : 'shell'
+				return hljs.highlight(code, { language }).value
+			}
+		})
+	)
+	const buildMarkdownCode = (code : string) => {
+		// console.log('markdown code:', code)
+		return marked.parse(code);
+	}
+
 
 	const navList = ref([
 		{
@@ -106,6 +132,26 @@
 	const handleChangeNav = (code : string) => {
 		isActiveCode.value = code
 	}
+	// 监听语言切换
+	watch(() => i18nStore.locale, (newValue) => {
+		//刷新组件
+		nextTick(() => {
+			searchInfo()
+		})
+	})
+	const calenderInfo = ref<any>({
+		content: ''
+	})
+	const searchInfo = async () => {
+		const res = await getRecommendInfo(userStore.userId)
+		if (res.length) {
+			const data = res[0];
+			calenderInfo.value = {
+				content: buildMarkdownCode(data.content),
+				summary:buildMarkdownCode(data.summary),
+			}
+		}
+	}
 	onMounted(() => {
 		if (router.currentRoute.value.query?.type) {
 			const code : any = router.currentRoute.value.query?.type;
@@ -114,6 +160,7 @@
 			})
 			if (obj?.code) isActiveCode.value = code
 		}
+		searchInfo()
 	})
 </script>
 

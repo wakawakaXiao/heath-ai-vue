@@ -427,7 +427,6 @@
 			]
 		})
 	})
-
 	// 提交表单
 	const submitForm = async () => {
 
@@ -444,7 +443,10 @@
 				console.log(formData);
 				if (formData&&formData.id!='') {
 					console.log('修改吗');
-					const result = await modifyHealthRecords(formData)
+					const result = await modifyHealthRecords({
+						...formData,
+						lang:i18nStore.locale,
+					})
 				} else {
 					// 构建提交数据 - 直接使用HealthMeasurementDto结构
 					let submitData = {
@@ -465,7 +467,8 @@
 						respirationStatus: formData.respirationStatus || null,
 						sexActivityDesc: formData.sexActivityDesc || null,
 						extra: null, // 额外字段
-						isRecheckin: false //是否为补卡：true-补卡，false-正常打卡
+						isRecheckin: false ,//是否为补卡：true-补卡，false-正常打卡
+						lang:i18nStore.locale,
 					}
 					if (props.isReplace) {
 						// 如果是补卡，则设置isRecheckin为true recordTime 为前一天

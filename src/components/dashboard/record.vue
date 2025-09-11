@@ -8,186 +8,196 @@
  * 
 -->
 <template>
-	<div>
-		<div class="text-white flex-row justify-between align-center" style="padding: 0 20px; height: 80px;">
-			<div style="position: relative;">
-				<el-avatar src="https://cube.elemecdn.com/0/88/03b0d39583f48206768a7534e55bcpng.png"
-					style="width: 80px; height: 80px;"></el-avatar>
-				<!-- <div style="position: absolute; top: -10px; right: -6px;transform: rotate(45deg);">
-					<img src="@/assets/images/dashboard/img01.png" :width="24" :height="20" alt="">
-				</div> -->
-			</div>
-			<div class="flex-direction flex-1" style="margin:auto 20px;">
-				<div v-if="isMobile" class="flex align-center pointer" @click.stop="handleOpenUser">
-					<div style="font-size: 20px;margin-right: 10px;">{{ patientProfile?.name || t('未设置姓名') }}</div>
-					<img :src="arraw" alt="" :height="8"
-						:style="{transform: `rotate(${!userVisible?0:180}deg)`,transition:'0.5s  '}"
-						class="arraw pointer">
+	<section>
+		<div>
+			<div class="text-white flex-row justify-between align-center" style="padding: 0 20px; height: 80px;">
+				<div style="position: relative;">
+					<el-avatar src="https://cube.elemecdn.com/0/88/03b0d39583f48206768a7534e55bcpng.png"
+						style="width: 80px; height: 80px;"></el-avatar>
+					<!-- <div style="position: absolute; top: -10px; right: -6px;transform: rotate(45deg);">
+						<img src="@/assets/images/dashboard/img01.png" :width="24" :height="20" alt="">
+					</div> -->
 				</div>
-				<el-popover :visible="userVisible" v-if="!isMobile"
-					popper-style="background-color: transparent;padding:0" popper-class="box-popover"
-					placement="bottom-start" width="1000">
-					<div
-						style="border-radius: 15px; padding: 20px; border: 1px solid #2D6C9D;background-color: rgba(7, 13, 50, 0.33);backdrop-filter:  blur(5px);">
-						<div class="flex align-center w-full" :class="isMobile?'flex-direction':''">
-							<!-- 数值 -->
-							<div class="flex-sub flex" style="height: 100%; padding: 20px 0; box-sizing: border-box; ">
-								<div class="flex-sub flex flex-direction align-center justify-around"
-									style="border-left: 1px solid #232331;">
-									<div style="font-size: 16px; color: #989AA9; ">{{ t('身高') }}</div>
-									<div style="font-size: 18px; color: #F8FBFB;">{{ patientProfile?.heightCm || '--' }}
-										{{ t('cm') }}
-									</div>
-								</div>
-							</div>
-
-							<div class="flex-sub flex" style="height: 100%; padding: 20px 0; box-sizing: border-box; ">
-								<div class="flex-sub flex flex-direction align-center justify-around"
-									style="border-left: 1px solid #232331;">
-									<div style="font-size: 16px; color: #989AA9; ">{{ t('体重') }}</div>
-									<div style="font-size: 18px; color: #F8FBFB;">{{ patientProfile?.weightKg || '--' }}
-										{{ t('kg') }}
-									</div>
-								</div>
-							</div>
-
-							<div class="flex-sub flex" style="height: 100%; padding: 20px 0; box-sizing: border-box; ">
-								<div class="flex-sub flex flex-direction align-center justify-around"
-									style="border-left: 1px solid #232331;">
-									<div style="font-size: 16px; color: #989AA9; ">{{ t('年龄') }}</div>
-									<div style="font-size: 18px; color: #F8FBFB;">{{ patientProfile?.age || '--' }}
-										{{ t('岁') }}
-									</div>
-								</div>
-							</div>
-
-							<div class="flex-sub flex" style="height: 100%; padding: 20px 0; box-sizing: border-box; ">
-								<div class="flex-sub flex flex-direction align-center justify-around"
-									style="border-left: 1px solid #232331;">
-									<div style="font-size: 16px; color: #989AA9; ">{{ t('是否有基础病') }}</div>
-									<div style="font-size: 18px; color: #F8FBFB;">
-										{{ patientProfile?.hasUnderlyingDisease === '1' ? t('是') : t('no') }}
-									</div>
-								</div>
-							</div>
-
-							<div class="flex-sub flex" style="height: 100%; padding: 20px 0; box-sizing: border-box; ">
-								<div class="flex-sub flex flex-direction align-center justify-around"
-									style="border-left: 1px solid #232331;">
-									<div style="font-size: 16px; color: #989AA9; ">{{ t('基础病') }}</div>
-									<div style="font-size: 18px; color: #F8FBFB;">
-										{{ patientProfile?.underlyingDisease || t('无') }}
-									</div>
-								</div>
-							</div>
-
-							<div class="flex-sub flex" style="height: 100%; padding: 20px 0; box-sizing: border-box; ">
-								<div class="flex-sub flex flex-direction align-center justify-around"
-									style="border-left: 1px solid #232331;">
-									<div style="font-size: 16px; color: #989AA9; ">{{ t('其他描述') }}</div>
-									<div style="font-size: 18px; color: #F8FBFB;">
-										{{ patientProfile?.otherDescription || t('无') }}
-									</div>
-								</div>
-							</div>
+				<div class="flex-direction flex-1" style="margin:auto 20px;">
+					<div v-if="isMobile" class="flex align-center pointer" @click.stop="handleOpenUser">
+						<div style="font-size: 20px;margin-right: 10px;">{{ patientProfile?.name || t('未设置姓名') }}</div>
+						<img :src="arraw" alt="" :height="8"
+							:style="{transform: `rotate(${!userVisible?0:180}deg)`,transition:'0.5s  '}"
+							class="arraw pointer">
+					</div>
+					<div v-else class="flex align-center pointer relative" @click.stop="userVisible=!userVisible">
+						<div style="font-size: 20px;margin-right: 10px;">{{ patientProfile?.name || t('未设置姓名') }}
 						</div>
-						<div class="flex justify-center">
-							<el-button style="border:1px solid #0090FF;color: #0090FF;" round size="large" type="plain"
-								@click="openRecordModal">{{t('编辑资料')}}</el-button>
+						<img :src="arraw" alt="" :height="8"
+							:style="{transform: `rotate(${!userVisible?0:180}deg)`,transition:'0.5s  '}"
+							class="arraw pointer">
+						<div v-if="userVisible"
+							style="position: absolute;z-index: 10;; top: 50px;width: 1200px;">
+							<div
+								style="border-radius: 15px; padding: 20px; border: 1px solid #2D6C9D;background-color: rgba(7, 13, 50, 0.33);backdrop-filter:  blur(5px);">
+								<div class="flex align-center w-full" :class="isMobile?'flex-direction':''">
+									<!-- 数值 -->
+									<div class="flex-sub flex"
+										style="height: 100%; padding: 20px 0; box-sizing: border-box; ">
+										<div class="flex-sub flex flex-direction align-center justify-around"
+											style="border-left: 1px solid #232331;">
+											<div style="font-size: 16px; color: #989AA9; ">{{ t('身高') }}</div>
+											<div style="font-size: 18px; color: #F8FBFB;">
+												{{ patientProfile?.heightCm || '--' }}
+												{{ t('cm') }}
+											</div>
+										</div>
+									</div>
+
+									<div class="flex-sub flex"
+										style="height: 100%; padding: 20px 0; box-sizing: border-box; ">
+										<div class="flex-sub flex flex-direction align-center justify-around"
+											style="border-left: 1px solid #232331;">
+											<div style="font-size: 16px; color: #989AA9; ">{{ t('体重') }}</div>
+											<div style="font-size: 18px; color: #F8FBFB;">
+												{{ patientProfile?.weightKg || '--' }}
+												{{ t('kg') }}
+											</div>
+										</div>
+									</div>
+
+									<div class="flex-sub flex"
+										style="height: 100%; padding: 20px 0; box-sizing: border-box; ">
+										<div class="flex-sub flex flex-direction align-center justify-around"
+											style="border-left: 1px solid #232331;">
+											<div style="font-size: 16px; color: #989AA9; ">{{ t('年龄') }}</div>
+											<div style="font-size: 18px; color: #F8FBFB;">
+												{{ patientProfile?.age || '--' }}
+												{{ t('岁') }}
+											</div>
+										</div>
+									</div>
+
+									<div class="flex-sub flex"
+										style="height: 100%; padding: 20px 0; box-sizing: border-box; ">
+										<div class="flex-sub flex flex-direction align-center justify-around"
+											style="border-left: 1px solid #232331;">
+											<div style="font-size: 16px; color: #989AA9; ">{{ t('是否有基础病') }}</div>
+											<div style="font-size: 18px; color: #F8FBFB;">
+												{{ patientProfile?.hasUnderlyingDisease === '1' ? t('是') : t('no') }}
+											</div>
+										</div>
+									</div>
+
+									<div class="flex-sub flex"
+										style="height: 100%; padding: 20px 0; box-sizing: border-box; ">
+										<div class="flex-sub flex flex-direction align-center justify-around"
+											style="border-left: 1px solid #232331;">
+											<div style="font-size: 16px; color: #989AA9; ">{{ t('基础病') }}</div>
+											<div style="font-size: 18px; color: #F8FBFB;">
+												{{ patientProfile?.underlyingDisease || t('无') }}
+											</div>
+										</div>
+									</div>
+
+									<div class="flex-sub flex"
+										style="height: 100%; padding: 20px 0; box-sizing: border-box; ">
+										<div class="flex-sub flex flex-direction align-center justify-around"
+											style="border-left: 1px solid #232331;">
+											<div style="font-size: 16px; color: #989AA9; ">{{ t('其他描述') }}</div>
+											<div style="font-size: 18px; color: #F8FBFB;">
+												{{ patientProfile?.otherDescription || t('无') }}
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="flex justify-center">
+									<el-button style="border:1px solid #0090FF;color: #0090FF;" round size="large"
+										type="plain" @click="openRecordModal">{{t('编辑资料')}}</el-button>
+								</div>
+							</div>
 						</div>
 					</div>
-					<template #reference>
-						<div class="flex align-center pointer" @click.stop="userVisible=!userVisible">
-							<div style="font-size: 20px;margin-right: 10px;">{{ patientProfile?.name || t('未设置姓名') }}
-							</div>
-							<img :src="arraw" alt="" :height="8"
-								:style="{transform: `rotate(${!userVisible?0:180}deg)`,transition:'0.5s  '}"
-								class="arraw pointer">
-						</div>
-					</template>
-				</el-popover>
-				<div style="margin-top: 6px;">
-					<img v-if="vipInfo?.durationDays" :src="iconMap[i18nStore.locale+'_'+vipInfo?.durationDays]"
-						:height="30" alt="">
+					<div style="margin-top: 6px;">
+						<img v-if="vipInfo?.durationDays" :src="iconMap[i18nStore.locale+'_'+vipInfo?.durationDays]"
+							:height="30" alt="">
+					</div>
 				</div>
+				<VipIcon class="userVip pointer" v-if="isMobile" @click="openVipModal" />
 			</div>
-			<VipIcon class="userVip pointer" v-if="isMobile" @click="openVipModal" />
+			<el-dialog v-if="isMobile" v-model="userVisible" :show-close="false" top="15vh"
+				:width="isMobile?'90%':'50%'">
+				<div style="background-color: #111120; border-radius: 15px; padding: 20px; border: 1px solid #555;">
+					<div class="flex align-center w-full " :class="isMobile?'flex-direction':''">
+						<!-- 数值 -->
+						<div class="flex-sub flex" style="height: 100%; padding: 20px 0; box-sizing: border-box; ">
+							<div class="flex-sub flex flex-direction align-center justify-around"
+								style="border-left: 1px solid #232331;">
+								<div style="font-size: 16px; color: #989AA9; ">{{ t('身高') }}</div>
+								<div style="font-size: 18px; color: #F8FBFB;">{{ patientProfile?.heightCm || '--' }}
+									{{ t('cm') }}
+								</div>
+							</div>
+						</div>
+
+						<div class="flex-sub flex" style="height: 100%; padding: 20px 0; box-sizing: border-box; ">
+							<div class="flex-sub flex flex-direction align-center justify-around"
+								style="border-left: 1px solid #232331;">
+								<div style="font-size: 16px; color: #989AA9; ">{{ t('体重') }}</div>
+								<div style="font-size: 18px; color: #F8FBFB;">{{ patientProfile?.weightKg || '--' }}
+									{{ t('kg') }}
+								</div>
+							</div>
+						</div>
+
+						<div class="flex-sub flex" style="height: 100%; padding: 20px 0; box-sizing: border-box; ">
+							<div class="flex-sub flex flex-direction align-center justify-around"
+								style="border-left: 1px solid #232331;">
+								<div style="font-size: 16px; color: #989AA9; ">{{ t('年龄') }}</div>
+								<div style="font-size: 18px; color: #F8FBFB;">{{ patientProfile?.age || '--' }}
+									{{ t('岁') }}
+								</div>
+							</div>
+						</div>
+
+						<div class="flex-sub flex" style="height: 100%; padding: 20px 0; box-sizing: border-box; ">
+							<div class="flex-sub flex flex-direction align-center justify-around"
+								style="border-left: 1px solid #232331;">
+								<div style="font-size: 16px; color: #989AA9; ">{{ t('是否有基础病') }}</div>
+								<div style="font-size: 18px; color: #F8FBFB;">
+									{{ patientProfile?.hasUnderlyingDisease === '1' ? t('是') : t('no') }}
+								</div>
+							</div>
+						</div>
+
+						<div class="flex-sub flex" style="height: 100%; padding: 20px 0; box-sizing: border-box; ">
+							<div class="flex-sub flex flex-direction align-center justify-around"
+								style="border-left: 1px solid #232331;">
+								<div style="font-size: 16px; color: #989AA9; ">{{ t('基础病') }}</div>
+								<div style="font-size: 18px; color: #F8FBFB;">
+									{{ patientProfile?.underlyingDisease || t('无') }}
+								</div>
+							</div>
+						</div>
+
+						<div class="flex-sub flex" style="height: 100%; padding: 20px 0; box-sizing: border-box; ">
+							<div class="flex-sub flex flex-direction align-center justify-around"
+								style="border-left: 1px solid #232331;">
+								<div style="font-size: 16px; color: #989AA9; ">{{ t('其他描述') }}</div>
+								<div style="font-size: 18px; color: #F8FBFB;">
+									{{ patientProfile?.otherDescription || t('无') }}
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="flex justify-center">
+						<el-button style="border:1px solid #0090FF;color: #0090FF;" round size="large" type="plain"
+							@click="openRecordModal">{{t('编辑资料')}}</el-button>
+					</div>
+				</div>
+			</el-dialog>
+			<!-- 开通vip -->
+			<Vip-modal ref="VipModalRef" />
+			<!-- 弹窗 -->
+			<RecordModal ref="RecordModalRef" @profile-updated="loadPatientProfile" />
 		</div>
-		<el-dialog v-if="isMobile" v-model="userVisible" :show-close="false" top="15vh" :width="isMobile?'90%':'50%'">
-			<div style="background-color: #111120; border-radius: 15px; padding: 20px; border: 1px solid #555;">
-				<div class="flex align-center w-full " :class="isMobile?'flex-direction':''">
-					<!-- 数值 -->
-					<div class="flex-sub flex" style="height: 100%; padding: 20px 0; box-sizing: border-box; ">
-						<div class="flex-sub flex flex-direction align-center justify-around"
-							style="border-left: 1px solid #232331;">
-							<div style="font-size: 16px; color: #989AA9; ">{{ t('身高') }}</div>
-							<div style="font-size: 18px; color: #F8FBFB;">{{ patientProfile?.heightCm || '--' }}
-								{{ t('cm') }}
-							</div>
-						</div>
-					</div>
+	</section>
 
-					<div class="flex-sub flex" style="height: 100%; padding: 20px 0; box-sizing: border-box; ">
-						<div class="flex-sub flex flex-direction align-center justify-around"
-							style="border-left: 1px solid #232331;">
-							<div style="font-size: 16px; color: #989AA9; ">{{ t('体重') }}</div>
-							<div style="font-size: 18px; color: #F8FBFB;">{{ patientProfile?.weightKg || '--' }}
-								{{ t('kg') }}
-							</div>
-						</div>
-					</div>
-
-					<div class="flex-sub flex" style="height: 100%; padding: 20px 0; box-sizing: border-box; ">
-						<div class="flex-sub flex flex-direction align-center justify-around"
-							style="border-left: 1px solid #232331;">
-							<div style="font-size: 16px; color: #989AA9; ">{{ t('年龄') }}</div>
-							<div style="font-size: 18px; color: #F8FBFB;">{{ patientProfile?.age || '--' }}
-								{{ t('岁') }}
-							</div>
-						</div>
-					</div>
-
-					<div class="flex-sub flex" style="height: 100%; padding: 20px 0; box-sizing: border-box; ">
-						<div class="flex-sub flex flex-direction align-center justify-around"
-							style="border-left: 1px solid #232331;">
-							<div style="font-size: 16px; color: #989AA9; ">{{ t('是否有基础病') }}</div>
-							<div style="font-size: 18px; color: #F8FBFB;">
-								{{ patientProfile?.hasUnderlyingDisease === '1' ? t('是') : t('no') }}
-							</div>
-						</div>
-					</div>
-
-					<div class="flex-sub flex" style="height: 100%; padding: 20px 0; box-sizing: border-box; ">
-						<div class="flex-sub flex flex-direction align-center justify-around"
-							style="border-left: 1px solid #232331;">
-							<div style="font-size: 16px; color: #989AA9; ">{{ t('基础病') }}</div>
-							<div style="font-size: 18px; color: #F8FBFB;">
-								{{ patientProfile?.underlyingDisease || t('无') }}
-							</div>
-						</div>
-					</div>
-
-					<div class="flex-sub flex" style="height: 100%; padding: 20px 0; box-sizing: border-box; ">
-						<div class="flex-sub flex flex-direction align-center justify-around"
-							style="border-left: 1px solid #232331;">
-							<div style="font-size: 16px; color: #989AA9; ">{{ t('其他描述') }}</div>
-							<div style="font-size: 18px; color: #F8FBFB;">
-								{{ patientProfile?.otherDescription || t('无') }}
-							</div>
-						</div>
-					</div>
-				</div>
-				<div class="flex justify-center">
-					<el-button style="border:1px solid #0090FF;color: #0090FF;" round size="large" type="plain"
-						@click="openRecordModal">{{t('编辑资料')}}</el-button>
-				</div>
-			</div>
-		</el-dialog>
-		<!-- 开通vip -->
-		<Vip-modal ref="VipModalRef" />
-		<!-- 弹窗 -->
-		<RecordModal ref="RecordModalRef" @profile-updated="loadPatientProfile" />
-	</div>
 </template>
 
 <script setup lang="ts">
@@ -233,7 +243,7 @@
 	const loading = ref(false)
 	const VipModalRef = ref()
 	const vipInfo = ref<any>({
-		durationDays:''
+		durationDays: ''
 	})
 	const openVipModal = () => {
 		VipModalRef.value.show()

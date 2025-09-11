@@ -100,7 +100,6 @@
 						</div>
 						<div class="nft-input-left">
 							<div class="flex align-end">
-								<span style="color: red;">*</span>
 								<span>{{t('NFT描述(30字以内)')}}</span>
 							</div>
 							<el-input class="input-view" type="textarea" v-model="nftDescription"
@@ -240,7 +239,6 @@
 					</div>
 					<div class="nft-input-left">
 						<div class="flex align-end">
-							<span style="color: red;">*</span>
 							<span>{{t('NFT描述(30字以内)')}}:</span>
 						</div>
 						<el-input class="input-view" type="textarea" v-model="nftDescription" :show-word-limit="true"
@@ -445,18 +443,18 @@
 		})
 	}
 	const checkCreateNFT = () => {
-		if (!nftImageUrl.value || nftImageUrl.value === '') {
-			ElMessage.error(t('请上传NFT图片'))
-			return false
-		}
 		if (!nftName.value || nftName.value === '') {
 			ElMessage.error(t('请填写NFT名称'))
 			return false
 		}
-		if (!nftDescription.value || nftDescription.value === '') {
-			ElMessage.error(t('请填写NFT描述'))
+		if (!nftImageUrl.value || nftImageUrl.value === '') {
+			ElMessage.error(t('请上传NFT图片'))
 			return false
 		}
+		// if (!nftDescription.value || nftDescription.value === '') {
+		// 	ElMessage.error(t('请填写NFT描述'))
+		// 	return false
+		// }
 		return true
 	}
 	const checkCreateNFTInvite = async () => {

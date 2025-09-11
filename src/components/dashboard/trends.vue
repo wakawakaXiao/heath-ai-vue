@@ -52,7 +52,7 @@
 						<el-icon :size="18">
 							<Warning />
 						</el-icon>
-						<span style="margin: 0 6px;">{{ healthSummary }}</span>
+						<div style="margin: 0 6px;" v-html="condition||t('暂无健康数据，请先添加健康记录。')"></div>
 						<el-button class="ex-button" style="height: 28; font-size: 12px; border-radius: 50px;"
 							@click="router.push('/ai')">{{t('AI咨询')}}</el-button>
 					</div>
@@ -64,8 +64,6 @@
 		<div v-else style="width: 100%; display: flex; flex-direction: column; ">
 
 			<div class="flex flex-direction" style="height: 560px; border-radius: 15px;  box-sizing: border-box; ">
-
-
 				<div style="padding: 20px;">
 					<div class="flex" style="width: 100%; font-size: 14px;">
 						<div v-for="(item, i) in computedTrends" :key="i"
@@ -97,7 +95,7 @@
 						<el-icon :size="18">
 							<Warning />
 						</el-icon>
-						<span style="margin: 0 6px;">{{ healthSummary }}</span>
+						<div style="margin: 0 6px;" v-html="condition||t('暂无健康数据，请先添加健康记录。')"></div>
 						<el-button class="ex-button" style="height: 28; font-size: 12px; border-radius: 50px;"
 							@click="router.push('/ai')">{{t('AI咨询')}}</el-button>
 					</div>
@@ -124,8 +122,11 @@
 	import { useUserStore } from '../../store/user.js'
 	import { useI18n } from 'vue-i18n'
 	import router from '@/router/index.js'
+	const props =defineProps({
+		condition:String
+	})
 	const { t } = useI18n()
-
+	
 	const isMobile = /iPhone|iPad|iPod|Android/i.test(window.navigator.userAgent);
 	localStorage.setItem('isMobile', JSON.stringify({
 		value: isMobile

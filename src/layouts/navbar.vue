@@ -33,21 +33,32 @@
 			<el-dialog modal-class="navMenuDialog" v-model="navInfo.visible" width="100%" top="0" :show-close="false">
 				<div class="w-full " style="">
 					<el-menu>
-						<template v-for="(item ,index) in navList" :key="index">
-							<el-sub-menu v-if="item.childs?.length" :index="index">
+						<template v-for="(nav ,index) in navList" :key="index">
+							<el-sub-menu v-if="nav.childs?.length" :index="index">
 								<template #title>
-									<span>{{t(item.title)}}</span>
+									<span>{{t(nav.title)}}</span>
 								</template>
-								<el-menu-item class="flex justify-between" v-for="(child ,cindex) in item.childs"
-									:key="cindex" :index="`${index}-${cindex}`"
-									@click="handleClickPath(child,'visible')">
-									<span :class="[{'menu__item':currentPath==item.path}]">{{t(child.title)}}</span>
-									<ArrowRight style="color: white; width: 30px;" />
+								<el-menu-item class="flex justify-between" v-for="(item ,cindex) in nav.childs"
+									:key="cindex" :index="`${index}-${cindex}`">
+									<a class="flex justify-between w-full" v-if="item.state=='link'"
+										:href="item[locale]" rel="nofollow" target="_blank">
+										<span>{{t(item.title)}}</span>
+										<ArrowRight style="color: white; width: 30px;" />
+									</a>
+									<div class="flex justify-between w-full" v-else
+										@click="handleClickPath(item,'visible')">
+										<span :class="[{'menu__item':currentPath==item.path}]">
+											{{t(item.title)}}
+										</span>
+										<ArrowRight style="color: white; width: 30px;" />
+									</div>
+
+
 								</el-menu-item>
 							</el-sub-menu>
 							<el-menu-item class="flex justify-between" v-else :index="index"
-								@click="handleClickPath(item,'visible')">
-								<span :class="[{'menu__item':currentPath==item.path}]">{{t(item.title)}}</span>
+								@click="handleClickPath(nav,'visible')">
+								<span :class="[{'menu__item':currentPath==nav.path}]">{{t(nav.title)}}</span>
 								<ArrowRight style="color: white; width: 30px;" />
 							</el-menu-item>
 						</template>
@@ -110,10 +121,11 @@
 								</div>
 								<template #dropdown>
 									<el-dropdown-menu>
-										<el-dropdown-item v-for="(item, i) in nav.childs" :key="i"
-											@click="handleClickPath(item)">
-											<span
-												:class="[{'menu__item':currentPath==item.path}]">{{t(item.title)}}</span>
+										<el-dropdown-item v-for="(item, i) in nav.childs" :key="i">
+											<a v-if="item.state=='link'" :href="item[locale]" rel="nofollow"
+												target="_blank"> {{t(item.title)}}</a>
+											<span v-else :class="[{'menu__item':currentPath==item.path}]"
+												@click="handleClickPath(item)">{{t(item.title)}}</span>
 										</el-dropdown-item>
 									</el-dropdown-menu>
 								</template>
@@ -468,12 +480,12 @@
 			}, {
 				title: '白皮书',
 				state: 'link',
-				zh_TW: 'https://healthn-ai.gitbook.io/healthn.ai-whitepaper/',
+				zh_TW: 'https://healthn-ai.gitbook.io/healthn.ai-whitepaper-zh-tw/',
 				en_US: 'https://healthn-ai.gitbook.io/healthn.ai-whitepaper/',
 			}, {
 				title: '怎么赚钱',
 				state: 'link',
-				zh_TW: 'https://healthn-ai.gitbook.io/healthn.ai-whitepaper/how-to-earn-with-healthn.ai',
+				zh_TW: 'https://healthn-ai.gitbook.io/healthn.ai-whitepaper-zh-tw/ru-he-tou-guo-healthn.ai-zhuan-qian',
 				en_US: 'https://healthn-ai.gitbook.io/healthn.ai-whitepaper/how-to-earn-with-healthn.ai',
 			}, {
 				title: 'nft铸造',

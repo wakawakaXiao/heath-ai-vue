@@ -41,12 +41,11 @@
 					</div>
 
 					<div
-						style="font-size: 16px; color: #999; text-align: justify;line-height: 32px;padding-right: 20px;">
-						{{calenderInfo.content}}
-						<!-- 						{{ t('补充钙和维生素D（如牛奶、豆制品、鱼类），适量晒太阳，进行负重运动（如步行、跳绳），避免吸烟和过量饮酒。') }}
-						{{ t('补充钙和维生素D（如牛奶、豆制品、鱼类），适量晒太阳，进行负重运动（如步行、跳绳），避免吸烟和过量饮酒。') }}
-						{{ t('补充钙和维生素D（如牛奶、豆制品、鱼类），适量晒太阳，进行负重运动（如步行、跳绳），避免吸烟和过量饮酒。') }} -->
+						style="font-size: 16px; color: #999; text-align: justify;line-height: 32px;padding-right: 20px;"  v-html="rmContent">
 					</div>
+					<!-- 				{{ t('补充钙和维生素D（如牛奶、豆制品、鱼类），适量晒太阳，进行负重运动（如步行、跳绳），避免吸烟和过量饮酒。') }}
+					{{ t('补充钙和维生素D（如牛奶、豆制品、鱼类），适量晒太阳，进行负重运动（如步行、跳绳），避免吸烟和过量饮酒。') }}
+					{{ t('补充钙和维生素D（如牛奶、豆制品、鱼类），适量晒太阳，进行负重运动（如步行、跳绳），避免吸烟和过量饮酒。') }} -->
 				</div>
 			</div>
 		</div>
@@ -79,9 +78,8 @@
 								{{ t('定时推送当天身体保养方式及膳食') }}
 							</div>
 						</div>
-						<div class="overflow-auto"
-							style="font-size: 16px; color: #999; text-align: justify;line-height: 32px;">
-							{{calenderInfo.content}}
+						<div class="overflow-auto flex-1"
+							style="max-height: 200px;font-size: 16px; color: #999; text-align: justify;line-height: 32px;" v-html="rmContent">
 						</div>
 						<!-- 
 							{{ t('补充钙和维生素D（如牛奶、豆制品、鱼类），适量晒太阳，进行负重运动（如步行、跳绳），避免吸烟和过量饮酒。') }}
@@ -103,10 +101,10 @@
 	import { ref, computed } from 'vue'
 	import { useI18n } from 'vue-i18n'
 	import { getRecommendInfo } from '@/api/user.js';
-	import { useUserStore } from '@/store/user.js';
-	const userStore = useUserStore()
-
-
+	const props =defineProps({
+		rmContent:String
+	})
+	
 	const { t } = useI18n()
 
 	const isMobile = computed(() => {
@@ -141,19 +139,7 @@
 	const openVipModal = () => {
 		VipModalRef.value.show()
 	}
-
-	onMounted(() => {
-		searchInfo()
-	})
-	const calenderInfo = ref({
-		content: ''
-	})
-	const searchInfo = async () => {
-		const res = await getRecommendInfo(userStore.userId)
-		if (res.length) {
-			calenderInfo.value = res[0]
-		}
-	}
+	
 </script>
 
 <style lang="css" scoped>
