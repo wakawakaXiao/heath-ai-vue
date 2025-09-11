@@ -3,7 +3,7 @@ import { useUserStore } from '../store/user.js';
 
 // 创建axios实例
 const request = axios.create({
-	baseURL: 'https://api.healthn.ai/api/v1', // 基础URL，会被代理到 http://56.155.135.199:8080
+	baseURL: import.meta.env.VITE_BASE_API_URL, // 基础URL，会被代理到 http://56.155.135.199:8080
 	timeout: 30000, // 请求超时时间
 	headers: {
 		'Content-Type': 'application/json',
