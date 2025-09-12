@@ -17,7 +17,7 @@
                 </div>
 
                 <div class="" style="color: rgba(152, 154, 169, 1); font-size: 18px; font-weight: normal; margin: 30px 0; width: 56%; text-align: center;">
-                    {{ t('依托全球前沿人工智能与深度医学知识图谱，为您提供超越时空界限的精准健康初筛与专业级风险评估，开启智慧医疗新范式') }}
+                    {{ t('依托全球前沿人工智能与深度医学知识图谱，为您提供超越时空界限的精准健康初筛与专业级风险评估，开启健康资讯新范式，我们不提供医疗咨询，免责。') }}
                 </div>
 
                 <el-row style="width: 90%; margin: 30px auto;">
@@ -52,18 +52,18 @@
 			<div  class="bg1" style="width: 100%; height: 748px;">
 				<div class="content flex flex-direction justify-between text-white"
 				    style="width: 100%; height: 100%; padding: 60px 0; box-sizing: border-box;">
-				
+
 				    <!-- style="opacity: 0" -->
 				    <div style="font-size: 62px; font-weight: bold; padding-top: 140px;">
 				        <div>{{ t('独特强大的Ai技术') }}</div>
 				        <div>{{ t('解锁个性化中医技术新高度') }}</div>
 				    </div>
-				
+
 				    <div class=""
 				        style="color: rgba(152, 154, 169, 1); font-size: 18px; font-weight: normal; margin-bottom: 80px; width: 740px; text-align: justify;">
-				        {{ t('依托全球前沿人工智能与深度医学知识图谱，为您提供超越时空界限的精准健康初筛与专业级风险评估，开启智慧医疗新范式') }}
+				        {{ t('依托全球前沿人工智能与深度医学知识图谱，为您提供超越时空界限的精准健康初筛与专业级风险评估，开启健康资讯新范式，我们不提供医疗咨询，免责。') }}
 				    </div>
-				
+
 				    <div class="">
 				        <!-- , active == i ? 'ex-button-active' : '' -->
 				        <el-button v-for="(sector, i) in sectors" :key="i"
@@ -73,7 +73,7 @@
 				    </div>
 				</div>
 			</div>
-            
+
             <div style="margin: 30px 0;">
                 <div class="bg2">
                     <HealthRecord v-if="active == 0" class="animation-ee" style="opacity: 0;" />
@@ -158,7 +158,7 @@ const onSector = (sector: any, index: number) => {
     border: none;
     color: #FFF;
     background: linear-gradient(#2856FA, #183394);
-	
+
 	background: #171923;
 	color: #ABAFBC;
 	transition: 0.8s;

@@ -21,7 +21,7 @@
 					</div>
 					<div class="animation-c text-center"
 						style="opacity: 0; color: rgba(152, 154, 169, 1); font-size: 24px; font-weight: normal; margin-bottom: 80px; width: 78%;">
-						{{ t('依托全球前沿人工智能与深度医学知识图谱，为您提供超越时空界限的精准健康初筛与专业级风险评估，开启智慧医疗新范式。') }}
+						{{ t('依托全球前沿人工智能与深度医学知识图谱，为您提供超越时空界限的精准健康初筛与专业级风险评估，开启健康资讯新范式，我们不提供医疗咨询，免责。') }}
 					</div>
 				</div>
 			</div>
@@ -193,7 +193,7 @@
 
 								<div class="animation-c text-center"
 									style="opacity: 0; color: rgba(152, 154, 169, 1); font-size: 18px; font-weight: normal; margin-bottom: 80px; width: 650px;">
-									{{ t('依托全球前沿人工智能与深度医学知识图谱，为您提供超越时空界限的精准健康初筛与专业级风险评估，开启智慧医疗新范式。') }}
+									{{ t('依托全球前沿人工智能与深度医学知识图谱，为您提供超越时空界限的精准健康初筛与专业级风险评估，开启健康资讯新范式，我们不提供医疗咨询，免责。') }}
 								</div>
 							</div>
 						</div>
