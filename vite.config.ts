@@ -100,7 +100,7 @@ export default defineConfig({
     },
     proxy: {
       '/dev-api': {
-        target: 'http://localhost:8080/api/v1',
+        target: 'http://127.0.0.1:8080/api/v1',
         changeOrigin: true,
         secure: false,
         configure: (proxy: any, _options: any) => {
