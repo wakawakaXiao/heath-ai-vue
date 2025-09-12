@@ -117,7 +117,7 @@ const run = () => {
                 cur.value = Math.floor(v)
             },
         })
-    } 
+    }
 }
 
 onMounted(()=>{
@@ -151,7 +151,7 @@ onMounted(()=>{
 			}
 		}
 		return ['','','','','','']
-	})	
+	})
 </script>
 
 
@@ -197,11 +197,11 @@ onMounted(()=>{
                     <div class="bar-inner" style="background-size: cover; background-position: center 30px;">
                         <div class="bar-content" style="flex-direction: column; align-items: start">
                             <div>
-                                <div style="font-size: 48px; margin-bottom: 15px;">{{ t('累积注册量') }}</div>
+                                <div style="font-size: 48px; margin-bottom: 15px;">{{ t('累积用户') }}</div>
                                 <div style="font-size: 132px;">154312</div>
                             </div>
                             <div style="align-self: flex-end;">
-                                <div style="font-size: 48px; margin-bottom: 15px;">{{ t('当月注册量') }}</div>
+                                <div style="font-size: 48px; margin-bottom: 15px;">{{ t('当月用户量') }}</div>
                                 <div style="font-size: 132px;">3423</div>
                             </div>
                         </div>
@@ -254,11 +254,11 @@ onMounted(()=>{
                     <div class="bar-inner-mb">
                         <div class="bar-content-mb ">
                             <div style="align-self: flex-start;">
-                                <div style="font-size: 24px; margin-bottom: 15px;">{{ t('累积注册量') }}</div>
+                                <div style="font-size: 24px; margin-bottom: 15px;">{{ t('累积用户') }}</div>
                                 <div style="font-size: 68px;">{{ acc }}</div>
                             </div>
                             <div style="align-self: flex-end;">
-                                <div style="font-size: 24px; margin-bottom: 15px;">{{ t('当月注册量') }}</div>
+                                <div style="font-size: 24px; margin-bottom: 15px;">{{ t('当月用户量') }}</div>
                                 <div style="font-size: 68px;">{{ cur }}</div>
                             </div>
                         </div>
@@ -309,11 +309,11 @@ onMounted(()=>{
                     <div class="bar-inner">
                         <div class="bar-content">
                             <div>
-                                <div style="font-size: 24px; margin-bottom: 15px;">{{ t('累积注册量') }}</div>
+                                <div style="font-size: 24px; margin-bottom: 15px;">{{ t('累积用户') }}</div>
                                 <div class="font-headlineA" style="font-size: 68px;">{{ acc }}</div>
                             </div>
                             <div>
-                                <div style="font-size: 24px; margin-bottom: 15px;">{{ t('当月注册量') }}</div>
+                                <div style="font-size: 24px; margin-bottom: 15px;">{{ t('当月用户量') }}</div>
                                 <div class="font-headlineA" style="font-size: 68px;">{{ cur }}</div>
                             </div>
                         </div>

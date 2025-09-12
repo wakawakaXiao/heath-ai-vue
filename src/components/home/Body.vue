@@ -228,7 +228,17 @@
 	})
 
 
+
+
+
+
 	const active = ref()
+
+	const onMobileCase = (index) => {
+		active.value = index - 1
+	}
+
+
 	const onCase = (e ?: any, index ?: number) => {
 
 		const svgList = document.getElementsByClassName('svgCls')
@@ -365,7 +375,7 @@
 	const itemIndex = ref()
 
 
-	// 跳转至 ai问诊
+	// 跳转至 AI咨询
 	const toOnlineConsultation = (keywords : string) => {
 		// itemIndex.value = index
 
@@ -387,7 +397,7 @@
 
 <template>
 	<div v-if="isMobile" class="flex flex-direction justify-between text-white"
-		style="height: 100%; padding: 60px 0; box-sizing: border-box;">
+		style="height: 100%; padding: 60px 0; box-sizing: border-box;" @click="active = null">
 		<div class="flex flex-direction align-center mx-20" style="font-size: 30px; font-weight: bold;">
 			<div class="flex text-center">
 				<div>{{ t('哪里不舒服？点击身体部位，常见问题解答！') }}</div>
@@ -425,40 +435,45 @@
 			</div>
 
 			<div v-if="genderIndex == 1" class="body">
-				<img v-for="i in caseData.length" :src="body02" :width="32" alt="" :class="[`pos${i}`]"
-					style="position: absolute;" @mouseenter="onCase($event, i)">
+				<img v-for="i in caseData.length" :src="body02" :width="32" alt="" :class="[`pos${i}`, 'animation']"
+					style="position: absolute; " @click.stop="onMobileCase(i)">
 			</div>
 
 
 			<div v-else-if="genderIndex == 0" class="body0">
-				<img v-for="i in (caseData.length + 1)" :src="body02" :width="32" alt="" :class="[`pos2${i}`]"
-					style="position: absolute;" @mouseenter="onCase($event, i)">
+				<img v-for="i in (caseData.length + 1)" :src="body02" :width="32" alt="" :class="[`pos2${i}`, 'animation']"
+					style="position: absolute;" @click.stop="onMobileCase(i)">
 			</div>
 
 			<div v-else="genderIndex == 2" :class="['body2', genderText == '男生' ? 'body-a1' : 'body-a0']">
+
+				<div v-for="i in acupoint.length" :key="i" :class="[`point${i}`, 'party3', 'animation']"
+					style="position: absolute;" @click.stop="onMobileCase(i)">
+
+					<img src="@/assets/images/body02a.png" :width="32" alt="" />
+				</div>
+
 				<!-- <video src="@/assets/v001.mp4" autoplay loop style="width: 100%; height: 100%;"></video> -->
 			</div>
 
-			<!-- <div v-else="genderIndex == 2" class="body2">
-                <video src="@/assets/v001.mp4" autoplay loop style="width: 100%; height: 100%;"></video>
-            </div> -->
 
-			<div id="modal" @mouseleave="onCase(null)">
-				<div v-for="(item, i) in (genderIndex == 0 ? [...caseData, girl] : caseData)" :key="i">
+			<div v-if="active != null && active >= 0" id="modal" style="top: auto; right: auto; bottom: 0;">
+				<div v-for="(item, i) in currentCaseData" :key="i">
 					<div v-show="active == i" class="case-modal">
-						<div class="img-wrapper">
-							<div class="img-content" :style="{ backgroundImage: `url(${item.image})` }"></div>
-						</div>
+						<div v-if="item.title">
+							<div class="img-wrapper">
+								<div class="img-content" :style="{ backgroundImage: `url(${item.image})` }"></div>
+							</div>
 
-						<div style="font-size: 20px; font-weight: bold; margin: 10px 0 20px 0;">{{t(item.title) }}
+							<div style="font-size: 20px; font-weight: bold; margin: 10px 0 20px 0; text-align: center;">
+								{{ t(item.title )}}
+							</div>
 						</div>
-
-						<div
-							style="font-size: 14px; width: 100%; flex: 1; display: flex; flex-direction: column; justify-content: space-between; ">
+						<div style="font-size: 14px; width: 100%; flex: 1; display: flex; flex-direction: column; ">
 							<div v-for="(text, index) in item.cases"
 								:class="['list-item', itemIndex == index ? 'list-item-active' : '']"
-								@click="toOnlineConsultation(text)">
-								<div>{{ t(text) }}</div>
+								style="margin-bottom: 12px;" @click="toOnlineConsultation(text)">
+								<div>· {{ t(text) }}</div>
 							</div>
 						</div>
 					</div>

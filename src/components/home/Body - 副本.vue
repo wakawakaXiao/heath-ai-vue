@@ -123,7 +123,7 @@ const onSwitchGender = (index: number, text?: string) => {
     if(text) {
         genderText.value = text
     }
-    
+
     if (index < 2) {
         onCase()
     }
@@ -145,7 +145,7 @@ const acupoint = [
             t('太阳穴'),
             t('水沟穴'),
             t('迎春穴'),
-        ] 
+        ]
     }, {  // 身
         title: '',
         image: '',
@@ -218,8 +218,8 @@ const currentCaseData = computed(()=> {
             return caseData
         case 2:
             return acupoint
-        default: 
-            return []  
+        default:
+            return []
     }
 })
 
@@ -361,7 +361,7 @@ const drawLine = (div1: any) => {
 const itemIndex = ref()
 
 
-// 跳转至 ai问诊
+// 跳转至 AI咨询
 const toOnlineConsultation = (keywords: string) => {
     // itemIndex.value = index
 
@@ -464,17 +464,17 @@ const onInviteModal = ()=> {
 		<div class="invite" style="border: 1px solid rgb(60, 89, 186,0.3); border-radius: 20px;width: auto;height: auto;">
 		    <div class="flex align-center">
 		        <img src="@/assets/images/body14.png" :width="165" alt="" style="margin-right: 30px;">
-		
+
 		        <div style="font-size: 26px;">{{ t('邀请好友获得HAN代币和分润') }}
 		            <!-- <span style="color: rgba(40, 86, 250, 1);">{{ t('铸造NFT') }}</span> -->
 		        </div>
 		        <div style="font-size: 16px; color: #989AA9;"></div>
 		    </div>
-		
+
 		    <!-- @click="onNftModal" -->
-		
+
 		    <!-- ex-button animation-dd -->
-		
+
 		    <!-- border-radius: 50px; opacity: 0; -->
 		    <el-button class="ex-button"
 		        style="width: 230px; height: 62px; font-size: 22px; border-radius: 50px;" @click="onInviteModal">{{ t('去邀请好友') }}</el-button>
@@ -530,7 +530,7 @@ const onInviteModal = ()=> {
 
                 <div v-for="i in acupoint.length" :key="i"
                     :class="[`point${i}`, 'party3', 'animation']" style="position: absolute;"  @mouseenter="onCase($event, i)">
-                
+
                     <img src="@/assets/images/body02a.png" :width="32" alt="" />
                 </div>
 
@@ -592,7 +592,7 @@ const onInviteModal = ()=> {
 		background-size: cover;
 		background-repeat: no-repeat;
 }
-	
+
 .invite {
     width: 1200px;
     height: 132px;
@@ -845,48 +845,48 @@ const onInviteModal = ()=> {
     top: 5px;
     left: 187px;
     cursor: pointer;
-    width: 90px; 
-    height: 110px; 
+    width: 90px;
+    height: 110px;
 }
 
 .point2 {
     top: 125px;
     left: 165px;
     cursor: pointer;
-    width: 130px; 
-    height: 300px; 
+    width: 130px;
+    height: 300px;
 }
 
 .point3 {
     top: 140px;
     left: 122px;
     cursor: pointer;
-    width: 40px; 
-    height: 330px; 
+    width: 40px;
+    height: 330px;
 }
 
 .point4 {
     top: 140px;
     left: 300px;
     cursor: pointer;
-    width: 40px; 
-    height: 330px; 
+    width: 40px;
+    height: 330px;
 }
 
 .point5 {
     top: 430px;
     left: 165px;
     cursor: pointer;
-    width: 60px; 
-    height: 340px; 
+    width: 60px;
+    height: 340px;
 }
 
 .point6 {
     top: 430px;
     left: 235px;
     cursor: pointer;
-    width: 60px; 
-    height: 340px; 
+    width: 60px;
+    height: 340px;
 }
 
 .animation:hover {

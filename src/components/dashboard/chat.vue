@@ -232,7 +232,7 @@ const handleContinueChat = async (session: any) => {
             // 触发全局事件，通知导航栏更新状态
             window.dispatchEvent(new CustomEvent('navStateChange', { detail: { value: 1 } }))
 
-            // 跳转到AI问诊页面
+            // 跳转到AI咨询页面
             router.push('/ai')
 
             console.log('准备恢复会话:', session.sessionId, '共', chatMessages.length, '条消息')
@@ -254,7 +254,7 @@ const handleContinueChat = async (session: any) => {
             // 触发全局事件，通知导航栏更新状态
             window.dispatchEvent(new CustomEvent('navStateChange', { detail: { value: 1 } }))
 
-            // 跳转到AI问诊页面
+            // 跳转到AI咨询页面
             router.push('/ai')
         }
     } catch (error) {
@@ -278,7 +278,7 @@ const handleContinueChat = async (session: any) => {
         // 触发全局事件，通知导航栏更新状态
         window.dispatchEvent(new CustomEvent('navStateChange', { detail: { value: 1 } }))
 
-        // 跳转到AI问诊页面
+        // 跳转到AI咨询页面
         router.push('/ai')
     }
 }

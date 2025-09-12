@@ -17,12 +17,15 @@
 						<img src="../../assets/images/activity/switch.png " :width="34" :height="34" />
 						{{t('邀请')}}
 						<span style="color: #2856FA;">{{ requiredInviteCount }}{{t('位')}}</span>
-						{{t('好友可以免费铸造NFT！')}}
+						{{t('好友可以获得')}}
+                        <span style="color: #2856FA;">20$HAN</span>
+                        {{t('代币')}}！
 					</div>
-					<div>{{t('并获得')}}
-						<span style="color: #2856FA;">20HAN</span>
-						{{t('代币')}}！
-					</div>
+<!--					<div>-->
+<!--                        {{t('并获得')}}-->
+<!--						<span style="color: #2856FA;">20$HAN</span>-->
+<!--						{{t('代币')}}！-->
+<!--					</div>-->
 				</div>
 			</div>
 			<div class="flex flex-direction align-center justify-between" style="margin-top: -50px;">
@@ -80,7 +83,10 @@
 							{{ copyLoading ? t('复制中') : t('复制') }}
 						</el-button>
 					</div>
-					<div>{{t('1.邀请用户需完成NFT铸造才算做有效数据。2.被邀请用户消费$HAN购买服务，可以获得20%代币分润，另外80%销毁')}}</div>
+					<div class="flex flex-direction" style="margin-top: 15px; font-size: 12px;line-height: 1.5">
+                        <span>{{t('1.邀请用户需完成NFT铸造才算做有效数据')}}</span>
+                        <span>{{t('2.被邀请用户消费$HAN购买服务，可以获得20%代币分润，另外80%销毁')}}</span>
+                    </div>
 				</div>
 
 				<!-- 未登录或无邀请码时的提示 -->

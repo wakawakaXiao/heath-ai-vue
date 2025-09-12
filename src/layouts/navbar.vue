@@ -122,10 +122,13 @@
 								<template #dropdown>
 									<el-dropdown-menu>
 										<el-dropdown-item v-for="(item, i) in nav.childs" :key="i">
-											<a v-if="item.state=='link'" :href="item[locale]" rel="nofollow"
-												target="_blank"> {{t(item.title)}}</a>
+											<a v-if="item.state=='link'"
+                         :href="item[locale]" rel="nofollow"
+												 target="_blank">{{t(item.title)}}</a>
 											<span v-else :class="[{'menu__item':currentPath==item.path}]"
-												@click="handleClickPath(item)">{{t(item.title)}}</span>
+												@click="handleClickPath(item)">
+                        {{t(item.title)}}
+                      </span>
 										</el-dropdown-item>
 									</el-dropdown-menu>
 								</template>
@@ -844,6 +847,9 @@
 	.el-dropdown-menu__item:not(.is-disabled):hover {
 		background-color: transparent;
 	}
+    ::v-deep(.el-dropdown-menu__item){
+        width: 200px !important;
+    }
 </style>
 <style lang="css" scoped>
 	::v-deep(.navMenuDialog) {
@@ -879,14 +885,13 @@
 
 
 	::v-deep(.el-menu) {
+        width: 120px;
 		background-color: rgba(7, 13, 50, 0.73);
 		backdrop-filter: blur(5px);
-
 		span {
 			font-size: 28px !important;
 			color: white;
 		}
-
 		.el-sub-menu__title,
 		.el-menu-item {
 			height: 100px;

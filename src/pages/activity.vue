@@ -17,13 +17,13 @@
 				<div style="flex: 1; text-align: center; display: flex; flex-direction: column; align-items: center;">
 					<div style="font-size: 74px; font-weight: bold;">
 						<div>{{ t('您的健康') }}</div>
-						<div style="color: rgba(40, 86, 250, 1);">HealthN<span
+						<div style="color: rgba(40, 86, 250, 1);">HealthN AI<span
 								style="margin-left: 20px;">{{ t('买单') }}</span> </div>
 					</div>
 
 					<div class="" style="font-size: 24px; font-weight: normal; margin-top: 20px; width: 500px; ">
 						{{
-                            t('HEALTH N致力于健康管理领域，我们用我们的方式一直守护您的健康，那么下面我们会用我们的方式来改变您的身体状态及您对您的身体状态的监控及管理')
+                            t('HEALTHN AI 致力于健康管理领域，我们用我们的方式一直守护您的健康，我们会用我们建议的方式来改变您的身体状态及您对身体状态的监控管理.')
                         }}
 					</div>
 				</div>
@@ -356,7 +356,8 @@
 
 					<div style="width: 100%; display: flex; justify-content: space-between;margin-top: 20px;">
 						<a class="flex align-center " target="_blank" style="text-decoration:none;color: white;"
-							href="https://x.com/HealthN_ai"><img src="@/assets/images/activity/img15.png" :width="34"
+							href="https://x.com/HealthN_ai">
+                            <img src="@/assets/images/activity/img15.png" :width="34"
 								:height="28" alt="" style="margin-right: 20px;">
 							{{t('去关注X')}} >
 						</a>
@@ -382,14 +383,14 @@
 				<div class="bg001" style="flex: 1; ">
 					<div style="font-size: 62px; font-weight: bold; padding-top: 140px;">
 						<div>{{ t('您的健康') }}</div>
-						<div style="color: rgba(40, 86, 250, 1);">HealthN<span
+						<div style="color: rgba(40, 86, 250, 1);">HealthN AI<span
 								style="margin-left: 20px;">{{ t('买单') }}</span> </div>
 					</div>
 
 					<div class=""
 						style="font-size: 18px; font-weight: normal; margin-top: 50px; width: 500px; text-align: justify;">
 						{{
-                            t('HEALTH N致力于健康管理领域，我们用我们的方式一直守护您的健康，那么下面我们会用我们的方式来改变您的身体状态及您对您的身体状态的监控及管理')
+                            t('HEALTHN AI 致力于健康管理领域，我们用我们的方式一直守护您的健康，我们会用我们建议的方式来改变您的身体状态及您对身体状态的监控管理.')
                         }}
 					</div>
 
@@ -742,6 +743,7 @@
 <script setup lang="ts">
 	import {
 		sendMintTransaction,
+		sendPDATransaction
 	} from '@/utils/solanaWallet';
 
 	import { ElMessage, ElLoading } from "element-plus";
@@ -1023,10 +1025,10 @@
 		})
 		searchAllStrategys(userStore.userId);
 		// 获取支付钱包信息
-		getSystemConfigs(['ai.blockchain.usdt.mint', 'ai.blockchain.operation.public.key']).then(res => {
+		getSystemConfigs(['ai.blockchain.usdt.mint', 'PDA_USDT']).then(res => {
 			if (res) {
 				payInfo.value.mint = res['ai.blockchain.usdt.mint']
-				payInfo.value.to = res['ai.blockchain.operation.public.key']
+				payInfo.value.to = res['PDA_USDT']
 			}
 		})
 		getUserContinuousDays(userStore.userId).then(res => {
@@ -1241,7 +1243,7 @@
 						...payInfo.value,
 						amount: ress.feeAmount,
 					}
-					const res = await sendMintTransaction(wallet);
+					const res = await sendPDATransaction(wallet);
 					if (res.success) {
 						ElMessage.success(t('支付成功'))
 					} else {

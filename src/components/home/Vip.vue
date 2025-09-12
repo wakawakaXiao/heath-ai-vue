@@ -12,7 +12,7 @@
 					<div>
 						<div>
 							<span class="like">{{t('您所喜爱的')}}</span>
-							<span class="nVip">{{t('HealthN会员')}}</span>
+							<span class="nVip">{{t('HealthNAI会员')}}</span>
 						</div>
 						<span>{{t('每日仅需')}}</span>
 						<span class="price">2.5 $HAN</span>

@@ -21,7 +21,7 @@
 					</div>
 					<div class="animation-c text-center"
 						style="opacity: 0; color: rgba(152, 154, 169, 1); font-size: 24px; font-weight: normal; margin-bottom: 80px; width: 78%;">
-						{{ t('依托全球前沿人工智能与深度医学知识图谱，为您提供超越时空界限的精准健康初筛与专业级风险评估，开启智慧医疗新范式。') }}
+						{{ t('依托全球前沿人工智能与深度医学知识图谱，为您提供超越时空界限的精准健康初筛与专业级风险评估，开启健康资讯新范式，我们不提供医疗咨询，免责。') }}
 					</div>
 				</div>
 			</div>
@@ -132,11 +132,9 @@
 					</div>
 
 					<div style="padding: 20px 30px;">
-						<el-button v-for="i in 3" round
+						<el-button v-for="(txt,index) in questions" :key="index" round
 							style="background-color: rgba(255, 255, 255, 0.1); font-size: 24px; height: 48px;margin: 10px;"
-							@click="onSend(t('如何缓解头疼？'))"
-							:disabled="isLoading || isSending">{{ t('如何缓解头疼？') }}</el-button>
-
+							@click="onSend(t(txt))" :disabled="isLoading || isSending">{{ t(txt) }}</el-button>
 					</div>
 
 					<div v-if="!HistoryChatVisbile" class="history-chat-flag"
@@ -170,7 +168,7 @@
 						<div style="line-height: 30px; margin-right: 8px; color: rgba(255, 255, 255, 0.5);">
 							{{ t('您可以完善您的健康档案，让AI为你创建独立健康数据库！') }}
 						</div>
-						<el-button style="min-width: 220px;" link>
+						<el-button style="min-width: 220px;" link @click="toDashboard">
 							<span style="font-size: 24px;">{{ t('去完善') }}</span>
 							<el-icon size="24">
 								<ArrowRightBold />
@@ -195,7 +193,7 @@
 
 								<div class="animation-c text-center"
 									style="opacity: 0; color: rgba(152, 154, 169, 1); font-size: 18px; font-weight: normal; margin-bottom: 80px; width: 650px;">
-									{{ t('依托全球前沿人工智能与深度医学知识图谱，为您提供超越时空界限的精准健康初筛与专业级风险评估，开启智慧医疗新范式。') }}
+									{{ t('依托全球前沿人工智能与深度医学知识图谱，为您提供超越时空界限的精准健康初筛与专业级风险评估，开启健康资讯新范式，我们不提供医疗咨询，免责。') }}
 								</div>
 							</div>
 						</div>
@@ -305,10 +303,9 @@
 									</div>
 
 									<div>
-										<el-button v-for="i in 4" round
-											style="background-color: rgba(255, 255, 255, 0.1);"
-											@click="onSend(t('如何缓解头疼？'))"
-											:disabled="isLoading || isSending">{{ t('如何缓解头疼？') }}</el-button>
+										<el-button v-for="(txt,index) in questions" :key="index" round
+											style="background-color: rgba(255, 255, 255, 0.1);" @click="onSend(t(txt))"
+											:disabled="isLoading || isSending">{{ t(txt) }}</el-button>
 									</div>
 								</div>
 							</div>
@@ -413,7 +410,7 @@
 	// 会话ID管理 - 直接使用store中的状态
 	const userStore = useUserStore()
 	const i18nStore = useI18nStore()
-
+	const questions = ['前列腺炎有什麼症狀？', '什麼是勃起功能障礙（ED）？', '什麼是男性不育症？', '前列腺增生（BPH）怎麼治療？']
 	// 监听语言切换
 	watch(() => i18nStore.locale, (newValue) => {
 		//刷新组件

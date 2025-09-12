@@ -51,7 +51,7 @@ const onPlayMarquee = ()=> {
 }
 
 
-// 跳转至 ai问诊
+// 跳转至 AI咨询
 const toOnlineConsultation = (keywords: string)=> {
     router.push({
         name: '在线问诊',
