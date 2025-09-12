@@ -83,7 +83,10 @@
 							{{ copyLoading ? t('复制中') : t('复制') }}
 						</el-button>
 					</div>
-					<div>{{t('1.邀请用户需完成NFT铸造才算做有效数据。2.被邀请用户消费$HAN购买服务，可以获得20%代币分润，另外80%销毁')}}</div>
+					<div class="flex flex-direction" style="margin-top: 15px; font-size: 12px;line-height: 1.5">
+                        <span>{{t('1.邀请用户需完成NFT铸造才算做有效数据')}}</span>
+                        <span>{{t('2.被邀请用户消费$HAN购买服务，可以获得20%代币分润，另外80%销毁')}}</span>
+                    </div>
 				</div>
 
 				<!-- 未登录或无邀请码时的提示 -->
