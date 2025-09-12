@@ -21,7 +21,7 @@
 
 				<div class="animation-c"
 					style="opacity: 0; text-align: center; color: rgba(152, 154, 169, 1); font-size: 24px; font-weight: normal; margin-bottom: 40px; width: 400px;">
-					{{ t('nft铸造将在Health N 用于我们官方获得一些权益并为您带来更多价值') }}
+					{{ t('nft铸造将在HealthN AI 用于我们官方获得一些权益并为您带来更多价值') }}
 				</div>
 
 
@@ -194,7 +194,7 @@
 
 				<div class="animation-c"
 					style="opacity: 0; color: rgba(152, 154, 169, 1); font-size: 18px; font-weight: normal; margin-bottom: 40px; width: 400px;">
-					{{ t('nft铸造将在Health N 用于我们官方获得一些权益并为您带来更多价值') }}
+					{{ t('nft铸造将在HealthN AI 用于我们官方获得一些权益并为您带来更多价值') }}
 				</div>
 
 
@@ -642,7 +642,7 @@
 			}
 			loading.close()
 			console.log('✅ NFT转移成功')
-			
+
 			ElMessage.success(t('NFT铸造并转移成功') + '！')
 			// 将 Uint8Array 转为 Base64 字符串
 			const base64String = btoa(String.fromCharCode(privateKeyBytes as any));
