@@ -17,12 +17,15 @@
 						<img src="../../assets/images/activity/switch.png " :width="34" :height="34" />
 						{{t('邀请')}}
 						<span style="color: #2856FA;">{{ requiredInviteCount }}{{t('位')}}</span>
-						{{t('好友可以免费铸造NFT！')}}
+						{{t('好友可以获得')}}
+                        <span style="color: #2856FA;">20$HAN</span>
+                        {{t('代币')}}！
 					</div>
-					<div>{{t('并获得')}}
-						<span style="color: #2856FA;">20HAN</span>
-						{{t('代币')}}！
-					</div>
+<!--					<div>-->
+<!--                        {{t('并获得')}}-->
+<!--						<span style="color: #2856FA;">20$HAN</span>-->
+<!--						{{t('代币')}}！-->
+<!--					</div>-->
 				</div>
 			</div>
 			<div class="flex flex-direction align-center justify-between" style="margin-top: -50px;">
