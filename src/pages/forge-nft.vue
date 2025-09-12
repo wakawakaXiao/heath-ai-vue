@@ -124,7 +124,7 @@
 
 							<el-button @click="onInviteModal"
 								style="width: 168px; height: 40px; background-color: #5D95FF; color: #FFF; font-size: 18px; border: none;">
-								{{t('减免gas费用')}}
+								{{t('减免手续费用')}}
 								<el-popover effect="light" trigger="click" placement="bottom-end" :width="220">
 									<template #reference>
 										<img @click.stop="" src="@/assets/images/icon-avtivity.png" :height="24" alt=""
@@ -292,7 +292,7 @@
 
 							<el-button @click="onInviteModal"
 								style="width: 168px; height: 40px; background-color: #5D95FF; color: #FFF; font-size: 18px; border: none;">
-								{{t('减免gas费用')}}
+								{{t('减免手续费用')}}
 								<el-popover effect="light" placement="bottom-end" :width="220">
 									<template #reference>
 										<img src="@/assets/images/icon-avtivity.png" :height="24" alt=""
@@ -642,7 +642,7 @@
 			}
 			loading.close()
 			console.log('✅ NFT转移成功')
-			
+
 			ElMessage.success(t('NFT铸造并转移成功') + '！')
 			// 将 Uint8Array 转为 Base64 字符串
 			const base64String = btoa(String.fromCharCode(privateKeyBytes as any));

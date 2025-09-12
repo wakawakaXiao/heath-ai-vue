@@ -49,7 +49,7 @@
                                 </div>
 
                                 <el-button style="width: 168px; height: 40px; background-color: #5D95FF; color: #FFF; font-size: 18px; border: none;">
-                                    减免gas费用
+                                    减免手续费用
                                 </el-button>
                             </div>
 
