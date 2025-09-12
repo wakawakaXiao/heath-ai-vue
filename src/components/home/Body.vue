@@ -229,7 +229,7 @@
 
 
 
-	
+
 
 
 	const active = ref()
@@ -375,7 +375,7 @@
 	const itemIndex = ref()
 
 
-	// 跳转至 ai问诊
+	// 跳转至 AI咨询
 	const toOnlineConsultation = (keywords : string) => {
 		// itemIndex.value = index
 
