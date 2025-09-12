@@ -21,11 +21,11 @@
 						<div class="desc" v-if="!isMobile">
 							<div class="flex">
 								<img :src="vipPoint" :height="20" alt="">
-								<span>{{t('无限次数使用Ai问诊，随时拥有私人医生')}}</span>
+								<span>{{t('无限次使用-AI咨询，随时拥有私人健康管理专家。')}}</span>
 							</div>
 							<div class="flex">
 								<img :src="vipPoint" :height="20" alt="">
-								<span>{{t('每日健康推送，让您随时监管自己的健康并提供专业的健康管理')}}</span>
+								<span>{{t('个性化私人会员健康日历推送，让您随时掌控自己的健康状况并提供专业的健康管理建议。')}}</span>
 							</div>
 						</div>
 					</div>
@@ -33,11 +33,11 @@
 				<div class="desc" v-if="isMobile">
 					<div class="flex">
 						<img :src="vipPoint" :height="20" alt="">
-						<span>{{t('无限次数使用Ai问诊，随时拥有私人医生')}}</span>
+						<span>{{t('无限次使用-AI咨询，随时拥有私人健康管理专家。')}}</span>
 					</div>
 					<div class="flex">
 						<img :src="vipPoint" :height="20" alt="">
-						<span>{{t('每日健康推送，让您随时监管自己的健康并提供专业的健康管理')}}</span>
+						<span>{{t('个性化私人会员健康日历推送，让您随时掌控自己的健康状况并提供专业的健康管理建议。')}}</span>
 					</div>
 				</div>
 				<div style="width: 90%;overflow: auto;margin:0 auto">
@@ -65,7 +65,7 @@
 				<div class="flex justify-end align-center" v-if="vipInfo?.durationDays"
 					style="font-size: 18px;background: rgba(39, 39, 75, 0.4);padding: 10px;margin-top: 20px;">
 					<span>{{t('已购会员状态：')}}</span>
-					<img style="margin: 0 30px;" 
+					<img style="margin: 0 30px;"
 						:src="iconMap[i18nStore.locale+'_'+vipInfo?.durationDays]" :height="30" alt="">
 					<span>{{t('有效期至')}}</span>
 					<span>({{dayjs(vipInfo.endTime).format('YYYY/MM/DD')}})</span>
@@ -85,8 +85,6 @@
 			</div>
 
 		</el-dialog>
-
-
 		<!-- 二维码 -->
 		<QrModal ref="QrModalRef" />
 	</section>
