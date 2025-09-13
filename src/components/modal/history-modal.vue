@@ -293,7 +293,7 @@
 			// }
 		],
 		bodyTempC: [
-			{ required: true, message: t('请输入体温'), trigger: 'blur' },
+			{ required: false, message: t('请输入体温'), trigger: 'blur' },
 		// 	{
 		// 		validator: (rule, value, callback) => {
 		// 			if (value && (isNaN(Number(value)) || Number(value) < 30 || Number(value) > 45)) {
@@ -306,7 +306,7 @@
 		// 	}
 		],
 		bloodGlucoseMmol: [
-			{ required: true, message: t('请输入血糖'), trigger: 'blur' },
+			{ required: false, message: t('请输入血糖'), trigger: 'blur' },
 			// {
 			// 	validator: (rule, value, callback) => {
 			// 		if (value && (isNaN(Number(value)) || Number(value) < 1 || Number(value) > 30)) {
@@ -319,7 +319,7 @@
 			// }
 		],
 		bpSystolic: [
-			{ required: true, message: t('请输入收缩压'), trigger: 'blur' },
+			{ required: false, message: t('请输入收缩压'), trigger: 'blur' },
 			// {
 			// 	validator: (rule, value, callback) => {
 			// 		if (value && (isNaN(Number(value)) || Number(value) < 60 || Number(value) > 250)) {
@@ -332,7 +332,7 @@
 			// }
 		],
 		bpDiastolic: [
-			{ required: true, message: t('请输入舒张压'), trigger: 'blur' },
+			{ required: false, message: t('请输入舒张压'), trigger: 'blur' },
 			// {
 			// 	validator: (rule, value, callback) => {
 			// 		if (value && (isNaN(Number(value)) || Number(value) < 40 || Number(value) > 150)) {
@@ -345,7 +345,7 @@
 			// }
 		],
 		heartRateBpm: [
-			{ required: true, message: t('请输入心率'), trigger: 'blur' },
+			{ required: false, message: t('请输入心率'), trigger: 'blur' },
 			// {
 			// 	validator: (rule, value, callback) => {
 			// 		if (value && (isNaN(Number(value)) || Number(value) < 40 || Number(value) > 200)) {

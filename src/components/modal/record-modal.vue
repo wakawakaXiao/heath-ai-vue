@@ -3,9 +3,9 @@
  * @Date: 2025-08-02 18:17:02
  * @LastEditTime: 2025-08-04 00:22:32
  * @LastEditors: JiangYK
- * @Description: 
+ * @Description:
  * @FilePath: \health\src\components\modal\record-modal.vue
- * 
+ *
 -->
 <template>
     <section>
@@ -187,8 +187,8 @@ const formData = reactive({
 // 表单验证规则
 const rules = ref({
     name: { required: true, message: t('请输入姓名'), trigger: 'blur' },
-    heightCm: { 
-        required: false, 
+    heightCm: {
+        required: true,
         validator: (rule, value, callback) => {
             if (value === '' || value === null || value === undefined) {
                 callback()
@@ -197,11 +197,11 @@ const rules = ref({
             } else {
                 callback()
             }
-        }, 
-        trigger: 'blur' 
+        },
+        trigger: 'blur'
     },
-    weightKg: { 
-        required: false, 
+    weightKg: {
+        required: true,
         validator: (rule, value, callback) => {
             if (value === '' || value === null || value === undefined) {
                 callback()
@@ -210,11 +210,11 @@ const rules = ref({
             } else {
                 callback()
             }
-        }, 
-        trigger: 'blur' 
+        },
+        trigger: 'blur'
     },
-    age: { 
-        required: false, 
+    age: {
+        required: true,
         validator: (rule, value, callback) => {
             if (value === '' || value === null || value === undefined) {
                 callback()
@@ -223,8 +223,8 @@ const rules = ref({
             } else {
                 callback()
             }
-        }, 
-        trigger: 'blur' 
+        },
+        trigger: 'blur'
     },
     hasUnderlyingDisease: { required: true, message: t('请选择是否有基础病'), trigger: 'change' }
 })
@@ -232,7 +232,7 @@ const rules = ref({
 // 显示弹窗并加载数据
 const show = (profileData: any = null) => {
     visible.value = true
-    
+
     if (profileData) {
         // 编辑现有档案 - 使用传入的数据（包含id），但确保userId正确
         Object.assign(formData, {
@@ -297,18 +297,18 @@ const hide = () => {
 const submitForm = async () => {
     try {
         submitting.value = true
-        
+
         // 验证必填字段
         if (!formData.name || formData.name.trim() === '') {
             ElMessage.error(t('请输入姓名'))
             return
         }
-        
+
         if (!formData.userId) {
             ElMessage.error(t('用户ID不能为空'))
             return
         }
-        
+
         // 验证数字字段
         if (formData.heightCm && formData.heightCm !== '') {
             const height = Number(formData.heightCm)
@@ -317,7 +317,7 @@ const submitForm = async () => {
                 return
             }
         }
-        
+
         if (formData.weightKg && formData.weightKg !== '') {
             const weight = Number(formData.weightKg)
             if (isNaN(weight) || weight <= 10 || weight > 500) {
@@ -325,7 +325,7 @@ const submitForm = async () => {
                 return
             }
         }
-        
+
         if (formData.age && formData.age !== '') {
             const age = Number(formData.age)
             if (isNaN(age) || age <= 1 || age > 150) {
@@ -333,7 +333,7 @@ const submitForm = async () => {
                 return
             }
         }
-        
+
                  // 准备提交数据
          const submitData: any = {
              id: formData.id, // 现在应该有正确的id了
@@ -358,27 +358,27 @@ const submitForm = async () => {
              visionHearing: formData.visionHearing || '',
              status: formData.status || '1' // 默认状态为1（有效）
         }
-        
+
         // 打印提交的数据用于调试
         console.log('准备提交的数据:', submitData)
         console.log('用户ID类型:', typeof submitData.userId, '值:', submitData.userId)
         console.log('档案ID类型:', typeof submitData.id, '值:', submitData.id)
-        
+
         // 调用API更新档案
         const result = await updatePatientProfile(submitData)
-        
+
         ElMessage.success(t('档案更新成功'))
         hide()
-        
+
         // 通知父组件档案已更新
         emit('profile-updated')
-        
+
          } catch (error: any) {
          console.error('更新档案失败:', error)
-         
+
          // 获取更详细的错误信息
          let errorMessage = t('更新档案失败')
-         
+
          // 检查 error.data 中的错误信息
          if (error.data && error.data.msg) {
              errorMessage = error.data.msg
@@ -389,16 +389,16 @@ const submitForm = async () => {
          } else if (error.response && error.response.data && error.response.data.msg) {
              errorMessage = error.response.data.msg
          }
-         
+
          ElMessage.error(errorMessage)
-         
+
          // 打印详细的错误信息用于调试
          console.log('详细错误信息:', {
              error: error,
              errorData: error.data,
              errorResponse: error.response
          })
-         
+
          // 如果是新建档案失败，可能需要特殊处理
          if (error.data && error.data.code === 500) {
              console.log('后端返回500错误，可能是新建档案时的业务逻辑问题')

@@ -21,7 +21,7 @@
 
 				<div class="animation-c"
 					style="opacity: 0; text-align: center; color: rgba(152, 154, 169, 1); font-size: 24px; font-weight: normal; margin-bottom: 40px; width: 400px;">
-					{{ t('nft铸造将在HealthN AI 用于我们官方获得一些权益并为您带来更多价值') }}
+					{{ t('铸造的NFT将作为在Health N的权益证明。') }}
 				</div>
 
 
@@ -117,7 +117,7 @@
 
 						<div
 							style="width: 100%; height: 74px; background-color: #0D3E71; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; box-sizing: border-box; margin-bottom: 50px;">
-							<div style="font-size: 20px;">{{t('预估gas费用')}}</div>
+							<div style="font-size: 20px;">{{t('减免手续费用')}}</div>
 							<div style="font-size: 36px;">${{t(payInfo.amount||'0.02')}}
 								<span style="font-size: 14px;">SOL</span>
 							</div>
@@ -134,7 +134,8 @@
 										<div style="font-size: 20px; color: #0296ff; margin-bottom: 10px;">{{t('如何减免')}}
 										</div>
 										<div style="font-size: 14px; ">
-											{{t('邀请')}}{{t(rewardConditions.invite_count)}}{{t('人并铸造NFT会减免铸造NFT手续费。') }}
+                                            {{t('邀请一个好友成功铸造NFT，您本次铸造手续费为0')}}
+<!--											{{t('邀请')}}{{t(rewardConditions.invite_count)}}{{t('人并铸造NFT会减免铸造NFT手续费。') }}-->
 										</div>
 									</div>
 								</el-popover>
@@ -194,7 +195,7 @@
 
 				<div class="animation-c"
 					style="opacity: 0; color: rgba(152, 154, 169, 1); font-size: 18px; font-weight: normal; margin-bottom: 40px; width: 400px;">
-					{{ t('nft铸造将在HealthN AI 用于我们官方获得一些权益并为您带来更多价值') }}
+					{{ t('铸造的NFT将作为在Health N的权益证明。') }}
 				</div>
 
 
@@ -252,7 +253,7 @@
 					</div>
 					<el-card class="upload-view" v-loading="uploading" @click="uploadImageClick"
 						body-class="upload-view-body"
-						style="background: #5D95FF; border-radius: 10px; display: flex; flex-direction: column; align-items: center; overflow: clip;">
+						style="background: #2671FF; border-radius: 10px; display: flex; flex-direction: column; align-items: center; overflow: clip;">
 						<div style="width: 354px;height: 170px;">
 							<input type="file" id="file" ref="inputFileRef" style="display: none;" accept="image/*"
 								@change="handleImageChange">
@@ -291,7 +292,7 @@
 							</div>
 
 							<el-button @click="onInviteModal"
-								style="width: 168px; height: 40px; background-color: #5D95FF; color: #FFF; font-size: 18px; border: none;">
+								style="width: 168px; height: 40px; background-color: #2671FF; color: #FFF; font-size: 18px; border: none;">
 								{{t('减免手续费用')}}
 								<el-popover effect="light" placement="bottom-end" :width="220">
 									<template #reference>
@@ -302,7 +303,8 @@
 										<div style="font-size: 20px; color: #0296ff; margin-bottom: 10px;">{{t('如何减免')}}
 										</div>
 										<div style="font-size: 14px; ">
-											{{t('邀请')}}{{t(rewardConditions.invite_count)}}{{t('人并铸造NFT会减免铸造NFT手续费。') }}
+                                            {{t('邀请一个好友成功铸造NFT，您本次铸造手续费为0')}}
+<!--											{{t('邀请')}}{{t(rewardConditions.invite_count)}}{{t('人并铸造NFT会减免铸造NFT手续费。') }}-->
 										</div>
 									</div>
 								</el-popover>
@@ -856,13 +858,14 @@
 	.nft-input {
 		width: 100%;
 		height: 74px;
-		background-color: #0D3E71;
+		background-color: #091637;
 		border-radius: 10px;
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
 		padding: 0 20px;
 		box-sizing: border-box;
+        border: 1px solid #0F3B6F;
 	}
 
 	.nft-input span {
@@ -889,9 +892,11 @@
 
 	.nft-input-left .input-view {
 		min-height: 50px;
-		background-color: #0D3E71;
+		background-color: #091637;
 		border-radius: 10px;
 		margin-bottom: 10px;
+        border: 1px solid #0F3B6F;
+
 	}
 
 	::v-deep(.el-textarea__inner) {

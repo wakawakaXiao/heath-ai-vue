@@ -12,7 +12,7 @@
 
 		<div v-if="isMobile" style="width: 90%; margin: auto; display: flex; flex-direction: column; ">
 			<div class="text-white" style="font-size: 28px; font-weight: bold; line-height: 56px;margin: 20px 0;">
-				Symptom Trends Over Time</div>
+				{{t('时间症状趋势')}}</div>
 
 			<div class="flex flex-direction"
 				style="height: auto; background-color: #111120; border-radius: 15px;  box-sizing: border-box; border: 1px solid #555;">
@@ -53,7 +53,7 @@
 							<Warning />
 						</el-icon>
 						<div style="margin: 0 6px;" v-html="condition||t('暂无健康数据，请先添加健康记录。')"></div>
-						<el-button class="ex-button" style="height: 28; font-size: 12px; border-radius: 50px;"
+						<el-button class="ex-button" style="height: 28px; font-size: 12px; border-radius: 50px;"
 							@click="router.push('/ai')">{{t('AI咨询')}}</el-button>
 					</div>
 				</div>
@@ -82,8 +82,9 @@
 					</div>
 				</div>
 				<div class="text-white"
-					style="font-size: 20px; font-weight: bold; line-height: 56px; margin-left: 50px;">Symptom Trends
-					Over Time</div>
+					style="font-size: 20px; font-weight: bold; line-height: 56px; margin-left: 50px;">
+                    {{t('时间症状趋势')}}
+                </div>
 
 				<div class="flex-sub flex">
 					<div ref="echartRef" class="flex-sub"></div>
@@ -96,7 +97,7 @@
 							<Warning />
 						</el-icon>
 						<div style="margin: 0 6px;" v-html="condition||t('暂无健康数据，请先添加健康记录。')"></div>
-						<el-button class="ex-button" style="height: 28; font-size: 12px; border-radius: 50px;"
+						<el-button class="ex-button" style="height: 28px; font-size: 12px; border-radius: 50px;"
 							@click="router.push('/ai')">{{t('AI咨询')}}</el-button>
 					</div>
 				</div>
@@ -126,7 +127,7 @@
 		condition:String
 	})
 	const { t } = useI18n()
-	
+
 	const isMobile = /iPhone|iPad|iPod|Android/i.test(window.navigator.userAgent);
 	localStorage.setItem('isMobile', JSON.stringify({
 		value: isMobile
