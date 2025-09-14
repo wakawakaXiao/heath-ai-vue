@@ -3,9 +3,9 @@
  * @Date: 2025-08-02 10:15:27
  * @LastEditTime: 2025-08-03 23:26:06
  * @LastEditors: JiangYK
- * @Description: 
+ * @Description:
  * @FilePath: \health\src\components\dashboard\record.vue
- * 
+ *
 -->
 <template>
 	<section>
@@ -284,9 +284,12 @@
 	}
 	const searchVipInfo = () => {
 		getCurrentVipInfo(userStore.userId).then(res => {
+            debugger
 			if (res) {
 				vipInfo.value = res
 			}
+		}).catch(error => {
+			console.error('获取会员信息失败:', error)
 		})
 	}
 
