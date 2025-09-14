@@ -76,7 +76,7 @@
 									</div>
 									<div style="flex: 1;">
 										<div style="font-size: 22px;">{{t('上传图片')}}</div>
-										<div style="font-size: 16px; color: #eee;">{{t('图片可被压缩')}}</div>
+										<div style="font-size: 16px; color: #eee;">{{t('图片会被压缩')}}</div>
 									</div>
 								</div>
 								<div v-else style="width: 100%;height: 100%;position: relative;">
@@ -266,7 +266,7 @@
 								</div>
 								<div>
 									<div style="font-size: 22px;">{{t('上传图片')}}</div>
-									<div style="font-size: 16px; color: #eee;">{{t('图片可被压缩' +
+									<div style="font-size: 16px; color: #eee;">{{t('图片会被压缩' +
                                         '')}}</div>
 								</div>
 							</div>
@@ -898,9 +898,13 @@
         border: 1px solid #0F3B6F;
 
 	}
+    ::v-deep(.el-input__wrapper) {
+        box-shadow: none !important;
+    }
 
 	::v-deep(.el-textarea__inner) {
 		min-height: 120px !important;
+        box-shadow: none !important;
 	}
 
 	::v-deep(.el-card__body) {

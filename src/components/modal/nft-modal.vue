@@ -25,7 +25,7 @@
 
                             <div style="flex: 1;">
                                 <div style="font-size: 22px;">上传图片</div>
-                                <div style="font-size: 16px; color: #eee;">图片可被压缩</div>
+                                <div style="font-size: 16px; color: #eee;">图片会被压缩</div>
                             </div>
                         </div>
 

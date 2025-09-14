@@ -45,7 +45,7 @@
 							</div>
 
 							<div class="text-center" style="color: #B3A2FF;padding: 10px;">
-								{{ t('已坚持守护您的健康') }}
+								{{ t('已坚持守护健康') }}
 							</div>
 						</div>
 
@@ -408,7 +408,7 @@
 								<span>({{ t('天') }})</span>
 							</div>
 							<div class="text-center" style="color: #B3A2FF;padding:0 10px;">
-								{{ t('已坚持守护您的健康') }}
+								{{ t('已坚持守护健康') }}
 							</div>
 						</div>
 						<div class="flex flex-direction justify-around" style=" width: 200px;padding-right: 20px;">
