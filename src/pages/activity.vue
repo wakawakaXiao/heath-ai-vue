@@ -478,7 +478,9 @@
 							<div style="font-size: 24px;">{{t('升级健康存钱罐')}}</div>
 							<div style="font-size: 18px; color: #DFECFF;">
 								<span>{{t('资金在链上合约质押，完成打卡任务自动释放')}}</span>
-								<el-button type="text" class="mx-20"
+								<el-button
+                                    @click="goContract()"
+                                    type="text" class="mx-20"
 									style="background-color: transparent; color: #7FB1FF;">
 									{{t('查看智能合约')}}
 									<el-icon class="el-icon--right" style="font-size: 16px;">
@@ -948,6 +950,12 @@
 	const invitedUsers = ref<any>([])
 	const serInvitationCount = ref<any>({})
 
+    const contractAddress = ref('')
+    const goContract = () => {
+        if (contractAddress.value) {
+            window.open(contractAddress.value)
+        }
+    }
 	const userPendingReward = ref({
 		mintableNftCount: 0,//待领取的NFT数量
 		claimableTokens: [],//可以领取的Token数量列表
@@ -1025,10 +1033,15 @@
 		})
 		searchAllStrategys(userStore.userId);
 		// 获取支付钱包信息
-		getSystemConfigs(['ai.blockchain.usdt.mint', 'PDA_USDT']).then(res => {
+		getSystemConfigs(['ai.blockchain.usdt.mint', 'PDA_USDT','contract.address']).then(res => {
 			if (res) {
 				payInfo.value.mint = res['ai.blockchain.usdt.mint']
 				payInfo.value.to = res['PDA_USDT']
+                let ca = res['contract.address'];
+                if(ca!=undefined) {
+                    let caObjc = JSON.parse(ca);
+                    contractAddress.value = caObjc.program_id;
+                }
 			}
 		})
 		getUserContinuousDays(userStore.userId).then(res => {
