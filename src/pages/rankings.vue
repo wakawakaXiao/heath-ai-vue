@@ -141,7 +141,11 @@
                             <span class="ranking-num">{{scope.row.ranking}}</span>
                         </template>
                     </el-table-column>
-					<el-table-column :label="t('用户')" prop="walletAddress" align="center"></el-table-column>
+					<el-table-column :label="t('用户')" prop="walletAddress" align="center">
+                        <template #="scope">
+                            <span class="word-break">{{scope.row.walletAddress || '--'}}</span>
+                        </template>
+                    </el-table-column>
 					<el-table-column :label="t('状态')" prop="status" width="140px">
 						<template #="scope">
 							<el-tag type="success">{{t('已激活')}}</el-tag>
@@ -155,7 +159,11 @@
                             <span class="ranking-num">{{scope.row.ranking}}</span>
                         </template>
                     </el-table-column>
-					<el-table-column :label="t('用户')" prop="walletAddress" align="center"></el-table-column>
+					<el-table-column :label="t('用户')" prop="walletAddress" align="center">
+                        <template #="scope">
+                            <span class="word-break">{{scope.row.walletAddress || '--'}}</span>
+                        </template>
+                    </el-table-column>
 					<el-table-column :label="t('状态')" prop="status" width="140px">
 						<template #="scope">
 							<el-tag type="success">{{t('已激活')}}</el-tag>
@@ -276,7 +284,11 @@
                             <span class="ranking-num">{{scope.row.ranking}}</span>
                         </template>
                     </el-table-column>
-					<el-table-column :label="t('用户')" prop="walletAddress" align="center"></el-table-column>
+					<el-table-column :label="t('用户')" prop="walletAddress" align="center">
+                        <template #="scope">
+                            <span class="word-break">{{scope.row.walletAddress || '--'}}</span>
+                        </template>
+                    </el-table-column>
 					<el-table-column :label="t('状态')" prop="status" width="140px">
 						<template #="scope">
 							<el-tag type="success">{{t('已激活')}}</el-tag>
@@ -290,7 +302,11 @@
                             <span class="ranking-num">{{scope.row.ranking}}</span>
                         </template>
                     </el-table-column>
-					<el-table-column :label="t('用户')" prop="walletAddress" align="center"></el-table-column>
+					<el-table-column :label="t('用户')" prop="walletAddress" align="center">
+                        <template #="scope">
+                            <span class="word-break">{{scope.row.walletAddress || '--'}}</span>
+                        </template>
+                    </el-table-column>
 					<el-table-column :label="t('状态')" prop="status" width="140px">
 						<template #="scope">
 							<el-tag type="success">{{t('已激活')}}</el-tag>
