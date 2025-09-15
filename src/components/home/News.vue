@@ -52,7 +52,6 @@
 			sectionId: sectionId
 		}).then(res => {
 			if (res.rows.length > 0) {
-                debugger
 				//buildData(res.rows)
 				//selectNews.value = newMaps.value[sections.value[0]]
 				newList.value = res.rows

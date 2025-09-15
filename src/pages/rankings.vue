@@ -20,9 +20,9 @@
 
 			<div style="color: rgba(152, 154, 169, 1); font-weight: normal; width: 100%;">
 				<div class="btn-wrapper">
-					<div :class="['btn-item', active == 1 ? 'btn-active' : '']" @click="switchButton(1)">{{ t('邀请人数') }}
+					<div :class="['btn-item', active == 1 ? 'btn-active' : '']" @click="switchButton(1)">{{ t('邀请排行') }}
 					</div>
-					<div :class="['btn-item', active == 2 ? 'btn-active' : '']" @click="switchButton(2)">{{ t('持币数量') }}
+					<div :class="['btn-item', active == 2 ? 'btn-active' : '']" @click="switchButton(2)">{{ t('持币排行') }}
 					</div>
 				</div>
 			</div>
@@ -32,13 +32,13 @@
 				style="width: 100%; display: flex; justify-content: space-between; align-items: center; ">
 				<div style="font-size: 22px;">
 					<div class="flex align-center">
-						<div style="color: #6AB9FF;  margin-right: 10px;">{{ t('已邀请人数') }}</div>
+						<div style="color: #6AB9FF;  margin-right: 10px;">{{ t('已邀请') }}</div>
 						<div class="font-headlineA" style="font-size: 68px; margin-right: 5px;">{{ inviteUsers.length }}
 						</div>
 						<div style=" padding-top: 20px;">({{ t('人)') }})</div>
 					</div>
 					<div class="flex align-center">
-						<div style="color: #6AB9FF;">{{ t('当前排行') }}</div>
+						<div style="color: #6AB9FF;">{{ t('我的排行') }}</div>
 						<div class="font-headlineA" style="font-size: 68px; margin-left: 20px;">{{ rankingNum }}</div>
 					</div>
 				</div>
@@ -61,7 +61,7 @@
 						<div style="font-size: 22px; padding-top: 20px;">({{ t('个') }})</div>
 					</div>
 					<div class="flex align-center">
-						<div style="color: #6AB9FF; ">{{ t('当前排行') }}</div>
+						<div style="color: #6AB9FF; ">{{ t('您的排名') }}</div>
 						<div class="font-headlineA" style="font-size: 68px; margin-left: 20px;">{{ 0 }}</div>
 					</div>
 				</div>
@@ -184,9 +184,9 @@
 
 			<div style="color: rgba(152, 154, 169, 1); font-weight: normal; width: 100%;">
 				<div class="btn-wrapper">
-					<div :class="['btn-item', active == 1 ? 'btn-active' : '']" @click="switchButton(1)">{{ t('邀请人数') }}
+					<div :class="['btn-item', active == 1 ? 'btn-active' : '']" @click="switchButton(1)">{{ t('邀请排行') }}
 					</div>
-					<div :class="['btn-item', active == 2 ? 'btn-active' : '']" @click="switchButton(2)">{{ t('持币数量') }}
+					<div :class="['btn-item', active == 2 ? 'btn-active' : '']" @click="switchButton(2)">{{ t('持币排行') }}
 					</div>
 				</div>
 			</div>
@@ -196,11 +196,11 @@
 			<div v-if="active == 1" class="cost"
 				style="height: 96px; width: 100%; display: flex; justify-content: space-between; align-items: center;">
 				<div style="display: flex; align-items: center;font-size: 22px; ">
-					<div style="color: #6AB9FF; margin-right: 10px;">{{ t('已邀请人数') }}</div>
+					<div style="color: #6AB9FF; margin-right: 10px;">{{ t('已邀请') }}</div>
 					<div class="font-headlineA" style="font-size: 68px; margin-right: 5px;">{{ inviteUsers.length }}
 					</div>
 					<div style=" padding-top: 20px;">({{ t('人') }})</div>
-					<div style="color: #6AB9FF; margin-left: 50px;">{{ t('当前排行') }}</div>
+					<div style="color: #6AB9FF; margin-left: 50px;">{{ t('您的排名') }}</div>
 					<div class="font-headlineA" style="font-size: 68px; margin-left: 20px;">{{ rankingNum }}</div>
 				</div>
 
@@ -220,7 +220,7 @@
 						{{formatCurrency( userAsset.tokenAmount) }}
 					</div>
 					<div style="font-size: 22px; padding-top: 20px;">({{ t('个') }})</div>
-					<div style="color: #6AB9FF; font-size: 22px; margin-left: 50px;">{{ t('当前排行') }}</div>
+					<div style="color: #6AB9FF; font-size: 22px; margin-left: 50px;">{{ t('您的排名') }}</div>
 					<div class="font-headlineA" style="font-size: 68px; margin-left: 20px;">{{ 0 }}</div>
 				</div>
 

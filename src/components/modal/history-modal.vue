@@ -26,12 +26,12 @@
 							</el-form-item>
 						</el-col> -->
 						<el-col :span="isMobile?24:12">
-							<el-form-item :label="t('体温')" required prop="bodyTempC" >
+							<el-form-item :label="t('体温')" prop="bodyTempC" >
 								<el-input v-model="formData.bodyTempC" :placeholder="t('请输入体温(°C)')" />
 							</el-form-item>
 						</el-col>
 						<el-col :span="isMobile?24:12">
-							<el-form-item :label="t('肠胃情况')" required prop="giStatus">
+							<el-form-item :label="t('肠胃情况')" prop="giStatus">
 								<div class="flex">
 									<div class="bg-item flex align-center justify-center"
 										:class="{active:item.value==Number(formData.giStatus)}"
@@ -44,7 +44,7 @@
 							</el-form-item>
 						</el-col>
 						<el-col :span="isMobile?24:12">
-							<el-form-item :label="t('血糖')" required prop="bloodGlucoseMmol">
+							<el-form-item :label="t('血糖')" prop="bloodGlucoseMmol">
 								<el-input v-model="formData.bloodGlucoseMmol" :placeholder="t('请输入血糖(mmol/L)')" />
 								<span style="color: #999 ;line-height:1.2">{{t('血糖正产值是：3.9～6.1 mmol/L')}}</span>
 							</el-form-item>
@@ -63,7 +63,7 @@
 							</el-form-item>
 						</el-col>
 						<el-col :span="isMobile?24:12">
-							<el-form-item :label="t('收缩压')" required prop="bpSystolic">
+							<el-form-item :label="t('收缩压')" prop="bpSystolic">
 								<el-input v-model="formData.bpSystolic" :placeholder="t('请输入收缩压(mmHg)')" />
 								<span style="color: #999 ;line-height:1.2">{{t('收缩压正常值是：90～120 mmHg')}}</span>
 							</el-form-item>
@@ -82,7 +82,7 @@
 							</el-form-item>
 						</el-col>
 						<el-col :span="isMobile?24:12">
-							<el-form-item :label="t('舒张压')" required prop="bpDiastolic">
+							<el-form-item :label="t('舒张压')" prop="bpDiastolic">
 								<el-input v-model="formData.bpDiastolic" :placeholder="t('请输入舒张压(mmHg)')" />
 								<span style="color: #999 ;line-height:1.2">{{t('舒张压正常只是：60～80 mmHg')}}</span>
 							</el-form-item>
@@ -101,7 +101,7 @@
 							</el-form-item>
 						</el-col>
 						<el-col :span="isMobile?24:12">
-							<el-form-item :label="t('心率')" required prop="heartRateBpm">
+							<el-form-item :label="t('心率')" prop="heartRateBpm">
 								<el-input v-model="formData.heartRateBpm" :placeholder="t('请输入心率(bpm)')" />
 								<span style="color: #999 ;line-height:1.2">{{t('心率正常值是：60～100 次/分钟')}}</span>
 							</el-form-item>
@@ -145,7 +145,7 @@
 				<div style="line-height: 30px; margin-right: 8px; color: rgba(255, 255, 255, 0.5);">
 					{{t('开通会员每日会为您推送每日身体保养方式及食膳。')}}
 				</div>
-				<el-button link @click="openVipModal">
+				<el-button v-if="!isVip" link @click="openVipModal">
 					<span>{{t('去开通')}}</span>
 					<el-icon>
 						<ArrowRightBold />
@@ -186,6 +186,7 @@
 	import icon3 from '@/assets/images/dashboard/bq_1.png'
 	import { useI18nStore } from "@/store/i18n";
 	import { useI18n } from "vue-i18n";
+    import {getCurrentVipInfo} from "@/api/user";
 	const i18nStore = useI18nStore()
 	const { t } = useI18n()
 	const props = defineProps({
@@ -213,6 +214,7 @@
 
 	const visible = ref(false)
 	const loading = ref(false)
+    const isVip = ref( false)
 
 	const show = (data = '') => {
 		visible.value = true
@@ -223,6 +225,7 @@
 				})
 			})
 		}
+        searchVipInfo()
 		// 重置表单数据
 		resetForm()
 		if (formEl.value) formEl.value.resetFields()
@@ -293,7 +296,7 @@
 			// }
 		],
 		bodyTempC: [
-			{ required: true, message: t('请输入体温'), trigger: 'blur' },
+			{ required: false, message: t('请输入体温'), trigger: 'blur' },
 		// 	{
 		// 		validator: (rule, value, callback) => {
 		// 			if (value && (isNaN(Number(value)) || Number(value) < 30 || Number(value) > 45)) {
@@ -306,7 +309,7 @@
 		// 	}
 		],
 		bloodGlucoseMmol: [
-			{ required: true, message: t('请输入血糖'), trigger: 'blur' },
+			{ required: false, message: t('请输入血糖'), trigger: 'blur' },
 			// {
 			// 	validator: (rule, value, callback) => {
 			// 		if (value && (isNaN(Number(value)) || Number(value) < 1 || Number(value) > 30)) {
@@ -319,7 +322,7 @@
 			// }
 		],
 		bpSystolic: [
-			{ required: true, message: t('请输入收缩压'), trigger: 'blur' },
+			{ required: false, message: t('请输入收缩压'), trigger: 'blur' },
 			// {
 			// 	validator: (rule, value, callback) => {
 			// 		if (value && (isNaN(Number(value)) || Number(value) < 60 || Number(value) > 250)) {
@@ -332,7 +335,7 @@
 			// }
 		],
 		bpDiastolic: [
-			{ required: true, message: t('请输入舒张压'), trigger: 'blur' },
+			{ required: false, message: t('请输入舒张压'), trigger: 'blur' },
 			// {
 			// 	validator: (rule, value, callback) => {
 			// 		if (value && (isNaN(Number(value)) || Number(value) < 40 || Number(value) > 150)) {
@@ -345,7 +348,7 @@
 			// }
 		],
 		heartRateBpm: [
-			{ required: true, message: t('请输入心率'), trigger: 'blur' },
+			{ required: false, message: t('请输入心率'), trigger: 'blur' },
 			// {
 			// 	validator: (rule, value, callback) => {
 			// 		if (value && (isNaN(Number(value)) || Number(value) < 40 || Number(value) > 200)) {
@@ -510,6 +513,18 @@
 		const day = String(yesterday.getDate()).padStart(2, '0');
 		return `${year}-${month}-${day} 00:00:00`;
 	}
+
+    const searchVipInfo = () => {
+        isVip.value = false
+        getCurrentVipInfo(userStore.userId).then(res => {
+            if (res) {
+                isVip.value = true
+            }
+        }).catch(error => {
+            console.error('获取会员信息失败:', error)
+        })
+    }
+
 	// 定义事件
 	const emit = defineEmits(['success'])
 

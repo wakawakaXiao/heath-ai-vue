@@ -25,7 +25,7 @@
 
                             <div style="flex: 1;">
                                 <div style="font-size: 22px;">上传图片</div>
-                                <div style="font-size: 16px; color: #eee;">图片可被压缩</div>
+                                <div style="font-size: 16px; color: #eee;">图片会被压缩</div>
                             </div>
                         </div>
 
@@ -49,7 +49,7 @@
                                 </div>
 
                                 <el-button style="width: 168px; height: 40px; background-color: #5D95FF; color: #FFF; font-size: 18px; border: none;">
-                                    减免gas费用
+                                    减免手续费用
                                 </el-button>
                             </div>
 
