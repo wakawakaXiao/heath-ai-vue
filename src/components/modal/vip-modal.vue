@@ -230,7 +230,7 @@
 		isVip.value = false;
 		vipInfo.value = {}
 		getCurrentVipInfo(userStore.userId).then(res => {
-			if (res) {
+            if (res) {
 				isVip.value = true
 				vipInfo.value = res
 			}

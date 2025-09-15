@@ -3,9 +3,9 @@
  * @Date: 2025-07-26 13:31:34
  * @LastEditTime: 2025-08-30 20:31:04
  * @LastEditors: JiangYK
- * @Description: 
+ * @Description:
  * @FilePath: \ai-healthn-vue\src\App.vue
- * 
+ *
 -->
 <script setup lang="ts">
 	import { createAppKit } from "@reown/appkit/vue";
@@ -16,7 +16,7 @@
 	import { onMounted } from "vue";
 	import router from "./router";
 	import { useI18n } from "vue-i18n";
-	
+
 	const { t } = useI18n()
 
 	try {
@@ -73,7 +73,6 @@
 
 	// 悬浮框
 	const shortcuts = ref(false)
-
 
 	// 引导页
 	const SplashModalRef = ref()
@@ -161,7 +160,7 @@
 								style="margin-left: -14px;" />
 						</div>
 
-						<div class="shortcuts-item" @click.stop="shortcuts = true">
+						<div class="shortcuts-item" @click="router.push('/activity')">
 							<img src="@/assets/images/shortcuts002.png" :width="64" :height="64" alt="" />
 						</div>
 					</div>
