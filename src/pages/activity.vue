@@ -755,7 +755,7 @@
 
 	const global = inject('global') as any
     import {
-        claimInviteReward,
+        distributeRewardToWallet,
         getAllStrategys,
         getUserActivityProgress,
         getUserInvitationCount, getUserInvitationRewardList,
@@ -825,22 +825,10 @@
 	 * 步骤 {valeu:值，state:状态【0未达标1已达标2已领取】}
 	 */
 	const steps = ref([
-		{
-			value: 0,
-			state: 2
-		},
-		{
-			value: 20,
-			state: 0,
-		},
-		{
-			value: 20,
-			state: 0,
-		},
-		{
-			value: 20,
-			state: 0,
-		}
+		{value: 0,state: 2,rewardId: 0},
+		{value: 20,state: 0,rewardId: 0},
+		{value: 20,state: 0,rewardId: 0},
+		{value: 20,state: 0,rewardId: 0}
 	])
 
 	// 格式化显示文本
@@ -864,11 +852,9 @@
 			ElMessage.warning(t('未达标,请先邀请用户'))
 			return
 		}
-        claimInviteReward( {
+        distributeRewardToWallet( {
             userId: userStore.userId,
-            strategyCode: 'INVITE_MEMBER_001',
-            steps: [index],
-            amount: steps.value[index].value
+            rewardId: step.rewardId,
         }).then((res) => {
             steps.value[index].state = 2
             ElMessage.success(t('领取成功'))
@@ -883,26 +869,14 @@
         }
         const listRes = await getInvitedUsers(userStore.userId as any)
         invitedUsers.value = listRes
-        const rewardList = await getUserInvitationRewardList(userStore.userId, 'INVITE_MEMBER_001')
+        const rewardList = await getUserInvitationRewardList(userStore.userId, 'INVITE_MEMBER_002')
         steps.value = [
-            {
-                value: 0,
-                state: 2
-            },
-            {
-                value: 20,
-                state: 0,
-            },
-            {
-                value: 20,
-                state: 0,
-            },
-            {
-                value: 20,
-                state: 0,
-            }
+            {value: 0,state: 2,rewardId: 0},
+            {value: 20,state: 0,rewardId: 0},
+            {value: 20,state: 0,rewardId: 0},
+            {value: 20,state: 0,rewardId: 0}
         ]
-        const res = await getUserInvitationCount(userStore.userId as any, 'INVITE_MEMBER_001')
+        const res = await getUserInvitationCount(userStore.userId as any, 'INVITE_MEMBER_002')
         serInvitationCount.value = res
         if (res) {
             let rv = 20;
@@ -928,20 +902,28 @@
                         maxCount = 3;
                     }
                     for (let i = 1; i <= maxCount; i++) {
-                        let value = ''
+                        let reward:any = {}
                         if (rewardList){
-                            value = rewardList[i];
+                            reward = rewardList[i-1];
                         }
-                        if (value && value != '') {
-                            steps.value[i].state = 2
-                            userTotal1 += rv
+                        if (reward) {
+                            steps.value[i].rewardId = reward.id
+                            // pending 待领取 claimed 已领取 failed 领取失败
+                            if (reward.rewardStatus == "claimed" || reward.rewardStatus == "sent") {
+                                steps.value[i].state = 2
+                                userTotal1 += rv
+                            } else {
+                                steps.value[i].state = 1
+                                userTotal2 += rv
+                            }
                         } else {
-                            steps.value[i].state = 1
-                            userTotal2 += rv
+                            steps.value[i].state = 0
                         }
                     }
                 }
+                //已领取
                 userRewarded.value = userTotal1
+                //待领取
                 userRewardSurplus.value = userTotal2
             }
         }
