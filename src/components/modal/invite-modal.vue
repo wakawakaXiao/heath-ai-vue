@@ -137,7 +137,7 @@
 
 	import { useI18n } from "vue-i18n";
 	import { useI18nStore } from "@/store/i18n";
-    import {claimInviteReward, getUserInvitationCount, getUserInvitationRewardList} from "@/api/activity";
+    import {distributeRewardToWallet, getUserInvitationCount, getUserInvitationRewardList} from "@/api/activity";
 	const { t } = useI18n()
 	const userStore = useUserStore()
 	const i18nStore = useI18nStore()
@@ -152,7 +152,7 @@
 			loadData()
 		})
 	})
-
+    const canRewardIds = ref<any>([])
     // 是否能领取
     const canReward = computed(() => {
         return userRewardSurplus.value > 0
@@ -234,9 +234,9 @@
 	}
     const rewardAmount = ref(0)
 	const loadData = async () => {
-		const res = await getUserInvitationCount(userStore.userId, 'INVITE_MEMBER_001')
+		const res = await getUserInvitationCount(userStore.userId, 'INVITE_MEMBER_002')
 		if (res) {
-            let rewardList = await getUserInvitationRewardList(userStore.userId, 'INVITE_MEMBER_001')
+            let rewardList = await getUserInvitationRewardList(userStore.userId, 'INVITE_MEMBER_002')
 			let s = res.strategy
 			let rewardConditions = JSON.parse(s.rewardConditions)
 			if (rewardConditions) {
@@ -263,15 +263,30 @@
                         maxCount = 3
                     }
                     for (let i = 1; i <= maxCount; i++) {
-                        let value = ''
+
+                        let reward:any = {}
                         if (rewardList){
-                            value = rewardList[i]
+                            reward = rewardList[i-1];
                         }
-                        if (value && value !== '') {
-                            userTotal1 += rv
-                        } else {
-                            userTotal2 += rv
+                        if (reward) {
+                            // pending 待领取 claimed 已领取 failed 领取失败
+                            if (reward.rewardStatus == "claimed" || reward.rewardStatus == "sent") {
+                                userTotal1 += rv
+                            } else {
+                                userTotal2 += rv
+                                canRewardIds.value.push(reward.id)
+                            }
                         }
+
+                        // let value:any = {}
+                        // if (rewardList){
+                        //     value = rewardList[i]
+                        // }
+                        // if (value && value !== '') {
+                        //     userTotal1 += rv
+                        // } else {
+                        //     userTotal2 += rv
+                        // }
                     }
                 }
                 userRewarded.value = userTotal1
@@ -282,21 +297,49 @@
 	}
     const onUserRewardClick = async () => {
 		if (activatedInviteCount.value>0){
-            let indexs:any = [];
-            for (let i = 1; i <= activatedInviteCount.value; i++) {
-                indexs.push(i)
+            // let indexs:any = [];
+            // for (let i = 1; i <= activatedInviteCount.value; i++) {
+            //     indexs.push(i)
+            // }
+
+            if (canRewardIds.value.length>0){
+                let isSuccess = true;
+                for (let i = 0; i < canRewardIds.value.length; i++) {
+                    const element = canRewardIds.value[i];
+                    let res:any = null
+                    try {
+                        res = await distributeRewardToWallet({
+                            userId: userStore.userId,
+                            rewardId:element
+                        })
+                    }catch (e) {
+                        console.log(e)
+                    }
+                    if (res==null || res.success===false) {
+                        isSuccess = false
+                    }
+                }
+                if (isSuccess) {
+                    userRewarded.value = activatedInviteCount.value*20;
+                    userRewardSurplus.value = 0;
+                    ElMessage.success(t('领取成功'))
+                }else{
+                    ElMessage.error(t('领取失败'))
+                }
             }
-            claimInviteReward( {
-                userId: userStore.userId,
-                strategyCode: 'INVITE_MEMBER_001',
-                steps: indexs,
-                amount: rewardAmount.value
-            }).then((res) => {
-                debugger
-                userRewarded.value = activatedInviteCount.value*20;
-                userRewardSurplus.value = 0;
-                ElMessage.success(t('领取成功'))
-            })
+
+
+            // claimInviteReward( {
+            //     userId: userStore.userId,
+            //     strategyCode: 'INVITE_MEMBER_001',
+            //     steps: indexs,
+            //     amount: rewardAmount.value
+            // }).then((res) => {
+            //     debugger
+            //     userRewarded.value = activatedInviteCount.value*20;
+            //     userRewardSurplus.value = 0;
+            //     ElMessage.success(t('领取成功'))
+            // })
 
         }
 	}
