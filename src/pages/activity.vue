@@ -87,18 +87,6 @@
 							<el-button class="ex-btn btn--primary" :disabled="isFeeActivity" @click="doRegister('EXPERIENCE_ACTIVITY_001')"
 								style="width: 200px; height: 50px; font-size: 22px; border-radius: 25px;">
 								{{ t('免费激活') }}
-
-
-								<!-- <el-popover effect="light" placement="right">
-                                    <template #reference>
-                                        <el-icon style="margin-left: 6px;">
-                                            <WarningFilled />
-                                        </el-icon>
-                                    </template>
-                                    <div>
-                                        免费激活 免费激活 免费激活
-                                    </div>
-                                </el-popover> -->
 							</el-button>
 						</div>
 					</div>
@@ -1006,9 +994,9 @@
 		// 查询用户参与的活动进度
 		isFeeActivity.value=false;
 		getUserActivityProgress(userStore.userId as any).then((res : any) => {
-			if (res) {
+            if (res) {
 				const obj = res.find(item => {
-					return item.activityId == 2
+					return item.strategyId == 2
 				})
 				if(obj!=undefined)isFeeActivity.value = true;
 			}
