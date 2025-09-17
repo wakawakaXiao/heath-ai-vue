@@ -41,7 +41,7 @@
 					</div>
 
 					<div
-						style="font-size: 16px; color: #999; text-align: justify;line-height: 32px;padding-right: 20px;"  v-html="rmContent">
+						style="font-size: 16px; color: #999; text-align: justify;line-height: 32px;padding-right: 20px;"  v-html="rmContent || t('完善信息后，AI将为你定制每天健康建议。')">
 					</div>
 					<!-- 				{{ t('补充钙和维生素D（如牛奶、豆制品、鱼类），适量晒太阳，进行负重运动（如步行、跳绳），避免吸烟和过量饮酒。') }}
 					{{ t('补充钙和维生素D（如牛奶、豆制品、鱼类），适量晒太阳，进行负重运动（如步行、跳绳），避免吸烟和过量饮酒。') }}
@@ -79,9 +79,9 @@
 							</div>
 						</div>
 						<div class="overflow-auto flex-1"
-							style="max-height: 200px;font-size: 16px; color: #999; text-align: justify;line-height: 32px;" v-html="rmContent">
+							style="max-height: 200px;font-size: 16px; color: #999; text-align: justify;line-height: 32px;" v-html="rmContent || t('完善信息后，AI将为你定制每天健康建议。')">
 						</div>
-						<!-- 
+						<!--
 							{{ t('补充钙和维生素D（如牛奶、豆制品、鱼类），适量晒太阳，进行负重运动（如步行、跳绳），避免吸烟和过量饮酒。') }}
 							{{ t('补充钙和维生素D（如牛奶、豆制品、鱼类），适量晒太阳，进行负重运动（如步行、跳绳），避免吸烟和过量饮酒。') }}
 							{{ t('补充钙和维生素D（如牛奶、豆制品、鱼类），适量晒太阳，进行负重运动（如步行、跳绳），避免吸烟和过量饮酒。') }}
@@ -104,7 +104,7 @@
 	const props =defineProps({
 		rmContent:String
 	})
-	
+
 	const { t } = useI18n()
 
 	const isMobile = computed(() => {
@@ -139,7 +139,7 @@
 	const openVipModal = () => {
 		VipModalRef.value.show()
 	}
-	
+
 </script>
 
 <style lang="css" scoped>

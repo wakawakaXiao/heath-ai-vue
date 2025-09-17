@@ -17,7 +17,7 @@
                 </div>
 
                 <div class="" style="color: rgba(152, 154, 169, 1); font-size: 18px; font-weight: normal; margin: 30px 0; width: 56%; text-align: center;">
-                    {{ t('依托全球前沿人工智能与深度医学知识图谱，为您提供超越时空界限的精准健康初筛与专业级风险评估，开启健康资讯新范式，我们不提供医疗咨询，免责。') }}
+                    {{ t('以独特而强大的AI技术，融合千年中医智慧，重新定义个人化健康调理，为您打造更科学、更精准、更专属的全方位中医管理体验。') }}
                 </div>
 
                 <el-row style="width: 90%; margin: 30px auto;">
@@ -61,7 +61,7 @@
 
 				    <div class=""
 				        style="color: rgba(152, 154, 169, 1); font-size: 18px; font-weight: normal; margin-bottom: 80px; width: 740px; text-align: justify;">
-				        {{ t('依托全球前沿人工智能与深度医学知识图谱，为您提供超越时空界限的精准健康初筛与专业级风险评估，开启健康资讯新范式，我们不提供医疗咨询，免责。') }}
+				        {{ t('以独特而强大的AI技术，融合千年中医智慧，重新定义个人化健康调理，为您打造更科学、更精准、更专属的全方位中医管理体验。') }}
 				    </div>
 
 				    <div class="">

@@ -144,7 +144,7 @@
 			<div
 				style="border-top: 1px solid rgba(40, 86, 250, 0.2);margin: 20px;height: 80px; display: flex; justify-content: space-between; align-items: center; font-size: 14px;">
 				<div>
-					©2025 HEALTH N. All rights reserved.
+					©2025 HealthN AI  All rights reserved.
 				</div>
 				<div>
 					<a style="margin-right: 20px;" target="_blank" rel="nofollow" href="https://t.me/HealthN_Group">
@@ -210,7 +210,7 @@
 			<div
 				style="border-top: 1px solid rgba(40, 86, 250, 0.2);margin: 20px;height: 80px; display: flex; justify-content: space-between; align-items: center; font-size: 14px;">
 				<div>
-					©2025 HEALTH N. All rights reserved.
+					©2025 HealthN AI  All rights reserved.
 				</div>
 				<div>
 					<a style="margin-right: 20px;" target="_blank" rel="nofollow" href="https://t.me/HealthN_Group">

@@ -23,7 +23,7 @@
 
 					<div class="" style="font-size: 24px; font-weight: normal; margin-top: 20px; width: 500px; ">
 						{{
-                            t('HEALTHN AI 致力于健康管理领域，我们用我们的方式一直守护您的健康，我们会用我们建议的方式来改变您的身体状态及您对身体状态的监控管理.')
+                            t('HealthN AI 致力于健康管理领域，守护您的健康。我们鼓励您专注于身体健康，每天更新您的身体状况，可以获得$HAN奖励。')
                         }}
 					</div>
 				</div>
@@ -378,7 +378,7 @@
 					<div class=""
 						style="font-size: 18px; font-weight: normal; margin-top: 50px; width: 500px; text-align: justify;">
 						{{
-                            t('HEALTHN AI 致力于健康管理领域，我们用我们的方式一直守护您的健康，我们会用我们建议的方式来改变您的身体状态及您对身体状态的监控管理.')
+                            t('HealthN AI 致力于健康管理领域，守护您的健康。我们鼓励您专注于身体健康，每天更新您的身体状况，可以获得$HAN奖励。')
                         }}
 					</div>
 

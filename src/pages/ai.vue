@@ -15,13 +15,11 @@
 				<div class="flex flex-direction justify-center align-center"
 					style="font-size: 60px; font-weight: bold; padding-top: 100px; ">
 					<div class="flex flex-wrap justify-center" style="text-align: center; margin-bottom: 30px;">
-						<div>{{ t('智能') }}</div>
-						<div>{{ t('AI咨询') }}</div>,
-						<div>{{ t('健康咨询触手可及') }}</div>
+                        <div>{{t('智能AI咨询,健康咨询触手可及')}}</div>
 					</div>
 					<div class="animation-c text-center"
 						style="opacity: 0; color: rgba(152, 154, 169, 1); font-size: 24px; font-weight: normal; margin-bottom: 80px; width: 78%;">
-						{{ t('依托全球前沿人工智能与深度医学知识图谱，为您提供超越时空界限的精准健康初筛与专业级风险评估，开启健康资讯新范式，我们不提供医疗咨询，免责。') }}
+						{{ t('融合AI 智能与中医智慧，为您提供专属化、全天候的健康管理。从日常打卡到睡眠与生殖健康，AI 精准分析、即时建议，守护您的隐私与习惯养成，让健康管理真正简单、自然，触手可及。') }}
 					</div>
 				</div>
 			</div>
@@ -187,13 +185,12 @@
 							<div class="flex flex-direction justify-center align-center"
 								style="font-size: 62px; font-weight: bold; padding-top: 100px; ">
 								<div class="flex animation-a flex-wrap" style="opacity: 0; margin-bottom: 50px;">
-									<div>{{ t('智能') }}{{ t('AI咨询') }}</div>,
-									<div>{{ t('健康咨询触手可及') }}</div>
+                                    <div>{{t('智能AI咨询,健康咨询触手可及')}}</div>
 								</div>
 
 								<div class="animation-c text-center"
 									style="opacity: 0; color: rgba(152, 154, 169, 1); font-size: 18px; font-weight: normal; margin-bottom: 80px; width: 650px;">
-									{{ t('依托全球前沿人工智能与深度医学知识图谱，为您提供超越时空界限的精准健康初筛与专业级风险评估，开启健康资讯新范式，我们不提供医疗咨询，免责。') }}
+									{{ t('融合AI 智能与中医智慧，为您提供专属化、全天候的健康管理。从日常打卡到睡眠与生殖健康，AI 精准分析、即时建议，守护您的隐私与习惯养成，让健康管理真正简单、自然，触手可及。') }}
 								</div>
 							</div>
 						</div>
