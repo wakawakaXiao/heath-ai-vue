@@ -132,7 +132,7 @@
 <script setup lang="ts">
 	import { Search } from '@element-plus/icons-vue'
 	import { useUserStore } from '@/store/user.js'
-	import { ElMessage } from 'element-plus'
+    import {ElLoading, ElMessage} from 'element-plus'
 	import { getInvitedUsers } from '@/api/user.js'
 
 	import { useI18n } from "vue-i18n";
@@ -304,6 +304,11 @@
 
             if (canRewardIds.value.length>0){
                 let isSuccess = true;
+                const loadingInstance = ElLoading.service({
+                    lock: true,
+                    text: t('领取中')+'...',
+                    background: 'rgba(0, 0, 0, 0.7)',
+                })
                 for (let i = 0; i < canRewardIds.value.length; i++) {
                     const element = canRewardIds.value[i];
                     let res:any = null
@@ -319,6 +324,7 @@
                         isSuccess = false
                     }
                 }
+                loadingInstance.close()
                 if (isSuccess) {
                     userRewarded.value = activatedInviteCount.value*20;
                     userRewardSurplus.value = 0;
