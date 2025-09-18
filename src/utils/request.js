@@ -145,7 +145,7 @@ export function del(url, config = {}) {
  */
 export function stream(url, data = {}, onMessage, onError, onComplete) {
 	// 构建完整的URL，使用baseURL
-	const baseURL = '/api/v1';
+	const baseURL = import.meta.env.VITE_BASE_API_URL;
 	const fullUrl = url.startsWith('http') ? url : `${baseURL}${url}`;
 
 	// 构建请求头，包含认证token
