@@ -15,7 +15,7 @@
 		<div class="flex flex-direction align-center" style="margin-bottom: 50px;font-size: 46px; font-weight: bold;">
 			<div class="flex align-center">
 				<div>{{ t('关于我们') }}</div>
-				<div style="color: rgba(40, 86, 250, 1); margin-left: 5px;">{{ t('HEALTHN AI') }}</div>
+				<div style="color: rgba(40, 86, 250, 1); margin-left: 5px;">{{ t('HealthN AI') }}</div>
 			</div>
 
 			<div
@@ -52,7 +52,7 @@
 		<div class="flex flex-direction align-center" style="margin-bottom: 50px; font-size: 46px; font-weight: bold;">
 			<div class="flex align-center">
 				<div>{{t('关于我们')}}</div>
-				<div style="color: rgba(40, 86, 250, 1); margin-left: 5px;">{{t('HEALTHN AI')}}</div>
+				<div style="color: rgba(40, 86, 250, 1); margin-left: 5px;">{{t('HealthN AI')}}</div>
 			</div>
 
 			<div

@@ -21,7 +21,7 @@
 
 				<div class="animation-c"
 					style="opacity: 0; text-align: center; color: rgba(152, 154, 169, 1); font-size: 24px; font-weight: normal; margin-bottom: 40px; width: 400px;">
-					{{ t('铸造的NFT将作为在Health N的权益证明。') }}
+					{{ t('铸造的NFT将作为在HealthN AI 的权益证明。') }}
 				</div>
 
 
@@ -118,7 +118,7 @@
 						<div
 							style="width: 100%; height: 74px; background-color: #0D3E71; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; box-sizing: border-box; margin-bottom: 50px;">
 							<div style="font-size: 20px;">{{t('减免手续费用')}}</div>
-							<div style="font-size: 36px;">${{t(payInfo.amount||'0.02')}}
+							<div style="font-size: 36px;">{{t(payInfo.amount||'0.02')}}$
 								<span style="font-size: 14px;">SOL</span>
 							</div>
 
@@ -195,7 +195,7 @@
 
 				<div class="animation-c"
 					style="opacity: 0; color: rgba(152, 154, 169, 1); font-size: 18px; font-weight: normal; margin-bottom: 40px; width: 400px;">
-					{{ t('铸造的NFT将作为在Health N的权益证明。') }}
+					{{ t('铸造的NFT将作为在HealthN AI 的权益证明。') }}
 				</div>
 
 
@@ -286,8 +286,8 @@
 						style="width: 849px; height: 367px; background-color: #05194b; margin-bottom: 20px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-around;">
 						<div style="font-size: 28px;">{{t('您将获得')}}</div>
 						<div class="nft-input">
-							<div style="font-size: 20px;">{{t('预估gas费用')}}</div>
-							<div style="font-size: 36px;">${{payInfo.amount||'0.02'}}
+							<div style="font-size: 20px;">{{t('预估手续费')}}</div>
+							<div style="font-size: 36px;">{{payInfo.amount||'0.02'}}$
 								<span style="font-size: 14px;">SOL</span>
 							</div>
 

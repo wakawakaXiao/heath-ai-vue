@@ -22,9 +22,9 @@ const WalletModalProvider = dynamic(async () => (await import("@solana/wallet-ad
 });
 import { useUserStore } from '../store/user.js';
 export default function Wallets() {
-	const userStore = useUserStore()
+    const userStore = useUserStore()
   // 定义网络
-  const network = WalletAdapterNetwork.Devnet;
+  const network = WalletAdapterNetwork.Testnet;
   // 获取网络的RPC节点
   const endpoint = useMemo(() => clusterApiUrl(network), [network]);
   const wallets = useMemo(

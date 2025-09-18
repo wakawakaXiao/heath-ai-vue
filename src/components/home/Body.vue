@@ -407,11 +407,11 @@
 				<div class="btn-wrapper">
 					<div :class="['btn-item', genderIndex == 1 ? 'btn-active' : '']" @click="onSwitchGender(1)">
 						<img src="@/assets/images/body15.png" :height="15" alt="" srcset="" style="margin-right: 4px;">
-						<span>{{ t('我是男生') }}</span>
+						<span>{{ t('男性') }}</span>
 					</div>
 					<div :class="['btn-item', genderIndex == 0 ? 'btn-active' : '']" @click="onSwitchGender(0)">
 						<img src="@/assets/images/body16.png" :height="15" alt="" srcset="" style="margin-right: 4px;">
-						<span>{{ t('我是女生') }}</span>
+						<span>{{ t('女性') }}</span>
 					</div>
 					<div :class="['btn-item', genderIndex == 2 ? 'btn-active' : '']" @click="onSwitchGender(2)">
 						{{ t('人体经络') }}
@@ -513,11 +513,11 @@
 				<div class="btn-wrapper">
 					<div :class="['btn-item', genderIndex == 1 ? 'btn-active' : '']" @click="onSwitchGender(1, '男生')">
 						<img src="@/assets/images/body15.png" :height="15" alt="" srcset="" style="margin-right: 4px;">
-						<span>{{ t('我是男生') }}</span>
+						<span>{{ t('男性') }}</span>
 					</div>
 					<div :class="['btn-item', genderIndex == 0 ? 'btn-active' : '']" @click="onSwitchGender(0, '女生')">
 						<img src="@/assets/images/body16.png" :height="15" alt="" srcset="" style="margin-right: 4px;">
-						<span>{{ t('我是女生') }}</span>
+						<span>{{ t('女性') }}</span>
 					</div>
 					<div :class="['btn-item', genderIndex == 2 ? 'btn-active' : '']" @click="onSwitchGender(2)">
 						{{ t('人体经络')}}

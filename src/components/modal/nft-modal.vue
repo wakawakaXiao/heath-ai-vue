@@ -43,7 +43,7 @@
                             <div style="font-size: 28px;">您将获得</div>
 
                             <div style="width: 100%; height: 74px; background-color: #0D3E71; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; box-sizing: border-box;">
-                                <div style="font-size: 20px;">预估gas费用</div>
+                                <div style="font-size: 20px;">预估手续费</div>
                                 <div style="font-size: 36px;">$0.09
                                     <span style="font-size: 14px;">scl</span>
                                 </div>
