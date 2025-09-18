@@ -53,6 +53,5 @@ declare module 'vue' {
     VipModal: typeof import('./components/modal/vip-modal.vue')['default']
     Wallet: typeof import('./components/dashboard/wallet.vue')['default']
     WalletCopy: typeof import('./components/dashboard/wallet-copy.vue')['default']
-    '副本': typeof import('./components/dashboard/trends - 副本.vue')['default']
   }
 }
