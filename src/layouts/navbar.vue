@@ -122,13 +122,13 @@
 								<template #dropdown>
 									<el-dropdown-menu>
 										<el-dropdown-item v-for="(item, i) in nav.childs" :key="i">
-											<a v-if="item.state=='link'"
-                         :href="item[locale]" rel="nofollow"
-												 target="_blank">{{t(item.title)}}</a>
-											<span v-else :class="[{'menu__item':currentPath==item.path}]"
+<!--											<a v-if="item.state=='link'" class="menu_item"-->
+<!--                                                    :href="item[locale]" rel="nofollow"-->
+<!--												 target="_blank">{{t(item.title)}}</a>-->
+											<span :class="[{'menu__item':currentPath==item.path}]"
 												@click="handleClickPath(item)">
-                        {{t(item.title)}}
-                      </span>
+                                                {{t(item.title)}}
+                                            </span>
 										</el-dropdown-item>
 									</el-dropdown-menu>
 								</template>
