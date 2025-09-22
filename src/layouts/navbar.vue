@@ -40,12 +40,12 @@
 								</template>
 								<el-menu-item class="flex justify-between" v-for="(item ,cindex) in nav.childs"
 									:key="cindex" :index="`${index}-${cindex}`">
-									<a class="flex justify-between w-full" v-if="item.state=='link'"
-										:href="item[locale]" rel="nofollow" target="_blank">
-										<span>{{t(item.title)}}</span>
-										<ArrowRight style="color: white; width: 30px;" />
-									</a>
-									<div class="flex justify-between w-full" v-else
+<!--									<a class="flex justify-between w-full" v-if="item.state=='link'"-->
+<!--										:href="item[locale]" rel="nofollow" target="_blank">-->
+<!--										<span>{{t(item.title)}}</span>-->
+<!--										<ArrowRight style="color: white; width: 30px;" />-->
+<!--									</a>-->
+									<div class="flex justify-between w-full"
 										@click="handleClickPath(item,'visible')">
 										<span :class="[{'menu__item':currentPath==item.path}]">
 											{{t(item.title)}}
@@ -120,13 +120,13 @@
 								<template #dropdown>
 									<el-dropdown-menu>
 										<el-dropdown-item v-for="(item, i) in nav.childs" :key="i">
-											<a v-if="item.state=='link'"
-                         :href="item[locale]" rel="nofollow"
-												 target="_blank">{{t(item.title)}}</a>
-											<span v-else :class="[{'menu__item':currentPath==item.path}]"
+<!--											<a v-if="item.state=='link'"-->
+<!--                                                :href="item[locale]" rel="nofollow"-->
+<!--												 target="_blank">{{t(item.title)}}</a>-->
+											<span :class="[{'menu__item':currentPath==item.path}]"
 												@click="handleClickPath(item)">
-                        {{t(item.title)}}
-                      </span>
+                                                {{t(item.title)}}
+                                            </span>
 										</el-dropdown-item>
 									</el-dropdown-menu>
 								</template>
@@ -883,7 +883,7 @@
 
 
 	::v-deep(.el-menu) {
-        width: 120px;
+        width: 300px;
 		background-color: rgba(7, 13, 50, 0.73);
 		backdrop-filter: blur(5px);
 		span {
