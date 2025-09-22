@@ -52,8 +52,6 @@
 										</span>
 										<ArrowRight style="color: white; width: 30px;" />
 									</div>
-
-
 								</el-menu-item>
 							</el-sub-menu>
 							<el-menu-item class="flex justify-between" v-else :index="index"
