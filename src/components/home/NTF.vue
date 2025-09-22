@@ -81,7 +81,7 @@
 					<div class="animation-bb" style="margin-bottom: 20px; opacity: 0;">{{ t('触手可及') }}</div>
 
 					<div class="animation-cc"
-						style=" color: rgba(152, 154, 169, 1); font-size: 18px; font-weight: normal; margin-bottom: 80px; width: 55%; opacity: 0;">
+						style=" color: rgba(152, 154, 169, 1);white-space: normal;font-size: 18px; font-weight: normal; margin-bottom: 40px; width: 55%; opacity: 0;">
 						{{ t('依托全球前沿人工智能与深度医学知识图谱，为您提供超越时空界限的精准健康初筛与专业级风险评估，开启健康资讯新范式。') }}
 					</div>
 
