@@ -883,7 +883,6 @@
 
 
 	::v-deep(.el-menu) {
-        width: 300px;
 		background-color: rgba(7, 13, 50, 0.73);
 		backdrop-filter: blur(5px);
 		span {
@@ -984,7 +983,7 @@
 	@media (min-width: 750) {
 		body {
 			display: flex;
-			place-items: center;
+			      : center;
 		}
 
 		#app {
