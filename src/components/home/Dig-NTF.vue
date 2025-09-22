@@ -40,7 +40,7 @@ const showNftModal = () => {
                         <div>{{ t('数字健康点-NTF') }}</div>
                     </div>
 
-                    <div style="color: #ddd; font-size: 16px; font-weight: normal; width: 60%; text-align: center; line-height: 32px; margin-bottom: 80px;">
+                    <div style="color: #ddd; white-space:normal;font-size: 16px; font-weight: normal; width: 60%; text-align: center; line-height: 32px; margin-bottom: 80px;">
                         {{ t('依托全球前沿人工智能与深度医学知识图谱，为您提供超越时空界限的精准健康初筛。') }}
                     </div>
 
