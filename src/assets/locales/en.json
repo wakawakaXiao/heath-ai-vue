@@ -551,7 +551,7 @@
 	"查看智能合约": "View smart contracts",
 	"买单": "Pays the bill",
 	"去关注推特账号": "Follow the Twitter account",
-	"去关注YouaTube账号": "Follow YouaYouTube account",
+	"去关注YouTube账号": "Follow the YouTube account",
 	"关注官方账号 获得更多奖励": "Follow the official account to receive more rewards",
 	"已加入": "Joined",
 	"未加入": "Not joined",
@@ -656,5 +656,6 @@
     "领取中": "Claiming",
     "领取成功": "Claim successful",
     "领取失败": "Claim failed",
-    "完善信息后，AI将为你定制每天健康建议。": "After completing the information, AI will customize daily health recommendations for you."
+    "完善信息后，AI将为你定制每天健康建议。": "After completing the information, AI will customize daily health recommendations for you.",
+    "升级": "Upgrade"
 }

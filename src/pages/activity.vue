@@ -362,7 +362,7 @@
                         <a target="_blank" class="flex align-center" style="text-decoration:none;color: white;"
                            href="https://www.youtube.com/channel/UCm9cqlrPH0xoJxU7pwQarfg">
                             <img src="@/assets/images/activity/img16.png" alt="" style="margin-right: 20px;">
-                            {{ t('去关注YouaTube账号') }} >
+                            {{ t('去关注YouTube账号') }} >
                         </a>
                     </div>
                 </div>
@@ -509,8 +509,8 @@
                             </div>
                             <div style="width: 200px;" class="h-full flex-direction justify-around">
                                 <div
-                                    :style="`font-size: ${global.$i18n.locale=='zh_TW'?26:22}px;line-height: 1;font-weight: 900;`">
-                                    {{ t('升级打卡权益包') }}
+                                    :style="`font-size: ${global.$i18n.locale=='zh_TW'?23:22}px;line-height: 1;font-weight: 900;word-break:break-all;`">
+                                    7{{t('天')}}4.99USDT{{t('升级')}}
                                 </div>
                                 <div style="font-size: 15px; color: #999; width: 100%;margin: 5px 0;">
                                     {{ t('包含价值') }}
@@ -540,8 +540,8 @@
                             </div>
                             <div style="width: 200px;" class="h-full flex-direction justify-around">
                                 <div
-                                    :style="`font-size: ${global.$i18n.locale=='zh_TW'?26:22}px;line-height: 1;font-weight: 900;`">
-                                    {{ t('升级打卡权益包') }}
+                                    :style="`font-size: ${global.$i18n.locale=='zh_TW'?23:22}px;line-height: 1;font-weight: 900;word-break:break-all;`">
+                                    21{{t('天')}}13.99USDT{{t('升级')}}
                                 </div>
                                 <div style="font-size: 15px; color: #999; width: 100%;margin: 5px 0;">
                                     {{ t('包含价值') }}
@@ -571,8 +571,8 @@
                             </div>
                             <div style="width: 200px;" class="h-full flex-direction justify-around">
                                 <div
-                                    :style="`font-size: ${global.$i18n.locale=='zh_TW'?26:22}px;line-height: 1;font-weight: 900;`">
-                                    {{ t('升级打卡权益包') }}
+                                    :style="`font-size: ${global.$i18n.locale=='zh_TW'?23:22}px;line-height: 1;font-weight: 900;word-break:break-all;`">
+                                    180{{t('天')}}119.99USDT{{t('升级')}}
                                 </div>
                                 <div style="font-size: 15px; color: #999; width: 100%;margin: 5px 0;">
                                     {{ t('包含价值') }}
@@ -738,7 +738,7 @@
                     <a target="_blank" class="flex align-center" style="text-decoration:none;color: white;"
                        href="https://www.youtube.com/channel/UCm9cqlrPH0xoJxU7pwQarfg">
                         <img src="@/assets/images/activity/img16.png" alt="" style="margin-right: 20px;">
-                        {{ t('去关注YouaTube账号') }} >
+                        {{ t('去关注YouTube账号') }} >
                     </a>
                 </div>
             </div>
@@ -756,7 +756,6 @@
 
 <script setup lang="ts">
 import {
-    sendMintTransaction,
     sendPDATransaction
 } from '@/utils/solanaWallet';
 

@@ -9,6 +9,7 @@ import {
 	SystemProgram,
 	Transaction
 } from "@solana/web3.js";
+
 import {
 	createAssociatedTokenAccountInstruction,
 	createTransferCheckedInstruction,
@@ -21,10 +22,7 @@ import {
 import {
 	useUserStore
 } from "@/store/user";
-import {
-	ElMessage,
-	ElLoading
-} from "element-plus";
+
 // 发送SOL交易
 export const sendSOLTransaction = async (wallet) => {
 	return new Promise(async (resolve, reject) => {
@@ -146,7 +144,6 @@ export const sendPDATransaction = async (wallet) => {
 		}
 	})
 };
-
 // 发送交易
 export const sendMintTransaction = async (wallet) => {
 	return new Promise(async (resolve, reject) => {
