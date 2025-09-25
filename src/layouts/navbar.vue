@@ -273,13 +273,10 @@
 </template>
 
 <script setup lang="ts">
-	import {
-		connectToWallet,
-	} from '@/utils/solanaService';
 	import Logo from '@/assets/images/logo.png'
 	import Icon02 from '@/assets/images/icon02.png'
 	import { computed, onMounted, onUnmounted, ref } from 'vue';
-	import { ElMessage, ElMessageBox } from 'element-plus';
+	import { ElMessage } from 'element-plus';
 	import router from '@/router';
 	import { useUserStore } from '../store/user.js';
 	import { loginWallet, openWallet, logoutWallet, initWalletMonitor, onWalletStatusChange, offWalletStatusChange } from '../utils/reown.js';
