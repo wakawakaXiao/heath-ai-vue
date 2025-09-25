@@ -265,7 +265,8 @@
 				</div>
 			</el-dialog>
 		</div>
-		<div style="position: absolute; z-index: -1;opacity: 0;">
+
+		<div class="react-host" style="position: absolute;overflow: hidden; z-index: -1;opacity: 0;width: 0;height: 0;">
 			<ReactHost />
 		</div>
 	</div>

@@ -79,7 +79,7 @@
 
                             <div style="font-size: 20px;">
                                 {{ t('完成21天打卡，可获得') }}
-                                <span style="color: #40A3FF;">10</span>
+                                <span style="color: #40A3FF;">{{avtivity_0.reward}}</span>
                                 {{ t('美元奖励') }}
                             </div>
                         </div>
@@ -441,7 +441,7 @@
 
                             <div style="font-size: 20px;">
                                 {{ t('完成21天打卡，可获得') }}
-                                <span style="color: #40A3FF;">10</span>
+                                <span style="color: #40A3FF;">{{avtivity_0.reward}}</span>
                                 {{ t('美元奖励') }}
                             </div>
                         </div>
@@ -970,6 +970,11 @@ const userRewardSurplus = ref(0)
 const signType = ref(0)
 // 用户连续签到天数
 const userContinuousDay = ref(0)
+const avtivity_0 = ref({
+    reward:10,
+    feeAmount: 0,
+    priceDifference: 0
+})
 const avtivity_1 = ref({
     feeAmount: 0,
     priceDifference: 0
@@ -1050,6 +1055,12 @@ const searchAllStrategys = (userId: string | number) => {
         strategys.value = res;
         // console.log("res: " + JSON.stringify(res));
         try {
+            // strategys.value.forEach((item:any) => {
+            //     if (item.strategyCode == 'EXPERIENCE_ACTIVITY_001') {
+            //         const rewardContent = JSON.parse(item.rewardContent)
+            //         avtivity_0.value.reward = rewardContent.amount
+            //     }
+            // });
             avtivity_1.value = strategys.value.find((item: { strategyCode: any; }) => {
                 return item.strategyCode == 'CHECKIN_PACKAGE_001'
             })

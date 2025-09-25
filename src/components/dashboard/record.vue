@@ -284,7 +284,6 @@
 	}
 	const searchVipInfo = () => {
 		getCurrentVipInfo(userStore.userId).then(res => {
-            debugger
 			if (res) {
 				vipInfo.value = res
 			}
