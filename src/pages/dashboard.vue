@@ -1,19 +1,9 @@
-<!--
- * @Author: JiangYK
- * @Date: 2025-08-02 09:50:10
- * @LastEditTime: 2025-08-03 18:04:46
- * @LastEditors: JiangYK
- * @Description:
- * @FilePath: \health\src\pages\dashboard.vue
- *
--->
 <template>
 	<section>
-
 		<div class="bg1" style="padding-top: 100px;">
 			<div class="user-box">
 				<div class="left">
-					<div class="">
+					<div class="" style="position: fixed;left:20px;">
 						<div class="img-box flex justify-center align-center pointer"
 							@click="handleChangeNav(item.code)" :class="[isActiveCode==item.code?'active':'']"
 							v-for="item in navList" :key="item.code">
@@ -23,8 +13,6 @@
 						<VipIcon v-if="!isMobile" class="userVip pointer" style="margin-bottom: 50px;"
 							@click="openVipModal" />
 					</div>
-
-
 					<!-- <img :src="userVip" alt="" :height="72" class="userVip pointer" style="margin-bottom: 50px;"
 						@click="openVipModal"> -->
 

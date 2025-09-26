@@ -265,20 +265,18 @@
 				</div>
 			</el-dialog>
 		</div>
-		<div style="position: absolute; z-index: -1;opacity: 0;">
+
+		<div class="react-host" style="position: absolute;overflow: hidden; z-index: -1;opacity: 0;width: 0;height: 0;">
 			<ReactHost />
 		</div>
 	</div>
 </template>
 
 <script setup lang="ts">
-	import {
-		connectToWallet,
-	} from '@/utils/solanaService';
 	import Logo from '@/assets/images/logo.png'
 	import Icon02 from '@/assets/images/icon02.png'
 	import { computed, onMounted, onUnmounted, ref } from 'vue';
-	import { ElMessage, ElMessageBox } from 'element-plus';
+	import { ElMessage } from 'element-plus';
 	import router from '@/router';
 	import { useUserStore } from '../store/user.js';
 	import { loginWallet, openWallet, logoutWallet, initWalletMonitor, onWalletStatusChange, offWalletStatusChange } from '../utils/reown.js';
@@ -883,7 +881,6 @@
 
 
 	::v-deep(.el-menu) {
-        width: 300px;
 		background-color: rgba(7, 13, 50, 0.73);
 		backdrop-filter: blur(5px);
 		span {
@@ -984,7 +981,7 @@
 	@media (min-width: 750) {
 		body {
 			display: flex;
-			place-items: center;
+			      : center;
 		}
 
 		#app {

@@ -79,7 +79,7 @@
 
                             <div style="font-size: 20px;">
                                 {{ t('完成21天打卡，可获得') }}
-                                <span style="color: #40A3FF;">10</span>
+                                <span style="color: #40A3FF;">{{avtivity_0.reward}}</span>
                                 {{ t('美元奖励') }}
                             </div>
                         </div>
@@ -113,13 +113,15 @@
                             <div style="flex: 1; margin: 0 30px;">
                                 <div
                                     :style="`font-size: ${global.$i18n.locale=='zh_TW'?26:25}px;line-height: 1;font-weight: 900;`">
-                                    {{ t('升级打卡权益包') }}
+                                    {{getActivityTitle('7','4.99')}}
                                 </div>
 
-                                <div style="font-size: 18px; color: #999; margin-top: 10px; width: 90%;">
-                                    {{ t('包含价值') }}
-                                    <span style="color: #40A3FF;">{{ t('100美元') }}</span>
-                                    {{ t('的奖励仅需保证金10USDT') }}
+                                <div class="activity-sub h5">
+<!--                                    {{ t('包含价值') }}-->
+<!--                                    <span style="color: #40A3FF;">{{ t('100美元') }}</span>-->
+<!--                                    {{ t('的奖励仅需保证金10USDT') }}-->
+                                    <span>{{getActivitySubTitle('7')}}</span>
+                                    <span>{{t('智能合约执行')}}:{{getActivityRewardTitle('4.99','33')}}</span>
                                 </div>
 
                                 <el-button round class="ex-btn btn--primary" v-if="avtivity_1.priceDifference>0"
@@ -147,13 +149,16 @@
                             <div style="flex: 1; margin: 0 30px;">
                                 <div
                                     :style="`font-size: ${global.$i18n.locale=='zh_TW'?26:25}px;line-height: 1;font-weight: 900;`">
-                                    {{ t('升级打卡权益包') }}
+<!--                                    {{ t('升级打卡权益包') }}-->
+                                    {{getActivityTitle('21','13.99')}}
                                 </div>
 
-                                <div style="font-size: 18px; color: #999; margin-top: 10px; width: 90%;">
-                                    {{ t('包含价值') }}
-                                    <span style="color: #40A3FF;">{{ t('100美元') }}</span>
-                                    {{ t('的奖励仅需保证金10USDT') }}
+                                <div class="activity-sub h5">
+<!--                                    {{ t('包含价值') }}-->
+<!--                                    <span style="color: #40A3FF;">{{ t('100美元') }}</span>-->
+<!--                                    {{ t('的奖励仅需保证金10USDT') }}-->
+                                    <span>{{getActivitySubTitle('21')}}</span>
+                                    <span>{{t('智能合约执行')}}:{{getActivityRewardTitle('13.99','186')}}</span>
                                 </div>
 
                                 <el-button round class="ex-btn btn--primary" v-if="avtivity_2.priceDifference>0"
@@ -182,13 +187,16 @@
                             <div style="flex: 1; margin: 0 20px;">
                                 <div
                                     :style="`font-size: ${global.$i18n.locale=='zh_TW'?26:25}px;line-height: 1;font-weight: 900;`">
-                                    {{ t('升级打卡权益包') }}
+<!--                                    {{ t('升级打卡权益包') }}-->
+                                    {{getActivityTitle('180','119.99')}}
                                 </div>
 
-                                <div style="font-size: 18px; color: #999; margin-top: 10px; width: 90%;">
-                                    {{ t('包含价值') }}
-                                    <span style="color: #40A3FF;">{{ t('100美元') }}</span>
-                                    {{ t('的奖励仅需保证金10USDT') }}
+                                <div class="activity-sub h5">
+<!--                                    {{ t('包含价值') }}-->
+<!--                                    <span style="color: #40A3FF;">{{ t('100美元') }}</span>-->
+<!--                                    {{ t('的奖励仅需保证金10USDT') }}-->
+                                    <span>{{getActivitySubTitle('190')}}</span>
+                                    <span>{{t('智能合约执行')}}:{{getActivityRewardTitle('119.99','9599')}}</span>
                                 </div>
 
                                 <el-button round class="ex-btn btn--primary" v-if="avtivity_3.priceDifference>0"
@@ -362,7 +370,7 @@
                         <a target="_blank" class="flex align-center" style="text-decoration:none;color: white;"
                            href="https://www.youtube.com/channel/UCm9cqlrPH0xoJxU7pwQarfg">
                             <img src="@/assets/images/activity/img16.png" alt="" style="margin-right: 20px;">
-                            {{ t('去关注YouaTube账号') }} >
+                            {{ t('去关注YouTube账号') }} >
                         </a>
                     </div>
                 </div>
@@ -441,7 +449,7 @@
 
                             <div style="font-size: 20px;">
                                 {{ t('完成21天打卡，可获得') }}
-                                <span style="color: #40A3FF;">10</span>
+                                <span style="color: #40A3FF;">{{avtivity_0.reward}}</span>
                                 {{ t('美元奖励') }}
                             </div>
                         </div>
@@ -509,13 +517,16 @@
                             </div>
                             <div style="width: 200px;" class="h-full flex-direction justify-around">
                                 <div
-                                    :style="`font-size: ${global.$i18n.locale=='zh_TW'?26:22}px;line-height: 1;font-weight: 900;`">
-                                    {{ t('升级打卡权益包') }}
+                                    :style="`font-size: ${global.$i18n.locale=='zh_TW'?23:22}px;line-height: 1;font-weight: 900;word-break:break-all;`">
+                                    {{ getActivityTitle('7','4.99') }}
                                 </div>
-                                <div style="font-size: 15px; color: #999; width: 100%;margin: 5px 0;">
-                                    {{ t('包含价值') }}
-                                    <span style="color: #40A3FF;">{{ t('100美元') }}</span>
-                                    {{ t('的奖励仅需保证金10USDT') }}
+                                <div class="activity-sub">
+<!--                                    {{ t('包含价值') }}-->
+<!--                                    <span style="color: #40A3FF;">{{ t('100美元') }}</span>-->
+<!--                                    {{ t('的奖励仅需保证金10USDT') }}-->
+                                    <span>{{getActivitySubTitle('7')}}</span>
+                                    <span>{{t('智能合约执行')}}</span>
+                                    <span>{{getActivityRewardTitle('4.99','33')}}</span>
                                 </div>
                                 <div class="">
                                     <el-button v-if="rewardIndex == '7'" round class="ex-btn btn--primary"
@@ -540,13 +551,16 @@
                             </div>
                             <div style="width: 200px;" class="h-full flex-direction justify-around">
                                 <div
-                                    :style="`font-size: ${global.$i18n.locale=='zh_TW'?26:22}px;line-height: 1;font-weight: 900;`">
-                                    {{ t('升级打卡权益包') }}
+                                    :style="`font-size: ${global.$i18n.locale=='zh_TW'?23:22}px;line-height: 1;font-weight: 900;word-break:break-all;`">
+                                    {{ getActivityTitle('21','13.99') }}
                                 </div>
-                                <div style="font-size: 15px; color: #999; width: 100%;margin: 5px 0;">
-                                    {{ t('包含价值') }}
-                                    <span style="color: #40A3FF;">{{ t('100美元') }}</span>
-                                    {{ t('的奖励仅需保证金10USDT') }}
+                                <div class="activity-sub">
+<!--                                    {{ t('包含价值') }}-->
+<!--                                    <span style="color: #40A3FF;">{{ t('100美元') }}</span>-->
+<!--                                    {{ t('的奖励仅需保证金10USDT') }}-->
+                                    <span>{{getActivitySubTitle('21')}}</span>
+                                    <span>{{t('智能合约执行')}}</span>
+                                    <span>{{getActivityRewardTitle('13.99','186')}}</span>
                                 </div>
                                 <div class="">
                                     <el-button v-if="rewardIndex == '21'" round class="ex-btn btn--primary"
@@ -571,13 +585,16 @@
                             </div>
                             <div style="width: 200px;" class="h-full flex-direction justify-around">
                                 <div
-                                    :style="`font-size: ${global.$i18n.locale=='zh_TW'?26:22}px;line-height: 1;font-weight: 900;`">
-                                    {{ t('升级打卡权益包') }}
+                                    :style="`font-size: ${global.$i18n.locale=='zh_TW'?23:22}px;line-height: 1;font-weight: 900;word-break:break-all;`">
+                                    {{ getActivityTitle('180','119.99') }}
                                 </div>
-                                <div style="font-size: 15px; color: #999; width: 100%;margin: 5px 0;">
-                                    {{ t('包含价值') }}
-                                    <span style="color: #40A3FF;">{{ t('100美元') }}</span>
-                                    {{ t('的奖励仅需保证金10USDT') }}
+                                <div class="activity-sub">
+<!--                                    {{ t('包含价值') }}-->
+<!--                                    <span style="color: #40A3FF;">{{ t('100美元') }}</span>-->
+<!--                                    {{ t('的奖励仅需保证金10USDT') }}-->
+                                    <span>{{getActivitySubTitle('180')}}</span>
+                                    <span>{{t('智能合约执行')}}</span>
+                                    <span>{{getActivityRewardTitle('119.99','9599')}}</span>
                                 </div>
                                 <div class="">
                                     <el-button v-if="rewardIndex == '180'" round class="ex-btn btn--primary"
@@ -738,7 +755,7 @@
                     <a target="_blank" class="flex align-center" style="text-decoration:none;color: white;"
                        href="https://www.youtube.com/channel/UCm9cqlrPH0xoJxU7pwQarfg">
                         <img src="@/assets/images/activity/img16.png" alt="" style="margin-right: 20px;">
-                        {{ t('去关注YouaTube账号') }} >
+                        {{ t('去关注YouTube账号') }} >
                     </a>
                 </div>
             </div>
@@ -756,7 +773,6 @@
 
 <script setup lang="ts">
 import {
-    sendMintTransaction,
     sendPDATransaction
 } from '@/utils/solanaWallet';
 
@@ -971,6 +987,11 @@ const userRewardSurplus = ref(0)
 const signType = ref(0)
 // 用户连续签到天数
 const userContinuousDay = ref(0)
+const avtivity_0 = ref({
+    reward:10,
+    feeAmount: 0,
+    priceDifference: 0
+})
 const avtivity_1 = ref({
     feeAmount: 0,
     priceDifference: 0
@@ -1004,7 +1025,18 @@ onMounted(() => {
     loadData()
 })
 
-
+const getActivityTitle = (day:string,v:string)=>{
+    let title = t('X1天X2USDT升级');
+    return title.replace('X1', day).replace('X2', v);
+}
+const getActivitySubTitle = (day:string)=>{
+    let title = t('连续完成X次健康打卡任务，即可触发系统奖励。');
+    return title.replace('X', day);
+}
+const getActivityRewardTitle = (x1:string,x2:string)=>{
+    let title = t('X1USDT和X2枚$HAN代币');
+    return title.replace('X1', x1).replace('X2', x2);
+}
 const loadData = () => {
     // 检查用户是否已登录
     if (!userStore.userId) {
@@ -1051,6 +1083,12 @@ const searchAllStrategys = (userId: string | number) => {
         strategys.value = res;
         // console.log("res: " + JSON.stringify(res));
         try {
+            // strategys.value.forEach((item:any) => {
+            //     if (item.strategyCode == 'EXPERIENCE_ACTIVITY_001') {
+            //         const rewardContent = JSON.parse(item.rewardContent)
+            //         avtivity_0.value.reward = rewardContent.amount
+            //     }
+            // });
             avtivity_1.value = strategys.value.find((item: { strategyCode: any; }) => {
                 return item.strategyCode == 'CHECKIN_PACKAGE_001'
             })
@@ -1584,7 +1622,14 @@ const fetchHealthRecords = () => {
     color: #FFF;
     box-sizing: border-box;
 }
-
+.activity-sub{
+    font-size: 10px;
+    color: #999;
+    width: 100%;
+    margin: 5px 0;
+    display: flex;
+    flex-direction: column;
+}
 
 /*  */
 ::v-deep(.vc-weekday) {
