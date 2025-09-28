@@ -1,12 +1,3 @@
-<!--
- * @Author: JiangYK
- * @Date: 2025-08-02 10:15:27
- * @LastEditTime: 2025-08-03 23:26:06
- * @LastEditors: JiangYK
- * @Description:
- * @FilePath: \health\src\components\dashboard\record.vue
- *
--->
 <template>
 	<section>
 		<div>
@@ -18,15 +9,17 @@
 						<img src="@/assets/images/dashboard/img01.png" :width="24" :height="20" alt="">
 					</div> -->
 				</div>
-				<div class="flex-direction flex-1" style="margin:auto 20px;">
-					<div v-if="isMobile" class="flex align-center pointer" @click.stop="handleOpenUser">
-						<div style="font-size: 20px;margin-right: 10px;">{{ patientProfile?.name || t('未设置姓名') }}</div>
+				<div class="flex-direction flex-1" style="margin:auto 20px;width: auto;">
+					<div v-if="isMobile" class="flex align-center pointer" style="background-color: #0B3CFF;" @click.stop="handleOpenUser">
+						<div style="font-size: 20px;margin-right: 10px;background-color: #f56c6c;">
+                            {{ patientProfile?.name || t('未设置姓名') }}
+                        </div>
 						<img :src="arraw" alt="" :height="8"
 							:style="{transform: `rotate(${!userVisible?0:180}deg)`,transition:'0.5s  '}"
 							class="arraw pointer">
 					</div>
-					<div v-else class="flex align-center pointer relative" @click.stop="userVisible=!userVisible">
-						<div style="font-size: 20px;margin-right: 10px;">{{ patientProfile?.name || t('未设置姓名') }}
+					<div v-else class="flex align-center pointer relative">
+						<div style="font-size: 20px;margin-right: 10px;" @click.stop="userVisible=!userVisible">{{ patientProfile?.name || t('未设置姓名') }}
 						</div>
 						<img :src="arraw" alt="" :height="8"
 							:style="{transform: `rotate(${!userVisible?0:180}deg)`,transition:'0.5s  '}"

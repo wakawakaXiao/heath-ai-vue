@@ -132,7 +132,9 @@
 					<div style="padding: 20px 30px;">
 						<el-button v-for="(txt,index) in questions" :key="index" round
 							style="background-color: rgba(255, 255, 255, 0.1); font-size: 24px; height: 48px;margin: 10px;"
-							@click="onSend(t(txt))" :disabled="isLoading || isSending">{{ t(txt) }}</el-button>
+							@click="onSend(t(txt))">
+                            {{ t(txt) }}
+                        </el-button>
 					</div>
 
 					<div v-if="!HistoryChatVisbile" class="history-chat-flag"
@@ -301,8 +303,9 @@
 
 									<div>
 										<el-button v-for="(txt,index) in questions" :key="index" round
-											style="background-color: rgba(255, 255, 255, 0.1);" @click="onSend(t(txt))"
-											:disabled="isLoading || isSending">{{ t(txt) }}</el-button>
+											style="background-color: rgba(255, 255, 255, 0.1);" @click="onSend(t(txt))">
+                                            {{ t(txt) }}
+                                        </el-button>
 									</div>
 								</div>
 							</div>
