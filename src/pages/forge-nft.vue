@@ -118,8 +118,7 @@
 						<div
 							style="width: 100%; height: 74px; background-color: #0D3E71; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; box-sizing: border-box; margin-bottom: 50px;">
 							<div style="font-size: 20px;">{{t('减免手续费用')}}</div>
-							<div style="font-size: 36px;">{{t(payInfo.amount||'0.02')}}$
-								<span style="font-size: 14px;">SOL</span>
+							<div style="font-size: 36px;">{{t(payInfo.amount||'0.02')}} $SOL
 							</div>
 
 							<el-button @click="onInviteModal"
@@ -287,8 +286,8 @@
 						<div style="font-size: 28px;">{{t('您将获得')}}</div>
 						<div class="nft-input">
 							<div style="font-size: 20px;">{{t('预估手续费')}}</div>
-							<div style="font-size: 36px;">{{payInfo.amount||'0.02'}}$
-								<span style="font-size: 14px;">SOL</span>
+							<div style="font-size: 36px;">
+                                {{payInfo.amount||'0.02'}} $SOL
 							</div>
 
 							<el-button @click="onInviteModal"
