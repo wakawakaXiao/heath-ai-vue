@@ -3,7 +3,7 @@
  * @Date: 2025-07-31 23:07:45
  * @LastEditTime: 2025-08-27 00:40:09
  * @LastEditors: JiangYK
- * @Description: 中医板块
+ * @Description: 活动板块
  * @FilePath: \ai-healthn-vue\src\pages\activity.vue
  *
 -->
@@ -243,7 +243,10 @@
                         </div>
                         <div class="clock-in-calendar">
 
-                            <VCalendar isDark transparent expanded borderless title-position="left" :attributes="attrs"
+                            <VCalendar isDark transparent expanded borderless title-position="left"
+                                       :attributes="attrs"
+                                       :locale="locale"
+                                       :key="locale"
                                        @update:pages="onMonthlyChange">
                                 <template #day-content="e">
                                     <div @click="onDay(e.day)" style="cursor: pointer;">
@@ -638,7 +641,10 @@
 
                             <!-- border: 1px solid #2542A4; -->
                             <!-- borderless -->
-                            <VCalendar isDark transparent expanded borderless title-position="left" :attributes="attrs"
+                            <VCalendar isDark transparent expanded borderless title-position="left"
+                                       :attributes="attrs"
+                                       :locale="locale"
+                                       :key="locale"
                                        @update:pages="onMonthlyChange">
                                 <template #day-content="e">
                                     <div @click="onDay(e.day)" style="cursor: pointer;">
@@ -801,6 +807,36 @@ const i18nStore = useI18nStore()
 const shareModalRef = ref()
 const {t} = useI18n()
 const userStore = useUserStore()
+
+const locale = ref('en')
+nextTick(() => {
+    buildLocale()
+})
+// 监听语言切换
+watch(() => i18nStore.locale, (newValue) => {
+    //刷新组件
+    nextTick(() => {
+        buildLocale()
+    })
+})
+const buildLocale = () => {
+    let lang = i18nStore.locale
+    switch (lang) {
+        case 'zh_CN':
+            locale.value = 'zh'
+            break;
+        case 'zh_TW':
+            locale.value = 'zh'
+            break;
+        case 'en_US':
+            locale.value = 'en'
+            break;
+        default:
+            locale.value = 'en'
+            break;
+    }
+}
+
 const isMobile = computed(() => {
     const storeage = localStorage.getItem('isMobile') as string
     return JSON.parse(storeage)?.value
@@ -1175,7 +1211,7 @@ const handleCopyShare = async () => {
         if (navigator.clipboard && window.isSecureContext) {
             // 使用现代 Clipboard API
             await navigator.clipboard.writeText(inviteLink)
-            ElMessage.success('邀请链接已复制到剪贴板')
+            ElMessage.success(t('邀请链接已复制到剪贴板'))
         } else {
             // 降级到传统方法
             const textArea = document.createElement('textarea')
@@ -1191,9 +1227,9 @@ const handleCopyShare = async () => {
             document.body.removeChild(textArea)
 
             if (result) {
-                ElMessage.success('邀请链接已复制到剪贴板')
+                ElMessage.success(t('邀请链接已复制到剪贴板'))
             } else {
-                ElMessage.error('复制失败，请手动复制')
+                ElMessage.error(t('复制失败，请手动复制'))
             }
         }
     } catch (error) {
