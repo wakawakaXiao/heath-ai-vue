@@ -364,13 +364,13 @@
 	const zhTWLocales = [
 		// { value: 'zh_CN', text: '中文簡體' },
 		{ value: 'zh_TW', text: '中文繁體' },
-		{ value: 'en_US', text: '英文' },
+		{ value: 'en_US', text: 'English' },
 	]
 
 	// 英文可选项
 	const enLocales = [
 		// { value: 'zh_CN', text: 'Chinese' },
-		{ value: 'zh_TW', text: 'Traditional Chinese' },
+		{ value: 'zh_TW', text: '中文繁體' },
 		{ value: 'en_US', text: 'English' },
 	]
 
