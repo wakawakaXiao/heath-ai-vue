@@ -277,13 +277,13 @@
                             </div>
 
                             <div style="color: #D8D8D8; font-size: 24px; margin-top: 10px;">
-                                <span>{{ t('再邀请一人即可获得') }}</span>
+                                <span>{{ getInviteTitle }}</span>
                                 <span>20HAN</span>
                             </div>
 
                             <div class="invite-progress" style="width: 100%; margin-top: 40px;">
                                 <div class="progress-bar"
-                                     :style="{bottom:'9px',height:'20px',width:`${(invitedUsers.length)/(steps.length-1) *100}%`}">
+                                     :style="{bottom:'9px',height:'20px',width:`${(invitedUsers.length)/(3 * inviteMemberActivity) *100}%`}">
                                 </div>
                                 <div v-for="(item, i) in steps" :key="i" class="invite-progress-item">
                                     <div :class="[
@@ -673,12 +673,12 @@
                             </div>
 
                             <div style="color: #D8D8D8; font-size: 20px;">
-                                <span>{{ t('再邀请一人即可获得') }}</span>
+                                <span>{{ getInviteTitle }}</span>
                                 <span>20HAN</span>
                             </div>
                             <div class="invite-progress">
                                 <div class="progress-bar"
-                                     :style="{width:`${(invitedUsers.length)/(steps.length-1) *100}%`}"></div>
+                                     :style="{width:`${(invitedUsers.length)/(3 * inviteMemberActivity) *100}%`}"></div>
                                 <div v-for="(item, i) in steps" :key="i" class="invite-progress-item">
                                     <div :class="[
                                         i > 0 ? 'invite-progress-item-badge':'',
@@ -944,6 +944,7 @@ const loadInvitedUsers = async () => {
     const res = await getUserInvitationCount(userStore.userId as any, 'INVITE_MEMBER_002')
     serInvitationCount.value = res
     if (res) {
+        //
         let rv = 20;
         if (res.reward) {
             rv = Number(res.reward.value);
@@ -958,6 +959,7 @@ const loadInvitedUsers = async () => {
             steps.value[2].state = 2
             steps.value[3].state = 2
         } else {
+            inviteMemberActivity.value = res.conditionCount
             let userTotal1 = 0;
             let userTotal2 = 0;
             userRewardTotal.value = res.conditionCount * rv
@@ -1040,6 +1042,7 @@ const avtivity_3 = ref({
     feeAmount: 0,
     priceDifference: 0
 })
+const inviteMemberActivity = ref(4)
 // 是否包名免费活动
 const isFeeActivity = ref(false)
 // 监听语言切换
@@ -1358,9 +1361,26 @@ const openHistoryModal = () => {
     HistoryModalRef.value.show()
 }
 const fetchHealthRecords = () => {
-    debugger
     loadDates()
 }
+const getInviteTitle = computed(() => {
+    let title = t('再邀请X人即可获得');
+    let iv = inviteMemberActivity.value;
+    let ic = 0;
+    let v = inviteMemberActivity.value;
+    if (invitedUsers.value != null && invitedUsers.value.length > 0){
+        ic = invitedUsers.value.length;
+        v = Math.trunc(ic / iv);
+    }
+    if (v>=3){
+        return t('已完成所有邀请奖励');
+    }
+    console.log('ic:',ic)
+    console.log('iv:',iv)
+    v = iv - (ic % iv);
+    title = title.replace('X',String(v))
+    return  title;
+})
 </script>
 
 
