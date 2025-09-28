@@ -3,7 +3,7 @@
  * @Date: 2025-07-31 23:07:45
  * @LastEditTime: 2025-08-27 00:40:09
  * @LastEditors: JiangYK
- * @Description: 中医板块
+ * @Description: 活动板块
  * @FilePath: \ai-healthn-vue\src\pages\activity.vue
  *
 -->
@@ -243,7 +243,10 @@
                         </div>
                         <div class="clock-in-calendar">
 
-                            <VCalendar isDark transparent expanded borderless title-position="left" :attributes="attrs"
+                            <VCalendar isDark transparent expanded borderless title-position="left"
+                                       :attributes="attrs"
+                                       :locale="locale"
+                                       :key="locale"
                                        @update:pages="onMonthlyChange">
                                 <template #day-content="e">
                                     <div @click="onDay(e.day)" style="cursor: pointer;">
@@ -274,13 +277,13 @@
                             </div>
 
                             <div style="color: #D8D8D8; font-size: 24px; margin-top: 10px;">
-                                <span>{{ t('再邀请一人即可获得') }}</span>
+                                <span>{{ getInviteTitle }}</span>
                                 <span>20HAN</span>
                             </div>
 
                             <div class="invite-progress" style="width: 100%; margin-top: 40px;">
                                 <div class="progress-bar"
-                                     :style="{bottom:'9px',height:'20px',width:`${(invitedUsers.length)/(steps.length-1) *100}%`}">
+                                     :style="{bottom:'9px',height:'20px',width:`${(invitedUsers.length)/(3 * inviteMemberActivity) *100}%`}">
                                 </div>
                                 <div v-for="(item, i) in steps" :key="i" class="invite-progress-item">
                                     <div :class="[
@@ -635,7 +638,10 @@
 
                             <!-- border: 1px solid #2542A4; -->
                             <!-- borderless -->
-                            <VCalendar isDark transparent expanded borderless title-position="left" :attributes="attrs"
+                            <VCalendar isDark transparent expanded borderless title-position="left"
+                                       :attributes="attrs"
+                                       :locale="locale"
+                                       :key="locale"
                                        @update:pages="onMonthlyChange">
                                 <template #day-content="e">
                                     <div @click="onDay(e.day)" style="cursor: pointer;">
@@ -664,12 +670,12 @@
                             </div>
 
                             <div style="color: #D8D8D8; font-size: 20px;">
-                                <span>{{ t('再邀请一人即可获得') }}</span>
+                                <span>{{ getInviteTitle }}</span>
                                 <span>20HAN</span>
                             </div>
                             <div class="invite-progress">
                                 <div class="progress-bar"
-                                     :style="{width:`${(invitedUsers.length)/(steps.length-1) *100}%`}"></div>
+                                     :style="{width:`${(invitedUsers.length)/(3 * inviteMemberActivity) *100}%`}"></div>
                                 <div v-for="(item, i) in steps" :key="i" class="invite-progress-item">
                                     <div :class="[
                                         i > 0 ? 'invite-progress-item-badge':'',
@@ -798,6 +804,36 @@ const i18nStore = useI18nStore()
 const shareModalRef = ref()
 const {t} = useI18n()
 const userStore = useUserStore()
+
+const locale = ref('en')
+nextTick(() => {
+    buildLocale()
+})
+// 监听语言切换
+watch(() => i18nStore.locale, (newValue) => {
+    //刷新组件
+    nextTick(() => {
+        buildLocale()
+    })
+})
+const buildLocale = () => {
+    let lang = i18nStore.locale
+    switch (lang) {
+        case 'zh_CN':
+            locale.value = 'zh'
+            break;
+        case 'zh_TW':
+            locale.value = 'zh'
+            break;
+        case 'en_US':
+            locale.value = 'en'
+            break;
+        default:
+            locale.value = 'en'
+            break;
+    }
+}
+
 const isMobile = computed(() => {
     const storeage = localStorage.getItem('isMobile') as string
     return JSON.parse(storeage)?.value
@@ -905,6 +941,7 @@ const loadInvitedUsers = async () => {
     const res = await getUserInvitationCount(userStore.userId as any, 'INVITE_MEMBER_002')
     serInvitationCount.value = res
     if (res) {
+        //
         let rv = 20;
         if (res.reward) {
             rv = Number(res.reward.value);
@@ -919,6 +956,7 @@ const loadInvitedUsers = async () => {
             steps.value[2].state = 2
             steps.value[3].state = 2
         } else {
+            inviteMemberActivity.value = res.conditionCount
             let userTotal1 = 0;
             let userTotal2 = 0;
             userRewardTotal.value = res.conditionCount * rv
@@ -1001,6 +1039,7 @@ const avtivity_3 = ref({
     feeAmount: 0,
     priceDifference: 0
 })
+const inviteMemberActivity = ref(4)
 // 是否包名免费活动
 const isFeeActivity = ref(false)
 // 监听语言切换
@@ -1172,7 +1211,7 @@ const handleCopyShare = async () => {
         if (navigator.clipboard && window.isSecureContext) {
             // 使用现代 Clipboard API
             await navigator.clipboard.writeText(inviteLink)
-            ElMessage.success('邀请链接已复制到剪贴板')
+            ElMessage.success(t('邀请链接已复制到剪贴板'))
         } else {
             // 降级到传统方法
             const textArea = document.createElement('textarea')
@@ -1188,9 +1227,9 @@ const handleCopyShare = async () => {
             document.body.removeChild(textArea)
 
             if (result) {
-                ElMessage.success('邀请链接已复制到剪贴板')
+                ElMessage.success(t('邀请链接已复制到剪贴板'))
             } else {
-                ElMessage.error('复制失败，请手动复制')
+                ElMessage.error(t('复制失败，请手动复制'))
             }
         }
     } catch (error) {
@@ -1319,9 +1358,26 @@ const openHistoryModal = () => {
     HistoryModalRef.value.show()
 }
 const fetchHealthRecords = () => {
-    debugger
     loadDates()
 }
+const getInviteTitle = computed(() => {
+    let title = t('再邀请X人即可获得');
+    let iv = inviteMemberActivity.value;
+    let ic = 0;
+    let v = inviteMemberActivity.value;
+    if (invitedUsers.value != null && invitedUsers.value.length > 0){
+        ic = invitedUsers.value.length;
+        v = Math.trunc(ic / iv);
+    }
+    if (v>=3){
+        return t('已完成所有邀请奖励');
+    }
+    console.log('ic:',ic)
+    console.log('iv:',iv)
+    v = iv - (ic % iv);
+    title = title.replace('X',String(v))
+    return  title;
+})
 </script>
 
 

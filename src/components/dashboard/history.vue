@@ -29,16 +29,6 @@
 							{{ formatDateTime(scope.row.recordTime) }}
 						</template>
 					</el-table-column>
-					<!-- <el-table-column :label="t('身高')" prop="heightCm">
-						<template #default="scope">
-							{{ scope.row.heightCm ? `${scope.row.heightCm} cm` : '-' }}
-						</template>
-					</el-table-column>
-					<el-table-column :label="t('体重')" prop="weightKg">
-						<template #default="scope">
-							{{ scope.row.weightKg ? `${scope.row.weightKg} kg` : '-' }}
-						</template>
-					</el-table-column> -->
 					<el-table-column :label="t('体温')" prop="bodyTempC">
 						<template #default="scope">
 							{{ scope.row.bodyTempC ? `${scope.row.bodyTempC}°C` : '-' }}
@@ -49,7 +39,7 @@
 							{{ scope.row.bloodGlucoseMmol ? `${scope.row.bloodGlucoseMmol} mmol/L` : '-' }}
 						</template>
 					</el-table-column>
-					<!-- 
+					<!--
                     <el-table-column :label="t('收缩压')" prop="bpSystolic">
                         <template #default="scope">
                             {{ scope.row.bpSystolic ? `${scope.row.bpSystolic} mmHg` : '-' }}
@@ -213,7 +203,7 @@
 
 					</el-table-column>
 				</el-table>
-				
+
 			</div>
 			<div class="flex-row align-center justify-center" style="padding: 20px 10px;" v-if="pageData.total">
 				<!-- hide-on-single-page -->

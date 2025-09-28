@@ -24,7 +24,9 @@
                 border: 1px solid #555; width: 100%;">
 
 				<div style="flex: 1; display: flex; width: 100%;">
-					<VCalendar isDark transparent expanded borderless :attributes="attrs" style="flex: 1;" />
+					<VCalendar isDark transparent expanded borderless :attributes="attrs" style="flex: 1;"
+                               :key="locale"
+                               :locale="locale"/>
 				</div>
 
 			</div>
@@ -64,7 +66,9 @@
 				style="height: 320px;  border-radius: 15px; padding: 40px 50px; box-sizing: border-box;">
 
 				<div class=" text-white" style="flex: 1; display: flex;">
-					<VCalendar isDark transparent borderless :attributes="attrs" style="flex: 1;" />
+					<VCalendar isDark transparent borderless :attributes="attrs" style="flex: 1;"
+                               :key="locale"
+                               :locale="locale" />
 				</div>
 
 				<div class="flex flex-direction" style="flex: 2; height: 100%; ">
@@ -100,12 +104,44 @@
 <script setup lang="ts">
 	import { ref, computed } from 'vue'
 	import { useI18n } from 'vue-i18n'
-	import { getRecommendInfo } from '@/api/user.js';
+    import {useI18nStore} from "@/store/i18n";
+
 	const props =defineProps({
 		rmContent:String
 	})
 
 	const { t } = useI18n()
+
+    const i18nStore = useI18nStore()
+
+    const locale = ref('en')
+    nextTick(() => {
+        buildLocale()
+    })
+    // 监听语言切换
+    watch(() => i18nStore.locale, (newValue) => {
+        //刷新组件
+        nextTick(() => {
+            buildLocale()
+        })
+    })
+    const buildLocale = () => {
+        let lang = i18nStore.locale
+        switch (lang) {
+            case 'zh_CN':
+                locale.value = 'zh'
+                break;
+            case 'zh_TW':
+                locale.value = 'zh'
+                break;
+            case 'en_US':
+                locale.value = 'en'
+                break;
+            default:
+                locale.value = 'en'
+                break;
+        }
+    }
 
 	const isMobile = computed(() => {
 		const storeage = localStorage.getItem('isMobile') as string
