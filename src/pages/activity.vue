@@ -120,8 +120,8 @@
 <!--                                    {{ t('包含价值') }}-->
 <!--                                    <span style="color: #40A3FF;">{{ t('100美元') }}</span>-->
 <!--                                    {{ t('的奖励仅需保证金10USDT') }}-->
-                                    <span>{{getActivitySubTitle('7')}}</span>
-                                    <span>{{t('智能合约执行')}}:{{getActivityRewardTitle('4.99','33')}}</span>
+                                    <span>1.{{getActivitySubTitle('7')}}</span>
+                                    <span>2.{{t('智能合约执行')}}:{{getActivityRewardTitle('4.99','33')}}</span>
                                 </div>
 
                                 <el-button round class="ex-btn btn--primary" v-if="avtivity_1.priceDifference>0"
@@ -157,8 +157,8 @@
 <!--                                    {{ t('包含价值') }}-->
 <!--                                    <span style="color: #40A3FF;">{{ t('100美元') }}</span>-->
 <!--                                    {{ t('的奖励仅需保证金10USDT') }}-->
-                                    <span>{{getActivitySubTitle('21')}}</span>
-                                    <span>{{t('智能合约执行')}}:{{getActivityRewardTitle('13.99','186')}}</span>
+                                    <span>1.{{getActivitySubTitle('21')}}</span>
+                                    <span>2.{{t('智能合约执行')}}:{{getActivityRewardTitle('13.99','186')}}</span>
                                 </div>
 
                                 <el-button round class="ex-btn btn--primary" v-if="avtivity_2.priceDifference>0"
@@ -195,8 +195,8 @@
 <!--                                    {{ t('包含价值') }}-->
 <!--                                    <span style="color: #40A3FF;">{{ t('100美元') }}</span>-->
 <!--                                    {{ t('的奖励仅需保证金10USDT') }}-->
-                                    <span>{{getActivitySubTitle('190')}}</span>
-                                    <span>{{t('智能合约执行')}}:{{getActivityRewardTitle('119.99','9599')}}</span>
+                                    <span>1.{{getActivitySubTitle('190')}}</span>
+                                    <span>2.{{t('智能合约执行')}}:{{getActivityRewardTitle('119.99','9599')}}</span>
                                 </div>
 
                                 <el-button round class="ex-btn btn--primary" v-if="avtivity_3.priceDifference>0"
@@ -524,9 +524,8 @@
 <!--                                    {{ t('包含价值') }}-->
 <!--                                    <span style="color: #40A3FF;">{{ t('100美元') }}</span>-->
 <!--                                    {{ t('的奖励仅需保证金10USDT') }}-->
-                                    <span>{{getActivitySubTitle('7')}}</span>
-                                    <span>{{t('智能合约执行')}}</span>
-                                    <span>{{getActivityRewardTitle('4.99','33')}}</span>
+                                    <span>1.{{getActivitySubTitle('7')}}</span>
+                                    <span>2.{{t('智能合约执行')}},{{getActivityRewardTitle('4.99','33')}}</span>
                                 </div>
                                 <div class="">
                                     <el-button v-if="rewardIndex == '7'" round class="ex-btn btn--primary"
@@ -558,9 +557,8 @@
 <!--                                    {{ t('包含价值') }}-->
 <!--                                    <span style="color: #40A3FF;">{{ t('100美元') }}</span>-->
 <!--                                    {{ t('的奖励仅需保证金10USDT') }}-->
-                                    <span>{{getActivitySubTitle('21')}}</span>
-                                    <span>{{t('智能合约执行')}}</span>
-                                    <span>{{getActivityRewardTitle('13.99','186')}}</span>
+                                    <span>1.{{getActivitySubTitle('21')}}</span>
+                                    <span>2.{{t('智能合约执行')}},{{getActivityRewardTitle('13.99','186')}}</span>
                                 </div>
                                 <div class="">
                                     <el-button v-if="rewardIndex == '21'" round class="ex-btn btn--primary"
@@ -592,9 +590,8 @@
 <!--                                    {{ t('包含价值') }}-->
 <!--                                    <span style="color: #40A3FF;">{{ t('100美元') }}</span>-->
 <!--                                    {{ t('的奖励仅需保证金10USDT') }}-->
-                                    <span>{{getActivitySubTitle('180')}}</span>
-                                    <span>{{t('智能合约执行')}}</span>
-                                    <span>{{getActivityRewardTitle('119.99','9599')}}</span>
+                                    <span>1.{{getActivitySubTitle('180')}}</span>
+                                    <span>2.{{t('智能合约执行')}},{{getActivityRewardTitle('119.99','9599')}}</span>
                                 </div>
                                 <div class="">
                                     <el-button v-if="rewardIndex == '180'" round class="ex-btn btn--primary"
