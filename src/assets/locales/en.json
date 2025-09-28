@@ -1,5 +1,5 @@
 {
-	"首页": "HOME",
+	"首页": "Home",
 	"在线问诊": "AI",
 	"中医板块": "TCM",
 	"活动": "ACTIVITY",
@@ -366,7 +366,7 @@
 	"NFT铸造": "NFT Casting",
 	"铸造的NFT将作为在HealthN AI 的权益证明。": "The minted NFT will serve as a proof of rights in HealthN AI.",
 	"拥有NFT": "Own NFT",
-	"个": "a",
+	"个": "",
 	"人": "people",
 	"NFT名称": "NFT Name",
 	"NFT描述(30字以内)": "NFT Description (30 characters or less)",
@@ -583,7 +583,7 @@
 	"您确定要删除这条记录？": "Are you sure you want to delete this record?",
 	"购买失败": "Purchase failed",
 	"购买成功": "Purchase successful",
-	"升级会员": "Upgrade membership",
+	"升级会员": "Upgrade",
 	"NFT铸造并转移成功": "NFT casting and transfer successful",
 	"NFT铸造成功！等待确认": "NFT casting successful! Waiting for confirmation",
 	"开始铸造NFT": "Start casting NFT",
@@ -661,8 +661,11 @@
     "领取失败": "Claim failed",
     "完善信息后，AI将为你定制每天健康建议。": "After completing the information, AI will customize daily health recommendations for you.",
     "升级": "Upgrade",
-    "X1天X2USDT升级": "X1 days X2USDT upgrade",
+    "X1天X2USDT升级": "X2 USDT",
     "连续完成X次健康打卡任务，即可触发系统奖励。": "Check in X days",
     "智能合约执行": "Intelligent contract execution",
-    "X1USDT和X2枚$HAN代币": "Earn X1 USDT + X2 $HAN"
+    "X1USDT和X2枚$HAN代币": "Earn X1 USDT + X2 $HAN",
+    "激励规则和奖励发放都由智能合约执行，代码已经写入合约。": "Incentive rules and rewards are run by smart contracts code written in.",
+    "打卡成功返还质押的USDT和对应的$HAN奖励到钱包。": "Check in success returns full staked USDT and $HAN to wallet.",
+    "打卡失败返还部分质押的USDT（质押USDT/总天数*已打卡天数）和对应的$HAN奖励（总奖励$HAN/总天数*已打卡天数）到钱包。": "Check in fail returns partial USDT stake ÷ total days × days checked and partial $HAN total ÷ total days × days checked to wallet."
 }

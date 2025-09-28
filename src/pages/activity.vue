@@ -210,6 +210,31 @@
                     </div>
                 </div>
 
+                <div style="color: #FFF; margin-top: 20px;">
+                    <div style="display: flex; align-items: center;">
+                        <div style="line-height: 32px;">
+                            <div style="font-size: 18px; color: #999;">
+                                <div style="display: flex;flex-direction: column;">
+                                    <span>
+                                        1.{{t('激励规则和奖励发放都由智能合约执行，代码已经写入合约。')}}
+                                        <el-button
+                                            @click="goContract()"
+                                            type="text"
+                                            style="background-color: transparent; color: #7FB1FF;">
+                                            {{ t('查看智能合约') }}
+                                            <el-icon class="el-icon--right" style="font-size: 16px;">
+                                                <ArrowRight/>
+                                            </el-icon>
+                                        </el-button>
+                                    </span>
+                                    <span>2.{{t('打卡成功返还质押的USDT和对应的$HAN奖励到钱包。')}}</span>
+                                    <span>3.{{t('打卡失败返还部分质押的USDT（质押USDT/总天数*已打卡天数）和对应的$HAN奖励（总奖励$HAN/总天数*已打卡天数）到钱包。')}}</span>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
                 <!-- 打卡 -->
                 <div class="clock-in" style="flex-direction: column; color: #FFF; height: auto; width: 100%;">
@@ -609,7 +634,31 @@
                     </div>
                 </div>
 
+                <div style="color: #FFF; margin-top: 20px;">
+                    <div style="display: flex; align-items: center;">
+                        <div style="line-height: 32px;">
+                            <div style="font-size: 18px; color: #999;">
+                                <div style="display: flex;flex-direction: column;">
+                                    <span>
+                                        1.{{t('激励规则和奖励发放都由智能合约执行，代码已经写入合约。')}}
+                                        <el-button
+                                            @click="goContract()"
+                                            type="text" class="mx-20"
+                                            style="background-color: transparent; color: #7FB1FF;">
+                                            {{ t('查看智能合约') }}
+                                            <el-icon class="el-icon--right" style="font-size: 16px;">
+                                                <ArrowRight/>
+                                            </el-icon>
+                                        </el-button>
+                                    </span>
+                                    <span>2.{{t('打卡成功返还质押的USDT和对应的$HAN奖励到钱包。')}}</span>
+                                    <span>3.{{t('打卡失败返还部分质押的USDT（质押USDT/总天数*已打卡天数）和对应的$HAN奖励（总奖励$HAN/总天数*已打卡天数）到钱包。')}}</span>
+                                </div>
 
+                            </div>
+                        </div>
+                    </div>
+                </div>
                 <!-- 打卡 -->
                 <div class="clock-in" style="color: #FFF;">
                     <div class="flex flex-direction align-center justify-center" style="width: 374px;">
@@ -1506,7 +1555,7 @@ const getInviteTitle = computed(() => {
 .clock-in {
     width: 100%;
     height: 440px;
-    margin-top: 70px;
+    margin-top: 20px;
     /* border: 1px solid #FFF; */
     display: flex;
     background-color: #182357;
