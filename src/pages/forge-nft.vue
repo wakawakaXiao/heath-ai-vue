@@ -291,7 +291,7 @@
 							</div>
 
 							<el-button @click="onInviteModal"
-								style="width: 168px; height: 40px; background-color: #2671FF; color: #FFF; font-size: 18px; border: none;">
+								style="height: 40px; background-color: #2671FF; color: #FFF; font-size: 18px; border: none;">
 								{{t('减免手续费用')}}
 								<el-popover effect="light" placement="bottom-end" :width="220">
 									<template #reference>
