@@ -188,11 +188,12 @@
 	}
 
     const buildMonth = (q : number,isBegin = true) => {
-        let begin = (q - 1) * 3 + 1;
-        if (!isBegin){
-            begin = begin + 2;
+        if (i18nStore.locale.startsWith('en')){
+            return `Q${q}`;
         }
-        return `${begin}`
+        let begin = (q - 1) * 3 + 1;
+        let end = begin + 2;
+        return `${begin}${t('月份')} -${end}${t('月份')}`
     }
 
 	const TimeLineRef = ref()
@@ -245,11 +246,7 @@
 						<div style="color: #FFF; background-color: #111120; border-radius: 15px; margin-bottom: 20px;"
 							v-for="(quarter,qIndex) in year.children">
 							<div style="font-size: 18px; padding: 20px;">
-                                <span>{{ buildMonth(quarter.quarter,true) }} </span>
-                                <span>{{ t('月份') }} </span>
-                                <span> - </span>
-                                <span>{{ buildMonth(quarter.quarter,false) }} </span>
-                                <span>{{ t('月份') }} </span>
+                                <span>{{ buildMonth(quarter.quarter) }} </span>
                             </div>
 
 							<div>
@@ -310,11 +307,7 @@
 											<div class="flex flex-direction box-border" style="padding: 20px;">
 												<div
 													style="font-size: 24px; border-bottom: 1px solid #FFf; height: 60px; line-height: 60px;">
-													<span>{{ buildMonth(item.quarter,true) }} </span>
-                                                    <span>{{ t('月份') }} </span>
-                                                    <span> - </span>
-                                                    <span>{{ buildMonth(item.quarter,false) }} </span>
-                                                    <span>{{ t('月份') }} </span>
+													<span>{{ buildMonth(item.quarter) }} </span>
 												</div>
 												<div class="overflow-auto"
 													style="flex: 1; display: flex; flex-direction: column; margin-top: 10px;max-height: 250px;">
