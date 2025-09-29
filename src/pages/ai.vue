@@ -182,7 +182,6 @@
 			<div class="bg1">
 				<div class="bg2">
 					<div class="bg3" @click.stop="HistoryChatVisbile = false">
-
 						<div class="content flex flex-direction justify-center align-center text-white">
 							<div class="flex flex-direction justify-center align-center"
 								style="font-size: 62px; font-weight: bold; padding-top: 100px; ">
@@ -374,12 +373,7 @@
 					</div>
 				</div>
 			</div>
-
-			<!-- <div :style="{ height: isMobile ? '1080px' : '360px' }">
-                <Footer />
-            </div> -->
 		</div>
-		<!--  -->
 		<HistoryChatModal ref="HistoryChatModalRef" />
 	</section>
 </template>
@@ -1103,7 +1097,7 @@
 	}
 
 	.bg3 {
-		background-image: url('@/assets/images/ai/ai004.png');
+		background-image: url('@/assets/images/ai/ai007.png');
 		background-size: 100%;
 		background-position: top;
 		background-repeat: no-repeat;
