@@ -406,11 +406,13 @@
 
 
 
-	/* .card-active {
+	/*
+	.card-active {
     background-image: url('@/assets/images/timeline01.png');
     margin-top: 40px;
     color: #bbb !important;
-} */
+    }
+    */
 
 	.inner-card-active {}
 

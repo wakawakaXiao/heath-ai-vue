@@ -298,7 +298,8 @@
 
                         <div class="invite-content" style="width: 80%; height: 100%;">
                             <div style="padding-top: 40px;">
-                                <img src="@/assets/images/activity/img06.png" :height="38" alt=""></img>
+                                <img v-if="i18nStore.locale.startsWith('zh')" src="@/assets/images/activity/img06.png" :height="38" alt=""></img>
+                                <img v-else src="@/assets/images/activity/img06-en.png" :height="38" alt=""></img>
                             </div>
 
                             <div style="color: #D8D8D8; font-size: 24px; margin-top: 10px;">
@@ -715,12 +716,13 @@
 
                         <div class="invite-content">
                             <div style="padding-top: 20px;">
-                                <img src="@/assets/images/activity/img06.png" alt=""></img>
+                                <img v-if="i18nStore.locale.startsWith('zh')" src="@/assets/images/activity/img06.png" alt=""></img>
+                                <img v-else src="@/assets/images/activity/img06-en.png" alt=""></img>
                             </div>
 
                             <div style="color: #D8D8D8; font-size: 20px;">
                                 <span>{{ getInviteTitle }}</span>
-                                <span>20HAN</span>
+                                <span> 20 $HAN</span>
                             </div>
                             <div class="invite-progress">
                                 <div class="progress-bar"
