@@ -13,7 +13,7 @@
 			<div class="flex align-center">
 				<img :src="Logo" alt="" :height="32" class="margin-right-xs" @click="router.push('/')">
 			</div>
-			<div class="flex align-center">
+			<div class="flex align-center" style="font-weight: bold;">
 				<div>
 					<div v-if="!userStore.isLoggedIn" class="login-btn" @click="connectWallet">{{ t('钱包登录') }}</div>
 					<el-button v-else round size="small" class="wallet-info-button"
@@ -100,7 +100,7 @@
 			</el-dialog>
 		</div>
 		<div v-else class="flex align-center justify-between text-white"
-			style="height: 100%; width: 1520px; margin: 0 auto;">
+			style="height: 100%; width: 1520px; margin: 0 auto;font-weight: bold;">
 			<div class="flex align-center">
 				<img :src="Logo" alt="" :height="32" class="margin-right-xs" @click="router.push('/')">
 				<!-- <span class="text-bold">HEALTH N</span> -->
@@ -265,7 +265,6 @@
 				</div>
 			</el-dialog>
 		</div>
-
 		<div class="react-host" style="position: absolute;overflow: hidden; z-index: -1;opacity: 0;width: 0;height: 0;">
 			<ReactHost />
 		</div>
