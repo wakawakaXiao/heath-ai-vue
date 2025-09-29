@@ -172,7 +172,7 @@
 	// 计算进度百分比
 	const percentage = computed(() => {
 		if (requiredInviteCount.value <= 0) return 0
-		return Math.min(Math.round((activatedInviteCount.value / requiredInviteCount.value) * 100), 100)
+		return Math.min(Math.round((activatedInviteCount.value / (requiredInviteCount.value * 3)) * 100), 100)
 	})
 
 	const tableData = ref<Array<{ a : string, b : string }>>([])
@@ -244,9 +244,9 @@
 			} else {
 				requiredInviteCount.value = 0
 			}
-			if (res.inviteCount >= rewardConditions.invite_count) {
-				requiredInviteCount.value = res.inviteCount
-			}
+			// if (res.inviteCount >= rewardConditions.invite_count) {
+			// 	requiredInviteCount.value = res.inviteCount
+			// }
 			activatedInviteCount.value = res.inviteCount
             let rv = 20;
             if (res.reward) {
@@ -256,7 +256,7 @@
             if (res.conditionCount > 0) {
                 let userTotal1 = 0;
                 let userTotal2 = 0;
-                userRewardTotal.value = res.conditionCount*rv
+                userRewardTotal.value = 3 * rv
                 if (res.inviteCount > 0) {
                     let maxCount = res.inviteCount;
                     if (maxCount > 3) {
@@ -277,16 +277,6 @@
                                 canRewardIds.value.push(reward.id)
                             }
                         }
-
-                        // let value:any = {}
-                        // if (rewardList){
-                        //     value = rewardList[i]
-                        // }
-                        // if (value && value !== '') {
-                        //     userTotal1 += rv
-                        // } else {
-                        //     userTotal2 += rv
-                        // }
                     }
                 }
                 userRewarded.value = userTotal1
@@ -326,7 +316,10 @@
                 }
                 loadingInstance.close()
                 if (isSuccess) {
-                    userRewarded.value = activatedInviteCount.value*20;
+                    let iv = requiredInviteCount.value;
+                    let ic = activatedInviteCount.value;
+                    let v = Math.trunc(ic / iv);
+                    userRewarded.value = v*rewardAmount.value;
                     userRewardSurplus.value = 0;
                     ElMessage.success(t('领取成功'))
                 }else{
