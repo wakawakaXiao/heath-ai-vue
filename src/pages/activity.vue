@@ -47,18 +47,18 @@
                             </div>
                         </div>
 
-                        <div class="flex flex-direction justify-around" style=" width: 260px;padding-right: 20px;">
+                        <div class="flex flex-direction justify-around" style=" width: 380px;padding-right: 20px;">
                             <div class="flex justify-between">
                                 <div style="font-size: 20px; color: #B3A2FF; width: 6em;">{{ t('总奖励') }}</div>
-                                <div style="font-size: 24px; color: #FFF;">{{ userRewardTotal }}HAN</div>
+                                <div style="font-size: 16px; color: #FFF;">{{ userRewardTotal.usdt }} $USDT + {{ userRewardTotal.han }} $HAN</div>
                             </div>
                             <div class="flex justify-between">
                                 <div style="font-size: 20px; color: #B3A2FF; width: 6em;">{{ t('已领取') }}</div>
-                                <div style="font-size: 24px; color: #FFF;">{{ userRewarded }}HAN</div>
+                                <div style="font-size: 16px; color: #FFF;">{{ userRewarded.usdt }} $USDT + {{ userRewarded.han }} $HAN</div>
                             </div>
                             <div class="flex justify-between">
                                 <div style="font-size: 20px; color: #B3A2FF; width: 6em;">{{ t('剩余可领') }}</div>
-                                <div style="font-size: 24px; color: #FFF;">{{ userRewardSurplus }}HAN</div>
+                                <div style="font-size: 16px; color: #FFF;">{{ userRewardSurplus.usdt }} $USDT + {{ userRewardSurplus.han }} $HAN</div>
                             </div>
                         </div>
                     </div>

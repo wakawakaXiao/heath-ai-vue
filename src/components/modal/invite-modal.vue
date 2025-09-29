@@ -327,19 +327,6 @@
                 }
             }
 
-
-            // claimInviteReward( {
-            //     userId: userStore.userId,
-            //     strategyCode: 'INVITE_MEMBER_001',
-            //     steps: indexs,
-            //     amount: rewardAmount.value
-            // }).then((res) => {
-            //     debugger
-            //     userRewarded.value = activatedInviteCount.value*20;
-            //     userRewardSurplus.value = 0;
-            //     ElMessage.success(t('领取成功'))
-            // })
-
         }
 	}
 	// 复制邀请链接到剪贴板
