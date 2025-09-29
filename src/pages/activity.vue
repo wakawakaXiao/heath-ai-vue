@@ -12,7 +12,6 @@
         <div v-if="isMobile" style="width: 100%;">
             <div class="flex text-white"
                  style="width: 750px; height: 100%; padding-top: 140px; box-sizing: border-box; margin: 0 auto;">
-
                 <!-- class="bg001" -->
                 <div style="flex: 1; text-align: center; display: flex; flex-direction: column; align-items: center;">
                     <div style="font-size: 74px; font-weight: bold;">
@@ -20,7 +19,6 @@
                         <div style="color: rgba(40, 86, 250, 1);">HealthN AI<span
                             style="margin-left: 20px;">{{ t('买单') }}</span></div>
                     </div>
-
                     <div class="" style="font-size: 24px; font-weight: normal; margin-top: 20px; width: 500px; ">
                         {{
                             t('HealthN AI 致力于健康管理领域，守护您的健康。我们鼓励您专注于身体健康，每天更新您的身体状况，可以获得$HAN奖励。')
@@ -304,7 +302,6 @@
 
                             <div style="color: #D8D8D8; font-size: 24px; margin-top: 10px;">
                                 <span>{{ getInviteTitle }}</span>
-                                <span>20HAN</span>
                             </div>
 
                             <div class="invite-progress" style="width: 100%; margin-top: 40px;">
@@ -409,8 +406,7 @@
                 <Footer />
             </div> -->
         </div>
-
-
+        <!--   PC   -->
         <div v-else style="width: 100%; ">
             <div class="flex text-white"
                  style="width: 1300px; height: 100%; padding-top: 100px; box-sizing: border-box; margin: 0 auto;">
@@ -449,15 +445,15 @@
                         <div class="flex flex-direction justify-around" style=" width: 200px;padding-right: 20px;">
                             <div class="flex justify-between">
                                 <div style="font-size: 18px; color: #B3A2FF; width: 6em;">{{ t('总奖励') }}</div>
-                                <div style="font-size: 20px; color: #FFF;">{{ userRewardTotal }}HAN</div>
+                                <div style="font-size: 20px; color: #FFF;">{{ userRewardTotal }} $HAN</div>
                             </div>
                             <div class="flex justify-between">
                                 <div style="font-size: 18px; color: #B3A2FF; width: 6em;">{{ t('已领取') }}</div>
-                                <div style="font-size: 20px; color: #FFF;">{{ userRewarded }}HAN</div>
+                                <div style="font-size: 20px; color: #FFF;">{{ userRewarded }} $HAN</div>
                             </div>
                             <div class="flex justify-between">
                                 <div style="font-size: 18px; color: #B3A2FF; width: 6em;">{{ t('剩余可领') }}</div>
-                                <div style="font-size: 20px; color: #FFF;">{{ userRewardSurplus }}HAN</div>
+                                <div style="font-size: 20px; color: #FFF;">{{ userRewardSurplus }} $HAN</div>
                             </div>
                         </div>
                     </div>
@@ -722,7 +718,6 @@
 
                             <div style="color: #D8D8D8; font-size: 20px;">
                                 <span>{{ getInviteTitle }}</span>
-                                <span> 20 $HAN</span>
                             </div>
                             <div class="invite-progress">
                                 <div class="progress-bar"
@@ -1043,8 +1038,11 @@ const loadInvitedUsers = async () => {
         }
     }
 }
+
 const strategys = ref<any>([])
+// 邀请用户列表
 const invitedUsers = ref<any>([])
+// 邀请用户数
 const serInvitationCount = ref<any>({})
 
 const contractAddress = ref('')
@@ -1412,11 +1410,12 @@ const fetchHealthRecords = () => {
     loadDates()
 }
 const getInviteTitle = computed(() => {
+    debugger
     let title = t('再邀请X人即可获得');
     let iv = inviteMemberActivity.value;
     let ic = 0;
     let v = inviteMemberActivity.value;
-    if (invitedUsers.value != null && invitedUsers.value.length > 0){
+    if (invitedUsers.value != null){
         ic = invitedUsers.value.length;
         v = Math.trunc(ic / iv);
     }
@@ -1427,7 +1426,7 @@ const getInviteTitle = computed(() => {
     console.log('iv:',iv)
     v = iv - (ic % iv);
     title = title.replace('X',String(v))
-    return  title;
+    return title + `${steps.value[1].value} $HAN`;
 })
 </script>
 

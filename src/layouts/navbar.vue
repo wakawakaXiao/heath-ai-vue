@@ -1,12 +1,3 @@
-<!--
- * @Author: JiangYK
- * @Date: 2025-07-26 14:07:16
- * @LastEditTime: 2025-08-27 22:40:44
- * @LastEditors: JiangYK
- * @Description:
- * @FilePath: \ai-healthn-vue\src\layouts\navbar.vue
- *
--->
 <template>
 	<div>
 		<div v-if="isMobile" class="mobile-bar">
