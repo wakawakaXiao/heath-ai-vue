@@ -203,7 +203,7 @@
 					<div style="flex: 1; display: flex;align-items: center; justify-content: center;">
 						<span class="font-headlineA"
 							style="font-size: 60px; margin-right: 10px;">{{ nfts.length || 0 }}</span>
-						<span style="font-size: 20px; padding-top: 20px;">({{t('个')}})</span>
+						<span style="font-size: 20px; padding-top: 20px;">{{t('个')}}</span>
 					</div>
 				</div>
 
