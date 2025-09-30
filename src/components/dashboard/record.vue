@@ -3,7 +3,7 @@
 		<div>
 			<div class="text-white flex-row justify-between align-center" style="padding: 0 20px; height: 80px;">
 				<div style="position: relative;">
-					<el-avatar src="https://cube.elemecdn.com/0/88/03b0d39583f48206768a7534e55bcpng.png"
+					<el-avatar :src="userImage"
 						style="width: 80px; height: 80px;"></el-avatar>
 					<!-- <div style="position: absolute; top: -10px; right: -6px;transform: rotate(45deg);">
 						<img src="@/assets/images/dashboard/img01.png" :width="24" :height="20" alt="">
@@ -201,7 +201,7 @@
 	import { getCurrentVipInfo } from "@/api/user";
 	import { useI18n } from 'vue-i18n'
 	const { t } = useI18n()
-
+    import userImage from '@/assets/images/dashboard/ic_user.png';
 	import { useI18nStore } from "@/store/i18n";
 	const i18nStore = useI18nStore()
 

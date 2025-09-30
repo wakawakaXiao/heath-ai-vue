@@ -50,15 +50,15 @@
                         <div class="flex flex-direction justify-around" style=" width: 380px;padding-right: 20px;">
                             <div class="flex justify-between">
                                 <div style="font-size: 20px; color: #B3A2FF; width: 6em;">{{ t('总奖励') }}</div>
-                                <div style="font-size: 16px; color: #FFF;">{{ userRewardTotal.usdt }} $USDT + {{ userRewardTotal.han }} $HAN</div>
+                                <div style="font-size: 15px; color: #FFF;">{{ userRewardTotal.usdt }} $USDT + {{ userRewardTotal.han }} $HAN</div>
                             </div>
                             <div class="flex justify-between">
                                 <div style="font-size: 20px; color: #B3A2FF; width: 6em;">{{ t('已领取') }}</div>
-                                <div style="font-size: 16px; color: #FFF;">{{ userRewarded.usdt }} $USDT + {{ userRewarded.han }} $HAN</div>
+                                <div style="font-size: 15px; color: #FFF;">{{ userRewarded.usdt }} $USDT + {{ userRewarded.han }} $HAN</div>
                             </div>
                             <div class="flex justify-between">
                                 <div style="font-size: 20px; color: #B3A2FF; width: 6em;">{{ t('剩余可领') }}</div>
-                                <div style="font-size: 16px; color: #FFF;">{{ userRewardSurplus.usdt }} $USDT + {{ userRewardSurplus.han }} $HAN</div>
+                                <div style="font-size: 15px; color: #FFF;">{{ userRewardSurplus.usdt }} $USDT + {{ userRewardSurplus.han }} $HAN</div>
                             </div>
                         </div>
                     </div>
@@ -78,7 +78,7 @@
                             <div style="font-size: 20px;">
                                 {{ t('完成21天打卡，可获得') }}
                                 <span style="color: #40A3FF;">{{ avtivity_0.reward }}</span>
-                                {{ t('美元奖励') }}
+                                {{ t('$HAN奖励') }}
                             </div>
                         </div>
 
@@ -446,15 +446,15 @@
                         <div class="flex flex-direction justify-around" style=" width: 300px;padding-right: 20px;">
                             <div class="flex justify-between">
                                 <div style="font-size: 18px; color: #B3A2FF; width: 6em;">{{ t('总奖励') }}</div>
-                                <div style="font-size: 16px; color: #FFF;">{{ userRewardTotal.usdt }} $USDT + {{ userRewardTotal.han }} $HAN</div>
+                                <div style="font-size: 15px; color: #FFF;">{{ userRewardTotal.usdt }} $USDT + {{ userRewardTotal.han }} $HAN</div>
                             </div>
                             <div class="flex justify-between">
                                 <div style="font-size: 18px; color: #B3A2FF; width: 6em;">{{ t('已领取') }}</div>
-                                <div style="font-size: 16px; color: #FFF;">{{ userRewarded.usdt }} $USDT + {{ userRewarded.han }} $HAN</div>
+                                <div style="font-size: 15px; color: #FFF;">{{ userRewarded.usdt }} $USDT + {{ userRewarded.han }} $HAN</div>
                             </div>
                             <div class="flex justify-between">
                                 <div style="font-size: 18px; color: #B3A2FF; width: 6em;">{{ t('剩余可领') }}</div>
-                                <div style="font-size: 16px; color: #FFF;">{{ userRewardSurplus.usdt }} $USDT + {{ userRewardSurplus.han }} $HAN</div>
+                                <div style="font-size: 15px; color: #FFF;">{{ userRewardSurplus.usdt }} $USDT + {{ userRewardSurplus.han }} $HAN</div>
                             </div>
                         </div>
                     </div>
@@ -476,7 +476,7 @@
                             <div style="font-size: 20px;">
                                 {{ t('完成21天打卡，可获得') }}
                                 <span style="color: #40A3FF;">{{ avtivity_0.reward }}</span>
-                                {{ t('美元奖励') }}
+                                {{ t('$HAN奖励') }}
                             </div>
                         </div>
                         <div style="flex: 1; display: flex; justify-content: flex-end; align-items: center;">
@@ -613,9 +613,6 @@
                                     {{ getActivityTitle('180', '119.99') }}
                                 </div>
                                 <div class="activity-sub">
-                                    <!--                                    {{ t('包含价值') }}-->
-                                    <!--                                    <span style="color: #40A3FF;">{{ t('100美元') }}</span>-->
-                                    <!--                                    {{ t('的奖励仅需保证金10USDT') }}-->
                                     <span>1.{{ getActivitySubTitle('180') }}</span>
                                     <span>2.{{ t('智能合约执行') }},{{ getActivityRewardTitle('119.99', '9599') }}</span>
                                 </div>
@@ -1069,7 +1066,7 @@ const signType = ref(0)
 // 用户连续签到天数
 const userContinuousDay = ref(0)
 const avtivity_0 = ref({
-    reward: 10,
+    reward: 66,
     feeAmount: 0,
     priceDifference: 0
 })
@@ -1110,6 +1107,15 @@ onMounted(() => {
 
 const getActivityTitle = (day: string, v: string) => {
     let title = t('X1天X2USDT升级');
+    if (day==='7' && avtivity_1.value!=null){
+        v = String(avtivity_1.value.feeAmount);
+    }
+    if (day==='21' && avtivity_2.value!=null){
+        v = String(avtivity_2.value.feeAmount);
+    }
+    if (day==='180' && avtivity_3.value!=null){
+        v = String(avtivity_3.value.feeAmount);
+    }
     return title.replace('X1', day).replace('X2', v);
 }
 const getActivitySubTitle = (day: string) => {
@@ -1170,12 +1176,12 @@ const loadAllStrategys = (userId: string | number) => {
         strategys.value = res;
         try {
             console.log(res)
-            // strategys.value.forEach((item:any) => {
-            //     if (item.strategyCode == 'EXPERIENCE_ACTIVITY_001') {
-            //         const rewardContent = JSON.parse(item.rewardContent)
-            //         avtivity_0.value.reward = rewardContent.amount
-            //     }
-            // });
+            strategys.value.forEach((item:any) => {
+                if (item.strategyCode == 'EXPERIENCE_ACTIVITY_001') {
+                    const rewardContent = JSON.parse(item.rewardContent)
+                    avtivity_0.value.reward = rewardContent.amount
+                }
+            });
             avtivity_1.value = strategys.value.find((item: { strategyCode: any; }) => {
                 return item.strategyCode == 'CHECKIN_PACKAGE_001'
             })
@@ -1439,7 +1445,8 @@ const getInviteTitle = computed(() => {
     console.log('iv:', iv)
     v = iv - (ic % iv);
     title = title.replace('X', String(v))
-    return title + `${steps.value[1].value} $HAN`;
+    title = title.replace('X2', String(steps.value[1].value))
+    return title;
 })
 </script>
 
