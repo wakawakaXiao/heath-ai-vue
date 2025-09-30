@@ -1,12 +1,3 @@
-<!--
- * @Author: JiangYK
- * @Date: 2025-08-02 18:17:02
- * @LastEditTime: 2025-08-11 21:27:25
- * @LastEditors: JiangYK
- * @Description:
- * @FilePath: \ai-healthn-vue\src\components\modal\vip-modal.vue
- *
--->
 <template>
 	<section>
 		<el-dialog v-model="visible" :width="isMobile?'90%':'51%'" :before-close="hide">
